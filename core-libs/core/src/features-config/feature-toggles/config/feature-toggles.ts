@@ -406,6 +406,12 @@ export interface FeatureTogglesInterface {
   enableRemoveVoucherEndpoint?: boolean;
 
   /**
+   * When enabled, allows the use of custom page templates
+   * defined outside the default CMS page template configuration.
+   */
+  enableCustomPageTemplate?: boolean;
+
+  /**
    * When enabled, shows sort fields only at the top of the table.
    * When disabled, shows sort fields at both top and bottom.
    */
@@ -1083,6 +1089,7 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   enableApplyVoucherEndpoint: false,
   enableRemoveVoucherEndpoint: true,
   showSortFieldsOnlyAtTop: true,
+  enableCustomPageTemplate: false,
   showRequiredAsterisks: true,
   enableExpiredRefreshTokenHandlers: true,
   enableCartReloadOnContextChange: true,
