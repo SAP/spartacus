@@ -1,11 +1,11 @@
+import { ApplicationRef } from '@angular/core';
 import { inject } from '@angular/core';
 import { INIT } from '@ngrx/store';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { StateConfig, StateTransferType } from '../config/state-config';
 import {
   CX_KEY,
   getBrowserTransferStateReducer,
-  getServerTransferStateOnSerializer,
   getServerTransferStateReducer,
   getTransferStateReducer,
 } from './transfer-state.reducer';
@@ -14,10 +14,6 @@ vi.mock('@angular/core', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@angular/core')>();
   return { ...actual, inject: vi.fn() };
 });
-
-function mockFeatureFlag(value: boolean) {
-  vi.mocked(inject).mockReturnValue({ ssrTransferStateLazyWrite: value } as any);
-}
 
 describe('TransferStateReducer', () => {
   afterEach(() => {
@@ -59,20 +55,59 @@ describe('TransferStateReducer', () => {
     });
 
     describe('when ssrTransferStateLazyWrite is enabled', () => {
-      beforeEach(() => mockFeatureFlag(true));
+      let isStable$: Subject<boolean>;
+
+      beforeEach(() => {
+        isStable$ = new Subject<boolean>();
+        vi.mocked(inject).mockImplementation((token: any) => {
+          if (token === ApplicationRef) {
+            return { isStable: isStable$.asObservable() } as any;
+          }
+          // Store — return observable of state
+          return of({ test: 'value', other: 'ignored' }) as any;
+        });
+      });
 
       it('should return a no-op meta-reducer', () => {
-        const metaReducer = getServerTransferStateReducer(transferStateMock, {
-          test: StateTransferType.TRANSFER_STATE,
-        });
+        const metaReducer = getServerTransferStateReducer(
+          transferStateMock,
+          { test: StateTransferType.TRANSFER_STATE },
+          true
+        );
         expect(metaReducer(subReducer)).toBe(subReducer);
+      });
+
+      it('should write state to TransferState once app is stable', () => {
+        getServerTransferStateReducer(
+          transferStateMock,
+          { test: StateTransferType.TRANSFER_STATE },
+          true
+        );
+
+        expect(transferStateMock.set).not.toHaveBeenCalled();
+
+        isStable$.next(true);
+
+        expect(transferStateMock.set).toHaveBeenCalledTimes(1);
+        expect(transferStateMock.set).toHaveBeenCalledWith(CX_KEY, {
+          test: 'value',
+        });
+      });
+
+      it('should not write before app is stable', () => {
+        getServerTransferStateReducer(
+          transferStateMock,
+          { test: StateTransferType.TRANSFER_STATE },
+          true
+        );
+
+        isStable$.next(false);
+
         expect(transferStateMock.set).not.toHaveBeenCalled();
       });
     });
 
     describe('when ssrTransferStateLazyWrite is disabled', () => {
-      beforeEach(() => mockFeatureFlag(false));
-
       it('should set transfer state on every action', () => {
         const reducer = getServerTransferStateReducer(transferStateMock, {
           test: StateTransferType.TRANSFER_STATE,
@@ -105,88 +140,6 @@ describe('TransferStateReducer', () => {
         })(subReducer);
         const state = reducer({}, { payload: { test: 'test' } });
         expect(state).toEqual({ test: 'test' });
-      });
-    });
-  });
-
-  describe('getServerTransferStateOnSerializer', () => {
-    let transferStateMock: any;
-    let storeMock: any;
-    let config: StateConfig;
-
-    beforeEach(() => {
-      transferStateMock = { set: vi.fn() };
-      storeMock = of({ test: 'value', other: 'ignored' });
-      config = {
-        state: {
-          ssrTransfer: { keys: { test: StateTransferType.TRANSFER_STATE } },
-        },
-      } as StateConfig;
-    });
-
-    describe('when ssrTransferStateLazyWrite is enabled', () => {
-      beforeEach(() => mockFeatureFlag(true));
-
-      it('should write the correct state slice to TransferState once', async () => {
-        const fn = getServerTransferStateOnSerializer(
-          'server',
-          storeMock,
-          transferStateMock,
-          config
-        );
-        await fn();
-        expect(transferStateMock.set).toHaveBeenCalledTimes(1);
-        expect(transferStateMock.set).toHaveBeenCalledWith(CX_KEY, {
-          test: 'value',
-        });
-      });
-
-      it('should not write when not on the server', async () => {
-        const fn = getServerTransferStateOnSerializer(
-          'browser',
-          storeMock,
-          transferStateMock,
-          config
-        );
-        await fn();
-        expect(transferStateMock.set).not.toHaveBeenCalled();
-      });
-
-      it('should not write when TransferState is not provided', async () => {
-        const fn = getServerTransferStateOnSerializer(
-          'server',
-          storeMock,
-          undefined,
-          config
-        );
-        await fn();
-        expect(transferStateMock.set).not.toHaveBeenCalled();
-      });
-
-      it('should not write when ssrTransfer keys are not configured', async () => {
-        const fn = getServerTransferStateOnSerializer(
-          'server',
-          storeMock,
-          transferStateMock,
-          {} as StateConfig
-        );
-        await fn();
-        expect(transferStateMock.set).not.toHaveBeenCalled();
-      });
-    });
-
-    describe('when ssrTransferStateLazyWrite is disabled', () => {
-      beforeEach(() => mockFeatureFlag(false));
-
-      it('should not write even on the server', async () => {
-        const fn = getServerTransferStateOnSerializer(
-          'server',
-          storeMock,
-          transferStateMock,
-          config
-        );
-        await fn();
-        expect(transferStateMock.set).not.toHaveBeenCalled();
       });
     });
   });
