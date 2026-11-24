@@ -1434,7 +1434,17 @@ describe('OptimizedSsrEngine', () => {
       new TestEngineRunner({
         logger: new MockExpressServerLogger() as ExpressServerLogger,
       });
-      expect(consoleLogSpy.mock.lastCall).toMatchInlineSnapshot(`
+      const [message, payload] = consoleLogSpy.mock.lastCall!;
+      const sanitized = {
+        ...payload,
+        options: Object.fromEntries(
+          Object.entries(payload.options).map(([k, v]) => [
+            k,
+            typeof v === 'function' ? '[Function]' : v,
+          ])
+        ),
+      };
+      expect([message, sanitized]).toMatchInlineSnapshot(`
         [
           "[spartacus] SSR optimization engine initialized",
           {
