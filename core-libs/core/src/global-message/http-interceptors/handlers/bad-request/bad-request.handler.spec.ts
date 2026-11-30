@@ -1,5 +1,9 @@
 import { HttpErrorResponse, HttpRequest } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from '../../../../features-config/feature-toggles/testing/mock-feature-toggles';
 import { GlobalMessageService } from '../../../facade';
 import { GlobalMessageType } from '../../../models/global-message.model';
 import { HttpResponseStatus } from '../../../models/response-status.model';
@@ -118,6 +122,7 @@ describe('BadRequestHandler', () => {
           provide: GlobalMessageService,
           useClass: MockGlobalMessageService,
         },
+        ...provideMockFeatureToggles({ logDisabledAccountErrors: false }),
       ],
     });
     service = TestBed.inject(BadRequestHandler);
@@ -247,5 +252,65 @@ describe('BadRequestHandler', () => {
     expect(service.getErrorTranslationKey(error_description)).toBe(
       'httpHandlers.badRequest.this_is_test_error'
     );
+  });
+
+  describe('logDisabledAccountErrors feature toggle', () => {
+    let toggleController: MockFeatureTogglesController;
+
+    beforeEach(() => {
+      toggleController = TestBed.inject(MockFeatureTogglesController);
+    });
+
+    describe('when logDisabledAccountErrors is disabled (default)', () => {
+      beforeEach(() => {
+        toggleController.set('logDisabledAccountErrors', false);
+      });
+
+      it('should not log to console when disabled user error occurs', () => {
+        vi.spyOn(console, 'warn');
+        service.handleError(MockBadPasswordRequest, MockDisabledUserResponse);
+        // eslint-disable-next-line no-console
+        expect(console.warn).not.toHaveBeenCalled();
+      });
+
+      it('should still dispatch translation key to GlobalMessageService', () => {
+        service.handleError(MockBadPasswordRequest, MockDisabledUserResponse);
+        expect(globalMessageService.add).toHaveBeenCalledWith(
+          expect.objectContaining({
+            key: 'httpHandlers.badRequest.user_is_disabled',
+          }),
+          GlobalMessageType.MSG_TYPE_ERROR
+        );
+      });
+    });
+
+    describe('when logDisabledAccountErrors is enabled', () => {
+      beforeEach(() => {
+        toggleController.set('logDisabledAccountErrors', true);
+      });
+
+      it('should log raw error details to console when disabled user error occurs', () => {
+        vi.spyOn(console, 'warn');
+        service.handleError(MockBadPasswordRequest, MockDisabledUserResponse);
+        // eslint-disable-next-line no-console
+        expect(console.warn).toHaveBeenCalledWith(
+          expect.stringContaining('[Spartacus]'),
+          expect.anything(),
+          MockDisabledUserResponse.error.error,
+          expect.anything(),
+          MockDisabledUserResponse.error.error_description
+        );
+      });
+
+      it('should still dispatch translation key to GlobalMessageService', () => {
+        service.handleError(MockBadPasswordRequest, MockDisabledUserResponse);
+        expect(globalMessageService.add).toHaveBeenCalledWith(
+          expect.objectContaining({
+            key: 'httpHandlers.badRequest.user_is_disabled',
+          }),
+          GlobalMessageType.MSG_TYPE_ERROR
+        );
+      });
+    });
   });
 });
