@@ -155,6 +155,7 @@ export class OccConfiguratorVariantNormalizer
       visible: sourceAttribute.visible,
       description: sourceAttribute.longText,
       domainOnDemand: sourceAttribute.domainOnDemand,
+      unitOfMeasurement: sourceAttribute.sapUnitOfMeasure,
     };
 
     this.setSelectedSingleValue(attribute);

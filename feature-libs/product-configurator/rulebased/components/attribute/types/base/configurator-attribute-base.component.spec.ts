@@ -386,6 +386,92 @@ describe('ConfiguratorAttributeBaseComponent', () => {
         label + ' [' + value.valuePrice?.formattedValue + ']'
       );
     });
+
+    it('should append unit of measurement when setting is enabled', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...configuratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: true,
+      };
+      const attribute: Configurator.Attribute = {
+        name: 'attr',
+        unitOfMeasurement: 'Liter',
+      };
+      const value: Configurator.Value = {
+        valueCode: '1',
+        valueDisplay: '1',
+      };
+      expect(
+        classUnderTest.getLabel(
+          false,
+          '1',
+          undefined,
+          value,
+          attribute.unitOfMeasurement
+        )
+      ).toEqual('1 Liter');
+    });
+
+    it('should leave label unchanged when setting is disabled', () => {
+      const attribute: Configurator.Attribute = {
+        name: 'attr',
+        unitOfMeasurement: 'Liter',
+      };
+      const value: Configurator.Value = {
+        valueCode: '1',
+        valueDisplay: '1',
+      };
+      expect(
+        classUnderTest.getLabel(
+          false,
+          '1',
+          undefined,
+          value,
+          attribute.unitOfMeasurement
+        )
+      ).toEqual('1');
+    });
+  });
+
+  describe('formatValueWithUnitOfMeasurement', () => {
+    beforeEach(() => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...configuratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: true,
+      };
+    });
+
+    it('should append localized unit name after the value', () => {
+      const result = classUnderTest.formatValueWithUnitOfMeasurement(
+        '100',
+        {
+          valueCode: 'x',
+          valueDisplay: '100',
+        },
+        'Kilogram'
+      );
+      expect(result).toEqual('100 Kilogram');
+    });
+
+    it('should append attribute unit of measurement', () => {
+      const result = classUnderTest.formatValueWithUnitOfMeasurement(
+        '2.5',
+        undefined,
+        'Gigahertz'
+      );
+      expect(result).toEqual('2.5 Gigahertz');
+    });
+
+    it('should not format retract values', () => {
+      const result = classUnderTest.formatValueWithUnitOfMeasurement(
+        'No selection',
+        {
+          valueCode: Configurator.RetractValueCode,
+          valueDisplay: 'No selection',
+        },
+        'L'
+      );
+      expect(result).toEqual('No selection');
+    });
   });
 
   describe('getImageLabel', () => {

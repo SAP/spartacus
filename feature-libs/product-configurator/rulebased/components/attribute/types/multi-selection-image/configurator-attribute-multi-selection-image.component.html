@@ -59,7 +59,15 @@
               *ngIf="!getImage(value)"
               [ngClass]="getImgStyleClasses(attribute, value, 'cx-img-dummy')"
             ></div>
-            {{ getImageLabel(expMode, value.valueDisplay, value.valueCode) }}
+            {{
+              getImageLabel(
+                expMode,
+                value.valueDisplay,
+                value.valueCode,
+                value,
+                attribute.unitOfMeasurement
+              )
+            }}
             <button
               *ngIf="value.description"
               [cxPopover]="value.description"
@@ -76,7 +84,9 @@
                         value: getImageLabel(
                           expMode,
                           value.valueDisplay,
-                          value.valueCode
+                          value.valueCode,
+                          value,
+                          attribute.unitOfMeasurement
                         ),
                       }
               }}"
@@ -87,7 +97,9 @@
                         value: getImageLabel(
                           expMode,
                           value.valueDisplay,
-                          value.valueCode
+                          value.valueCode,
+                          value,
+                          attribute.unitOfMeasurement
                         ),
                       }
               "

@@ -3,4 +3,56 @@
   flex-direction: column;
   @include cx-configurator-form-group();
   @include cx-configurator-validation-msg();
+
+  @include forFeature('productConfiguratorUnitOfMeasurement') {
+    .cx-unit-of-measurement-input {
+      width: 100%;
+      display: block;
+
+      .form-control {
+        width: 100%;
+      }
+
+      &__field {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding-inline-end: 0.75rem;
+      }
+
+      &__control {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        line-height: inherit;
+
+        &:focus {
+          box-shadow: none;
+          outline: none;
+          background-color: transparent;
+        }
+
+        @include cx-highContrastTheme {
+          &:focus {
+            background-color: transparent;
+          }
+        }
+      }
+
+      .cx-unit-of-measurement {
+        flex: 0 0 auto;
+        pointer-events: none;
+        white-space: nowrap;
+        color: var(--cx-color-secondary, #6a6d70);
+      }
+    }
+  }
 }

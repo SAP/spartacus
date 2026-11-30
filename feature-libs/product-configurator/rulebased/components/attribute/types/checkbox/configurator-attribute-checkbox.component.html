@@ -55,7 +55,9 @@
               getLabel(
                 expMode,
                 attributeValue.valueDisplay,
-                attributeValue.valueCode
+                attributeValue.valueCode,
+                attributeValue,
+                attribute.unitOfMeasurement
               )
             }}</label
           >
@@ -67,12 +69,22 @@
               getLabel(
                 expMode,
                 attributeValue.valueDisplay,
-                attributeValue.valueCode
+                attributeValue.valueCode,
+                attributeValue,
+                attribute.unitOfMeasurement
               )
             "
             [tabIndex]="0"
             [attributeLabel]="attribute.label"
-            [valueLabel]="attributeValue.valueDisplay"
+            [valueLabel]="
+              getLabel(
+                expMode,
+                attributeValue.valueDisplay,
+                attributeValue.valueCode,
+                attributeValue,
+                attribute.unitOfMeasurement
+              )
+            "
           />
         </div>
         <div class="cx-value-price">
