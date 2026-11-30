@@ -1,31 +1,105 @@
 <label *ngIf="attribute.intervalInDomain" class="cx-intervalHelpText">{{
   this.getHelpTextForInterval()
 }}</label>
-<div id="{{ createAttributeIdForConfigurator(attribute) }}" class="form-group">
-  <input
-    [formControl]="attributeInputForm"
-    class="form-control"
-    [ngClass]="{
-      'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
-    }"
-    [class.ng-invalid]="isRequired && isUserInputEmpty"
-    [attr.aria-describedby]="
-      mustDisplayValidationMessage()
-        ? createAttributeUiKey('label', attribute.name) +
-          ' ' +
-          createAttributeUiKey('attribute-msg', attribute.name)
-        : createAttributeUiKey('label', attribute.name)
+<ng-container *cxFeature="'!productConfiguratorUnitOfMeasurement'">
+  <div
+    id="{{ createAttributeIdForConfigurator(attribute) }}"
+    class="form-group"
+  >
+    <input
+      [formControl]="attributeInputForm"
+      class="form-control"
+      [ngClass]="{
+        'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
+      }"
+      [class.ng-invalid]="isRequired && isUserInputEmpty"
+      [attr.aria-describedby]="
+        mustDisplayValidationMessage()
+          ? createAttributeUiKey('label', attribute.name) +
+            ' ' +
+            createAttributeUiKey('attribute-msg', attribute.name)
+          : createAttributeUiKey('label', attribute.name)
+      "
+      attr.role="{{ attribute.dataType }}"
+      [attr.required]="attribute.required === true ? 'required' : null"
+      (change)="onChange()"
+      maxlength="{{ attribute.maxlength }}"
+      [attr.aria-label]="getAriaLabelComplete()"
+      [cxFocus]="{
+        key: createAttributeIdForConfigurator(attribute),
+      }"
+    />
+  </div>
+</ng-container>
+<ng-container *cxFeature="'productConfiguratorUnitOfMeasurement'">
+  <div
+    id="{{ createAttributeIdForConfigurator(attribute) }}"
+    class="form-group cx-unit-of-measurement-input"
+    [class.cx-unit-of-measurement-input--with-uom]="
+      showInputFieldUnitOfMeasurement(attribute.unitOfMeasurement)
     "
-    attr.role="{{ attribute.dataType }}"
-    [attr.required]="attribute.required === true ? 'required' : null"
-    (change)="onChange()"
-    maxlength="{{ attribute.maxlength }}"
-    [attr.aria-label]="getAriaLabelComplete()"
-    [cxFocus]="{
-      key: createAttributeIdForConfigurator(attribute),
-    }"
-  />
-</div>
+  >
+    <div
+      *ngIf="
+        showInputFieldUnitOfMeasurement(attribute.unitOfMeasurement);
+        else numericInputWithoutUom
+      "
+      class="cx-unit-of-measurement-input__field form-control"
+      [ngClass]="{
+        'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
+      }"
+      [class.ng-invalid]="isRequired && isUserInputEmpty"
+    >
+      <input
+        [formControl]="attributeInputForm"
+        class="cx-unit-of-measurement-input__control"
+        [attr.aria-describedby]="
+          mustDisplayValidationMessage()
+            ? createAttributeUiKey('label', attribute.name) +
+              ' ' +
+              createAttributeUiKey('attribute-msg', attribute.name)
+            : createAttributeUiKey('label', attribute.name)
+        "
+        attr.role="{{ attribute.dataType }}"
+        [attr.required]="attribute.required === true ? 'required' : null"
+        (change)="onChange()"
+        maxlength="{{ attribute.maxlength }}"
+        [attr.aria-label]="getAriaLabelComplete()"
+        [cxFocus]="{
+          key: createAttributeIdForConfigurator(attribute),
+        }"
+      />
+      <span class="cx-unit-of-measurement" aria-hidden="true">{{
+        getInputFieldUnitOfMeasurementLabel(attribute.unitOfMeasurement)
+      }}</span>
+    </div>
+    <ng-template #numericInputWithoutUom>
+      <input
+        [formControl]="attributeInputForm"
+        class="form-control"
+        [ngClass]="{
+          'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
+        }"
+        [class.ng-invalid]="isRequired && isUserInputEmpty"
+        [attr.aria-describedby]="
+          mustDisplayValidationMessage()
+            ? createAttributeUiKey('label', attribute.name) +
+              ' ' +
+              createAttributeUiKey('attribute-msg', attribute.name)
+            : createAttributeUiKey('label', attribute.name)
+        "
+        attr.role="{{ attribute.dataType }}"
+        [attr.required]="attribute.required === true ? 'required' : null"
+        (change)="onChange()"
+        maxlength="{{ attribute.maxlength }}"
+        [attr.aria-label]="getAriaLabelComplete()"
+        [cxFocus]="{
+          key: createAttributeIdForConfigurator(attribute),
+        }"
+      />
+    </ng-template>
+  </div>
+</ng-container>
 <div
   class="cx-validation-msg"
   id="{{ createAttributeUiKey('attribute-msg', attribute.name) }}"

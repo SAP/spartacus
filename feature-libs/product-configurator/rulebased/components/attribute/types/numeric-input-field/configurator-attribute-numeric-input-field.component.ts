@@ -19,9 +19,11 @@ import {
   UntypedFormControl,
 } from '@angular/forms';
 import {
+  FeatureDirective,
   LoggerService,
   TranslatePipe,
   TranslationService,
+  useFeatureStyles,
 } from '@spartacus/core';
 import { CommonConfigurator } from '@spartacus/product-configurator/common';
 import {
@@ -60,6 +62,7 @@ class DefaultSettings {
     IconComponent,
     AsyncPipe,
     TranslatePipe,
+    FeatureDirective,
   ],
 })
 export class ConfiguratorAttributeNumericInputFieldComponent
@@ -89,6 +92,7 @@ export class ConfiguratorAttributeNumericInputFieldComponent
       configuratorStorefrontUtilsService
     );
     this.language = attributeComponentContext.language;
+    useFeatureStyles('productConfiguratorUnitOfMeasurement');
   }
 
   /**

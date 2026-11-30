@@ -34,7 +34,13 @@
               aria-hidden="true"
               class="cx-read-only-attribute-label"
               >{{
-                getLabel(expMode, value.valueDisplay, value.valueCode)
+                getLabel(
+                  expMode,
+                  value.valueDisplay,
+                  value.valueCode,
+                  value,
+                  attribute.unitOfMeasurement
+                )
               }}</label
             >
             <cx-configurator-show-more
@@ -42,11 +48,25 @@
               [text]="value.description"
               [textSize]="getValueDescriptionLength()"
               [productName]="
-                getLabel(expMode, value.valueDisplay, value.valueCode)
+                getLabel(
+                  expMode,
+                  value.valueDisplay,
+                  value.valueCode,
+                  value,
+                  attribute.unitOfMeasurement
+                )
               "
               [tabIndex]="0"
               [attributeLabel]="attribute.label"
-              [valueLabel]="value.valueDisplay"
+              [valueLabel]="
+                getLabel(
+                  expMode,
+                  value.valueDisplay,
+                  value.valueCode,
+                  value,
+                  attribute.unitOfMeasurement
+                )
+              "
             />
           </div>
           <div class="cx-value-price">
@@ -93,7 +113,9 @@
           {{ getAriaLabel(attribute) }}
         </span>
         <div class="cx-read-only-attribute-label" aria-hidden="true">
-          <span aria-hidden="true">{{ attribute.userInput }}</span>
+          <span aria-hidden="true">{{
+            getUserInputDisplayWithUnit(attribute)
+          }}</span>
         </div>
       </ng-container>
     </ng-template>

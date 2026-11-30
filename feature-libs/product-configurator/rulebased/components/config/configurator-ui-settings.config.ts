@@ -37,15 +37,22 @@ export interface ProductConfiguratorUISettingsConfig {
    */
   overviewMenuFilterTabVisible?: Record<string, boolean>;
   /**
-   * CPQ configurator flavour only (`CLOUDCPQCONFIGURATOR`). When `true`, hides
+   * CPQ configurator flavor only (`CLOUDCPQCONFIGURATOR`). When `true`, hides
    * the base price and selected options rows in the price summary; the total
    * price row remains visible. Defaults to `false` when omitted.
    *
-   * For the variant configurator (VC), the same behaviour is controlled by the
+   * For the variant configurator (VC), the same behavior is controlled by the
    * commerce backend via OCC field `hideBasePriceAndSelectedOptions` on the
    * configuration payload—not by this storefront setting.
    */
   cpqHideBasePriceAndSelectedOptions?: boolean;
+  /**
+   * Variant configurator (VCP) only. When `true`, characteristic values and input
+   * fields render the localized unit of measurement from OCC (`sapUnitOfMeasure`)
+   * next to the value. Requires a Commerce backend that exposes that field (SPA 2703).
+   * Defaults to `false` when omitted.
+   */
+  displayUnitOfMeasurement?: boolean;
 }
 
 @Injectable({
