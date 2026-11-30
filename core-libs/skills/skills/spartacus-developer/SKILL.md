@@ -57,9 +57,10 @@ Components and SSR:
 Performance (see [performance.md](references/performance.md)):
 - With SSR, ALWAYS keep first-screen content in the server render, and NEVER start timers, intervals or polling outside the browser — on the server they keep the render from settling (the empty client page is sent after 3 seconds) or leak with every request.
 - ALWAYS load data through Spartacus services with the narrowest scope (`ProductScope`); a list of product codes goes through `ProductSearchByCodeService` (one search request); NEVER `HttpClient` for product data, `fields=FULL`, a request per item, or a second subscription that repeats the request.
-- ALWAYS render backend media with `cx-media`, mark a page's main image (`*cxLcpContext`, `lcpCmsComponents`) and reserve the space of images and late-arriving blocks. NEVER convert or replace image files — report oversized ones.
+- ALWAYS render backend media with `cx-media` (lazy by default; only a high fetch priority makes it eager), mark a page's main image (`*cxLcpContext`, `lcpCmsComponents`) and reserve the space of images and late-arriving blocks. NEVER convert or replace image files — report oversized ones.
 - NEVER put page-specific features, heavy libraries or data files into code that loads with every page — use a lazy feature module or `import()`.
 - ALWAYS end subscriptions and remove listeners and timers on destroy, and keep handlers light (`debounceTime`, `track`, `OnPush`).
+- With SSR, CHECK whether the rendering cache is on (`cache: true` with a `ttl` in `SsrOptimizationOptions`); if it is off, report it — change `server.ts` only when asked.
 
 Configuration:
 - ALWAYS use `provideConfig()` (not `provideDefaultConfig()`)

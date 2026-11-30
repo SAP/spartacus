@@ -2,7 +2,7 @@
 
 ## Rule
 
-Write storefront code that is fast by default, and apply the same points when you review or audit existing code. Five things cause most performance problems in customer storefronts. Sections 1 and part of 2 apply to storefronts with SSR; the rest applies either way.
+Write storefront code that is fast by default, and apply the same points when you review or audit existing code. Five things in the code cause most performance problems in customer storefronts (sections 1 to 5); section 6 is a server setting to check. Sections 1, 6 and part of 2 apply to storefronts with SSR; the rest applies either way.
 
 ## 1. The server render has to finish
 
@@ -38,7 +38,8 @@ products$ = combineLatest(CODES.map((code) => this.productSearchByCode.get({ cod
 Pictures in a storefront come from the backend. The code decides when they load and whether the page jumps.
 
 - Render CMS and product media with `cx-media`, not a hand-built `<img [src]>`.
-- The largest picture of the first screen must not be lazy. Stock components (`cx-banner`, product images) load it eagerly with high priority when the storefront knows which CMS component holds it: either the component's UID contains the marker `__cxLCP__` (the default `lcpCmsComponents.idMarker`, set by content managers) or the UID is listed in `lcpCmsComponents.ids`. A custom CMS component asks the same way; import `LcpContextDirective` and `MediaModule` from `@spartacus/storefront`:
+- `cx-media` is lazy by default (`loading="lazy"`, from `MediaConfig.imageLoadingStrategy`); only a high fetch priority makes it eager (`fetchPriority="high"` always sets `loading="eager"`). Do not switch `imageLoadingStrategy` to eager for all media.
+- The largest picture of the first screen must not be lazy, so it needs that priority. Stock components (`cx-banner`, product images) give it when the storefront knows which CMS component holds it: either the component's UID contains the marker `__cxLCP__` (the default `lcpCmsComponents.idMarker`, set by content managers) or the UID is listed in `lcpCmsComponents.ids`. A custom CMS component asks the same way; import `LcpContextDirective` and `MediaModule` from `@spartacus/storefront`:
 
 ```html
 <ng-container *cxLcpContext="let lcp">
@@ -74,9 +75,25 @@ search(term: string) {
 - Lists: `track` by a stable id, `ChangeDetectionStrategy.OnPush`, no method calls in the template for values that can be computed once.
 - Work that takes more than about 50 ms in a handler is debounced, split into chunks or moved to a worker. Filtering a long list on every keystroke is the usual case.
 
+## 6. Cache the server render (a server setting)
+
+Without the rendering cache, every request renders the page again. It is off by default; `SsrOptimizationOptions` in `server.ts` turns it on:
+
+```ts
+const ssrOptions: SsrOptimizationOptions = {
+  timeout: Number(process.env['SSR_TIMEOUT'] ?? defaultSsrOptimizationOptions.timeout),
+  cache: true,
+  ttl: 60_000, // render the page again after one minute
+};
+```
+
+- `cache: true` keeps each rendered page in memory, keyed by the full URL (`renderKeyResolver`); failed renders are not cached. Without `ttl` an entry never goes stale and only leaves when `cacheSizeMemory` (800 MB by default) is full, so set a `ttl` that matches how often content, prices and stock change. The server needs much more memory than `cacheSizeMemory`.
+- Cache only pages that are the same for every visitor of that URL. If the server render depends on a cookie or header (personalisation, A/B tests), add it to the key with `renderKeyResolver`, or leave the cache off.
+- The cache, its `ttl` and memory are hosting decisions: if the cache is off, say so in your summary with the effect (every request renders, slower server response, more server load). Change `server.ts` only when the task asks for it.
+
 ## Reviewing existing code
 
-When asked to review or audit performance, check the whole storefront against sections 1 to 5, not only recently changed files. Look in:
+When asked to review or audit performance, check the whole storefront against sections 1 to 6, not only recently changed files. Look in:
 
 - components and root services for `setInterval`, `interval`, `timer`, polling and `.subscribe()` without an end, and whether they run on the server;
 - templates for blocks behind `isBrowser`, `BreakpointService`, two `async` pipes on one stream, method calls, and lists without `track`;
@@ -84,7 +101,8 @@ When asked to review or audit performance, check the whole storefront against se
 - every `HttpClient` call: does a Spartacus service already provide the data, is it one request or one per item, which `fields`;
 - `src/index.html`, global styles and the feature modules in `src/app/spartacus/features/`: blocking third-party tags, fonts, static imports of lazy features, heavy libraries and data files;
 - how media is rendered, whether the main image is marked, and whether late content has reserved space;
-- event listeners and handlers that do heavy synchronous work.
+- event listeners and handlers that do heavy synchronous work;
+- `server.ts`: whether `SsrOptimizationOptions` turns on `cache`, and with which `ttl`.
 
 Report each finding with file and line, the section it breaks, the effect (server render, requests, bundle size, LCP, CLS, responsiveness, memory) and the fix; order them by expected effect. Say what you measured and what you only read. Change code only when asked.
 
@@ -94,9 +112,9 @@ Build for production. If you can run the SSR server, read the server HTML of the
 
 ## Source reference (in `node_modules/@spartacus/*`)
 
-- `SsrOptimizationOptions` (`timeout`) from `@spartacus/setup/ssr`; `HTTP_TIMEOUT_CONFIG` from `@spartacus/core`.
+- `SsrOptimizationOptions` (`timeout`, `cache`, `ttl`, `cacheSizeMemory`, `renderKeyResolver`) and `defaultSsrOptimizationOptions` from `@spartacus/setup/ssr`; `HTTP_TIMEOUT_CONFIG` from `@spartacus/core`.
 - `ProductScope`, `ProductService.get(code, scope)`, `ProductSearchService`; `backend.occ.endpoints.product` and `backend.loadingScopes` in the OCC config; `StateConfig.state.ssrTransfer.keys`.
-- `LcpCmsComponentsConfig`, `CmsLcpService`, `LcpContextDirective`, `MediaComponent` (`cx-media`) from `@spartacus/storefront`.
+- `LcpCmsComponentsConfig`, `CmsLcpService`, `LcpContextDirective`, `MediaComponent` (`cx-media`), `MediaConfig.imageLoadingStrategy` from `@spartacus/storefront`.
 - `CmsConfig.featureModules` for lazy features.
 
 ## Supplemental Information
