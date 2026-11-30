@@ -14,6 +14,9 @@ export default defineConfig({
   resolve: {
     alias: {
       'core-libs/core/src/features-config/feature-toggles/testing': `${import.meta.dirname}/../../core-libs/core/src/features-config/feature-toggles/testing`,
+      // Keep library imports and test helpers on the same source DI tokens.
+      '@spartacus/core': `${import.meta.dirname}/../../core-libs/core/public_api.ts`,
+      '@spartacus/storefront': `${import.meta.dirname}/../../core-libs/storefront/public_api.ts`,
     },
   },
   test: {

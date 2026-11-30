@@ -47,10 +47,10 @@ function run_jest_group_tests {
         log_selected_projects "JEST" "$UNIT_TEST_GROUP_PROJECTS"
 
         echo "Running JEST unit tests for selected projects"
-        npx nx run-many --target=test-jest --projects="$UNIT_TEST_GROUP_PROJECTS" --exclude="$EXCLUDE_APPLICATIONS" -- --coverage --runInBand
+        npx nx run-many --target=test-jest --projects="$UNIT_TEST_GROUP_PROJECTS" --exclude="$EXCLUDE_APPLICATIONS" -- -- --coverage --runInBand
     else
         echo "Running ALL JEST unit tests"
-        npx nx run-many --all --target=test-jest --exclude="$EXCLUDE_APPLICATIONS" -- --coverage --runInBand
+        npx nx run-many --all --target=test-jest --exclude="$EXCLUDE_APPLICATIONS" -- -- --coverage --runInBand
     fi
     return 0
 }
@@ -59,10 +59,10 @@ function run_vitest_group_tests {
     if [[ -n "$UNIT_TEST_GROUP_PROJECTS" ]]; then
         echo "Running VITEST unit tests for selected projects: $UNIT_TEST_GROUP_PROJECTS"
         log_selected_projects "VITEST" "$UNIT_TEST_GROUP_PROJECTS"
-        npx nx run-many --target=test-vitest --projects="$UNIT_TEST_GROUP_PROJECTS" -- -- --coverage
+        npx nx run-many --target=test-vitest --projects="$UNIT_TEST_GROUP_PROJECTS" -- --coverage
     else
         echo "Running ALL VITEST unit tests for migrated libraries"
-        npx nx run-many --all --target=test-vitest -- -- --coverage
+        npx nx run-many --all --target=test-vitest -- --coverage
     fi
     return 0
 }
@@ -78,7 +78,7 @@ function run_affected_unit_tests {
     npx nx affected --target=test --exclude="$EXCLUDE_APPLICATIONS,$JEST_PROJECTS" -- --no-watch --source-map --code-coverage --browsers ChromeHeadless
 
     echo "Running JEST (mostly schematics) unit tests and code coverage for AFFECTED libraries"
-    npx nx affected --target=test-jest --exclude="$EXCLUDE_APPLICATIONS" -- --coverage --runInBand
+    npx nx affected --target=test-jest --exclude="$EXCLUDE_APPLICATIONS" -- -- --coverage --runInBand
 
     run_vitest_affected_tests
 }
