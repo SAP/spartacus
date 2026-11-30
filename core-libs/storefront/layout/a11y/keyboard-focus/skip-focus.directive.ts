@@ -51,7 +51,7 @@ export class SkipFocusDirective implements OnChanges {
     }
     const tabindex = isEnabled ? '-1' : '0';
     const focusableElementsSelector =
-      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]';
+      'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
     const focusableElements = this.elementRef.nativeElement.querySelectorAll(
       focusableElementsSelector
     );
