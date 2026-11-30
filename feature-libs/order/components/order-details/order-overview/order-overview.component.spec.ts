@@ -462,7 +462,8 @@ describe('OrderOverviewComponent', () => {
           sapFiscalIdEntries: [{ sapValue: '1234' }],
         })
       );
-      expect(card.paragraphs).toEqual([{ title: 'test', text: ['****'] }]);
+      expect(card.text?.filter(Boolean)).toEqual(['test: ****']);
+      expect(card.paragraphs).toBeUndefined();
     });
 
     it('omits card expiry when Fiscal ID is shown with billing-only payment information', async () => {
@@ -473,8 +474,8 @@ describe('OrderOverviewComponent', () => {
         )
       );
 
-      expect(card.text?.filter(Boolean)).toEqual([]);
-      expect(card.paragraphs).toEqual([{ title: 'test', text: ['*****6789'] }]);
+      expect(card.text?.filter(Boolean)).toEqual(['test: *****6789']);
+      expect(card.paragraphs).toBeUndefined();
     });
 
     it('should call getPaymentInfoCardContent(payment: PaymentDetails)', () => {

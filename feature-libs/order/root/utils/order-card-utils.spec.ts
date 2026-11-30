@@ -172,7 +172,7 @@ describe('Order Card utils', () => {
         postalCode: 'H2N 1E3',
       },
     };
-    it('adds a masked Fiscal ID paragraph alongside payment details', () => {
+    it('adds masked Fiscal ID on one line alongside payment details', () => {
       const card = paymentMethodCard(
         'Payment',
         'Expires',
@@ -180,10 +180,14 @@ describe('Order Card utils', () => {
         { sapFiscalIdEntries: [{ sapValue: '123456789' }] },
         'Fiscal ID'
       );
-      expect(card.paragraphs).toEqual([
-        { title: 'Fiscal ID', text: ['*****6789'] },
+      expect(card.text).toEqual([
+        mockPaymentDetails.cardType?.name,
+        mockPaymentDetails.accountHolderName,
+        mockPaymentDetails.cardNumber,
+        'Expires',
+        'Fiscal ID: *****6789',
       ]);
-      expect(card.text).toContain(mockPaymentDetails.cardNumber);
+      expect(card.paragraphs).toBeUndefined();
     });
 
     it('should return payment method card', () => {

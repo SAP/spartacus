@@ -107,15 +107,19 @@ export function paymentMethodCard(
 ): Card {
   const value = fiscalId?.sapFiscalIdEntries?.[0]?.sapValue;
   return {
-    ...(value
-      ? { paragraphs: [{ title: fiscalIdLabel, text: [maskFiscalId(value)] }] }
-      : {}),
     title: textTitle,
     text: [
       paymentDetails.cardType?.name,
       paymentDetails.accountHolderName,
       paymentDetails.cardNumber,
       textExpires,
+      ...(value
+        ? [
+            fiscalIdLabel
+              ? `${fiscalIdLabel}: ${maskFiscalId(value)}`
+              : maskFiscalId(value),
+          ]
+        : []),
     ],
   } as Card;
 }
