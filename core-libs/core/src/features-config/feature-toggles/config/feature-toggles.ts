@@ -406,8 +406,7 @@ export interface FeatureTogglesInterface {
   enableRemoveVoucherEndpoint?: boolean;
 
   /**
-   * When enabled, allows the use of custom page templates
-   * defined outside the default CMS page template configuration.
+   * In `PageLayoutComponent`, When enabled, should render the layout with custom page templates
    */
   enableCustomPageTemplate?: boolean;
 

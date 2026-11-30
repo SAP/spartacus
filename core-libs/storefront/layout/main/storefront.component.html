@@ -1,6 +1,7 @@
 <ng-template [cxOutlet]="StorefrontOutlets.STOREFRONT" cxPageTemplateStyle>
   <ng-template cxOutlet="cx-header">
     <header
+      *ngIf="shouldHeaderFooterShow()"
       id="cx-header"
       cxSkipLink="cx-header"
       [cxFocus]="focusConfig"
@@ -24,7 +25,7 @@
   </main>
 
   <ng-template cxOutlet="cx-footer">
-    <footer cxSkipLink="cx-footer" [cxFocus]="{ disableMouseFocus: true }">
+    <footer  *ngIf="shouldHeaderFooterShow()" cxSkipLink="cx-footer" [cxFocus]="{ disableMouseFocus: true }">
       <cx-page-layout section="footer" />
     </footer>
   </ng-template>

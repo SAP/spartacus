@@ -183,7 +183,7 @@ describe('PageLayoutService', () => {
         PageLayoutService,
         { provide: CmsService, useClass: MockCmsService },
         { provide: BreakpointService, useClass: MockBreakpointService },
-        { provide: LayoutConfig, useValue: MockLayoutConfig },
+        { provide: LayoutConfig, useValue: structuredClone(MockLayoutConfig) },
         { provide: PageTemplateService, useClass: MockPageTemplateService },
         {
           provide: FeatureToggles,
@@ -531,6 +531,131 @@ describe('PageLayoutService', () => {
       expect(results).toEqual([[], DEFAULT_FOOTER_SLOT_CONFIG]);
       expect(subscription.closed).toBe(false);
       subscription.unsubscribe();
+    });
+
+    it.each(['', 'error', 'missingId'])(
+      'should fall back to global footer slots when the shell is unavailable (%s)',
+      async (scenario) => {
+        currentPage$.next({
+          ...page_custom,
+          templateId: scenario === 'missingId' ? undefined : 'customTplId',
+          slots: { footer: {} },
+        });
+        vi.mocked(pageTemplateService.getShellTemplate).mockReturnValue(
+          scenario === 'error'
+            ? throwError(() => new Error('Failed to load shell template'))
+            : of('')
+        );
+
+        expect(
+          await firstValueFrom(pageLayoutService.getSlots('footer'))
+        ).toEqual(DEFAULT_FOOTER_SLOT_CONFIG);
+      }
+    );
+
+    it('should use responsive global fallback and filter slots against page data', async () => {
+      currentPage$.next({
+        ...page_custom,
+        slots: { footer: {}, 'footer-md': {} },
+      });
+      vi.mocked(pageTemplateService.getShellTemplate).mockReturnValue(of(''));
+      TestBed.inject(LayoutConfig).layoutSlots = {
+        ...MockLayoutConfig.layoutSlots,
+        footer: {
+          slots: ['footer'],
+          md: { slots: ['footer-md', 'missing-footer'] },
+        },
+      };
+      vi.spyOn(breakpointService, 'breakpoint$', 'get').mockReturnValue(
+        of(BREAKPOINT.md)
+      );
+
+      expect(
+        await firstValueFrom(pageLayoutService.getSlots('footer'))
+      ).toEqual(['footer-md']);
+    });
+
+    it('should prefer configured page sections over the global fallback when the shell is missing', async () => {
+      currentPage$.next({
+        ...page_2,
+        templateOrigin: 'CUSTOM',
+        templateId: 'customTplId',
+      });
+      vi.mocked(pageTemplateService.getShellTemplate).mockReturnValue(of(''));
+
+      expect(
+        await firstValueFrom(pageLayoutService.getSlots('footer'))
+      ).toEqual(FOOTER_SLOT_CONFIG_FOR_PAGE2);
+    });
+
+    it('should retry a failed shell lookup when the same custom page is refreshed', () => {
+      vi.mocked(pageTemplateService.getShellTemplate).mockReturnValueOnce(
+        throwError(() => new Error('Failed to load shell template'))
+      );
+      const results: string[][] = [];
+      const subscription = pageLayoutService
+        .getSlots('header')
+        .subscribe((slots) => results.push(slots));
+
+      currentPage$.next({ ...page_custom });
+
+      expect(results).toEqual([[], ['HeaderSlot']]);
+      expect(pageTemplateService.getShellTemplate).toHaveBeenCalledTimes(2);
+      expect(pageTemplateService.getShellTemplate).toHaveBeenLastCalledWith(
+        'customTplId'
+      );
+      subscription.unsubscribe();
+    });
+
+    it('should stop observing the shell when all section subscribers unsubscribe', () => {
+      const shell$ = new Subject<string>();
+      const unsubscribed = vi.fn();
+      vi.mocked(pageTemplateService.getShellTemplate).mockReturnValue(
+        new Observable<string>((subscriber) => {
+          const subscription = shell$.subscribe(subscriber);
+          return () => {
+            unsubscribed();
+            subscription.unsubscribe();
+          };
+        })
+      );
+      const headerSubscription = pageLayoutService
+        .getSlots('header')
+        .subscribe();
+      const footerSubscription = pageLayoutService
+        .getSlots('footer')
+        .subscribe();
+      shell$.next('shell_template');
+
+      headerSubscription.unsubscribe();
+      expect(unsubscribed).not.toHaveBeenCalled();
+      footerSubscription.unsubscribe();
+      expect(unsubscribed).toHaveBeenCalledTimes(1);
+
+      currentPage$.next({ ...page_custom });
+      expect(pageTemplateService.getShellTemplate).toHaveBeenCalledTimes(1);
+      const subscription = pageLayoutService.getSlots('header').subscribe();
+      expect(pageTemplateService.getShellTemplate).toHaveBeenCalledTimes(2);
+      subscription.unsubscribe();
+      shell$.complete();
+    });
+
+    it('should update section slots when the shell changes without a page change', () => {
+      const shell$ = new Subject<string>();
+      vi.mocked(pageTemplateService.getShellTemplate).mockReturnValue(shell$);
+      const results: string[][] = [];
+      const subscription = pageLayoutService
+        .getSlots('footer')
+        .subscribe((slots) => results.push(slots));
+
+      shell$.next('shell_template');
+      shell$.next('');
+      shell$.next('shell_template');
+
+      expect(results).toEqual([['FooterSlot'], [], ['FooterSlot']]);
+      expect(pageTemplateService.getShellTemplate).toHaveBeenCalledTimes(1);
+      subscription.unsubscribe();
+      shell$.complete();
     });
 
     it('should render a subsequent custom page after a shell request fails', () => {

@@ -92,6 +92,10 @@ export class StorefrontComponent implements OnInit, OnDestroy {
     this.pageLayoutService.isCustomTemplate$
   );
 
+  readonly hasShellTemplate = toSignal(
+    this.pageLayoutService.shellTemplate$
+  );
+
   @HostBinding('class.start-navigating') startNavigating: boolean;
   @HostBinding('class.stop-navigating') stopNavigating: boolean;
 
@@ -196,6 +200,14 @@ export class StorefrontComponent implements OnInit, OnDestroy {
     return !!(
       this.featureToggles.enableCustomPageTemplate && this.isCustomTemplate()
     );
+  }
+
+  shouldHeaderFooterShow(): boolean {
+    // if the feature flag is on, and the page is generated from custom template, but no shell template is found, the header and footer should not be shown.
+    if (this.featureToggles.enableCustomPageTemplate && this.isCustomTemplate() && !this.hasShellTemplate()) {
+      return false;
+    }
+    return true;
   }
 
   ngOnDestroy(): void {

@@ -99,21 +99,18 @@ export class PageLayoutService implements OnDestroy {
     );
   }
 
-  // Shared shell template fetch — one request per page, result cached and
-  // replayed to all section subscribers.
-  private readonly shellTemplate$ = this.page$.pipe(
-    distinctUntilChanged(
-      (a, b) =>
-        a.templateId === b.templateId && a.templateOrigin === b.templateOrigin
-    ),
+  // Share shell template updates across sections. Re-subscribe on every page
+  // refresh so a failed lookup can recover even when the template ID is unchanged.
+  readonly shellTemplate$ = this.page$.pipe(
     switchMap((page) =>
       page.templateOrigin === 'CUSTOM' && page.templateId
-        ? this.pageTemplateService
-            .getShellTemplate(page.templateId)
-            .pipe(catchError(() => of('')))
-        : of('')
+        ? this.pageTemplateService.getShellTemplate(page.templateId).pipe(
+            map((template) => template || undefined),
+            catchError(() => of(undefined))
+          )
+        : of(undefined)
     ),
-    shareReplay(1)
+    shareReplay({ bufferSize: 1, refCount: true })
   );
 
   getSlots(section?: string): Observable<string[]> {
@@ -208,16 +205,34 @@ export class PageLayoutService implements OnDestroy {
     templateOverride?: string
   ): string[] {
     const templateToUse = templateOverride ?? page.template ?? '';
-    const config = this.getSlotConfig(
+    let config = this.getSlotConfig(
       templateToUse,
       'slots',
       section,
       breakpoint
     );
+    if (
+      !config?.slots &&
+      !templateOverride &&
+      this.featureToggles.enableCustomPageTemplate &&
+      page.templateOrigin === 'CUSTOM' &&
+      section &&
+      SHELL_TEMPLATE_SECTIONS.includes(section)
+    ) {
+      // A missing shell must not hide configured global header/navigation/footer.
+      const sectionConfig = this.config.layoutSlots?.[section];
+      if (sectionConfig) {
+        config = this.getResponsiveSlotConfig(
+          sectionConfig as LayoutSlotConfig,
+          'slots',
+          breakpoint
+        );
+      }
+    }
     if (config?.slots) {
       const pageSlots = page.slots ? Object.keys(page.slots) : [];
       return config.slots.filter((slot: string) => pageSlots.includes(slot));
-    } else if (!section) {
+    } else if (!section && page.templateOrigin !== 'CUSTOM') {
       this.logMissingLayoutConfig(page);
       return page.slots ? Object.keys(page.slots) : [];
     } else if (page.templateOrigin === 'CUSTOM') {

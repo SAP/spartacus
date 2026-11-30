@@ -111,7 +111,7 @@ export class PageSlotComponent implements OnInit, OnDestroy {
   private pendingComponentCount = 0;
 
   /** Tracks the last used position, in case the page slot is used dynamically */
-  private lastPosition: string | undefined;
+  private lastPosition: string;
   constructor(
     protected cmsService: CmsService,
     protected dynamicAttributeService: DynamicAttributeService,
@@ -131,24 +131,33 @@ export class PageSlotComponent implements OnInit, OnDestroy {
   }
 
   protected decorate(slot: ContentSlotData): void {
-    if (this.lastPosition !== this.position$.value) {
-      if (this.lastPosition) {
-        this.renderer.removeClass(
-          this.elementRef.nativeElement,
-          this.lastPosition
-        );
-      }
-      if (this.position$.value) {
-        this.renderer.addClass(
-          this.elementRef.nativeElement,
-          this.position$.value
-        );
-      }
+    let cls = this.class || '';
+
+    // should convert to a string array and filter out the last position, then join back to a string
+    // otherwise spaces in the class string will cause the last position to not be removed correctly
+    if (this.lastPosition) {
+      cls = cls
+      .split(/\s+/)
+      .filter((className) => className !== '' && className !== this.lastPosition)
+      .join(' ');
+    }
+    if (this.position$.value) {
+      cls += ` ${this.position$.value}`;
       this.lastPosition = this.position$.value;
     }
 
+    // host bindings
     this.pending = slot?.components?.length || 0;
     this.hasComponents = slot?.components ? slot.components.length > 0 : false;
+    if (cls && cls !== this.class) {
+      this.class = cls;
+      // manually set classes for when change detection will not update host binding
+      this.renderer.setAttribute(
+        this.elementRef.nativeElement,
+        'class',
+        this.class
+      );
+    }
 
     if (slot) {
       this.dynamicAttributeService.addAttributesToSlot(

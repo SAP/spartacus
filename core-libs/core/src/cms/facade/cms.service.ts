@@ -293,18 +293,32 @@ export class CmsService {
   }
 
   /**
-   * Clear the cached component data.
+   * Clear the cached component data and component Store state.
    * This is useful when components need to be forcefully reloaded,
    * for example in SmartEdit context when child components need to be refreshed.
    *
-   * @param uids Optional array of component UIDs to clear. If not provided, clears all cached components.
+   * @param uids Optional array of component UIDs to clear. If not provided, clears all components in the cache and Store.
    */
   clearComponentState(uids?: string[]): void {
-    const componentUids = uids ?? Object.keys(this.components);
+    const componentUids$ = uids
+      ? of(uids)
+      : this.store.select(CmsSelectors.getComponentsState).pipe(
+          take(1),
+          map((state) =>
+            Array.from(
+              new Set([
+                ...Object.keys(this.components),
+                ...Object.keys(state.entities),
+              ])
+            )
+          )
+        );
 
-    componentUids.forEach((uid) => {
-      delete this.components[uid];
-      this.store.dispatch(new CmsActions.ClearCmsComponent({ uid }));
+    componentUids$.subscribe((componentUids) => {
+      componentUids.forEach((uid) => {
+        delete this.components[uid];
+        this.store.dispatch(new CmsActions.ClearCmsComponent({ uid }));
+      });
     });
   }
 }
