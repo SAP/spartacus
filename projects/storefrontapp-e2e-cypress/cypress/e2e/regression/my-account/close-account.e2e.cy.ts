@@ -108,7 +108,7 @@ describe('My Account - Close Account', () => {
 
         cy.location('pathname').should('contain', '/login');
 
-        alerts.getErrorAlert().should('contain', 'User is disabled');
+        alerts.getErrorAlert().should('contain', 'Your request could not be completed. Please contact administration.');
       });
     });
   });

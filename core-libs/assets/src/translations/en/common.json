@@ -109,7 +109,7 @@
   "customLoginPage": {
     "badRequest": {
       "bad_credentials": "Bad credentials. Please login again.",
-      "account_disabled": "User is disabled. Please contact administration.",
+      "account_disabled": "Your request could not be completed. Please contact administration.",
       "unknown_error": "An unknown error occurred. Please try again later."
     }
   },
@@ -117,7 +117,7 @@
     "badRequest": {
       "bad_credentials": "{{ errorMessage }}. Please login again.",
       "password_expired": "{{ errorMessage }}. Please change your password.",
-      "user_is_disabled": "{{ errorMessage }}. Please contact administration."
+      "user_is_disabled": "Your request could not be completed. Please contact administration."
     },
     "badGateway": "A server error occurred. Please try again later.",
     "badRequestPleaseLoginAgain": "{{ errorMessage }}. Please login again.",
