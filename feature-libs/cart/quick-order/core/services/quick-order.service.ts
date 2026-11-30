@@ -25,6 +25,7 @@ import {
   HttpErrorModel,
   Product,
   ProductConnector,
+  ProductScope,
   ProductSearchConnector,
   ProductSearchPage,
   SearchConfig,
@@ -71,8 +72,12 @@ export class QuickOrderService implements QuickOrderFacade, OnDestroy {
     .quickOrderRefreshPricesOnCurrencyChange
     ? this.currencyService
         .getActive()
-        .pipe(skip(1), distinctUntilChanged())
-        .subscribe(() => this.refreshEntriesPrices())
+        .pipe(
+          skip(1),
+          distinctUntilChanged(),
+          switchMap(() => this.refreshEntriesPrices$())
+        )
+        .subscribe()
     : new Subscription();
 
   constructor(
@@ -474,11 +479,11 @@ export class QuickOrderService implements QuickOrderFacade, OnDestroy {
     return evt;
   }
 
-  protected refreshEntriesPrices(): void {
+  protected refreshEntriesPrices$(): Observable<void> {
     const entries = this.entries$.getValue();
     // Nothing to refresh when the list is empty
     if (!entries.length) {
-      return;
+      return of(undefined);
     }
 
     // Extract product codes, skipping entries without one
@@ -489,25 +494,25 @@ export class QuickOrderService implements QuickOrderFacade, OnDestroy {
     // Fire one backend request per product in parallel; failed individual
     // fetches resolve to null so the rest still succeed
     const priceRequests = productCodes.map((code) =>
-      this.productConnector.get(code).pipe(
+      this.productConnector.get(code, ProductScope.PRICE).pipe(
         first(),
+        map((product) => ({ code, product })),
         catchError(() => of(null))
       )
     );
 
     // Wait for all requests to complete, then patch prices in one pass
-    forkJoin(priceRequests)
-      .pipe(first())
-      .subscribe((products) => {
+    return forkJoin(priceRequests).pipe(
+      map((results) => {
         // Index successfully fetched products by code for O(1) lookup
-        const productMap = new Map<string, Product>(
-          products
-            .filter((p): p is Product => !!p)
-            .map((p) => [p.code as string, p])
+        const productMap = new Map(
+          results
+            .filter((r): r is { code: string; product: Product } => !!r)
+            .map((r) => [r.code, r.product])
         );
 
         // Replace price fields on each entry; leave unchanged if fetch failed
-        const updatedEntries = entries.map((entry) => {
+        const updatedEntries = this.entries$.getValue().map((entry) => {
           const code = entry.product?.code;
           const updatedProduct = code ? productMap.get(code) : undefined;
           if (updatedProduct?.price) {
@@ -522,7 +527,8 @@ export class QuickOrderService implements QuickOrderFacade, OnDestroy {
         });
 
         this.entries$.next(updatedEntries);
-      });
+      })
+    );
   }
 
   protected clearDeleteTimeout(productCode: string): void {

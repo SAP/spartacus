@@ -12,6 +12,7 @@ import {
   FeatureToggles,
   Product,
   ProductConnector,
+  ProductScope,
   ProductSearchConnector,
   ProductSearchPage,
   SearchConfig,
@@ -87,7 +88,7 @@ class MockProductSearchConnector implements Partial<ProductSearchConnector> {
   }
 }
 
-const mockActiveCurrency$ = new Subject<string>();
+let mockActiveCurrency$: Subject<string>;
 
 class MockCurrencyService implements Partial<CurrencyService> {
   getActive(): Observable<string> {
@@ -96,7 +97,7 @@ class MockCurrencyService implements Partial<CurrencyService> {
 }
 
 class MockProductConnector implements Partial<ProductConnector> {
-  get(productCode: string): Observable<Product> {
+  get(productCode: string, _scope?: string): Observable<Product> {
     const products: Record<string, Product> = {
       [mockProduct1Code]: mockProduct1,
       [mockProduct2Code]: mockProduct2,
@@ -129,6 +130,7 @@ describe('QuickOrderService', () => {
   let activeCartService: ActiveCartFacade;
 
   beforeEach(() => {
+    mockActiveCurrency$ = new Subject<string>();
     TestBed.configureTestingModule({
       providers: [
         QuickOrderService,
@@ -522,7 +524,7 @@ describe('QuickOrderService', () => {
       mockActiveCurrency$.next('EUR');
 
       const entries = await firstValueFrom(service.getEntries());
-      expect(productConnector.get).toHaveBeenCalledWith(mockProduct1Code);
+      expect(productConnector.get).toHaveBeenCalledWith(mockProduct1Code, ProductScope.PRICE);
       expect(entries[0].basePrice).toEqual(mockUpdatedPrice);
       expect(entries[0].totalPrice).toEqual(mockUpdatedPrice);
       expect(entries[0].product?.price).toEqual(mockUpdatedPrice);
