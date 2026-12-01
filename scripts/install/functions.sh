@@ -415,11 +415,11 @@ function install_from_sources {
 
     sleep 15
 
-    # This local registry permits anonymous publication. Give npm a private,
-    # temporary local token instead of changing the developer's credentials.
+    # Register a temporary loopback-only user in a private npmrc. Keep the
+    # developer's global and external registry credentials unchanged.
     local verdaccio_npmrc
     verdaccio_npmrc=$(mktemp)
-    printf '//localhost:4873/:_authToken=local-verdaccio\n' > "${verdaccio_npmrc}"
+    node "${REPO_ROOT}/scripts/install/local-registry-login.cjs" http://localhost:4873 "${verdaccio_npmrc}" || return 1
 
     printh "Publish Packages"
     for project in ${project_packages[@]}; do
