@@ -172,6 +172,8 @@ describe('QuickOrderService', () => {
     service.setListLimit(10);
   });
 
+  afterEach(() => service.ngOnDestroy());
+
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
@@ -524,7 +526,7 @@ describe('QuickOrderService', () => {
       mockActiveCurrency$.next('EUR');
 
       const entries = await firstValueFrom(service.getEntries());
-      expect(productConnector.get).toHaveBeenCalledWith(mockProduct1Code, ProductScope.PRICE);
+      expect(productConnector.get).toHaveBeenCalledWith(mockProduct1Code, ProductScope.PRICE_FULL);
       expect(entries[0].basePrice).toEqual(mockUpdatedPrice);
       expect(entries[0].totalPrice).toEqual(mockUpdatedPrice);
       expect(entries[0].product?.price).toEqual(mockUpdatedPrice);

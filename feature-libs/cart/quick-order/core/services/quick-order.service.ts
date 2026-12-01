@@ -494,7 +494,7 @@ export class QuickOrderService implements QuickOrderFacade, OnDestroy {
     // Fire one backend request per product in parallel; failed individual
     // fetches resolve to null so the rest still succeed
     const priceRequests = productCodes.map((code) =>
-      this.productConnector.get(code, ProductScope.PRICE).pipe(
+      this.productConnector.get(code, ProductScope.PRICE_FULL).pipe(
         first(),
         map((product) => ({ code, product })),
         catchError(() => of(null))

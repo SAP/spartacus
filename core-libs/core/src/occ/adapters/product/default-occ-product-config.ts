@@ -21,6 +21,7 @@ export const defaultOccProductConfig: OccConfig = {
             'products/${productCode}?fields=potentialPromotions(description)',
           attributes: 'products/${productCode}?fields=classifications',
           price: 'products/${productCode}?fields=price(formattedValue)',
+          price_full: 'products/${productCode}?fields=price(DEFAULT)',
           stock: 'products/${productCode}?fields=stock(DEFAULT)',
           unit: 'products/${productCode}?fields=sapUnit',
           list_item:
