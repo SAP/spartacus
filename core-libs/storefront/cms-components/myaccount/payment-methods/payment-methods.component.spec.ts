@@ -325,4 +325,26 @@ describe('PaymentMethodsComponent', () => {
     expect(component.getCardIcon('amex')).toBe(ICON_TYPE.AMEX);
     expect(component.getCardIcon(otherCardType)).toBe(ICON_TYPE.CREDIT_CARD);
   });
+
+  it('should determine the correct label translation key for a card code', () => {
+    const expectations = [
+      { input: 'visa', expectedLabel: 'paymentCard.visa' },
+      { input: 'master', expectedLabel: 'paymentCard.master' },
+      { input: 'mastercard_eurocard', expectedLabel: 'paymentCard.masterEuro' },
+      { input: 'diners', expectedLabel: 'paymentCard.dinersClub' },
+      { input: 'amex', expectedLabel: 'paymentCard.amex' },
+      { input: 'switch', expectedLabel: 'paymentCard.switch' },
+      { input: 'maestro', expectedLabel: 'paymentCard.maestro' },
+    ];
+
+    for (let { input, expectedLabel } of expectations) {
+      expect(component.getCardIconLabel(input)).toEqual(expectedLabel);
+    }
+  });
+
+  it('should use a generic label for an unknown card code', () => {
+    expect(component.getCardIconLabel('some-unknown-card')).toEqual(
+      'paymentCard.credit'
+    );
+  });
 });
