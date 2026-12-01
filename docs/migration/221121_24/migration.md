@@ -2,7 +2,7 @@
 
 Start from a committed, working Spartacus 221121.22.0 application using Angular 21. Keep your source and lockfile backup; record the installed versions with `npm ls` before updating. Use the exact published Spartacus patch being released (221121.24.0 below is the release example).
 
-Use a supported Node version: `^22.22.3`, `^24.15.0` or `>=26.0.0`. Angular 22 CLI rejects older Node 22 patches. Validation used Node 22.23.4 and npm 12.2.2. Use a recent compatible npm version; older npm 10.9.x failed resolving the upgrade peer graph in earlier validation. The framework workspace npm pin is not a requirement to add framework tooling to a customer app.
+Use a supported Node version: `^22.22.3`, `^24.15.0` or `>=26.0.0`. Angular 22 CLI rejects older Node 22 patches. Validation used Node 22.23.4 and npm 12.2.3. Use a recent compatible npm version; older npm 10.9.x failed resolving the upgrade peer graph in earlier validation. The framework workspace npm pin is not a requirement to add framework tooling to a customer app.
 
 ## Update compatible dependencies together
 
@@ -16,16 +16,16 @@ git add .
 git commit -m "Prepare i18next for TypeScript 6"
 ~~~
 
-The reviewed ecosystem versions are Angular core 22.2.4, CLI/CDK 22.2.6, NgRx 22.0.1, ng-select 24.2.1, angular-oauth2-oidc 22.0.2 and ngx-infinite-scroll 22.0.0. Include only packages installed in your app; add your other Angular-dependent libraries with their reviewed compatible versions. For SSR, keep @angular/ssr and @angular/platform-server aligned with the other Angular packages.
+The reviewed ecosystem versions are Angular core/CLI/CDK 22.3.0, NgRx 22.0.1, ng-select 24.2.1, angular-oauth2-oidc 22.0.2 and ngx-infinite-scroll 22.0.0. Include only packages installed in your app; add your other Angular-dependent libraries with their reviewed compatible versions. For SSR, keep @angular/ssr and @angular/platform-server aligned with the other Angular packages.
 
 ~~~bash
 SPARTACUS_VERSION=221121.24.0
-ng update @angular/core@22.2.4 @angular/cli@22.2.6 \
+ng update @angular/core@22.3.0 @angular/cli@22.3.0 \
   @ngrx/store@22.0.1 @ngrx/effects@22.0.1 @ngrx/router-store@22.0.1 \
   angular-oauth2-oidc@22.0.2 @ng-select/ng-select@24.2.1 \
-  ngx-infinite-scroll@22.0.0 i18next@26.7.1 \
+  ngx-infinite-scroll@22.0.0 i18next@27.2.10 \
   @spartacus/schematics@$SPARTACUS_VERSION
-npm install @angular/cdk@22.2.6
+npm install @angular/cdk@22.3.0
 ~~~
 
 ng-select 24.2.1 requires Angular CDK. Add it as a direct application dependency; there is no Spartacus 221121.24 dependency-management migration that adds it for you. Review the resulting package.json and lockfile, including all installed @spartacus packages and Angular builders. Resolve third-party peer conflicts with compatible versions instead of forcing installation.
@@ -136,7 +136,7 @@ After the upgrade, `AddToCartComponent` has a 0-argument constructor, so the `su
 
 #### Automatic migration
 
-The `ng update` migration **automatically fixes the common case**: for a subclass whose `super(...)` passes exactly the dependencies the Spartacus base class used to declare, it matches arguments to parameters in their original order, removes those arguments from the `super()` call and removes corresponding constructor parameters only when they are used solely for forwarding. It supports named import aliases and multiple direct subclasses in one file. Shared imports and dependencies used by customer code are preserved. After the migration, the example above becomes:
+The `ng update` migration **automatically fixes the common case**: for a subclass whose `super(...)` passes exactly the dependencies the Spartacus base class used to declare, it matches arguments to parameters in their original order, removes those arguments from the `super()` call and removes corresponding constructor parameters only when they are used solely for forwarding. It supports named import aliases and multiple direct subclasses in one file. Shared imports, all customer parameter properties and dependencies used by customer code are preserved. Parameter properties remain even when their use is in another subclass or file. Customer barrels, namespace base imports and indirect inheritance require the manual recipe below; the migration leaves them unchanged. After the migration, the example above becomes:
 
 ```ts
 export class MyAddToCart extends AddToCartComponent {

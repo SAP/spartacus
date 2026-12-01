@@ -184,6 +184,20 @@ function isPassThroughParameter(
   if (!parameter || !ts.isIdentifier(parameter.name)) {
     return false;
   }
+  // Parameter properties are customer API, including uses by further
+  // subclasses that are invisible in this source file. Keep their DI identity.
+  if (
+    parameter.modifiers?.some((modifier) =>
+      [
+        ts.SyntaxKind.PublicKeyword,
+        ts.SyntaxKind.ProtectedKeyword,
+        ts.SyntaxKind.PrivateKeyword,
+        ts.SyntaxKind.ReadonlyKeyword,
+      ].includes(modifier.kind)
+    )
+  ) {
+    return false;
+  }
   const name = parameter.name.text;
   // Keep dependencies used by customer initialization or methods.
   // Counting conservatively also preserves shadowed names.

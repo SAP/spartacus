@@ -423,4 +423,79 @@ describe('Angular 22 inject() constructor migration (221121_24)', () => {
     expect(content).toContain('return this.eventService');
     expect(content).toMatch(/super\(\s*\)/);
   });
+
+  it.each(['public', 'protected', 'private', 'readonly'])(
+    'preserves a %s customer parameter property used outside this class',
+    async (modifier) => {
+      const fixture = CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        'eventService: EventService',
+        modifier + ' eventService: EventService'
+      );
+      writeFile(host, '/src/index.ts', fixture);
+      await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+      const once = appTree.readContent('/src/index.ts');
+      expect(once).toContain(modifier + ' eventService: EventService');
+      expect(once).toContain('import { EventService }');
+      expect(once).toMatch(/super\(\s*\)/);
+      await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+      expect(appTree.readContent('/src/index.ts')).toEqual(once);
+    }
+  );
+
+  it('preserves provider overrides and initialization after super', async () => {
+    const providers =
+      'export const providers = [MyAddToCart, { provide: AddToCartComponent, useExisting: MyAddToCart }];';
+    const fixture =
+      CUSTOMER_WITH_OWN_EXTRA_DEP.replace(
+        '    );',
+        '    ); this.myOwnService.initialize();'
+      ) + providers;
+    writeFile(host, '/src/index.ts', fixture);
+    await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+    const content = appTree.readContent('/src/index.ts');
+    expect(content).toContain(providers);
+    expect(content).toContain('protected myOwnService: MyOwnService');
+    expect(content).toMatch(/super\(\s*\); this.myOwnService.initialize\(\);/);
+  });
+
+  it.each([
+    [
+      'customer barrel',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        '@spartacus/cart/base/components/add-to-cart',
+        './barrel'
+      ),
+    ],
+    [
+      'namespace base',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        'import {\n  AddToCartComponent,\n} from',
+        'import * as cart from'
+      ).replace(
+        'extends AddToCartComponent',
+        'extends cart.AddToCartComponent'
+      ),
+    ],
+    [
+      'narrowed dependency',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        'eventService: EventService',
+        'eventService: CustomEvents'
+      ),
+    ],
+    [
+      'indirect inheritance',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        'export class MyAddToCart extends AddToCartComponent',
+        'export class Intermediate extends AddToCartComponent {}\nexport class MyAddToCart extends Intermediate'
+      ),
+    ],
+  ])(
+    'leaves %s unchanged for the documented manual recipe',
+    async (_, fixture) => {
+      writeFile(host, '/src/index.ts', fixture);
+      await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+      expect(appTree.readContent('/src/index.ts')).toEqual(fixture);
+    }
+  );
 });
