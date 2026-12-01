@@ -172,6 +172,24 @@ describe('Order Card utils', () => {
         postalCode: 'H2N 1E3',
       },
     };
+    it('adds masked Fiscal ID on one line alongside payment details', () => {
+      const card = paymentMethodCard(
+        'Payment',
+        'Expires',
+        mockPaymentDetails,
+        { sapFiscalIdEntries: [{ sapValue: '123456789' }] },
+        'Fiscal ID'
+      );
+      expect(card.text).toEqual([
+        mockPaymentDetails.cardType?.name,
+        mockPaymentDetails.accountHolderName,
+        mockPaymentDetails.cardNumber,
+        'Expires',
+        'Fiscal ID: *****6789',
+      ]);
+      expect(card.paragraphs).toBeUndefined();
+    });
+
     it('should return payment method card', () => {
       const card = paymentMethodCard('title', 'expire', mockPaymentDetails);
       expect(card.title).toEqual('title');

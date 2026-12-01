@@ -5,7 +5,12 @@
  */
 
 import { DeliveryMode } from '@spartacus/cart/base/root';
-import { Address, PaymentDetails } from '@spartacus/core';
+import {
+  Address,
+  FiscalId,
+  maskFiscalId,
+  PaymentDetails,
+} from '@spartacus/core';
 import { Card, getAddressNumbers } from '@spartacus/storefront';
 
 /**
@@ -96,8 +101,11 @@ export function deliveryModeCard(
 export function paymentMethodCard(
   textTitle: string,
   textExpires: string,
-  paymentDetails: PaymentDetails
+  paymentDetails: PaymentDetails,
+  fiscalId?: FiscalId,
+  fiscalIdLabel?: string
 ): Card {
+  const value = fiscalId?.sapFiscalIdEntries?.[0]?.sapValue;
   return {
     title: textTitle,
     text: [
@@ -105,6 +113,13 @@ export function paymentMethodCard(
       paymentDetails.accountHolderName,
       paymentDetails.cardNumber,
       textExpires,
+      ...(value
+        ? [
+            fiscalIdLabel
+              ? `${fiscalIdLabel}: ${maskFiscalId(value)}`
+              : maskFiscalId(value),
+          ]
+        : []),
     ],
   } as Card;
 }
