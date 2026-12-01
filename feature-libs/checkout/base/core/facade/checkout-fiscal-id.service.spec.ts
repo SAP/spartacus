@@ -106,32 +106,56 @@ describe('CheckoutFiscalIdService', () => {
     [FiscalIdMode.DISABLED, false, false],
     [undefined, false, false],
   ])('reads mode %s', async (mode, enabled, required) => {
-    site.next({
-      baseStore: {
-        sapFiscalIdMode: mode,
-        sapFiscalIdRules: [{ sapCountry: 'PT' }],
-      },
-    });
-    expect(await firstValueFrom(service.getConfiguration())).toEqual({
-      enabled,
-      required,
-      sapCountry: 'PT',
-      sapType: undefined,
-    });
+    for (const rules of [undefined, [], [{ sapCountry: 'PT' }]]) {
+      site.next({
+        baseStore: {
+          sapFiscalIdMode: mode,
+          sapFiscalIdRules: rules,
+        },
+      });
+      expect(await firstValueFrom(service.getConfiguration())).toEqual({
+        enabled,
+        required,
+        sapCountry: rules?.[0]?.sapCountry,
+        sapType: undefined,
+      });
+    }
   });
 
-  it('hides an empty rules array', async () => {
+  it.each([{ rules: undefined }, { rules: [] }])(
+    'submits Fiscal ID without a country when rules are $rules',
+    async ({ rules }) => {
+      site.next({
+        baseStore: {
+          sapFiscalIdMode: FiscalIdMode.REQUIRED_STRICT,
+          sapFiscalIdRules: rules,
+        },
+      });
+      expect((await firstValueFrom(service.getConfiguration())).enabled).toBe(
+        true
+      );
+      await firstValueFrom(service.setFiscalId('123'));
+      expect(connector.setFiscalId).toHaveBeenCalledWith('current', 'cart', {
+        sapFiscalIdEntries: [{ sapValue: '123' }],
+      });
+      expect(multiCart.loadCart).toHaveBeenCalledWith({
+        userId: 'current',
+        cartId: 'cart',
+      });
+    }
+  );
+
+  it('preserves the configured type when the country is absent', async () => {
     site.next({
       baseStore: {
-        sapFiscalIdMode: FiscalIdMode.REQUIRED_STRICT,
-        sapFiscalIdRules: [],
+        sapFiscalIdMode: FiscalIdMode.OPTIONAL_UNCHECKED,
+        sapFiscalIdRules: [{ sapFiscalIdRuleEntries: [{ sapType: 'NIF' }] }],
       },
     });
-    expect((await firstValueFrom(service.getConfiguration())).enabled).toBe(
-      false
-    );
-    await firstValueFrom(service.setFiscalId('123'));
-    expect(connector.setFiscalId).not.toHaveBeenCalled();
+    await firstValueFrom(service.setFiscalId('123456789'));
+    expect(connector.setFiscalId).toHaveBeenCalledWith('current', 'cart', {
+      sapFiscalIdEntries: [{ sapValue: '123456789', sapType: 'NIF' }],
+    });
   });
 
   it('uses the first country and first type and refreshes before completing', async () => {

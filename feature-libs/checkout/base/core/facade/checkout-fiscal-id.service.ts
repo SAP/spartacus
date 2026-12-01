@@ -48,7 +48,7 @@ export class CheckoutFiscalIdService implements CheckoutFiscalIdFacade {
           mode === FiscalIdMode.OPTIONAL_STRICT ||
           mode === FiscalIdMode.OPTIONAL_UNCHECKED;
         return {
-          enabled: !!rule && (required || optional),
+          enabled: required || optional,
           required,
           sapCountry: rule?.sapCountry,
           sapType: rule?.sapFiscalIdRuleEntries?.[0]?.sapType,
@@ -64,8 +64,8 @@ export class CheckoutFiscalIdService implements CheckoutFiscalIdFacade {
         if (!configuration.enabled || (!value && !configuration.required)) {
           return of(undefined);
         }
-        if (!value || !configuration.sapCountry) {
-          throw new Error('Fiscal ID and country are required.');
+        if (!value) {
+          throw new Error('Fiscal ID is required.');
         }
         return combineLatest([
           this.userIdService.takeUserId(),
@@ -85,7 +85,9 @@ export class CheckoutFiscalIdService implements CheckoutFiscalIdFacade {
               return of(undefined);
             }
             const fiscalId: FiscalId = {
-              sapCountry: configuration.sapCountry,
+              ...(configuration.sapCountry
+                ? { sapCountry: configuration.sapCountry }
+                : {}),
               sapFiscalIdEntries: [
                 {
                   sapValue: value,

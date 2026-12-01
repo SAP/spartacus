@@ -30,23 +30,26 @@ describe('OccCheckoutFiscalIdAdapter', () => {
     http = TestBed.inject(HttpTestingController);
   });
   afterEach(() => http.verify());
-  it('sends the supplied entry with PUT and accepts an empty 204 response', async () => {
-    const payload = {
-      sapCountry: 'PT',
-      sapFiscalIdEntries: [{ sapValue: '12345' }],
-    };
-    const result = firstValueFrom(
-      adapter.setFiscalId('anonymous', 'guid', payload)
-    );
-    const request = http.expectOne('/cart/fiscalIds');
-    expect(request.request.method).toBe('PUT');
-    expect(request.request.body).toEqual(payload);
-    expect(buildUrl).toHaveBeenCalledWith('setCartFiscalId', {
-      urlParams: { userId: 'anonymous', cartId: 'guid' },
-    });
-    request.flush(null, { status: 204, statusText: 'No Content' });
-    expect(await result).toBeNull();
-  });
+  it.each(['PT', undefined])(
+    'sends PUT with country %s and accepts an empty 204 response',
+    async (sapCountry) => {
+      const payload = {
+        ...(sapCountry ? { sapCountry } : {}),
+        sapFiscalIdEntries: [{ sapValue: '12345' }],
+      };
+      const result = firstValueFrom(
+        adapter.setFiscalId('anonymous', 'guid', payload)
+      );
+      const request = http.expectOne('/cart/fiscalIds');
+      expect(request.request.method).toBe('PUT');
+      expect(request.request.body).toEqual(payload);
+      expect(buildUrl).toHaveBeenCalledWith('setCartFiscalId', {
+        urlParams: { userId: 'anonymous', cartId: 'guid' },
+      });
+      request.flush(null, { status: 204, statusText: 'No Content' });
+      expect(await result).toBeNull();
+    }
+  );
   it('preserves structured business errors', async () => {
     const errors = [
       {
