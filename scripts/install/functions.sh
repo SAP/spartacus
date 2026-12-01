@@ -415,12 +415,17 @@ function install_from_sources {
 
     sleep 15
 
-    ("${SPARTACUS_BIN}/npm-cli-login" -u verdaccio-user -p 1234abcd -e verdaccio-user@spartacus.com -r http://localhost:4873)
+    # This local registry permits anonymous publication. Give npm a private,
+    # temporary local token instead of changing the developer's credentials.
+    local verdaccio_npmrc
+    verdaccio_npmrc=$(mktemp)
+    printf '//localhost:4873/:_authToken=local-verdaccio\n' > "${verdaccio_npmrc}"
 
     printh "Publish Packages"
     for project in ${project_packages[@]}; do
-        publish_package "${CLONE_DIR}/${project}"
+        NPM_CONFIG_USERCONFIG="${verdaccio_npmrc}" publish_package "${CLONE_DIR}/${project}"
     done
+    rm -f "${verdaccio_npmrc}"
 
     create_apps
 
