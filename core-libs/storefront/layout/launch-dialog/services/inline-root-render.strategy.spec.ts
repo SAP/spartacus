@@ -1,4 +1,10 @@
-import { ApplicationRef, Component } from '@angular/core';
+import {
+  AfterViewInit,
+  ApplicationRef,
+  Component,
+  ElementRef,
+  inject,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { LayoutConfig } from '../../config/layout-config';
@@ -9,6 +15,14 @@ import { InlineRootRenderStrategy } from './inline-root-render.strategy';
   template: '',
 })
 class TestComponent {}
+
+@Component({ template: '<input aria-label="dialog initial focus" />' })
+class FocusReadyComponent implements AfterViewInit {
+  private host = inject(ElementRef<HTMLElement>);
+  ngAfterViewInit(): void {
+    this.host.nativeElement.querySelector('input')?.focus();
+  }
+}
 
 @Component({
   selector: 'cx-root-app',
@@ -36,7 +50,7 @@ describe('InlineRootRenderStrategy', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MockRootComponent, TestComponent],
+      imports: [MockRootComponent, TestComponent, FocusReadyComponent],
       providers: [InlineRootRenderStrategy],
     }).compileComponents();
 
@@ -79,6 +93,22 @@ describe('InlineRootRenderStrategy', () => {
       ).mock.calls[0][0];
       expect(appendedNode).toBeInstanceOf(HTMLElement);
     });
+  });
+
+  it('renders content and establishes initial focus before publishing the component', () => {
+    const rendered = inlineRootRenderStrategy.render(
+      { inlineRoot: true, component: FocusReadyComponent },
+      'FOCUS_READY'
+    );
+    expect(rendered).toBeDefined();
+    if (rendered) {
+      let published: any;
+      rendered.subscribe((component) => (published = component));
+      const input = published.location.nativeElement.querySelector('input');
+      expect(input).not.toBeNull();
+      expect(document.activeElement).toBe(input);
+      published.destroy();
+    }
   });
 
   describe('match', () => {

@@ -50,6 +50,9 @@ export class InlineRootRenderStrategy extends LaunchRenderStrategy {
       }
 
       this.renderedCallers.push({ caller, component: componentRef });
+      // Publish a ready view: lifecycle hooks establish focus before callers
+      // can interact with the visible dialog host.
+      componentRef.changeDetectorRef.detectChanges();
 
       return of(componentRef);
     }
