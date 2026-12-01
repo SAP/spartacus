@@ -1020,6 +1020,20 @@ export interface FeatureTogglesInterface {
    * - `core-libs/styles/scss/components/layout/header/_site-context-selector.scss`
    */
   a11yHighContrastFix?: boolean;
+
+  /**
+   * Narrows the z-index elevation on searchbox activation so only
+   * `header .header` (the actual page header layout) is lifted above the
+   * results overlay, instead of every element carrying a `.header` class
+   * (org cards, my-account panels, reviews, custom markup).
+   *
+   * Before (disabled): `header, .header { z-index: 100 }` — any `.header`
+   * element is lifted, which can cause stacking issues on non-header pages.
+   *
+   * After (enabled): `.header` elements outside `header` are reset to their
+   * natural stacking context; only `header .header` is elevated.
+   */
+  searchBoxNarrowHeaderZIndex?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -1130,4 +1144,5 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   a11yCouponDialogResetButtonKeyboardAccessible: false,
   a11yInStockInfoTextContrast: false,
   a11yHighContrastFix: false,
+  searchBoxNarrowHeaderZIndex: false,
 };
