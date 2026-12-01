@@ -168,13 +168,57 @@ function getParameterTypeName(
   parameter: ts.ParameterDeclaration | undefined,
   imports: ts.ImportSpecifier[]
 ): string | undefined {
+  // Customer DI decorators can select a different token or injector scope.
+  // The generated type fingerprint cannot prove the same provider identity.
+  if (parameter && ts.getDecorators(parameter)?.length) {
+    return undefined;
+  }
   const type = parameter?.type;
   const name =
     type && ts.isTypeReferenceNode(type)
       ? type.typeName.getText(source)
       : type?.getText(source);
   const typeImport = imports.find((specifier) => specifier.name.text === name);
-  return typeImport?.propertyName?.text ?? name;
+  if (typeImport) {
+    const declaration = typeImport.parent.parent.parent;
+    if (
+      ts.isImportDeclaration(declaration) &&
+      ts.isStringLiteral(declaration.moduleSpecifier) &&
+      isFrameworkDependency(declaration.moduleSpecifier.text)
+    ) {
+      return typeImport.propertyName?.text ?? name;
+    }
+    return undefined;
+  }
+  // Never match an unrelated customer class merely by its unqualified name.
+  return name &&
+    [
+      'any',
+      'unknown',
+      'object',
+      'Object',
+      'string',
+      'number',
+      'boolean',
+    ].includes(name)
+    ? name
+    : undefined;
+}
+
+function isFrameworkDependency(importPath: string): boolean {
+  return (
+    ['@angular/', '@spartacus/', '@ngrx/'].some((prefix) =>
+      importPath.startsWith(prefix)
+    ) ||
+    [
+      'rxjs',
+      'rxjs/operators',
+      'angular-oauth2-oidc',
+      '@ng-select/ng-select',
+      'i18next',
+      'ngx-infinite-scroll',
+    ].includes(importPath)
+  );
 }
 
 function isPassThroughParameter(

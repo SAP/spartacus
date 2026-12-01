@@ -498,4 +498,53 @@ describe('Angular 22 inject() constructor migration (221121_24)', () => {
       expect(appTree.readContent('/src/index.ts')).toEqual(fixture);
     }
   );
+
+  it.each([
+    [
+      'customer type with a framework name',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        "{ EventService } from '@spartacus/core'",
+        "{ EventService } from './customer-events'"
+      ),
+    ],
+    [
+      'local class with a framework name',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        "import { EventService } from '@spartacus/core';",
+        "import { EventService as FrameworkEvents } from '@spartacus/core';\nclass EventService extends FrameworkEvents {}"
+      ),
+    ],
+    [
+      'custom DI token',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        '{ ChangeDetectorRef }',
+        '{ ChangeDetectorRef, Inject, InjectionToken }'
+      )
+        .replace(
+          'export class MyAddToCart',
+          "const CUSTOM_EVENTS = new InjectionToken<EventService>('customer events');\nexport class MyAddToCart"
+        )
+        .replace(
+          'eventService: EventService',
+          '@Inject(CUSTOM_EVENTS) eventService: EventService'
+        ),
+    ],
+    [
+      'customer injector scope',
+      CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+        '{ ChangeDetectorRef }',
+        '{ ChangeDetectorRef, SkipSelf }'
+      ).replace(
+        'eventService: EventService',
+        '@SkipSelf() eventService: EventService'
+      ),
+    ],
+  ])(
+    'preserves %s for explicit provider identity review',
+    async (_, fixture) => {
+      writeFile(host, '/src/index.ts', fixture);
+      await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+      expect(appTree.readContent('/src/index.ts')).toEqual(fixture);
+    }
+  );
 });
