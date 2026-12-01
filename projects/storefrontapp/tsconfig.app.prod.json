@@ -470,16 +470,6 @@
       "@spartacus/omf": ["dist/omf"],
       "@spartacus/omf/root": ["dist/omf/root"],
       "@spartacus/omf/order": ["dist/omf/order"],
-      "@spartacus/epd-visualization": ["dist/epd-visualization"],
-      "@spartacus/epd-visualization/root": ["dist/epd-visualization/root"],
-      "@spartacus/epd-visualization/epd-visualization-api": [
-        "dist/epd-visualization/epd-visualization-api"
-      ],
-      "@spartacus/epd-visualization/core": ["dist/epd-visualization/core"],
-      "@spartacus/epd-visualization/components": [
-        "dist/epd-visualization/components"
-      ],
-      "@spartacus/epd-visualization/assets": ["dist/epd-visualization/assets"],
       "@spartacus/digital-payments": ["dist/digital-payments"],
       "@spartacus/digital-payments/assets": ["dist/digital-payments/assets"],
       "@spartacus/cpq-quote": ["dist/cpq-quote"],
