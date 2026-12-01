@@ -60,7 +60,6 @@
       "@spartacus/cpq-quote",
       "@spartacus/customer-ticketing",
       "@spartacus/digital-payments",
-      "@spartacus/epd-visualization",
       "@spartacus/estimated-delivery-date",
       "@spartacus/omf",
       "@spartacus/opf",
