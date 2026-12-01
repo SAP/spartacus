@@ -165,6 +165,58 @@ describe('Navigation UI Component', () => {
     fixture.componentRef.setInput('resetMenuOnClose', false);
   });
 
+  it('retains nested menu controls and open state when CMS nodes are refreshed', () => {
+    const tree = {
+      children: [
+        {
+          uid: 'brands',
+          title: 'Brands',
+          children: [
+            {
+              uid: 'cameras',
+              title: 'Cameras',
+              children: [{ uid: 'canon', title: 'Canon', url: '/canon' }],
+            },
+          ],
+        },
+      ],
+    };
+    vi.spyOn(TestBed.inject(BreakpointService), 'isUp').mockReturnValue(
+      of(false)
+    );
+    navigationComponent.isDesktop$ = of(false);
+    fixture.componentRef.setInput('node', tree);
+    fixture.detectChanges();
+    const brands: HTMLButtonElement = fixture.nativeElement.querySelector(
+      'button[aria-controls="Brands"]'
+    );
+    brands.click();
+    fixture.detectChanges();
+    const cameras: HTMLButtonElement = fixture.nativeElement.querySelector(
+      'button[aria-controls="Cameras"]'
+    );
+    cameras.click();
+    fixture.detectChanges();
+    expect(brands.parentElement?.classList.contains('is-opened')).toBe(true);
+    expect(cameras.parentElement?.classList.contains('is-open')).toBe(true);
+
+    fixture.componentRef.setInput('node', structuredClone(tree));
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('button[aria-controls="Brands"]')
+    ).toBe(brands);
+    expect(
+      fixture.nativeElement.querySelector('button[aria-controls="Cameras"]')
+    ).toBe(cameras);
+    expect(brands.isConnected).toBe(true);
+    expect(cameras.getAttribute('aria-expanded')).toBe('true');
+    expect(cameras.parentElement?.classList.contains('is-open')).toBe(true);
+
+    navigationComponent.back();
+    fixture.detectChanges();
+    expect(brands.parentElement?.classList.contains('is-open')).toBe(true);
+  });
+
   describe('calculate columns', () => {
     beforeEach(() => {
       navigationComponent.wrapAfter = 5;

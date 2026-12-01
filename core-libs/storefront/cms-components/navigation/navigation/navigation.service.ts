@@ -154,8 +154,14 @@ export class NavigationService {
       }
     }
 
-    // return null in case there are no children
-    return Object.keys(node).length === 0 ? null : node;
+    // A CMS identity alone does not make an empty node renderable.
+    if (Object.keys(node).length === 0) {
+      return null;
+    }
+    if (nodeData.uid) {
+      node.uid = nodeData.uid;
+    }
+    return node;
   }
 
   /**
