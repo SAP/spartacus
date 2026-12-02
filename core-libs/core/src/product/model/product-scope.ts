@@ -19,5 +19,5 @@ export enum ProductScope {
   MULTI_DIMENSIONAL = 'multi_dimensional',
   MULTI_DIMENSIONAL_AVAILABILITY = 'multi_dimensional_availability',
   /** Fetch price including numeric value, formatted value and currency. */
-  PRICE_FULL = 'price_full',
+  PRICE_VALUE = 'price_value',
 }
