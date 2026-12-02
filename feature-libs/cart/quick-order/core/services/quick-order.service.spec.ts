@@ -9,7 +9,6 @@ import { defaultQuickOrderConfig } from '@spartacus/cart/quick-order/root';
 import {
   CurrencyService,
   EventService,
-  FeatureToggles,
   Product,
   ProductConnector,
   ProductScope,
@@ -17,6 +16,10 @@ import {
   ProductSearchPage,
   SearchConfig,
 } from '@spartacus/core';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { Observable, Subject, of, queueScheduler, firstValueFrom } from 'rxjs';
 import { observeOn, take, tap } from 'rxjs/operators';
 import { QuickOrderService } from './quick-order.service';
@@ -154,10 +157,10 @@ describe('QuickOrderService', () => {
           provide: ProductConnector,
           useClass: MockProductConnector,
         },
-        {
-          provide: FeatureToggles,
-          useValue: { quickOrderRefreshPricesOnCurrencyChange: true },
-        },
+        MockFeatureTogglesController,
+        ...provideMockFeatureToggles({
+          quickOrderRefreshPricesOnCurrencyChange: true,
+        }),
       ],
     });
 
@@ -542,36 +545,16 @@ describe('QuickOrderService', () => {
     });
 
     it('should not refresh prices when toggle is disabled', () => {
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        providers: [
-          QuickOrderService,
-          { provide: ActiveCartFacade, useClass: MockActiveCartService },
-          { provide: EventService, useClass: MockEventService },
-          {
-            provide: ProductSearchConnector,
-            useClass: MockProductSearchConnector,
-          },
-          { provide: CurrencyService, useClass: MockCurrencyService },
-          { provide: ProductConnector, useClass: MockProductConnector },
-          {
-            provide: FeatureToggles,
-            useValue: { quickOrderRefreshPricesOnCurrencyChange: false },
-          },
-        ],
-      });
+      const toggles = TestBed.inject(MockFeatureTogglesController);
+      toggles.set('quickOrderRefreshPricesOnCurrencyChange', false);
 
-      const quickOrderServiceWithToggleOff = TestBed.inject(QuickOrderService);
-      const productConnectorWithToggleOff = TestBed.inject(ProductConnector);
-      vi.spyOn(productConnectorWithToggleOff, 'get');
+      vi.spyOn(productConnector, 'get');
 
-      quickOrderServiceWithToggleOff.loadEntries([
-        { product: mockProduct1, quantity: 1 },
-      ]);
+      service.loadEntries([{ product: mockProduct1, quantity: 1 }]);
       mockActiveCurrency$.next('USD');
       mockActiveCurrency$.next('EUR');
 
-      expect(productConnectorWithToggleOff.get).not.toHaveBeenCalled();
+      expect(productConnector.get).not.toHaveBeenCalled();
     });
   });
 });
