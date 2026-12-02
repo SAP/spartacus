@@ -107,6 +107,38 @@ function dispatchToNext(
   });
 }
 
+function dispatchUntilSettled(
+  middleware: ReturnType<typeof createBaseSiteAwareRouteWithResolver>,
+  request: Request,
+  response: Response,
+  next: NextFunction
+): Promise<void> {
+  return new Promise<void>((resolve) => {
+    (response.send as jest.Mock).mockImplementation(() => resolve());
+    middleware(request, response, (forwardedError) => {
+      if (forwardedError === undefined) {
+        next();
+      } else {
+        next(forwardedError);
+      }
+      resolve();
+    });
+  });
+}
+
+function expectFallThrough(
+  next: NextFunction,
+  handler: jest.Mock,
+  response: Response
+): void {
+  expect(next).toHaveBeenCalledTimes(1);
+  expect(next).toHaveBeenCalledWith();
+  expect(handler).not.toHaveBeenCalled();
+  expect(response.status).not.toHaveBeenCalled();
+  expect(response.send).not.toHaveBeenCalled();
+  expect(response.setHeader).not.toHaveBeenCalled();
+}
+
 describe('configureBaseSiteAwareRoutes', () => {
   afterEach(() => {
     jest.restoreAllMocks();
@@ -224,10 +256,8 @@ describe('configureBaseSiteAwareRoutes', () => {
       });
       const prefixedResponse = createResponse();
       const unprefixedResponse = createResponse();
-      const handler = ({
-        res,
-        baseSite,
-      }: BaseSiteHandlerContext<string | null>) => res.send(baseSite);
+      const handler = ({ res, baseSite }: BaseSiteHandlerContext) =>
+        res.send(baseSite);
 
       await dispatch(
         createBaseSiteAwareRoute({
@@ -377,8 +407,8 @@ describe('configureBaseSiteAwareRoutes', () => {
       }
     );
 
-    it('invokes a domain-root handler with null when path-based OCC patterns do not match', async () => {
-      jest.spyOn(globalThis, 'fetch').mockResolvedValue(
+    it('falls through to next() for a domain-root route when path-based OCC patterns do not match', async () => {
+      const fetchSpy = jest.spyOn(globalThis, 'fetch').mockResolvedValue(
         createOccResponse([
           {
             uid: 'electronics-spa',
@@ -389,31 +419,23 @@ describe('configureBaseSiteAwareRoutes', () => {
       const { createBaseSiteAwareRoute } = configureBaseSiteAwareRoutes({
         occBaseUrl: { value: 'https://api.example' },
       });
-      const handler = jest.fn(({ res, baseSite }) => {
-        expect(baseSite).toBeNull();
-        res.status(200).send('Default domain content');
-      });
-      const options: CreateBaseSiteAwareRouteOptions = {
-        route: '/robots.txt',
-        withBaseSiteInPath: false,
-        handler,
-      };
+      const handler = jest.fn();
       const response = createResponse();
       const next = createNext();
 
-      await dispatch(
-        createBaseSiteAwareRoute(options),
+      await dispatchUntilSettled(
+        createBaseSiteAwareRoute({
+          route: '/robots.txt',
+          withBaseSiteInPath: false,
+          handler,
+        }),
         createRequest({ originalUrl: '/robots.txt' }),
         response,
         next
       );
 
-      expect(handler).toHaveBeenCalledWith(
-        expect.objectContaining({ baseSite: null })
-      );
-      expect(response.status).toHaveBeenCalledWith(200);
-      expect(response.send).toHaveBeenCalledWith('Default domain content');
-      expect(next).not.toHaveBeenCalled();
+      expect(fetchSpy).toHaveBeenCalled();
+      expectFallThrough(next, handler, response);
     });
 
     it('does not consume the prefixed endpoint when the prefix is disabled', async () => {
@@ -603,9 +625,9 @@ describe('configureBaseSiteAwareRoutes', () => {
   });
 
   it.each([undefined, [], ['electronics-spa']])(
-    'rejects an unknown prefix before invoking the handler with IDs %j',
+    'falls through to next() for an unknown prefix with IDs %j',
     async (pathBaseSiteIds) => {
-      jest.spyOn(globalThis, 'fetch').mockResolvedValue(
+      const fetchSpy = jest.spyOn(globalThis, 'fetch').mockResolvedValue(
         createOccResponse([
           {
             uid: 'electronics-spa',
@@ -621,17 +643,19 @@ describe('configureBaseSiteAwareRoutes', () => {
       const response = createResponse();
       const next = createNext();
 
-      await dispatch(
+      await dispatchUntilSettled(
         createBaseSiteAwareRoute({ route: '/example.txt', handler }),
         createRequest({ originalUrl: '/janusz-grazyna/example.txt' }),
         response,
         next
       );
 
-      expect(response.status).toHaveBeenCalledWith(404);
-      expect(response.send).toHaveBeenCalledWith('Not Found');
-      expect(handler).not.toHaveBeenCalled();
-      expect(next).not.toHaveBeenCalled();
+      expectFallThrough(next, handler, response);
+      if (pathBaseSiteIds?.length) {
+        expect(fetchSpy).not.toHaveBeenCalled();
+      } else {
+        expect(fetchSpy).toHaveBeenCalled();
+      }
     }
   );
 
@@ -665,8 +689,8 @@ describe('configureBaseSiteAwareRoutes', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  it('rejects a known prefix when its OCC URL patterns do not match', async () => {
-    jest.spyOn(globalThis, 'fetch').mockResolvedValue(
+  it('falls through to next() for a known prefix when its OCC URL patterns do not match', async () => {
+    const fetchSpy = jest.spyOn(globalThis, 'fetch').mockResolvedValue(
       createOccResponse([
         { uid: 'apparel-uk', urlPatterns: ['^http://internal\\.example/'] },
         {
@@ -680,16 +704,17 @@ describe('configureBaseSiteAwareRoutes', () => {
     });
     const handler = jest.fn();
     const response = createResponse();
+    const next = createNext();
 
-    await dispatch(
+    await dispatchUntilSettled(
       createBaseSiteAwareRoute({ route: '/example.txt', handler }),
       createRequest({ originalUrl: '/electronics-spa/example.txt' }),
       response,
-      createNext()
+      next
     );
 
-    expect(response.status).toHaveBeenCalledWith(404);
-    expect(handler).not.toHaveBeenCalled();
+    expect(fetchSpy).toHaveBeenCalled();
+    expectFallThrough(next, handler, response);
   });
 });
 
@@ -726,29 +751,6 @@ describe('createBaseSiteAwareRouteWithResolver', () => {
       expect(request).not.toHaveProperty('baseSite');
       expect(resolver.resolveFromOcc).not.toHaveBeenCalled();
       expect(next).not.toHaveBeenCalled();
-    });
-
-    it('returns 404 without invoking the handler when the path is unknown', async () => {
-      const resolver = createResolver({
-        supportsOccResolution: false,
-        resolveFromPath: jest.fn().mockReturnValue(null),
-      });
-      const handler = jest.fn();
-      const middleware = createBaseSiteAwareRouteWithResolver(resolver, {
-        route: '/llms.txt',
-
-        handler,
-      });
-      const request = createRequest({ originalUrl: '/unknown/llms.txt' });
-      const response = createResponse();
-      const next = createNext();
-
-      await dispatch(middleware, request, response, next);
-
-      expect(response.status).toHaveBeenCalledWith(404);
-      expect(handler).not.toHaveBeenCalled();
-      expect(next).not.toHaveBeenCalled();
-      expect(request).not.toHaveProperty('baseSite');
     });
 
     it('accepts a callback that ignores the base site', async () => {
@@ -853,32 +855,6 @@ describe('createBaseSiteAwareRouteWithResolver', () => {
   });
 
   describe('OCC resolution', () => {
-    it.each([null, 'apparel-uk'])(
-      'rejects a resolver result %j that does not identify the requested prefix',
-      async (baseSite) => {
-        const resolver = createResolver({
-          resolveFromOcc: jest.fn().mockResolvedValue(baseSite),
-        });
-        const handler = jest.fn();
-        const response = createResponse();
-        const next = createNext();
-
-        await dispatch(
-          createBaseSiteAwareRouteWithResolver(resolver, {
-            route: '/llms.txt',
-            handler,
-          }),
-          createRequest(),
-          response,
-          next
-        );
-
-        expect(response.status).toHaveBeenCalledWith(404);
-        expect(handler).not.toHaveBeenCalled();
-        expect(next).not.toHaveBeenCalled();
-      }
-    );
-
     it('resolves prefixed routes through OCC when IDs come from OCC', async () => {
       const resolver = createResolver({
         resolveFromOcc: jest.fn().mockResolvedValue('electronics-spa'),
@@ -905,6 +881,69 @@ describe('createBaseSiteAwareRouteWithResolver', () => {
       expect(request).not.toHaveProperty('baseSite');
       expect(resolver.resolveFromPath).not.toHaveBeenCalled();
     });
+  });
+
+  describe('unmatched base site', () => {
+    it.each([
+      {
+        name: 'local resolution does not know the path',
+        withBaseSiteInPath: undefined,
+        resolver: createResolver({
+          supportsOccResolution: false,
+          resolveFromPath: jest.fn().mockReturnValue(null),
+        }),
+        originalUrl: '/unknown/llms.txt',
+        resolution: 'resolveFromPath',
+      },
+      {
+        name: 'OCC resolves no base site',
+        withBaseSiteInPath: undefined,
+        resolver: createResolver({
+          resolveFromOcc: jest.fn().mockResolvedValue(null),
+        }),
+        originalUrl: '/electronics-spa/llms.txt',
+        resolution: 'resolveFromOcc',
+      },
+      {
+        name: 'OCC resolves a site that differs from the prefix',
+        withBaseSiteInPath: undefined,
+        resolver: createResolver({
+          resolveFromOcc: jest.fn().mockResolvedValue('apparel-uk'),
+        }),
+        originalUrl: '/electronics-spa/llms.txt',
+        resolution: 'resolveFromOcc',
+      },
+      {
+        name: 'a domain-root route has no OCC match',
+        withBaseSiteInPath: false,
+        resolver: createResolver({
+          resolveFromOcc: jest.fn().mockResolvedValue(null),
+        }),
+        originalUrl: '/llms.txt',
+        resolution: 'resolveFromOcc',
+      },
+    ] as const)(
+      'falls through to next() when $name',
+      async ({ withBaseSiteInPath, resolver, originalUrl, resolution }) => {
+        const handler = jest.fn();
+        const response = createResponse();
+        const next = createNext();
+
+        await dispatchUntilSettled(
+          createBaseSiteAwareRouteWithResolver(resolver, {
+            route: '/llms.txt',
+            withBaseSiteInPath,
+            handler,
+          }),
+          createRequest({ originalUrl }),
+          response,
+          next
+        );
+
+        expect(resolver[resolution]).toHaveBeenCalled();
+        expectFallThrough(next, handler, response);
+      }
+    );
   });
 
   describe('failure mapping', () => {

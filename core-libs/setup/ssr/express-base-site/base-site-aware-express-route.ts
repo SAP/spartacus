@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { HttpResponseStatus } from '@spartacus/core';
 import { getRequestUrl } from '@spartacus/setup/ssr';
 import {
   NextFunction,
@@ -21,33 +20,37 @@ import {
 } from './base-site-resolver';
 import { DefaultBaseSiteResolver } from './default-base-site-resolver';
 
-const DEFAULT_CONCURRENCY_LIMIT_RETRY_AFTER_SECONDS = 3;
-const DEFAULT_OCC_UNAVAILABLE_RETRY_AFTER_SECONDS = 25;
 const HTTP_STATUS_SERVICE_UNAVAILABLE = 503;
 
 /** An Express route accepted by the base-site middleware. */
 export type BaseSiteRouteMatcher = string | RegExp;
 
 /** Express objects and the resolved base site passed to the application callback. */
-export interface BaseSiteHandlerContext<
-  BaseSite extends string | null = string,
-> {
+export interface BaseSiteHandlerContext {
   req: Request;
   res: Response;
   next: NextFunction;
-  /** Resolved base-site uid, or `null` for an unmatched domain-root route. */
-  baseSite: BaseSite;
+  /** Resolved base-site uid. */
+  baseSite: string;
 }
 
-/** Application callback invoked after base-site resolution. */
-export type BaseSiteAwareRequestHandler<
-  BaseSite extends string | null = string,
-> = (context: BaseSiteHandlerContext<BaseSite>) => unknown;
+/** Application callback invoked after a base site has been resolved. */
+export type BaseSiteAwareRequestHandler = (
+  context: BaseSiteHandlerContext
+) => unknown;
 
 /** Options for {@link createBaseSiteAwareRouteWithResolver}. */
-export type CreateBaseSiteAwareRouteOptions = {
+export interface CreateBaseSiteAwareRouteOptions {
   /** Route without a base-site prefix, for example `/llms.txt`. */
   route: BaseSiteRouteMatcher;
+  /**
+   * Adds a leading `/:baseSite` segment to the route. Default: `true`.
+   * Set to `false` to resolve the full URL through OCC without a UID prefix;
+   * this requires a resolver with `supportsOccResolution`.
+   */
+  withBaseSiteInPath?: boolean;
+  /** Receives the original Express objects and the resolved base-site uid. */
+  handler: BaseSiteAwareRequestHandler;
   /** Retry delays returned for recoverable resolver failures. */
   retryAfterSeconds?: {
     /** Delay for cold-cache load shedding. Default: `3`. */
@@ -55,23 +58,28 @@ export type CreateBaseSiteAwareRouteOptions = {
     /** Delay for OCC failures. Default: `25`. */
     occUnavailable?: number;
   };
-} & (
-  | {
-      /** Adds a leading `/:baseSite` segment to the route. Default: `true`. */
-      withBaseSiteInPath?: true;
-      /** Receives the original Express objects and the validated base-site uid. */
-      handler: BaseSiteAwareRequestHandler;
-    }
-  | {
-      /**
-       * Resolves the full URL through OCC without a UID prefix.
-       * Requires a resolver with `supportsOccResolution`.
-       */
-      withBaseSiteInPath: false;
-      /** Receives the resolved uid, or `null` when no OCC site matches. */
-      handler: BaseSiteAwareRequestHandler<string | null>;
-    }
-);
+}
+
+type RetryAfterOption = keyof NonNullable<
+  CreateBaseSiteAwareRouteOptions['retryAfterSeconds']
+>;
+
+const RECOVERABLE_RESOLUTION_ERRORS: ReadonlyArray<{
+  errorType: new (...args: never[]) => Error;
+  retryAfterOption: RetryAfterOption;
+  defaultRetryAfterSeconds: number;
+}> = [
+  {
+    errorType: ConcurrencyLimitError,
+    retryAfterOption: 'concurrencyLimit',
+    defaultRetryAfterSeconds: 3,
+  },
+  {
+    errorType: OccUnavailableError,
+    retryAfterOption: 'occUnavailable',
+    defaultRetryAfterSeconds: 25,
+  },
+];
 
 /** Configures one shared default resolver and returns a factory for Express routes. */
 export function configureBaseSiteAwareRoutes(
@@ -99,154 +107,79 @@ export function configureBaseSiteAwareRoutes(
  * to `false` to match the configured route without a prefix and resolve the
  * full URL through OCC. The resolver selects OCC resolution through
  * `supportsOccResolution`; otherwise it uses supplied IDs and requires a prefix.
- * Recoverable resolver failures are mapped to
- * `503` with `Retry-After`; all other errors are forwarded to Express. Unknown
- * or mismatched prefixes receive `404` without invoking the handler. Routes
- * without a prefix invoke the handler with `baseSite: null` when no site matches.
+ *
+ * When no base site matches, or the resolved uid differs from the path prefix,
+ * the request falls through to the next Express middleware without invoking the
+ * handler. Recoverable resolver failures are mapped to `503` with
+ * `Retry-After`; all other errors are forwarded to Express.
  */
 export function createBaseSiteAwareRouteWithResolver(
   resolver: BaseSiteResolver,
-  options: CreateBaseSiteAwareRouteOptions
+  {
+    route,
+    handler,
+    withBaseSiteInPath = true,
+    retryAfterSeconds,
+  }: CreateBaseSiteAwareRouteOptions
 ): RequestHandler {
-  if (options.withBaseSiteInPath === false) {
-    return createDomainRootRoute(resolver, options);
-  }
-  return createPrefixedRoute(resolver, options);
-}
-
-type DomainRootRouteOptions = Extract<
-  CreateBaseSiteAwareRouteOptions,
-  { withBaseSiteInPath: false }
->;
-
-type PrefixedRouteOptions = Exclude<
-  CreateBaseSiteAwareRouteOptions,
-  { withBaseSiteInPath: false }
->;
-
-type ResolutionParams = {
-  requestUrl: string;
-  pathBaseSiteId?: string;
-  res: Response;
-  next: NextFunction;
-  retryAfterSeconds: CreateBaseSiteAwareRouteOptions['retryAfterSeconds'];
-};
-
-function createDomainRootRoute(
-  resolver: BaseSiteResolver,
-  options: DomainRootRouteOptions
-): RequestHandler {
-  if (!resolver.supportsOccResolution) {
+  if (!withBaseSiteInPath && !resolver.supportsOccResolution) {
     throw new Error('withBaseSiteInPath: false requires OCC resolution');
   }
 
-  return createRouter(options.route, async (req, res, next) => {
-    const resolved = await resolveBaseSite(resolver, {
-      requestUrl: getRequestUrl(req),
-      res,
-      next,
-      retryAfterSeconds: options.retryAfterSeconds,
-    });
-    if (!resolved) {
-      return;
-    }
-
-    try {
-      await options.handler({ req, res, next, baseSite: resolved.baseSite });
-    } catch (error) {
-      next(error);
-    }
-  });
-}
-
-function createPrefixedRoute(
-  resolver: BaseSiteResolver,
-  options: PrefixedRouteOptions
-): RequestHandler {
-  const router = createRouter(options.route, async (req, res, next) => {
-    const requestUrl = getRequestUrl(req);
-    const pathBaseSiteId = new URL(requestUrl).pathname
-      .split('/')
-      .find((segment) => segment.length > 0);
-    const resolved = await resolveBaseSite(resolver, {
-      requestUrl,
-      pathBaseSiteId,
-      res,
-      next,
-      retryAfterSeconds: options.retryAfterSeconds,
-    });
-    if (!resolved) {
-      return;
-    }
-
-    const { baseSite } = resolved;
-    if (baseSite === null || baseSite !== pathBaseSiteId) {
-      res.status(HttpResponseStatus.NOT_FOUND).send('Not Found');
-      return;
-    }
-
-    try {
-      await options.handler({ req, res, next, baseSite });
-    } catch (error) {
-      next(error);
-    }
+  const router = Router().all(route, (req, res, next) => {
+    resolveBaseSite(resolver, getRequestUrl(req), withBaseSiteInPath)
+      .then(
+        (baseSite) =>
+          baseSite === null ? next() : handler({ req, res, next, baseSite }),
+        (error: unknown) =>
+          handleResolutionError(error, res, next, retryAfterSeconds)
+      )
+      .catch(next);
   });
 
-  return Router().use('/:baseSite', router);
-}
-
-function createRouter(
-  route: BaseSiteRouteMatcher,
-  handleRequest: (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ) => Promise<void>
-): Router {
-  const router = Router();
-  router.all(route, (req, res, next) => {
-    void handleRequest(req, res, next).catch(next);
-  });
-  return router;
+  return withBaseSiteInPath ? Router().use('/:baseSite', router) : router;
 }
 
 /**
- * Resolves the base site. Returns `undefined` when a response was already sent
- * or the error was forwarded to `next`.
+ * Returns the resolved base-site uid, or `null` when no site matches. With a
+ * path prefix, a site is matched only when its uid equals the leading segment.
  */
 async function resolveBaseSite(
   resolver: BaseSiteResolver,
-  { requestUrl, pathBaseSiteId, res, next, retryAfterSeconds }: ResolutionParams
-): Promise<{ baseSite: string | null } | undefined> {
-  try {
-    const baseSite = resolver.supportsOccResolution
-      ? await resolver.resolveFromOcc(requestUrl, pathBaseSiteId)
-      : resolver.resolveFromPath(requestUrl);
-    return { baseSite };
-  } catch (error) {
-    if (error instanceof ConcurrencyLimitError) {
-      sendServiceUnavailable(
-        res,
-        retryAfterSeconds?.concurrencyLimit ??
-          DEFAULT_CONCURRENCY_LIMIT_RETRY_AFTER_SECONDS
-      );
-    } else if (error instanceof OccUnavailableError) {
-      sendServiceUnavailable(
-        res,
-        retryAfterSeconds?.occUnavailable ??
-          DEFAULT_OCC_UNAVAILABLE_RETRY_AFTER_SECONDS
-      );
-    } else {
-      next(error);
-    }
-    return undefined;
+  requestUrl: string,
+  withBaseSiteInPath: boolean
+): Promise<string | null> {
+  if (!withBaseSiteInPath) {
+    return resolver.resolveFromOcc(requestUrl);
   }
+
+  const pathBaseSiteId = new URL(requestUrl).pathname
+    .split('/')
+    .find((segment) => segment.length > 0);
+  const baseSite = resolver.supportsOccResolution
+    ? await resolver.resolveFromOcc(requestUrl, pathBaseSiteId)
+    : resolver.resolveFromPath(requestUrl);
+  return baseSite === pathBaseSiteId ? baseSite : null;
 }
 
-function sendServiceUnavailable(
+function handleResolutionError(
+  error: unknown,
   res: Response,
-  retryAfterSeconds: number
+  next: NextFunction,
+  retryAfterSeconds: CreateBaseSiteAwareRouteOptions['retryAfterSeconds']
 ): void {
-  res.setHeader('Retry-After', String(retryAfterSeconds));
+  const recoverableError = RECOVERABLE_RESOLUTION_ERRORS.find(
+    ({ errorType }) => error instanceof errorType
+  );
+  if (!recoverableError) {
+    next(error);
+    return;
+  }
+
+  const { retryAfterOption, defaultRetryAfterSeconds } = recoverableError;
+  res.setHeader(
+    'Retry-After',
+    String(retryAfterSeconds?.[retryAfterOption] ?? defaultRetryAfterSeconds)
+  );
   res.status(HTTP_STATUS_SERVICE_UNAVAILABLE).send('Service Unavailable');
 }
