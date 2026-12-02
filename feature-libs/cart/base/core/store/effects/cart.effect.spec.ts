@@ -12,10 +12,12 @@ import {
   CLIENT_AUTH_FEATURE,
   LoggerService,
   OCC_CART_ID_CURRENT,
+  OCC_USER_ID_ANONYMOUS,
   OCC_USER_ID_CURRENT,
   OccConfig,
   SiteContextActions,
   USER_FEATURE,
+  UserIdService,
   tryNormalizeHttpError,
 } from '@spartacus/core';
 import { cold, hot } from 'jasmine-marbles';
@@ -121,6 +123,7 @@ describe('Cart effect', () => {
 
     cartEffects = TestBed.inject(fromEffects.CartEffects);
     store = TestBed.inject(Store);
+    TestBed.inject(UserIdService).setUserId(OCC_USER_ID_CURRENT);
   });
 
   describe('loadCart$', () => {
@@ -777,6 +780,32 @@ describe('Cart effect', () => {
         expect(
           cartEffects.refreshCartDetailsOnSiteContextChange$
         ).toBeObservable(cold('-'));
+      });
+
+      it(`should use anonymous userId from UserIdService on ${actionName} for anonymous user`, async () => {
+        (cartEffects as any)['enableCartReloadOnContextChange'] = true;
+        TestBed.inject(UserIdService).setUserId(OCC_USER_ID_ANONYMOUS);
+        store.dispatch(
+          new CartActions.SetCartTypeIndex({
+            cartType: CartType.ACTIVE,
+            cartId,
+          })
+        );
+
+        const actionsSubject = new Subject<any>();
+        actions$ = actionsSubject;
+        const resultPromise = firstValueFrom(
+          cartEffects.refreshCartDetailsOnSiteContextChange$.pipe(
+            take(1),
+            toArray()
+          )
+        );
+        actionsSubject.next(new SiteContextActions[actionName]());
+        const results = await resultPromise;
+
+        expect(results).toEqual([
+          new CartActions.LoadCart({ userId: OCC_USER_ID_ANONYMOUS, cartId }),
+        ]);
       });
     });
   });
