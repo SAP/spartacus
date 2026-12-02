@@ -53,7 +53,7 @@ export class CmsTicketInterceptor implements HttpInterceptor {
       take(1),
       switchMap((pageContext: PageContext) => {
         request = request.clone(
-          !!pageContext.id
+          pageContext.id
             ? {
                 setParams: {
                   cmsTicketId,

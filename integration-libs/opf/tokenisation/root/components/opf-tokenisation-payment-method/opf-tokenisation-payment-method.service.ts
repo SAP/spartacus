@@ -5,8 +5,16 @@
  */
 
 import { inject, Injectable, Optional } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ActiveCartFacade } from '@spartacus/cart/base/root';
+import { CheckoutStepService } from '@spartacus/checkout/base/components';
+import {
+  CheckoutDeliveryAddressFacade,
+  CheckoutPaymentFacade,
+} from '@spartacus/checkout/base/root';
 import {
   Address,
+  getLastValueSync,
   GlobalMessageService,
   GlobalMessageType,
   PaymentDetails,
@@ -14,17 +22,9 @@ import {
   TranslationService,
   UserPaymentService,
   WindowRef,
-  getLastValueSync,
 } from '@spartacus/core';
-import {
-  distinctUntilChanged,
-  filter,
-  map,
-  switchMap,
-  take,
-  tap,
-  withLatestFrom,
-} from 'rxjs/operators';
+import { OpfMetadataStoreService } from '@spartacus/opf/base/root';
+import { Order, OrderFacade } from '@spartacus/order/root';
 import {
   Card,
   OutletContextData,
@@ -34,18 +34,18 @@ import {
   BehaviorSubject,
   combineLatest,
   Observable,
-  Subscription,
   of,
+  Subscription,
 } from 'rxjs';
 import {
-  CheckoutDeliveryAddressFacade,
-  CheckoutPaymentFacade,
-} from '@spartacus/checkout/base/root';
-import { Order, OrderFacade } from '@spartacus/order/root';
-import { CheckoutStepService } from '@spartacus/checkout/base/components';
-import { ActivatedRoute } from '@angular/router';
-import { ActiveCartFacade } from '@spartacus/cart/base/root';
-import { OpfMetadataStoreService } from '@spartacus/opf/base/root';
+  distinctUntilChanged,
+  filter,
+  map,
+  switchMap,
+  take,
+  tap,
+  withLatestFrom,
+} from 'rxjs/operators';
 import { OpfSavedCardsToggleContext } from '../../model';
 import {
   OpfTokenisationSavedCardsService,
@@ -119,10 +119,10 @@ export class OpfTokenisationPaymentMethodService {
   }
 
   initialize(): void {
-    if (!getLastValueSync(this.activeCartFacade.isGuestCart())) {
-      this.userPaymentService.loadPaymentMethods();
-    } else {
+    if (getLastValueSync(this.activeCartFacade.isGuestCart())) {
       this.isGuestCheckout = true;
+    } else {
+      this.userPaymentService.loadPaymentMethods();
     }
 
     this.checkoutDeliveryAddressFacade
@@ -193,26 +193,27 @@ export class OpfTokenisationPaymentMethodService {
     return combineLatest([
       this.existingPaymentMethods$.pipe(
         switchMap((methods) => {
-          const sortedMethods = sortPaymentMethodsForDisplay(methods ?? []);
+          if (!methods?.length) {
+            return of([]);
+          }
 
-          return !methods?.length
-            ? of([])
-            : combineLatest(
-                sortedMethods.map((method) =>
-                  combineLatest([
-                    of(method),
-                    this.translationService.translate('paymentCard.expires', {
-                      month: method.expiryMonth,
-                      year: method.expiryYear,
-                    }),
-                  ]).pipe(
-                    map(([payment, translation]) => ({
-                      payment,
-                      expiryTranslation: translation,
-                    }))
-                  )
-                )
-              );
+          const sortedMethods = sortPaymentMethodsForDisplay(methods ?? []);
+          return combineLatest(
+            sortedMethods.map((method) =>
+              combineLatest([
+                of(method),
+                this.translationService.translate('paymentCard.expires', {
+                  month: method.expiryMonth,
+                  year: method.expiryYear,
+                }),
+              ]).pipe(
+                map(([payment, translation]) => ({
+                  payment,
+                  expiryTranslation: translation,
+                }))
+              )
+            )
+          );
         })
       ),
       this.selectedMethod$,
@@ -369,7 +370,7 @@ export class OpfTokenisationPaymentMethodService {
     selected: PaymentDetails | undefined
   ): Card {
     const isSelected = selected?.id === paymentDetails.id;
-    const role = !isSelected ? 'button' : 'application';
+    const role = isSelected ? 'application' : 'button';
 
     const isExpired = this.isCardExpired(paymentDetails);
     const actions: { name: string; event: string }[] = [];

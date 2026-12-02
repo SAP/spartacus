@@ -76,11 +76,11 @@ export class OccConfiguratorVariantSerializer
     attribute: Configurator.Attribute,
     targetAttribute: OccConfigurator.Attribute
   ) {
-    if (!this.isRetractValue(attribute)) {
-      targetAttribute.value = attribute.selectedSingleValue;
-    } else {
+    if (this.isRetractValue(attribute)) {
       targetAttribute.value = this.getRetractedValue(attribute);
       targetAttribute.retractTriggered = true;
+    } else {
+      targetAttribute.value = attribute.selectedSingleValue;
     }
   }
 

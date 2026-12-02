@@ -51,11 +51,11 @@ export class UserRegisterService implements UserRegisterFacade {
   > = this.command.create((payload) =>
     this.userConnector.registerGuest(payload.guid, payload.password).pipe(
       tap((user) => {
-        if (!this.featureToggles.authorizationCodeFlowByDefault) {
+        if (this.featureToggles.authorizationCodeFlowByDefault) {
+          this.routingService.go({ cxRoute: 'login' });
+        } else {
           // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           this.authService.loginWithCredentials(user.uid!, payload.password);
-        } else {
-          this.routingService.go({ cxRoute: 'login' });
         }
       })
     )

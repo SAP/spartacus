@@ -391,9 +391,9 @@ export class CheckoutDeliveryAddressComponent implements OnInit {
    * This method will be removed in a future major version.
    */
   protected getCardRole(isCardSelected: boolean): 'button' | 'application' {
-    const role: 'button' | 'application' = !isCardSelected
-      ? 'button'
-      : 'application';
+    const role: 'button' | 'application' = isCardSelected
+      ? 'application'
+      : 'button';
     return role;
   }
 }

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import {
+  FeatureToggles,
   GlobalMessageService,
   RoutingService,
   TranslationService,
@@ -12,7 +13,6 @@ import {
 } from '@spartacus/organization/user-registration/root';
 import { UserRegisterFacade } from '@spartacus/user/profile/root';
 import { of } from 'rxjs';
-import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { UserRegistrationFormService } from './user-registration-form.service';
 
 class MockGlobalMessageService implements Partial<GlobalMessageService> {
@@ -209,7 +209,10 @@ describe('UserRegistrationFormService — enableFormFieldMaxLength', () => {
       TestBed.configureTestingModule({
         providers: [
           ...baseProviders(),
-          ...provideMockFeatureToggles({ enableFormFieldMaxLength: true }),
+          {
+            provide: FeatureToggles,
+            useValue: { enableFormFieldMaxLength: true },
+          },
         ],
       });
       service = TestBed.inject(UserRegistrationFormService);
@@ -228,7 +231,10 @@ describe('UserRegistrationFormService — enableFormFieldMaxLength', () => {
       TestBed.configureTestingModule({
         providers: [
           ...baseProviders(),
-          ...provideMockFeatureToggles({ enableFormFieldMaxLength: false }),
+          {
+            provide: FeatureToggles,
+            useValue: { enableFormFieldMaxLength: false },
+          },
         ],
       });
       service = TestBed.inject(UserRegistrationFormService);

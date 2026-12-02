@@ -49,13 +49,13 @@ export class OccCmsPageAdapter implements CmsPageAdapter {
     const params = this.getPagesRequestParams(pageContext);
     return this.userIdService.getUserId().pipe(
       switchMap((userId: string) => {
-        const endpoint = !pageContext.type
-          ? this.occEndpoints.buildUrl('page', {
-              urlParams: { id: pageContext.id, userId },
-            })
-          : this.occEndpoints.buildUrl('pages', {
+        const endpoint = pageContext.type
+          ? this.occEndpoints.buildUrl('pages', {
               urlParams: { userId },
               queryParams: params,
+            })
+          : this.occEndpoints.buildUrl('page', {
+              urlParams: { id: pageContext.id, userId },
             });
 
         return this.http.get(endpoint, { headers: this.headers });

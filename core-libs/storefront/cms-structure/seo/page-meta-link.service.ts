@@ -42,13 +42,13 @@ export class PageMetaLinkService {
       return;
     }
 
-    if (!link) {
+    if (link) {
+      link?.setAttribute('href', url);
+    } else {
       link = this.renderer.createElement('link');
       link.rel = 'canonical';
       link.href = url;
       this.renderer.appendChild(this.winRef.document.head, link);
-    } else {
-      link?.setAttribute('href', url);
     }
   }
 

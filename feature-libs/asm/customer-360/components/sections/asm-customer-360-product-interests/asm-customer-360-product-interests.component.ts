@@ -40,18 +40,18 @@ export class AsmCustomer360ProductInterestsComponent {
       concatMap((interestList) => {
         if (!interestList?.customerProductInterests?.length) {
           return of([]);
-        } else {
-          return forkJoin(
-            interestList.customerProductInterests.map((interest) => {
-              return this.productService
-                .get(interest.product.code, ProductScope.DETAILS)
-                .pipe(
-                  filter((product): product is Product => Boolean(product)),
-                  take(1)
-                ) as Product;
-            })
-          );
         }
+
+        return forkJoin(
+          interestList.customerProductInterests.map((interest) => {
+            return this.productService
+              .get(interest.product.code, ProductScope.DETAILS)
+              .pipe(
+                filter((product): product is Product => Boolean(product)),
+                take(1)
+              );
+          })
+        );
       })
     );
   }

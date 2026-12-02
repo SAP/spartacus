@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, Input } from '@angular/core';
+import { Component, inject, Injectable, Input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
@@ -12,15 +12,14 @@ import {
   Address,
   B2BUnit,
   Country,
+  FeatureConfigService,
+  FeatureToggleExpression,
+  FeatureToggles,
   MockTranslatePipe,
   TranslatePipe,
   UrlPipe,
   UserAddressService,
 } from '@spartacus/core';
-import {
-  MockFeatureTogglesController,
-  provideMockFeatureToggles,
-} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { MockUrlPipe } from 'core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe';
 import { Observable, of } from 'rxjs';
 import { CardComponent } from '../../../../shared/card/card.component';
@@ -86,6 +85,15 @@ class MockDeleteItemComponent {
   @Input() i18nRoot: any;
 }
 
+@Injectable()
+class MockFeatureConfigService implements Partial<FeatureConfigService> {
+  private featureToggles = inject(FeatureToggles);
+
+  isEnabled(feature: FeatureToggleExpression): boolean {
+    return this.featureToggles[feature] ?? false;
+  }
+}
+
 describe('UnitAddressDetailsComponent', () => {
   let component: UnitAddressDetailsComponent;
   let fixture: ComponentFixture<UnitAddressDetailsComponent>;
@@ -101,10 +109,10 @@ describe('UnitAddressDetailsComponent', () => {
     TestBed.configureTestingModule({
       imports: [UnitAddressDetailsComponent, RouterModule.forRoot([])],
       providers: [
-        MockFeatureTogglesController,
-        ...provideMockFeatureToggles({ addTitleToAddressCard: true }),
+        { provide: FeatureToggles, useValue: { addTitleToAddressCard: true } },
         { provide: CurrentUnitService, useClass: MockCurrentUnitService },
         { provide: UserAddressService, useClass: MockUserAddressService },
+        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
       ],
     })
       .overrideComponent(UnitAddressDetailsComponent, {
@@ -136,15 +144,15 @@ describe('UnitAddressDetailsComponent', () => {
   });
 
   describe('addTitleToAddressCard feature toggle', () => {
-    let toggleController: MockFeatureTogglesController;
+    let featureToggles: FeatureToggles;
 
     beforeEach(() => {
-      toggleController = TestBed.inject(MockFeatureTogglesController);
+      featureToggles = TestBed.inject(FeatureToggles);
     });
 
     describe('when addTitleToAddressCard is enabled', () => {
       beforeEach(() => {
-        toggleController.set('addTitleToAddressCard', true);
+        featureToggles.addTitleToAddressCard = true;
         fixture.detectChanges();
       });
       it('should prepend user title before full name', () => {
@@ -155,7 +163,7 @@ describe('UnitAddressDetailsComponent', () => {
 
     describe('when addTitleToAddressCard is disabled', () => {
       beforeEach(() => {
-        toggleController.set('addTitleToAddressCard', false);
+        featureToggles.addTitleToAddressCard = false;
         fixture.detectChanges();
       });
 

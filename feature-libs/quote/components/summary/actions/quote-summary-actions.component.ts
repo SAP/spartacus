@@ -127,9 +127,7 @@ export class QuoteSummaryActionsComponent
       this.CX_SECTION_SELECTOR
     );
 
-    return actionButtonsHeight !== 0
-      ? actionButtonsHeight
-      : this.ACTION_BUTTONS_HEIGHT;
+    return actionButtonsHeight || this.ACTION_BUTTONS_HEIGHT;
   }
 
   /**

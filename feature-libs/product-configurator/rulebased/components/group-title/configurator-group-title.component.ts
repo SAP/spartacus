@@ -78,7 +78,19 @@ export class ConfiguratorGroupTitleComponent
   ngOnInit(): void {
     this.subscription.add(
       this.hamburgerMenuService.isExpanded.subscribe((isExpanded) => {
-        if (!isExpanded) {
+        if (isExpanded) {
+          this.configuratorStorefrontUtilsService.changeStyling(
+            this.PRE_HEADER,
+            'display',
+            'block'
+          );
+          this.configuratorStorefrontUtilsService.changeStyling(
+            this.ADD_TO_CART_BUTTON,
+            'z-index',
+            '0'
+          );
+          this.focusFirstElementInMobileGroupList = true;
+        } else {
           this.configuratorStorefrontUtilsService.changeStyling(
             this.PRE_HEADER,
             'display',
@@ -93,18 +105,6 @@ export class ConfiguratorGroupTitleComponent
           this.configuratorStorefrontUtilsService.focusFirstActiveElement(
             '.cx-group-title'
           );
-        } else {
-          this.configuratorStorefrontUtilsService.changeStyling(
-            this.PRE_HEADER,
-            'display',
-            'block'
-          );
-          this.configuratorStorefrontUtilsService.changeStyling(
-            this.ADD_TO_CART_BUTTON,
-            'z-index',
-            '0'
-          );
-          this.focusFirstElementInMobileGroupList = true;
         }
       })
     );

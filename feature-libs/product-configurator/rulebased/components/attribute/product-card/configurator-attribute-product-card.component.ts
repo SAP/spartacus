@@ -308,10 +308,10 @@ export class ConfiguratorAttributeProductCardComponent
   }
 
   onChangeQuantity(eventObject: any): void {
-    if (!eventObject) {
-      this.onHandleDeselect();
-    } else {
+    if (eventObject) {
       this.onHandleQuantity(eventObject);
+    } else {
+      this.onHandleDeselect();
     }
   }
 

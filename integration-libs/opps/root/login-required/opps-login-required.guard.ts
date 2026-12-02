@@ -52,10 +52,9 @@ export class OppsLoginRequiredGuard {
               this.router.parseUrl(this.semanticPathService.get('login') ?? '')
             );
           }
-          return of(true);
-        } else {
-          return of(true);
         }
+
+        return of(true);
       })
     );
   }

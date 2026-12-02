@@ -5,10 +5,9 @@
  */
 
 import { TestBed } from '@angular/core/testing';
-import { UserAddressService } from '@spartacus/core';
+import { FeatureToggles, UserAddressService } from '@spartacus/core';
 import { UserProfileFacade } from '@spartacus/user/profile/root';
 import { EMPTY, Observable, of } from 'rxjs';
-import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { UnitAddressFormService } from './unit-address-form.service';
 
 class MockUserAddressService implements Partial<UserAddressService> {
@@ -39,7 +38,10 @@ describe('UnitAddressFormService — enableFormFieldMaxLength', () => {
       TestBed.configureTestingModule({
         providers: [
           ...baseProviders(),
-          ...provideMockFeatureToggles({ enableFormFieldMaxLength: true }),
+          {
+            provide: FeatureToggles,
+            useValue: { enableFormFieldMaxLength: true },
+          },
         ],
       });
       service = TestBed.inject(UnitAddressFormService);
@@ -59,7 +61,10 @@ describe('UnitAddressFormService — enableFormFieldMaxLength', () => {
       TestBed.configureTestingModule({
         providers: [
           ...baseProviders(),
-          ...provideMockFeatureToggles({ enableFormFieldMaxLength: false }),
+          {
+            provide: FeatureToggles,
+            useValue: { enableFormFieldMaxLength: false },
+          },
         ],
       });
       service = TestBed.inject(UnitAddressFormService);
