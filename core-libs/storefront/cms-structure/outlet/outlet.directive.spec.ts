@@ -4,11 +4,12 @@ import {
   Component,
   inject as inject_1,
   signal,
+  provideCheckNoChangesConfig,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { getLastValueSync } from '@spartacus/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, firstValueFrom, of } from 'rxjs';
 import { DeferLoaderService } from '../../layout/loading/defer-loader.service';
 import { OutletRefDirective } from './outlet-ref/outlet-ref.directive';
 import { OutletDirective } from './outlet.directive';
@@ -246,6 +247,28 @@ describe('OutletDirective', () => {
       load(_eventValue: boolean) {}
     }
 
+    @Component({
+      template: `
+        <span>{{ isLoaded }}</span>
+        <ng-template
+          cxOutlet="deferred"
+          [cxOutletDefer]="{}"
+          (loaded)="onLoaded($event)"
+          >Deferred content</ng-template
+        >
+      `,
+      imports: [OutletDirective],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+    })
+    class BoundLoadingStateComponent {
+      isLoaded = true;
+      readonly events = new Subject<boolean>();
+      onLoaded(value: boolean): void {
+        this.isLoaded = value;
+        this.events.next(value);
+      }
+    }
+
     let deferLoaderService: DeferLoaderService;
 
     beforeEach(async () => {
@@ -253,9 +276,11 @@ describe('OutletDirective', () => {
         imports: [
           MockInstantOutletComponent,
           MockDeferredOutletComponent,
+          BoundLoadingStateComponent,
           OutletDirective,
         ],
         providers: [
+          provideCheckNoChangesConfig({ exhaustive: true }),
           {
             provide: DeferLoaderService,
             useClass: MockDeferLoaderService,
@@ -278,6 +303,28 @@ describe('OutletDirective', () => {
       const fixture = TestBed.createComponent(MockDeferredOutletComponent);
       fixture.detectChanges();
       expect(deferLoaderService.load).toHaveBeenCalled();
+    });
+
+    it('delivers loading events asynchronously without changing checked bindings', async () => {
+      const ready = new Subject<boolean>();
+      vi.spyOn(deferLoaderService, 'load').mockReturnValue(ready);
+      const fixture = TestBed.createComponent(BoundLoadingStateComponent);
+      const loading = firstValueFrom(fixture.componentInstance.events);
+      expect(() => fixture.detectChanges()).not.toThrow();
+      expect(fixture.componentInstance.isLoaded).toBe(true);
+      expect(await loading).toBe(false);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('span').textContent).toBe(
+        'false'
+      );
+      const loaded = firstValueFrom(fixture.componentInstance.events);
+      ready.next(true);
+      expect(fixture.componentInstance.isLoaded).toBe(false);
+      expect(await loaded).toBe(true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('span').textContent).toBe(
+        'true'
+      );
     });
   });
 

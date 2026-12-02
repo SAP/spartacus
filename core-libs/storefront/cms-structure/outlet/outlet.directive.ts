@@ -17,6 +17,8 @@ import {
   inject,
   output,
   input,
+  EventEmitter,
+  Output,
 } from '@angular/core';
 import { ReplaySubject, Subscription } from 'rxjs';
 import { DeferLoaderService } from '../../layout/loading/defer-loader.service';
@@ -60,7 +62,8 @@ export class OutletDirective<T = any> implements OnDestroy, OnChanges {
    */
   readonly cxOutletDefer = input<IntersectionOptions>();
 
-  readonly loaded = output<boolean>();
+  /** Deferred loading notifications run after the current change detection. */
+  @Output() readonly loaded = new EventEmitter<boolean>(true);
 
   readonly cxComponentRef = input<ComponentRef<any> | EmbeddedViewRef<any>>();
   readonly cxComponentRefChange = output<

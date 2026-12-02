@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import {
   ANONYMOUS_CONSENT_STATUS,
   ConsentTemplate,
+  FeatureToggles,
   MockTranslatePipe,
   TranslatePipe,
 } from '@spartacus/core';
@@ -17,6 +18,12 @@ describe('ConsentManagementFormComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [ConsentManagementFormComponent],
+      providers: [
+        {
+          provide: FeatureToggles,
+          useValue: { a11yConsentManagementFocusPreservation: true },
+        },
+      ],
     })
       .overrideComponent(ConsentManagementFormComponent, {
         remove: { imports: [TranslatePipe] },
@@ -37,6 +44,35 @@ describe('ConsentManagementFormComponent', () => {
   it('should create', () => {
     fixture.detectChanges();
     expect(component).toBeTruthy();
+  });
+
+  it('restores checkbox focus when the disabled signal changes back to false', () => {
+    fixture.detectChanges();
+    const checkbox: HTMLInputElement =
+      fixture.nativeElement.querySelector('input');
+    checkbox.focus();
+    expect(document.activeElement).toBe(checkbox);
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+    expect(checkbox.disabled).toBe(true);
+    checkbox.blur();
+    expect(document.activeElement).not.toBe(checkbox);
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
+    expect(checkbox.disabled).toBe(false);
+    expect(document.activeElement).toBe(checkbox);
+  });
+
+  it('does not steal focus when an unfocused checkbox is re-enabled', () => {
+    fixture.detectChanges();
+    const checkbox: HTMLInputElement =
+      fixture.nativeElement.querySelector('input');
+    checkbox.blur();
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
+    expect(document.activeElement).not.toBe(checkbox);
   });
 
   describe('component method tests', () => {
