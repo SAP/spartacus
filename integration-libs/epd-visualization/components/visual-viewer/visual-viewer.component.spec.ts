@@ -260,8 +260,8 @@ describe('VisualViewerComponent', () => {
     it('should create visual viewer component', () => {
       mockLanguageService = {
         getAll: () => of([]),
-        getActive: jasmine.createSpy().and.returnValue(of('en')),
-        setActive: jasmine.createSpy(),
+        getActive: vi.fn().mockReturnValue(of('en')),
+        setActive: vi.fn(),
       };
 
       TestBed.configureTestingModule({
@@ -347,11 +347,19 @@ describe('VisualViewerComponent', () => {
       visualViewerService = visualViewerComponent['visualViewerService'];
     });
 
-    const getGetter = (property: keyof VisualViewerService) =>
-      spyOnProperty(visualViewerService, property, 'get').and.callThrough();
+    type VisualViewerProperty = {
+      [Key in keyof VisualViewerService]: VisualViewerService[Key] extends (
+        ...args: any[]
+      ) => any
+        ? never
+        : Key;
+    }[keyof VisualViewerService];
 
-    const getSetter = (property: keyof VisualViewerService) =>
-      spyOnProperty(visualViewerService, property, 'set').and.callThrough();
+    const getGetter = (property: VisualViewerProperty) =>
+      vi.spyOn(visualViewerService, property, 'get');
+
+    const getSetter = (property: VisualViewerProperty) =>
+      vi.spyOn(visualViewerService, property, 'set');
 
     describe('backgroundTopColor', () => {
       it('should delegate to VisualViewerService', () => {
@@ -557,7 +565,9 @@ describe('VisualViewerComponent', () => {
 
     describe('activateHomeView', () => {
       it('should delegate to VisualViewerService', () => {
-        const spy = spyOn(visualViewerService, 'activateHomeView');
+        const spy = vi
+          .spyOn(visualViewerService, 'activateHomeView')
+          .mockImplementation(vi.fn());
         visualViewerComponent.activateHomeView();
         expect(spy).toHaveBeenCalledTimes(1);
       });
@@ -565,7 +575,9 @@ describe('VisualViewerComponent', () => {
 
     describe('playAnimation', () => {
       it('should delegate to VisualViewerService', () => {
-        const spy = spyOn(visualViewerService, 'playAnimation');
+        const spy = vi
+          .spyOn(visualViewerService, 'playAnimation')
+          .mockImplementation(vi.fn());
         visualViewerComponent.playAnimation();
         expect(spy).toHaveBeenCalledTimes(1);
       });
@@ -573,7 +585,9 @@ describe('VisualViewerComponent', () => {
 
     describe('pauseAnimation', () => {
       it('should delegate to VisualViewerService', () => {
-        const spy = spyOn(visualViewerService, 'pauseAnimation');
+        const spy = vi
+          .spyOn(visualViewerService, 'pauseAnimation')
+          .mockImplementation(vi.fn());
         visualViewerComponent.pauseAnimation();
         expect(spy).toHaveBeenCalledTimes(1);
       });
@@ -581,7 +595,9 @@ describe('VisualViewerComponent', () => {
 
     describe('loadVisualization', () => {
       it('should delegate to VisualViewerService', () => {
-        const spy = spyOn(visualViewerService, 'loadVisualization');
+        const spy = vi
+          .spyOn(visualViewerService, 'loadVisualization')
+          .mockImplementation(vi.fn());
         visualViewerComponent.loadVisualization('a product code');
         expect(spy).toHaveBeenCalledTimes(1);
       });

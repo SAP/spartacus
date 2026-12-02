@@ -121,8 +121,8 @@ describe('VisualPickingTabComponent', () => {
   let visualPickingTabComponent: VisualPickingTabComponent;
   let fixture: ComponentFixture<VisualPickingTabComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         CommonModule,
         IconModule,

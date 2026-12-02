@@ -1,5 +1,9 @@
 import { Component, Input, TemplateRef, ViewChild } from '@angular/core';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  ComponentFixtureAutoDetect,
+  TestBed,
+} from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { LoggerService } from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
@@ -44,8 +48,9 @@ describe('PagedList Component', () => {
   let template: any;
   let headerTemplateFixture: ComponentFixture<MockHeaderTemplateComponent>;
   let headerTemplate: any;
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         PagedListComponent,
         MockHeaderTemplateComponent,
@@ -57,12 +62,9 @@ describe('PagedList Component', () => {
         add: { imports: [MockCxIconComponent] },
       })
       .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PagedListComponent);
-    component = fixture.componentInstance;
-
     headerTemplateFixture = TestBed.createComponent(
       MockHeaderTemplateComponent
     );
@@ -72,6 +74,9 @@ describe('PagedList Component', () => {
     templateFixture = TestBed.createComponent(MockTemplateComponent);
     templateFixture.detectChanges();
     template = templateFixture.componentInstance.template;
+
+    fixture = TestBed.createComponent(PagedListComponent);
+    component = fixture.componentInstance;
   });
 
   describe('component tests', () => {
@@ -81,7 +86,7 @@ describe('PagedList Component', () => {
 
     it('should log an error when there is no header template given', () => {
       const logger = TestBed.inject(LoggerService);
-      spyOn(logger, 'error');
+      vi.spyOn(logger, 'error').mockImplementation(vi.fn());
       component.template = template;
       component.ngOnInit();
       expect(logger.error).toHaveBeenCalledWith(
@@ -91,7 +96,7 @@ describe('PagedList Component', () => {
 
     it('should log an error when there is no template given', () => {
       const logger = TestBed.inject(LoggerService);
-      spyOn(logger, 'error');
+      vi.spyOn(logger, 'error').mockImplementation(vi.fn());
       component.headerTemplate = headerTemplate;
       component.ngOnInit();
       expect(logger.error).toHaveBeenCalledWith(
@@ -123,7 +128,6 @@ describe('PagedList Component', () => {
     it('indicatorIcon should default to "CIRCLE"', () => {
       component.headerTemplate = headerTemplate;
       component.template = template;
-      component.ngOnInit();
       component.ngOnInit();
       expect(component.indicatorIcon).toEqual('CIRCLE');
     });
@@ -162,7 +166,7 @@ describe('PagedList Component', () => {
         const el = fixture.debugElement.query(By.css('h3'));
         expect(el.nativeElement).toBeTruthy();
 
-        expect((<HTMLElement>el.nativeElement).innerText).toEqual(
+        expect((<HTMLElement>el.nativeElement).textContent?.trim()).toEqual(
           'test list with title'
         );
       });

@@ -3,6 +3,7 @@ import {
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
 import {
   provideConfigFactory,
   provideDefaultConfigFactory,
@@ -40,17 +41,15 @@ describe('StorageV1Adapter', () => {
       httpMock = TestBed.inject(HttpTestingController);
       sceneAdapter = TestBed.inject(SceneAdapter);
 
-      spyOn(sceneAdapter, 'getNodes').and.callThrough();
+      vi.spyOn(sceneAdapter, 'getNodes');
     });
 
     afterEach(() => {
       httpMock.verify();
     });
 
-    it('should allow request with no query params', () => {
-      sceneAdapter.getNodes('123').subscribe((result) => {
-        expect(result).toEqual(fakeResponse);
-      });
+    it('should allow request with no query params', async () => {
+      const emission = firstValueFrom(sceneAdapter.getNodes('123'));
 
       const mockReq = httpMock.expectOne(
         (req) =>
@@ -62,12 +61,14 @@ describe('StorageV1Adapter', () => {
       expect(mockReq.cancelled).toBeFalsy();
       expect(mockReq.request.responseType).toEqual('json');
       mockReq.flush(fakeResponse);
+
+      const result = await emission;
+
+      expect(result).toEqual(fakeResponse);
     });
 
-    it('should construct multiple id query params', () => {
-      sceneAdapter.getNodes('123', ['4', '5']).subscribe((result) => {
-        expect(result).toEqual(fakeResponse);
-      });
+    it('should construct multiple id query params', async () => {
+      const emission = firstValueFrom(sceneAdapter.getNodes('123', ['4', '5']));
 
       const mockReq = httpMock.expectOne(
         (req) =>
@@ -79,14 +80,16 @@ describe('StorageV1Adapter', () => {
       expect(mockReq.cancelled).toBeFalsy();
       expect(mockReq.request.responseType).toEqual('json');
       mockReq.flush(fakeResponse);
+
+      const result = await emission;
+
+      expect(result).toEqual(fakeResponse);
     });
 
-    it('should construct $expand query param', () => {
-      sceneAdapter
-        .getNodes('123', undefined, ['usageIds', 'mesh'])
-        .subscribe((result) => {
-          expect(result).toEqual(fakeResponse);
-        });
+    it('should construct $expand query param', async () => {
+      const emission = firstValueFrom(
+        sceneAdapter.getNodes('123', undefined, ['usageIds', 'mesh'])
+      );
 
       const mockReq = httpMock.expectOne(
         (req) =>
@@ -98,17 +101,19 @@ describe('StorageV1Adapter', () => {
       expect(mockReq.cancelled).toBeFalsy();
       expect(mockReq.request.responseType).toEqual('json');
       mockReq.flush(fakeResponse);
+
+      const result = await emission;
+
+      expect(result).toEqual(fakeResponse);
     });
 
-    it('should construct $filter query param', () => {
-      sceneAdapter
-        .getNodes('123', undefined, undefined, [
+    it('should construct $filter query param', async () => {
+      const emission = firstValueFrom(
+        sceneAdapter.getNodes('123', undefined, undefined, [
           'metadata[sourceNameValue].categoryNameValue.keyNameValue',
           'name.nameValue',
         ])
-        .subscribe((result) => {
-          expect(result).toEqual(fakeResponse);
-        });
+      );
 
       const mockReq = httpMock.expectOne(
         (req) =>
@@ -120,14 +125,16 @@ describe('StorageV1Adapter', () => {
       expect(mockReq.cancelled).toBeFalsy();
       expect(mockReq.request.responseType).toEqual('json');
       mockReq.flush(fakeResponse);
+
+      const result = await emission;
+
+      expect(result).toEqual(fakeResponse);
     });
 
-    it('should construct content type query param', () => {
-      sceneAdapter
-        .getNodes('123', undefined, undefined, undefined, 'Hotspot')
-        .subscribe((result) => {
-          expect(result).toEqual(fakeResponse);
-        });
+    it('should construct content type query param', async () => {
+      const emission = firstValueFrom(
+        sceneAdapter.getNodes('123', undefined, undefined, undefined, 'Hotspot')
+      );
 
       const mockReq = httpMock.expectOne(
         (req) =>
@@ -139,6 +146,10 @@ describe('StorageV1Adapter', () => {
       expect(mockReq.cancelled).toBeFalsy();
       expect(mockReq.request.responseType).toEqual('json');
       mockReq.flush(fakeResponse);
+
+      const result = await emission;
+
+      expect(result).toEqual(fakeResponse);
     });
   });
 });
