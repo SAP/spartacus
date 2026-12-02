@@ -111,8 +111,6 @@ export class ProductImageZoomViewComponent implements OnInit, OnDestroy {
     return this._defaultImage;
   }
 
-  // TODO: Skipped for migration because:
-  //  Accessor queries cannot be migrated as they are too complex.
   @ViewChild('defaultImage', { read: ElementRef }) set defaultImage(
     el: ElementRef
   ) {
@@ -135,8 +133,6 @@ export class ProductImageZoomViewComponent implements OnInit, OnDestroy {
     return this._zoomImage;
   }
 
-  // TODO: Skipped for migration because:
-  //  Accessor queries cannot be migrated as they are too complex.
   @ViewChild('zoomContainer', { read: ElementRef }) set zoomImage(
     el: ElementRef
   ) {
@@ -148,8 +144,6 @@ export class ProductImageZoomViewComponent implements OnInit, OnDestroy {
 
   readonly zoomedImage = viewChild('zoomedImage', { read: ElementRef });
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChild('zoomButton') zoomButton: ElementRef;
 
   startCoords: { x: number; y: number } | null = null;

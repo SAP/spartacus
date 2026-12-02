@@ -76,8 +76,6 @@ export class AccountSummaryDocumentFilterComponent
 
   readonly documentTypeOptions = input<Array<AccountSummaryDocumentType>>();
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input()
   set initialFilters(initialFilters: DocumentQueryParams) {
     this.initializeForm(initialFilters);

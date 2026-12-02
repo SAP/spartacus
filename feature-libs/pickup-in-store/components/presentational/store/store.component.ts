@@ -33,8 +33,6 @@ import { StoreScheduleComponent } from './store-schedule/store-schedule.componen
 })
 export class StoreComponent implements OnInit {
   /** The details of the store to be displayed */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() storeDetails: PointOfServiceStock = {};
   /** An event emitter triggered when this store is selected for pickup */
   readonly storeSelected = output<PointOfServiceStock>();

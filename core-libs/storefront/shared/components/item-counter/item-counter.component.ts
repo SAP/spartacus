@@ -45,23 +45,17 @@ export class ItemCounterComponent implements OnInit, OnDestroy {
    * Holds the value of the counter, the state of the `FormControl`
    * can be managed outside of the item counter.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() control: UntypedFormControl;
 
   /**
    * This can be used in case an item has a minmum order quantity.
    * @default 1
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() min = 1;
 
   /**
    * This can be used in case an item has a maximum order quantity.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() max: number;
 
   /**
@@ -76,16 +70,12 @@ export class ItemCounterComponent implements OnInit, OnDestroy {
    * despite the fact that the input controls will be limited to
    * the minimum. The zero value can be used to remove an item.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() allowZero = false;
 
   /**
    * ID of the element associated with the number input,
    * so it gets narrated by a screen reader
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() ariaDescribedById: string = '';
 
   /**
@@ -94,8 +84,6 @@ export class ItemCounterComponent implements OnInit, OnDestroy {
    * Please not that readonly is different from the `disabled` form state.
    * @default false
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @HostBinding('class.readonly') @Input() readonly = false;
 
   private readonly input =

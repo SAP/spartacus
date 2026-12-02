@@ -49,8 +49,6 @@ export class ProductImageZoomTriggerComponent implements OnDestroy {
   readonly expandButton = viewChild<ElementRef>('expandButton');
 
   readonly galleryIndex = input<number>();
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set expandImage(expand: boolean) {
     if (expand) {
       this.triggerZoom();

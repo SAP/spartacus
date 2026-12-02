@@ -47,12 +47,8 @@ import {
 export class WishListItemComponent implements OnChanges {
   protected productListItemContextSource = inject(ProductListItemContextSource);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   isLoading = false;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() cartEntry: OrderEntry;
 
   readonly remove = output<OrderEntry>();

@@ -28,8 +28,6 @@ import { OrderAmendService } from '../amend-order.service';
 export class CancelOrReturnItemsComponent {
   protected orderAmendService = inject(OrderAmendService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() entries: OrderEntry[];
   readonly isConfirmation = input(false);
 

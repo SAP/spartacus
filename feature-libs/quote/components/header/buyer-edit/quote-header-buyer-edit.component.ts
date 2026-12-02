@@ -40,8 +40,6 @@ export class QuoteHeaderBuyerEditComponent implements OnInit {
   readonly saveCard = output<SaveEvent>();
   readonly cancelCard = output<any>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   content: EditCard;
 

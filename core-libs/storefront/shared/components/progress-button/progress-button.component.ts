@@ -12,23 +12,15 @@ import { TranslatePipe } from '@spartacus/core';
   imports: [TranslatePipe],
 })
 export class ProgressButtonComponent {
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   ariaLabel: string = '';
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   class: string = '';
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   disabled: boolean = false;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   loading: boolean = false;
 

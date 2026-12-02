@@ -39,8 +39,6 @@ export class UserGroupUserListComponent {
   protected currentUserGroupService = inject(CurrentUserGroupService);
   protected userGroupUserListService = inject(UserGroupUserListService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChild('subList')
   subList: SubListComponent;
 

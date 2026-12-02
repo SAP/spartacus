@@ -23,32 +23,22 @@ import { IconComponent } from '../icon/icon.component';
   imports: [IconComponent, AtMessageDirective, TranslatePipe],
 })
 export class MessageComponent implements AfterViewInit {
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   text: string;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   actionButtonText: string;
 
   readonly actionButtonMessage = input<string>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   accordionText: string;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   showBody = false;
 
   readonly isVisibleCloseButton = input(true);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   type: GlobalMessageType;
 

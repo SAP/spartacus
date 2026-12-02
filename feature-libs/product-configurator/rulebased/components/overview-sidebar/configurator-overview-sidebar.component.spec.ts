@@ -171,8 +171,6 @@ class OverviewSidebarMockFeatureDirective {
     private viewContainer: ViewContainerRef
   ) {}
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set cxFeature(feature: string) {
     this.viewContainer.clear();
     const featureText = feature.toString();

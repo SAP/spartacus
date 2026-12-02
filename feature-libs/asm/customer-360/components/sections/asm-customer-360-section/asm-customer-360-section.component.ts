@@ -40,22 +40,16 @@ export class AsmCustomer360SectionComponent implements OnDestroy {
 
   readonly component = input<Type<unknown>>();
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input()
   set customer(customer: User) {
     this.source.customer$.next(customer);
   }
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input()
   set config(config: AsmCustomer360SectionConfig) {
     this.source.config$.next(config);
   }
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input()
   set data(data: Observable<unknown>) {
     this.source.data$.next(data);

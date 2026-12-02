@@ -67,26 +67,16 @@ export class AsmCustomer360TableComponent
 
   readonly table = viewChild<ElementRef>('table');
 
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input() columns: Array<CustomerTableColumn>;
 
   readonly emptyStateText = input<string>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() entries: Array<TableEntry>;
 
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input() headerText: string;
 
   readonly pageSize = input.required<number>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() sortProperty: keyof TableEntry;
 
   readonly selectItem = output<TableEntry>();

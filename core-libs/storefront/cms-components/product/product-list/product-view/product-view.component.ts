@@ -27,8 +27,6 @@ export enum ViewModes {
 })
 export class ProductViewComponent {
   iconTypes = ICON_TYPE;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   mode: ViewModes;
   readonly modeChange = output<ViewModes>();

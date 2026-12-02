@@ -48,8 +48,6 @@ export class ConfiguratorAttributeQuantityComponent
   quantity = new UntypedFormControl(1);
   optionsChangeSub: Subscription = new Subscription();
   quantityChangeSub: Subscription = new Subscription();
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() quantityOptions: ConfiguratorAttributeQuantityComponentOptions;
   readonly changeQuantity = output<number>();
 

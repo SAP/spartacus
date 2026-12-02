@@ -31,8 +31,6 @@ export class DomChangeDirective implements OnDestroy {
   /**
    * Optional Css Selector Input filtering DOM mutations to those targeting only elements described via provided selector
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() cxDomChangeTargetSelector?: string;
 
   public readonly cxDomChange = output<MutationRecord>();

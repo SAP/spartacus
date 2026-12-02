@@ -40,8 +40,6 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
    *
    * `[i18nRoot].messages.deactivate`
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() i18nRoot: string;
 
   /**
@@ -54,8 +52,6 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
   /**
    * The disabled state is calculated but can be provided as well.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() disabled: boolean;
 
   /**

@@ -28,8 +28,6 @@ export class PasswordVisibilityToggleComponent {
     ariaLabel: 'passwordVisibility.showPassword',
   };
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   inputElement: HTMLInputElement;
 

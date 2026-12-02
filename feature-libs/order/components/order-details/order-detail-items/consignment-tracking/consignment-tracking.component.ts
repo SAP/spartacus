@@ -45,12 +45,8 @@ export class ConsignmentTrackingComponent implements OnInit, OnDestroy {
   ];
   readonly element = viewChild<ElementRef>('element');
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   consignment: Consignment;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   orderCode: string;
   consignmentTracking$: Observable<ConsignmentTracking>;

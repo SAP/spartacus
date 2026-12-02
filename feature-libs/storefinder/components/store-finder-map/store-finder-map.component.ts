@@ -23,12 +23,8 @@ import { GoogleMapRendererService } from '@spartacus/storefinder/core';
 export class StoreFinderMapComponent implements OnChanges {
   private googleMapRendererService = inject(GoogleMapRendererService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChild('mapElement', { static: true })
   mapElement: ElementRef;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   locations: any[];
   readonly selectedStoreItem = output<number>();

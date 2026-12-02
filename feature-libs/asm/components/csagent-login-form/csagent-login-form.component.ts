@@ -37,8 +37,6 @@ export class CSAgentLoginFormComponent implements OnInit {
 
   csAgentLoginForm: UntypedFormGroup;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   csAgentTokenLoading = false;
 

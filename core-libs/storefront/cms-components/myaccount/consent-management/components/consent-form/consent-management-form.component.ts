@@ -36,18 +36,12 @@ export class ConsentManagementFormComponent
 {
   consentGiven = false;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   consentTemplate: ConsentTemplate;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   requiredConsents: string[] = [];
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   consent: AnonymousConsent | null;
 

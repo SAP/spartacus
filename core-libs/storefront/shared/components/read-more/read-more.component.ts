@@ -40,12 +40,8 @@ export class ReadMoreComponent implements OnChanges {
     'common.readLess'
   );
   // Text length that, when exceeded, triggers truncation and adds a Read More link.
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() maxLength = 300;
   // Text to be rendered (decorated with Read More/Read Less links)
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() text: string | undefined = '';
 
   showReadMore: boolean = false;

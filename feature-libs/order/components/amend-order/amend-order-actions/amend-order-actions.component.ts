@@ -26,15 +26,9 @@ import { BtnLikeLinkDirective } from '@spartacus/storefront';
 export class AmendOrderActionsComponent {
   protected routingService = inject(RoutingService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() orderCode: string;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() amendOrderForm: UntypedFormGroup;
   readonly backRoute = input<string>();
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() forwardRoute: string;
 
   @HostBinding('class') styles = 'row';

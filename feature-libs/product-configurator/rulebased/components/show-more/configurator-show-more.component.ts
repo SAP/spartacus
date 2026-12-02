@@ -29,8 +29,6 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
   textToShow: string;
   textNormalized: string;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() text: string;
   readonly textSize = input(60);
   readonly productName = input<string>();
@@ -39,22 +37,16 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
    * Label of the attribute the description belongs to. Used for the
    * accessible name of the show more/less button.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() attributeLabel?: string;
   /**
    * Label of the attribute value the description belongs to. Used for the
    * accessible name of the show more/less button, together with `attributeLabel`.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() valueLabel?: string;
   /**
    * Label of the item (product) the description belongs to. Used for the
    * accessible name of the show more/less button, together with `attributeLabel`.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() itemLabel?: string;
 
   /**

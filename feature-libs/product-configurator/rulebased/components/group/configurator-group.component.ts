@@ -44,11 +44,7 @@ export class ConfiguratorGroupComponent {
   protected configExpertModeService = inject(ConfiguratorExpertModeService);
 
   protected readonly typePrefix = 'AttributeType_';
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() group: Configurator.Group;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() owner: CommonConfigurator.Owner;
   readonly isNavigationToGroupEnabled = input<boolean>();
   readonly isPricingAsync = input<boolean>();

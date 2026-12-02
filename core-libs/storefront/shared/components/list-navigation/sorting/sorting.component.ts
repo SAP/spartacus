@@ -36,19 +36,13 @@ import { NgSelectA11yDirective } from '../../ng-select-a11y/ng-select-a11y.direc
 export class SortingComponent {
   ngSelectComponent = viewChild.required(NgSelectComponent);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   sortOptions: SortModel[] | undefined;
   readonly ariaControls = input<string>();
   readonly ariaLabel = input<string>();
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   selectedOption: string | undefined;
   readonly placeholder = input<string>();
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   sortLabels: { [code: string]: string } | null;
 

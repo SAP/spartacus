@@ -53,8 +53,6 @@ export class SubListComponent extends ListComponent {
 
   readonly showHint = input<boolean | undefined>(false);
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set routerKey(key: string) {
     this.subKey$ = this.organizationItemService.getRouterParam(key);
   }

@@ -74,8 +74,6 @@ export class CarouselComponent implements OnInit, OnChanges {
   /**
    * The title is rendered as the carousel heading.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() title: string | undefined | null;
 
   /**
@@ -83,8 +81,6 @@ export class CarouselComponent implements OnInit, OnChanges {
    * observables so that the items can be loaded on demand.
    */
   items: Observable<any>[];
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input('items')
   set setItems(inputItems: Observable<any>[]) {
     this.items = inputItems;
@@ -96,8 +92,6 @@ export class CarouselComponent implements OnInit, OnChanges {
    * The template is rendered for each item, so that the actual
    * view can be given by the compoent that uses the `CarouselComponent`.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() template: TemplateRef<any>;
 
   /**

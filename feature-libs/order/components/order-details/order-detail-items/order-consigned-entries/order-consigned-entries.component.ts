@@ -38,11 +38,7 @@ import { ConsignmentTrackingComponent } from '../consignment-tracking/consignmen
   ],
 })
 export class OrderConsignedEntriesComponent {
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() consignments: Consignment[];
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() order: Order;
   readonly enableAddToCart = input<boolean>();
   readonly buyItAgainTranslation = input<string>();

@@ -45,17 +45,11 @@ export class PickupOptionsComponent
 {
   protected subscription = new Subscription();
   /** The selected option, either `'pickup'` or `'delivery'`. */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() selectedOption: PickupOption;
   /** The location to display in the pickup option. */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() displayPickupLocation: string | undefined;
 
   // /** Disable Radio Buttons */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() disableControls = false;
 
   /** Emitted when the selected option is changed. */

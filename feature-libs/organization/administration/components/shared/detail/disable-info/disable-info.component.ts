@@ -30,15 +30,11 @@ export class DisableInfoComponent<T extends BaseItem> implements OnInit {
    *
    * `[i18nRoot].info.disabledEdit`
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() i18nRoot: string;
 
   /**
    * To configure the messages to display and override defaultMessageConfig
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() displayInfoConfig: {
     disabledCreate?: boolean;
     disabledEdit?: boolean;

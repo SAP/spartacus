@@ -66,18 +66,12 @@ export class FacetComponent implements AfterViewInit {
 
   @HostBinding('class.multi-select') isMultiSelect: boolean;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChildren('facetValue') values: QueryList<ElementRef<HTMLElement>>;
 
   readonly keyboardFocus = viewChild(FocusDirective);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChild('facetHeader') facetHeader: ElementRef<HTMLElement>;
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input()
   set facet(value: Facet) {
     this._facet = value;

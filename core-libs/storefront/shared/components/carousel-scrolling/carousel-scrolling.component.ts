@@ -70,18 +70,12 @@ export class CarouselScrollingComponent<Item = any> implements OnInit {
   /**
    * The title is rendered as the carousel heading.
    */
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input() title: string | undefined | null;
 
   /**
    * The items represent the carousel items. The items are
    * observables so that the items can be loaded on demand.
    */
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input() items: Observable<Item>[];
 
   /**

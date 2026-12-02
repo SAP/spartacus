@@ -188,8 +188,6 @@ export class ListComponent<T = any, P = PaginationModel>
 
   readonly key = input(this.service.key());
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() hideAddButton = false;
 
   /**

@@ -21,9 +21,6 @@ import { PromotionListEntry } from './asm-customer-360-promotion-listing.model';
   imports: [MessageComponent, IconComponent, TranslatePipe],
 })
 export class AsmCustomer360PromotionListingComponent {
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input() headerText: string;
   readonly emptyStateText = input<string>();
   readonly applyButtonText = input<string>();

@@ -50,8 +50,6 @@ export class ComponentWrapperDirective implements OnInit, OnDestroy {
   protected cmsInjector = inject(CmsInjectorService);
   protected eventService = inject(EventService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() cxComponentWrapper: ContentSlotComponentData;
   readonly cxComponentRef = output<ComponentRef<any> | undefined>();
 

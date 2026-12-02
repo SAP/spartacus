@@ -221,23 +221,11 @@ describe('AsmCustomer360TableComponent', () => {
     imports: [AsmCustomer360TableComponent],
   })
   class TestHostComponent {
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() columns: Array<CustomerTableColumn>;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() emptyStateText: string;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() entries: Array<TableEntry>;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() headerText: string;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() pageSize: number;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() sortProperty: keyof TableEntry;
     itemSelected(): void {}
   }

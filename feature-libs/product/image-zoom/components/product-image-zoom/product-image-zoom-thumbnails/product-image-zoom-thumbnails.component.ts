@@ -46,8 +46,6 @@ export class ProductImageZoomThumbnailsComponent implements OnInit, OnDestroy {
 
   readonly thumbs$ = input<Observable<ThumbnailsGroup[]>>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() activeThumb: EventEmitter<ImageGroup>;
 
   protected subscription = new Subscription();

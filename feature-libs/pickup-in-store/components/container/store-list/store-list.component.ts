@@ -31,8 +31,6 @@ export class StoreListComponent implements OnInit {
   protected pickupLocationsSearchService = inject(PickupLocationsSearchFacade);
 
   /** The product code for the stock levels at each location */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() productCode: string;
   /** Event emitter triggered when a store is selected for pickup */
   readonly storeSelected = output<null | undefined>();

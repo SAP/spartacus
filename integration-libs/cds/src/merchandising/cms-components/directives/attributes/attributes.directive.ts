@@ -24,8 +24,6 @@ export class AttributesDirective implements OnChanges {
   }>();
 
   private _attributesNamePrefix: string;
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set cxAttributesNamePrefix(attributesNamePrefix: string) {
     this._attributesNamePrefix = attributesNamePrefix;
   }

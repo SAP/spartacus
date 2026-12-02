@@ -39,14 +39,8 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
    *
    * Note: You should NOT set the `tabs` property if using this.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() tabs$: Observable<Tab[] | any>;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() tabs: Tab[] | any;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() config: TabConfig | any;
   readonly disabled = input<boolean>(false);
 

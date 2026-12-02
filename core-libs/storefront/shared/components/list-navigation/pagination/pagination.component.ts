@@ -51,8 +51,6 @@ export class PaginationComponent {
   readonly pageRoute = input<string>('.');
 
   /** The (optional) query parameter which is added to the page route.  */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() queryParam: string;
 
   /**
@@ -65,8 +63,6 @@ export class PaginationComponent {
   get pagination(): PaginationModel {
     return this._pagination;
   }
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set pagination(value: PaginationModel | undefined) {
     if (value) {
       this.render(value);

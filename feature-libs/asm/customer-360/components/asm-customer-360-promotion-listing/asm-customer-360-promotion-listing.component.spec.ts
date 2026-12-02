@@ -80,25 +80,13 @@ describe('AsmCustomer360PromotionListingComponent', () => {
     imports: [AsmCustomer360PromotionListingComponent],
   })
   class TestHostComponent {
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() headerText: string;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() emptyStateText: string;
     readonly applyButtonText = input<string>();
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() applied: string;
     readonly removeButtonText = input<string>();
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() entries: Array<PromotionListEntry> | null;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() showAlert: boolean | null;
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input() showAlertForApplyAction: boolean | null;
     readonly showRemoveButton = input<boolean>();
     readonly showApplyButton = input<boolean>();

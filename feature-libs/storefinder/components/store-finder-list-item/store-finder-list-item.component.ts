@@ -17,8 +17,6 @@ import { AbstractStoreItemComponent } from '../abstract-store-item/abstract-stor
   imports: [RouterLink, OutletDirective, TranslatePipe],
 })
 export class StoreFinderListItemComponent extends AbstractStoreItemComponent {
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   locationIndex: number | null = null;
   readonly listOrderLabel = input<any>();

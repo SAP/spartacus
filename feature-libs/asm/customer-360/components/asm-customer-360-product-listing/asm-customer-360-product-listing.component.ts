@@ -36,26 +36,17 @@ import { ProductItem } from './product-item.model';
 export class AsmCustomer360ProductListingComponent implements OnInit {
   protected breakpointService = inject(BreakpointService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   emptyResultDescription: string;
 
   readonly headerInactive = input<boolean>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   headerText: string;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   products: Array<ProductItem | Product>;
 
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input()
   headerTemplate: TemplateRef<void>;
 

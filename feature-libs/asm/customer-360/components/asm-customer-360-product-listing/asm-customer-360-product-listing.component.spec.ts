@@ -62,18 +62,12 @@ describe('AsmCustomer360ProductListingComponent', () => {
   class AsmCustomerProductListingComponentTest {
     readonly componentRef = viewChild(AsmCustomer360ProductListingComponent);
 
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input()
     headerInactive: boolean;
 
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input()
     products: Array<ProductItem>;
 
-    // TODO: Skipped for migration because:
-    //  Your application code writes to the input. This prevents migration.
     @Input()
     headerText: string;
 

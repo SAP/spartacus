@@ -204,8 +204,6 @@ export class MockRevertedFeatureDirective {
   protected templateRef = inject_1<TemplateRef<any>>(TemplateRef);
   protected viewContainer = inject_1(ViewContainerRef);
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set cxFeature(_feature: string) {
     if (_feature.toString().includes('!')) {
       this.viewContainer.createEmbeddedView(this.templateRef);

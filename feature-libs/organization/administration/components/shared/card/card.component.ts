@@ -49,15 +49,9 @@ export class CardComponent<T extends BaseItem> {
   protected itemService = inject<ItemService<T>>(ItemService);
   protected messageService = inject(MessageService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() i18nRoot: string;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() previous: boolean | string = true;
   readonly subtitle = input<string>();
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() showHint? = false;
 
   protected itemKey: string | undefined;

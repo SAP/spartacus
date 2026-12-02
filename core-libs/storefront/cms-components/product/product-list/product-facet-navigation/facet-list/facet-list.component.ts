@@ -60,16 +60,12 @@ export class FacetListComponent implements OnInit, OnDestroy, AfterViewInit {
   protected subscriptions = new Subscription();
   private _isDialog: boolean;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChild('backToResultsBtn')
   backToResultsBtn: ElementRef<HTMLButtonElement>;
 
   /**
    * Indicates that the facet navigation is rendered in dialog.
    */
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input()
   set isDialog(value: boolean) {
     this._isDialog = value;
@@ -106,8 +102,6 @@ export class FacetListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   tabs$: BehaviorSubject<Tab[]> = new BehaviorSubject<Tab[]>([]);
 
-  // TODO: Skipped for migration because:
-  //  There are references to this query that cannot be migrated automatically.
   @ViewChildren('facetsRef') facetsRef: QueryList<TemplateRef<any>>;
 
   @HostListener('click') handleClick() {

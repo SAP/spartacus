@@ -54,21 +54,12 @@ export class GenericLinkComponent implements OnChanges {
    */
   protected routeParts: RouteParts = {};
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() url: string | any[];
   readonly target = input<string | null>();
   readonly id = input<string>();
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() class: string;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() style: string | undefined;
   readonly title = input<string>();
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input() ariaLabel?: string;
   readonly tabindex = input<0 | -1>(0);
 

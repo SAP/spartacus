@@ -59,15 +59,11 @@ export class NavigationUIComponent implements OnInit, OnDestroy {
   /**
    * The navigation node to render.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() node: NavigationNode | null;
 
   /**
    * The number of child nodes that must be wrapped.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() wrapAfter: number;
 
   /**
@@ -92,12 +88,8 @@ export class NavigationUIComponent implements OnInit, OnDestroy {
    * If flyout is set to true, the
    * nested child navigation nodes will only appear on hover or focus.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() @HostBinding('class.flyout') flyout = true;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() @HostBinding('class.is-open') isOpen = false;
 
   private openNodes: HTMLElement[] = [];

@@ -102,15 +102,11 @@ export class SearchBoxComponent implements OnInit, OnDestroy {
   private renderer = inject(Renderer2);
   private readonly featureToggles = inject(FeatureToggles);
   readonly searchBoxOutlets = SearchBoxOutlets;
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() config: SearchBoxConfig;
 
   /**
    * Sets the search box input field
    */
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input()
   set queryText(value: string) {
     if (value) {
@@ -139,8 +135,6 @@ export class SearchBoxComponent implements OnInit, OnDestroy {
   /**
    * Search input element reference.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChild('searchInput') searchInputEl: any;
 
   readonly searchButton = viewChild<ElementRef<HTMLElement>>('searchButton');

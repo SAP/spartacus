@@ -44,8 +44,6 @@ export class QuickOrderItemComponent implements OnInit, OnDestroy {
     return this._entry;
   }
 
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set entry(value: OrderEntry) {
     this._entry = value;
     this.quantityControl = new UntypedFormControl(this.entry.quantity, {
@@ -53,8 +51,6 @@ export class QuickOrderItemComponent implements OnInit, OnDestroy {
     });
   }
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   index: number;
 

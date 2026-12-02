@@ -65,16 +65,10 @@ export class MessagingComponent implements OnInit, AfterViewChecked {
   protected filesFormValidators = inject(FilesFormValidators);
 
   // can be undefined if you press add message button very fast on slow network
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the query. This prevents migration.
   @ViewChild(FileUploadComponent) fileUploadComponent?: FileUploadComponent;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() messageEvents$: Observable<Array<MessageEvent>>;
   readonly scrollToInput = input<boolean | undefined>(true);
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() messagingConfigs?: MessagingConfigs;
 
   readonly send = output<{

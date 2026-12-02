@@ -56,8 +56,6 @@ export class OrderGuestRegisterFormComponent {
       ]
     : CustomFormValidators.securePasswordValidators;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() guid: string;
   readonly email = input<string>();
 

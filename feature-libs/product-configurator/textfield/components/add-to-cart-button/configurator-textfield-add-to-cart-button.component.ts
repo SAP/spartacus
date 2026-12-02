@@ -26,8 +26,6 @@ import { ConfiguratorTextfield } from '../../core/model/configurator-textfield.m
 export class ConfiguratorTextfieldAddToCartButtonComponent {
   protected configuratorTextfieldService = inject(ConfiguratorTextfieldService);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() configuration: ConfiguratorTextfield.Configuration;
   readonly productCode = input<string>();
 

@@ -207,3 +207,23 @@ The migration deliberately **skips** (leaves untouched, never edits) subclasses 
    Classes extending a concrete item service, such as `UnitItemService`, inherit these implementations. Override the properties only when the subclass needs different services.
 
 > After running the migration, build your app (`ng build`). Any remaining `TS2554: Expected 0 arguments` errors point to a subclass that needs one of the manual fixes above.
+
+## Public outputs
+
+See [public output migration](outputs.md) for the EventEmitter to OutputEmitterRef breaking change, RxJS adaptation and retained asynchronous outlet notifications.
+
+See [retained decorator inputs](signal-inputs.md) for intentionally mixed input APIs. Constructor overloads and dependency types whose original module cannot be identified require manual review; the schematic warns rather than changing their provider identity.
+
+
+### Constructor fingerprint generation
+
+The shipped constructor fingerprints are matched by both original type name and module identity. Equivalent public entrypoints are accepted only when they export the same original symbol. To regenerate module identities from the pinned release baseline:
+
+~~~bash
+git worktree add --detach /tmp/spartacus-221121-22 221121.22.0
+node tools/breaking-changes/resolve-constructor-imports.cjs /tmp/spartacus-221121-22
+~~~
+
+A non-primitive fingerprint without a known module requires manual review. Overloaded customer constructors must be adapted together; the schematic leaves the class unchanged and logs a warning. Retain customer parameter properties, their DI tokens/scopes and initialization when changing super() calls.
+
+The unit-test entrypoint now runs test:constructors:typecheck before the test runners. This TypeScript-based check covers constructor call signatures in the framework test fixtures. It complements runtime suites; it is not a claim that every legacy matcher/mock type in every spec has passed a complete TypeScript check.

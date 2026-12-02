@@ -103,8 +103,6 @@ export class CxRovingTabindexDirective implements AfterViewInit {
    * items are already rendered and only the focus hint changed, e.g. after a
    * page navigation where the DOM has not yet mutated.
    */
-  // TODO: Skipped for migration because:
-  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set cxRovingTabindexInitialIndex(value: number) {
     if (value >= 0) {
       this.focusedIndex = value;

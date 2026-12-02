@@ -33,8 +33,6 @@ export class ImportEntriesSummaryComponent {
 
   readonly type = input<string>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   summary: ProductImportSummary;
 

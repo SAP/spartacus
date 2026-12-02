@@ -79,8 +79,6 @@ export class UnitFormComponent implements OnInit {
 
   readonly i18nRoot = input('orgUnit');
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() createChildUnit = false;
 
   form: UntypedFormGroup | null = this.itemService.getForm();

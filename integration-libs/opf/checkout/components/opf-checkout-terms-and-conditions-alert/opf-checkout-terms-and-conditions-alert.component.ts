@@ -42,8 +42,6 @@ export class OpfCheckoutTermsAndConditionsAlertComponent implements OnInit {
    */
   readonly isDismissible = input<boolean>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() isVisible: boolean;
   /**
    * Explicit Terms and Conditions (isExplicit true) requires user to accept T&C to see and select payments options.

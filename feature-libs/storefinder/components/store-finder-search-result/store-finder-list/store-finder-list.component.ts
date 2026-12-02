@@ -40,8 +40,6 @@ export class StoreFinderListComponent {
   protected storeLocationService = inject(StoreLocationService);
   private document = inject(DOCUMENT);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   locations: any;
   readonly useMylocation = input<boolean>();

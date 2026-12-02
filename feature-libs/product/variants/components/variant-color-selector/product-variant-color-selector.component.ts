@@ -31,8 +31,6 @@ export class ProductVariantColorSelectorComponent {
 
   readonly product = input<Product>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   variants: BaseOption;
 

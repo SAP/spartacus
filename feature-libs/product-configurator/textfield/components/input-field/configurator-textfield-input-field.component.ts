@@ -29,8 +29,6 @@ export class ConfiguratorTextfieldInputFieldComponent implements OnInit {
   PREFIX_TEXTFIELD = 'cx-configurator-textfield';
   attributeInputForm = new UntypedFormControl('');
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() attribute: ConfiguratorTextfield.ConfigurationInfo;
   readonly inputChange = output<ConfiguratorTextfield.ConfigurationInfo>();
 

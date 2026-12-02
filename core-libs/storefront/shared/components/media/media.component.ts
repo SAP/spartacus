@@ -65,8 +65,6 @@ export class MediaComponent implements OnChanges {
    * can be provided in a `srcset` so the browser will figure out
    * the best media for the device.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() container: MediaInput | undefined;
 
   /**
@@ -89,8 +87,6 @@ export class MediaComponent implements OnChanges {
    * Set the loading strategy of the media. Defaults to global loading strategy.
    * Use 'lazy' or 'eager' strategies.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() loading: ImageLoadingStrategy | null = this.loadingStrategy;
 
   /**
@@ -99,15 +95,11 @@ export class MediaComponent implements OnChanges {
    * and it will automatically use `loading="eager"` for optimal performance.
    * Valid values are: 'low', 'auto', or 'high'.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() fetchPriority?: ImageFetchPriority | null;
 
   /**
    * @default 'img'
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() elementType: 'img' | 'picture' = 'img';
 
   /**

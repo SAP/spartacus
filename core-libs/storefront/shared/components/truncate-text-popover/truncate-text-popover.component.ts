@@ -24,15 +24,11 @@ export class TruncateTextPopoverComponent {
   /**
    * String to be rendered inside popover wrapper component.
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() content: string;
 
   /**
    * The maximum length of the characters after which the text will be truncated
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() charactersLimit: number = 100;
 
   readonly customClass = input<string>();

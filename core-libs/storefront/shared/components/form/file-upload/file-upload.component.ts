@@ -45,9 +45,6 @@ export class FileUploadComponent implements ControlValueAccessor {
   /**
    * Use custom button html passed from parent.
    */
-  // TODO: Skipped for migration because:
-  //  This query is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @ContentChild(TemplateRef) customButton: any;
 
   // TODO: remove this event. Now it's used only to trigger some logic in the parent component.

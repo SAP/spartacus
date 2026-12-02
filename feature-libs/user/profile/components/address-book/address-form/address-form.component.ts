@@ -137,23 +137,15 @@ export class AddressFormComponent implements OnInit, OnDestroy {
 
   readonly actionBtnLabel = input<string>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   cancelBtnLabel: string;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   setAsDefaultField = true;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   showTitleCode: boolean;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   showCancelBtn = true;
 

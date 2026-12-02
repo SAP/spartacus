@@ -36,8 +36,6 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
    *
    * `[i18nRoot].messages.deactivate`
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() i18nRoot: string;
 
   /**
@@ -51,8 +49,6 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
    * The additionalParam input can be used to provide additional data if it's required
    * for API request
    */
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input() additionalParam?: string;
 
   /**

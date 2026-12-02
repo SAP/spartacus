@@ -94,20 +94,14 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
 
   readonly isPaymentRenderBelow = input<boolean | undefined>(true);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   isPaymentInfoMessageEnabled? = true;
 
   readonly elementsPerPage = input<number>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   disabled = true;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   explicitTermsAndConditions: boolean | null | undefined;
 
@@ -115,9 +109,6 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
 
   readonly showBeforePaymentOptionsOutlet = input<boolean | undefined>(true);
 
-  // TODO: Skipped for migration because:
-  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
-  //  and migrating would break narrowing currently.
   @Input()
   customPaymentTemplate?: TemplateRef<any>;
 
@@ -125,8 +116,6 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
 
   readonly forceRadioInputsView = input<boolean | undefined>(false);
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   forceDefaultPaymentOptionInputSelection? = false;
 

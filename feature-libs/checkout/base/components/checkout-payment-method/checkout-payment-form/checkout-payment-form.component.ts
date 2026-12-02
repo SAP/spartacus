@@ -119,18 +119,12 @@ export class CheckoutPaymentFormComponent implements OnInit, OnDestroy {
 
   readonly loading = input<boolean>();
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   setAsDefaultField: boolean;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   paymentMethodsCount: number;
 
-  // TODO: Skipped for migration because:
-  //  Your application code writes to the input. This prevents migration.
   @Input()
   paymentDetails?: PaymentDetails;
 
