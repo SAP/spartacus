@@ -14,7 +14,7 @@ class ExampleAddToHomeScreenComponent extends AddToHomeScreenComponent {
   constructor() {
     const addToHomeScreenService = inject_1(AddToHomeScreenService);
 
-    super(addToHomeScreenService);
+    super();
 
     this.addToHomeScreenService = addToHomeScreenService;
   }

@@ -136,8 +136,8 @@
     "graph": "nx graph",
     "lint": "nx run-many --all --target=lint",
     "lint:styles": "stylelint \"{projects,feature-libs,integration-libs,core-libs/styles}/**/*.scss\"",
-    "prettier": "prettier --config ./.prettierrc --list-different \"{projects,feature-libs,core-libs,integration-libs}/**/*{.ts,.js,.json,.scss,.html}\"",
-    "prettier:fix": "prettier --config ./.prettierrc --list-different \"{projects,feature-libs,core-libs,integration-libs}/**/*{.ts,.js,.json,.scss,.html}\" --write",
+    "prettier": "prettier --config ./.prettierrc --list-different \"{projects,feature-libs,core-libs,integration-libs}/**/*{.ts,.js,.json,.scss,.html}\" \"{scripts,tools}/**/*.cjs\"",
+    "prettier:fix": "prettier --config ./.prettierrc --list-different \"{projects,feature-libs,core-libs,integration-libs}/**/*{.ts,.js,.json,.scss,.html}\" \"{scripts,tools}/**/*.cjs\" --write",
     "start": "env-cmd --no-override -e dev,b2c,$SPA_ENV -- nx serve storefrontapp --configuration=development",
     "start:b2b": "env-cmd --no-override -e dev,b2b,$SPA_ENV -- nx serve storefrontapp --configuration=development",
     "start:ci": "env-cmd --no-override -e ci,b2c,$SPA_ENV -- nx serve storefrontapp --configuration=development",
@@ -166,7 +166,8 @@
     "prerender": "env-cmd --no-override -e dev,$SPA_ENV -- cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 nx run storefrontapp:prerender",
     "publish:docs": "gh-pages -d documentation -m \"Compodocs updates\"",
     "test:cds:lib": "nx test-vitest cds --coverage",
-    "build:cds:ssr": "env-cmd --no-override -e dev,b2c,cds -- nx run storefrontapp:build:production"
+    "build:cds:ssr": "env-cmd --no-override -e dev,b2c,cds -- nx run storefrontapp:build:production",
+    "test:constructors:typecheck": "node ./scripts/check-test-constructors.cjs"
   },
   "private": false,
   "dependencies": {

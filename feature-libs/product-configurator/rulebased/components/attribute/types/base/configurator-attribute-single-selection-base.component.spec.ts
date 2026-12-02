@@ -81,13 +81,7 @@ class ExampleConfiguratorAttributeSingleSelectionComponent extends ConfiguratorA
     protected configuratorCommonsService: ConfiguratorCommonsService,
     protected configUtils: ConfiguratorStorefrontUtilsService
   ) {
-    super(
-      quantityService,
-      translation,
-      attributeComponentContext,
-      configuratorCommonsService,
-      configUtils
-    );
+    super();
   }
 }
 

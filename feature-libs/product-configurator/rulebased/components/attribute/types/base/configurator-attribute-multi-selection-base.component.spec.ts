@@ -45,11 +45,7 @@ class ExampleConfiguratorAttributeMultiSelectionComponent extends ConfiguratorAt
     );
     const configuratorCommonsService = inject(ConfiguratorCommonsService);
 
-    super(
-      quantityService,
-      attributeComponentContext,
-      configuratorCommonsService
-    );
+    super();
 
     this.quantityService = quantityService;
     this.attributeComponentContext = attributeComponentContext;

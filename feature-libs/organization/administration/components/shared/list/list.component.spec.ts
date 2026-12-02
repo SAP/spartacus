@@ -134,7 +134,7 @@ class MockListComponent extends ListComponent<Mock> {
     protected baseListService: ListService<Mock>,
     protected organizationItemService: ItemService<Mock>
   ) {
-    super(baseListService, organizationItemService);
+    super();
   }
   viewType = OrganizationTableType.BUDGET;
 }
