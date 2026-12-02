@@ -214,7 +214,7 @@ function getTextPosition(
   startingPosition = 0
 ): number | undefined {
   const index = content.indexOf(text, startingPosition);
-  return index !== -1 ? index : undefined;
+  return index > -1 ? index : undefined;
 }
 
 function buildSelector(selector: string): string {

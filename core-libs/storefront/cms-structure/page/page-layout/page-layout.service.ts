@@ -114,15 +114,15 @@ export class PageLayoutService implements OnDestroy {
       section,
       breakpoint
     );
-    if (config && config.slots) {
+    if (config?.slots) {
       const pageSlots = page.slots ? Object.keys(page.slots) : [];
       return config.slots.filter((slot) => pageSlots.includes(slot));
-    } else if (!section) {
-      this.logMissingLayoutConfig(page);
-      return page.slots ? Object.keys(page.slots) : [];
-    } else {
+    } else if (section) {
       this.logMissingLayoutConfig(page, section);
       return [];
+    } else {
+      this.logMissingLayoutConfig(page);
+      return page.slots ? Object.keys(page.slots) : [];
     }
   }
 

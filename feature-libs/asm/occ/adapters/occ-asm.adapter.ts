@@ -139,12 +139,12 @@ export class OccAsmAdapter implements AsmAdapter {
 
     const searchBody: CustomerSearchParams = {};
 
-    if (options.sort !== undefined) {
-      params = params.set('sort', options.sort);
-    } else {
+    if (options.sort === undefined) {
       if (!options.customerListId) {
         params = params.set('sort', 'byNameAsc');
       }
+    } else {
+      params = params.set('sort', options.sort);
     }
 
     if (options.query !== undefined) {

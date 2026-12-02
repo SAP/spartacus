@@ -85,11 +85,11 @@ export class PunchoutRequisitionComponent implements OnInit {
     // timer(0) wait for next Javascript event loop, this way DOM native elements becomes accessible.
     return timer(0).pipe(
       map(() => {
-        if (!this.punchoutFormElement?.nativeElement) {
-          throw new Error('Form native element not accessible');
-        } else {
+        if (this.punchoutFormElement?.nativeElement) {
           return true;
         }
+
+        throw new Error('Form native element not accessible');
       })
     );
   }

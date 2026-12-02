@@ -42,9 +42,9 @@ export class FederatedLoginContextSerializerService {
     });
     const index = serializedContext.lastIndexOf(':');
     const originKey =
-      index !== -1 ? serializedContext.substring(0, index) : serializedContext;
+      index > -1 ? serializedContext.substring(0, index) : serializedContext;
     const language =
-      index !== -1 ? serializedContext.substring(index + 1) : undefined;
+      index > -1 ? serializedContext.substring(index + 1) : undefined;
 
     const contextValue: FederatedLoginContext = {};
 

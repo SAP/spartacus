@@ -232,7 +232,10 @@ export class AddedToCartDialogComponent implements OnInit, OnDestroy {
    * Returns quantity form control.
    */
   protected getQuantityFormControl(entry?: OrderEntry): UntypedFormControl {
-    if (!this.form.get('quantity')) {
+    if (this.form.get('quantity')) {
+      // set the real quantity added to cart
+      this.form.get('quantity')?.setValue(entry?.quantity);
+    } else {
       const quantity = new UntypedFormControl(entry?.quantity, {
         updateOn: 'blur',
       });
@@ -240,9 +243,6 @@ export class AddedToCartDialogComponent implements OnInit, OnDestroy {
 
       const entryNumber = new UntypedFormControl(entry?.entryNumber);
       this.form.addControl('entryNumber', entryNumber);
-    } else {
-      // set the real quantity added to cart
-      this.form.get('quantity')?.setValue(entry?.quantity);
     }
 
     return <UntypedFormControl>this.form.get('quantity');

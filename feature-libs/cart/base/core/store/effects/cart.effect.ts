@@ -215,17 +215,7 @@ export class CartEffects {
           .load(payload.userId, OCC_CART_ID_CURRENT)
           .pipe(
             mergeMap((currentCart) => {
-              if (currentCart?.code !== payload.cartId) {
-                return of(
-                  new CartActions.CreateCart({
-                    userId: payload.userId,
-                    oldCartId: payload.cartId,
-                    toMergeCartGuid: currentCart ? currentCart.guid : undefined,
-                    extraData: payload.extraData,
-                    tempCartId: payload.tempCartId,
-                  })
-                );
-              } else {
+              if (currentCart?.code === payload.cartId) {
                 return of(
                   new CartActions.CreateCartSuccess({
                     userId: payload.userId,
@@ -236,6 +226,16 @@ export class CartEffects {
                   }),
                   new CartActions.MergeCartAbort({
                     cartId: getCartIdByUserId(currentCart, payload.userId),
+                  })
+                );
+              } else {
+                return of(
+                  new CartActions.CreateCart({
+                    userId: payload.userId,
+                    oldCartId: payload.cartId,
+                    toMergeCartGuid: currentCart ? currentCart.guid : undefined,
+                    extraData: payload.extraData,
+                    tempCartId: payload.tempCartId,
                   })
                 );
               }

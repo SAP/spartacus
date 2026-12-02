@@ -126,11 +126,11 @@ export class AsmCustomer360TableComponent
     const currentProperty = this.sortProperty;
 
     let newSortOrder: SortOrder;
-    if (sortProperty !== currentProperty) {
-      newSortOrder = SortOrder.ASC;
-    } else {
+    if (sortProperty === currentProperty) {
       newSortOrder =
         this.listSortOrder === SortOrder.ASC ? SortOrder.DESC : SortOrder.ASC;
+    } else {
+      newSortOrder = SortOrder.ASC;
     }
 
     this.sortProperty = sortProperty;

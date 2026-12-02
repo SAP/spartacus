@@ -37,7 +37,9 @@ export function createAppServerModule(options: SpartacusOptions): Rule {
       sourceFile.getFilePath().includes(ANGULAR_SERVER_MODULE)
     );
 
-    if (!appServerModuleExists) {
+    if (appServerModuleExists) {
+      context.logger.info(`✅ ${ANGULAR_SERVER_MODULE} already exists`);
+    } else {
       context.logger.info(
         `✏️ Creating app.module.server.ts for SSR standalone application...`
       );
@@ -64,8 +66,6 @@ export class AppServerModule {}
 
       tree.create(appServerModulePath, appServerModuleContent);
       context.logger.info(`✅ Created ${appServerModulePath}`);
-    } else {
-      context.logger.info(`✅ ${ANGULAR_SERVER_MODULE} already exists`);
     }
 
     if (options.debug) {

@@ -172,12 +172,12 @@ export class ConfigureCartEntryComponent {
     if (entryNumber === undefined) {
       throw new Error('No entryNumber present in entry');
     }
-    return abstractOrderKey.type !== AbstractOrderType.CART
-      ? this.commonConfigUtilsService.getComposedOwnerId(
+    return abstractOrderKey.type === AbstractOrderType.CART
+      ? entryNumber.toString()
+      : this.commonConfigUtilsService.getComposedOwnerId(
           abstractOrderKey.id,
           entryNumber
-        )
-      : entryNumber.toString();
+        );
   }
 
   /**

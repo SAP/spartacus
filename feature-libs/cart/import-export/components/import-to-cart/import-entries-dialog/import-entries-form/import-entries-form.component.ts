@@ -125,14 +125,14 @@ export class ImportEntriesFormComponent implements OnInit {
         [Validators.required, this.filesFormValidators.maxSize(this.maxSize)],
         [
           (control) =>
-            this.separator !== undefined
-              ? this.importCsvService.validateFile(control.value[0], {
+            this.separator === undefined
+              ? of(null)
+              : this.importCsvService.validateFile(control.value[0], {
                   separator: this.separator,
                   isDataParsable:
                     this.importToCartService.isDataParsableToProducts,
                   maxEntries: this.maxEntries,
-                })
-              : of(null),
+                }),
         ]
       )
     );

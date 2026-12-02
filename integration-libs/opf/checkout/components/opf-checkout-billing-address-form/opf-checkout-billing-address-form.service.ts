@@ -159,7 +159,7 @@ export class OpfCheckoutBillingAddressFormService {
     this.getDeliveryAddress()
       .pipe(
         switchMap((address: Address | undefined) =>
-          !!address ? this.setBillingAddress(address) : EMPTY
+          address ? this.setBillingAddress(address) : EMPTY
         ),
         take(1)
       )

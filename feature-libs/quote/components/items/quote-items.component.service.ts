@@ -78,16 +78,16 @@ export class QuoteItemsComponentService {
         this.loadQuoteCartIfNeeded(quote, userId);
       }),
       switchMap(([quote, _userId]) => {
-        if (!quote.cartId) {
-          return this.prepareQuote(quote);
-        } else {
+        if (quote.cartId) {
           const quoteCartId: string = quote.cartId;
-          if (!quote.isEditable) {
-            return this.prepareSavedCart(quoteCartId);
-          } else {
+          if (quote.isEditable) {
             return this.prepareActiveCart();
           }
+
+          return this.prepareSavedCart(quoteCartId);
         }
+
+        return this.prepareQuote(quote);
       }),
       filter(([abstractOrder, _editState]) => abstractOrder !== undefined),
       map(([abstractOrder, editState, abstractOrderType]) => {

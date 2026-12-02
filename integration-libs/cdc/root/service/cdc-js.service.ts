@@ -185,7 +185,7 @@ export class CdcJsService implements OnDestroy {
         response.UID,
         response.UIDSignature,
         response.signatureTimestamp,
-        response.id_token !== undefined ? response.id_token : '',
+        response.id_token === undefined ? '' : response.id_token,
         baseSite
       );
     }
@@ -272,9 +272,7 @@ export class CdcJsService implements OnDestroy {
           take(1),
           tap({
             error: (response) => {
-              if (response.errorCode !== missingConsentErrorCode) {
-                this.handleLoginError(response);
-              } else {
+              if (response.errorCode === missingConsentErrorCode) {
                 this.raiseCdcReconsentEvent(
                   email,
                   password,
@@ -283,6 +281,8 @@ export class CdcJsService implements OnDestroy {
                   response.regToken,
                   response.preferences
                 );
+              } else {
+                this.handleLoginError(response);
               }
             },
           })

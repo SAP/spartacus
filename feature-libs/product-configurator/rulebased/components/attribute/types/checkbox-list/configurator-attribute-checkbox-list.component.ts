@@ -146,13 +146,13 @@ export class ConfiguratorAttributeCheckBoxListComponent
   }
 
   onChangeQuantity(eventObject: any): void {
-    if (!eventObject) {
+    if (eventObject) {
+      this.onHandleAttributeQuantity(eventObject);
+    } else {
       this.attributeCheckBoxForms.forEach((_, index) =>
         this.attributeCheckBoxForms[index].setValue(false)
       );
       this.onSelect();
-    } else {
-      this.onHandleAttributeQuantity(eventObject);
     }
   }
 }

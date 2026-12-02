@@ -60,12 +60,12 @@ export class InlineRenderStrategy extends LaunchRenderStrategy {
 
       return of(component);
     } else if (isDevMode()) {
-      if (!vcr) {
-        this.logger.warn(`No view container ref provided for ${caller}`);
-      } else {
+      if (vcr) {
         this.logger.warn(
           `Element for ${caller} already rendered. To allow multi rendering add property multi: true.`
         );
+      } else {
+        this.logger.warn(`No view container ref provided for ${caller}`);
       }
     }
   }

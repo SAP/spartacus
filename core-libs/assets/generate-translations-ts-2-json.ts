@@ -18,12 +18,7 @@ const getLangDir = (lang: string) => `${translationsDistDir}${lang}/`;
 const getFileName = (lang: string, chunk: string) =>
   `${getLangDir(lang)}${chunk}.json`;
 
-if (!fs.existsSync(assetsDistDir)) {
-  /* eslint-disable-next-line no-console */
-  console.log(
-    `Cannot generate translations. Directory '${assetsDistDir}' does not exist.`
-  );
-} else {
+if (fs.existsSync(assetsDistDir)) {
   // clear translations dist
   fs.removeSync(translationsDistDir);
   createDir(translationsDistDir);
@@ -40,4 +35,9 @@ if (!fs.existsSync(assetsDistDir)) {
   });
   /* eslint-disable-next-line no-console */
   console.log(`Translations generated in '${assetsDistDir}'`);
+} else {
+  /* eslint-disable-next-line no-console */
+  console.log(
+    `Cannot generate translations. Directory '${assetsDistDir}' does not exist.`
+  );
 }
