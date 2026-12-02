@@ -19,13 +19,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -35,13 +35,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AccountSummaryAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/core',
       },
     ],
     removeParams: [
       {
         className: 'AccountSummaryAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/core',
       },
     ],
   },
@@ -51,37 +51,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AccountSummaryFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FileDownloadService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AccountSummaryFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FileDownloadService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -91,21 +91,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
   },
@@ -115,29 +115,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AccountSummaryFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/root',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AccountSummaryFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/root',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -147,13 +147,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -163,37 +163,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ContentPageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ContentPageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -203,29 +203,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AccountSummaryConnector',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AccountSummaryConnector',
-        importPath: '',
+        importPath: '@spartacus/organization/account-summary/core',
       },
     ],
   },
@@ -235,13 +235,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -251,21 +251,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductImportInfoService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ProductImportInfoService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -275,29 +275,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -307,13 +307,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -323,37 +323,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -363,21 +363,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -387,13 +387,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AddedToCartDialogEventListener',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
     removeParams: [
       {
         className: 'AddedToCartDialogEventListener',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
   },
@@ -403,29 +403,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AddressBookComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AddressBookComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -435,13 +435,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -451,53 +451,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
     ],
     removeParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
     ],
   },
@@ -507,53 +507,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductListItemContext',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductListItemContext',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -563,13 +563,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AddToHomeScreenService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AddToHomeScreenService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -579,13 +579,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AddToHomeScreenService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AddToHomeScreenService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -595,13 +595,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AddToHomeScreenService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AddToHomeScreenService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -611,29 +611,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PWAModuleConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PWAModuleConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -643,45 +643,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -691,29 +691,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WishListFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/wish-list/root',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'WishListFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/wish-list/root',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -723,29 +723,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -755,13 +755,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -771,13 +771,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -787,37 +787,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -827,29 +827,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -859,13 +859,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -875,29 +875,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -907,37 +907,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -947,21 +947,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -971,29 +971,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1003,13 +1003,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AnonymousConsentTemplatesAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AnonymousConsentTemplatesAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1019,13 +1019,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartVoucherFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CartVoucherFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -1035,29 +1035,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1067,69 +1067,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1139,69 +1139,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthMultisiteIsolationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthMultisiteIsolationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1211,13 +1211,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1227,69 +1227,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AsmBindCartFacade',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AsmBindCartFacade',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1299,13 +1299,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -1315,45 +1315,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmEnablerService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AsmDeepLinkService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmEnablerService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AsmDeepLinkService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
     ],
   },
@@ -1363,13 +1363,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmAdapter',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
     ],
     removeParams: [
       {
         className: 'AsmAdapter',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
     ],
   },
@@ -1379,37 +1379,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AsmCreateCustomerFacade',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AsmCreateCustomerFacade',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1419,21 +1419,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmConnector',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AsmConnector',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1447,7 +1447,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
@@ -1457,7 +1457,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1483,45 +1483,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmCustomer360Config',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/components',
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AsmCustomer360Config',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/components',
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -1531,13 +1531,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmCustomer360Adapter',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/core',
       },
     ],
     removeParams: [
       {
         className: 'AsmCustomer360Adapter',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/core',
       },
     ],
   },
@@ -1551,19 +1551,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CartVoucherFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
     ],
     removeParams: [
@@ -1573,19 +1573,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CartVoucherFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
     ],
   },
@@ -1599,11 +1599,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
@@ -1613,11 +1613,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1631,19 +1631,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StoreFinderConfig',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
@@ -1653,19 +1653,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StoreFinderConfig',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -1679,7 +1679,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
@@ -1689,7 +1689,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1699,7 +1699,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmCustomer360Config',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/components',
       },
       {
         className: 'AsmCustomer360SectionContext',
@@ -1707,17 +1707,17 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AsmCustomer360Config',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/components',
       },
       {
         className: 'AsmCustomer360SectionContext',
@@ -1725,11 +1725,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1743,7 +1743,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
@@ -1753,7 +1753,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1767,11 +1767,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
@@ -1781,11 +1781,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'AsmCustomer360Facade',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -1799,7 +1799,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
@@ -1809,7 +1809,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1819,29 +1819,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmCustomer360Connector',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
     ],
     removeParams: [
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmCustomer360Connector',
-        importPath: '',
+        importPath: '@spartacus/asm/customer-360/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
     ],
   },
@@ -1867,29 +1867,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmConnector',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmConnector',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -1899,29 +1899,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmEnablerService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmEnablerService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
     ],
   },
@@ -1931,37 +1931,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -1971,69 +1971,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmService',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CsAgentAuthService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmService',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -2043,21 +2043,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
     ],
   },
@@ -2067,13 +2067,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -2083,45 +2083,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2131,29 +2131,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
     ],
   },
@@ -2163,21 +2163,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
     ],
   },
@@ -2187,13 +2187,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmService',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
     ],
     removeParams: [
       {
         className: 'AsmService',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
     ],
   },
@@ -2203,37 +2203,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'ListService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'ListService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -2243,29 +2243,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2275,21 +2275,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -2299,21 +2299,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2323,21 +2323,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlParsingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlParsingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2347,37 +2347,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2387,61 +2387,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2451,21 +2451,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthHttpHeaderService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthHttpHeaderService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2475,13 +2475,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2491,37 +2491,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'AuthRedirectStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthFlowRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'AuthRedirectStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthFlowRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2531,61 +2531,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthMultisiteIsolationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthMultisiteIsolationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2595,37 +2595,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2635,93 +2635,93 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2731,77 +2731,77 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2811,13 +2811,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'B2BUserAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'B2BUserAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -2827,21 +2827,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2851,21 +2851,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2875,29 +2875,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2907,7 +2907,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MessageData',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'any',
@@ -2917,7 +2917,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'MessageData',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'any',
@@ -2931,45 +2931,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingPageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'PageLinkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingPageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'PageLinkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -2979,21 +2979,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3003,21 +3003,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3027,29 +3027,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3059,13 +3059,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3075,11 +3075,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'any',
@@ -3089,11 +3089,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'any',
@@ -3107,13 +3107,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BudgetAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'BudgetAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -3123,21 +3123,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -3147,13 +3147,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -3163,29 +3163,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3195,13 +3195,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'DatePickerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'DatePickerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -3211,37 +3211,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentBudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BudgetFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentBudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BudgetFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -3251,21 +3251,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -3275,21 +3275,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3299,13 +3299,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3315,21 +3315,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BulkPricingService',
-        importPath: '',
+        importPath: '@spartacus/product/bulk-pricing/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BulkPricingService',
-        importPath: '',
+        importPath: '@spartacus/product/bulk-pricing/core',
       },
     ],
   },
@@ -3339,13 +3339,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -3355,13 +3355,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -3371,13 +3371,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -3387,21 +3387,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CaptchaApiConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CaptchaApiConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -3411,45 +3411,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SiteAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CaptchaApiConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SiteAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CaptchaApiConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3459,21 +3459,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -3483,21 +3483,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CarouselService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CarouselService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -3507,13 +3507,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3523,13 +3523,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MultiCartEventListener',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'MultiCartEventListener',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -3539,13 +3539,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CartConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -3555,13 +3555,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -3571,37 +3571,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartVoucherFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CartVoucherFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -3611,45 +3611,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CartConfigService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CartConfigService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -3659,13 +3659,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartEntryAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartEntryAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -3675,37 +3675,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3715,13 +3715,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -3731,13 +3731,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
     removeParams: [
       {
         className: 'CartItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
   },
@@ -3747,53 +3747,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -3803,13 +3803,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
     removeParams: [
       {
         className: 'CartItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
   },
@@ -3819,29 +3819,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -3851,13 +3851,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -3867,13 +3867,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartPageEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartPageEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -3883,29 +3883,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CartConfigService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CartConfigService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -3915,77 +3915,77 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupOptionFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PreferredStoreFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupOptionFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PreferredStoreFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -3995,21 +3995,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -4019,37 +4019,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4059,13 +4059,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -4075,13 +4075,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartValidationAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartValidationAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -4091,61 +4091,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartValidationFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CartValidationStateService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'CartConfigService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartValidationFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CartValidationStateService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'CartConfigService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -4155,45 +4155,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartValidationConnector',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CartValidationStateService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartValidationConnector',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CartValidationStateService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -4203,13 +4203,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4219,13 +4219,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartValidationFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CartValidationFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -4235,13 +4235,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartVoucherAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CartVoucherAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
     ],
   },
@@ -4251,29 +4251,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4283,21 +4283,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'NavigationService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'NavigationService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -4307,37 +4307,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4347,45 +4347,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4395,101 +4395,101 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserRegistrationFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
     removeParams: [
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserRegistrationFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
   },
@@ -4499,13 +4499,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
     removeParams: [
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
   },
@@ -4515,13 +4515,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4531,21 +4531,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4555,13 +4555,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CdcEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cdc/core',
       },
     ],
     removeParams: [
       {
         className: 'CdcEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cdc/core',
       },
     ],
   },
@@ -4571,45 +4571,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
     removeParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
   },
@@ -4619,39 +4619,39 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CdcConfig',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcAuthFacade',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'NgZone',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'any',
@@ -4659,53 +4659,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
     removeParams: [
       {
         className: 'CdcConfig',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcAuthFacade',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'NgZone',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'any',
@@ -4713,15 +4713,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
   },
@@ -4731,37 +4731,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
   },
@@ -4771,29 +4771,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsPageGuard',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsPageGuard',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -4803,7 +4803,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
@@ -4811,25 +4811,25 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProtectedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
@@ -4837,19 +4837,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProtectedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -4859,29 +4859,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcReconsentComponentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/user-account',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcReconsentComponentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/user-account',
       },
     ],
   },
@@ -4891,37 +4891,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CdcUserConsentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CdcUserConsentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -4931,21 +4931,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -4955,13 +4955,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CdcReconsentDialogEventListener',
-        importPath: '',
+        importPath: '@spartacus/cdc/user-account',
       },
     ],
     removeParams: [
       {
         className: 'CdcReconsentDialogEventListener',
-        importPath: '',
+        importPath: '@spartacus/cdc/user-account',
       },
     ],
   },
@@ -4971,101 +4971,101 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'CdcConsentManagementComponentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'CdcConsentManagementComponentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -5075,21 +5075,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -5099,45 +5099,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcUserConsentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcUserConsentService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
   },
@@ -5147,45 +5147,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
     removeParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcConsentsLocalStorageService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
   },
@@ -5195,45 +5195,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
     ],
   },
@@ -5243,13 +5243,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CdsBackendNotificationAdapter',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
     removeParams: [
       {
         className: 'CdsBackendNotificationAdapter',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
   },
@@ -5259,29 +5259,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MerchandisingStrategyConnector',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsMerchandisingUserContextService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsMerchandisingSiteContextService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
     removeParams: [
       {
         className: 'MerchandisingStrategyConnector',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsMerchandisingUserContextService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsMerchandisingSiteContextService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
   },
@@ -5291,21 +5291,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -5319,11 +5319,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
     ],
     removeParams: [
@@ -5333,11 +5333,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
     ],
   },
@@ -5347,45 +5347,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagLifecycleService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagLifecycleService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -5395,13 +5395,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -5411,53 +5411,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -5467,69 +5467,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -5539,21 +5539,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutCostCenterEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutPaymentTypeEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutCostCenterEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutPaymentTypeEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
     ],
   },
@@ -5563,77 +5563,77 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -5643,13 +5643,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutConfig',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutConfig',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -5659,13 +5659,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
   },
@@ -5675,29 +5675,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
     ],
     removeParams: [
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
     ],
   },
@@ -5707,13 +5707,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutCostCenterAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutCostCenterAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
     ],
   },
@@ -5723,13 +5723,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -5739,53 +5739,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutCostCenterConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutCostCenterConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -5795,69 +5795,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -5867,13 +5867,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutDeliveryAddressAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutDeliveryAddressAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
   },
@@ -5883,37 +5883,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -5923,53 +5923,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -5979,53 +5979,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -6035,13 +6035,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6051,13 +6051,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutDeliveryModesAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutDeliveryModesAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
   },
@@ -6067,61 +6067,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryModesConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryModesConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -6135,15 +6135,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CheckoutDeliveryAddressEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryModeEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPlaceOrderEventListener',
@@ -6161,15 +6161,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CheckoutDeliveryAddressEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryModeEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPlaceOrderEventListener',
@@ -6187,53 +6187,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ExpressCheckoutService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ExpressCheckoutService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
   },
@@ -6243,29 +6243,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -6275,13 +6275,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -6291,29 +6291,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6323,13 +6323,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutPaymentAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutPaymentAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
   },
@@ -6339,21 +6339,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6363,69 +6363,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6435,69 +6435,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6507,61 +6507,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutPaymentConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutPaymentConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -6571,37 +6571,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6611,13 +6611,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutPaymentTypeAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutPaymentTypeAdapter',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
     ],
   },
@@ -6627,13 +6627,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6643,61 +6643,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutPaymentTypeConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutPaymentTypeConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -6707,45 +6707,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -6755,13 +6755,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
   },
@@ -6771,13 +6771,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
   },
@@ -6787,21 +6787,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
   },
@@ -6811,37 +6811,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConnector',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/core',
       },
     ],
   },
@@ -6851,13 +6851,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6867,13 +6867,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -6883,29 +6883,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -6915,45 +6915,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
     ],
   },
@@ -6963,53 +6963,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -7019,13 +7019,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7035,13 +7035,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutScheduledReplenishmentEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/scheduled-replenishment/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutScheduledReplenishmentEventListener',
-        importPath: '',
+        importPath: '@spartacus/checkout/scheduled-replenishment/root',
       },
     ],
   },
@@ -7051,61 +7051,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CheckoutReplenishmentFormService',
-        importPath: '',
+        importPath: '@spartacus/checkout/scheduled-replenishment/components',
       },
       {
         className: 'ScheduledReplenishmentOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CheckoutReplenishmentFormService',
-        importPath: '',
+        importPath: '@spartacus/checkout/scheduled-replenishment/components',
       },
       {
         className: 'ScheduledReplenishmentOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -7115,13 +7115,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutReplenishmentFormService',
-        importPath: '',
+        importPath: '@spartacus/checkout/scheduled-replenishment/components',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutReplenishmentFormService',
-        importPath: '',
+        importPath: '@spartacus/checkout/scheduled-replenishment/components',
       },
     ],
   },
@@ -7131,13 +7131,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7147,13 +7147,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutServiceDetailsEventListener',
-        importPath: '',
+        importPath: '@spartacus/s4-service/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutServiceDetailsEventListener',
-        importPath: '',
+        importPath: '@spartacus/s4-service/root',
       },
     ],
   },
@@ -7163,29 +7163,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfig',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutConfig',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7195,61 +7195,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -7259,29 +7259,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -7291,21 +7291,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ClearCartDialogComponentService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
     removeParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ClearCartDialogComponentService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components',
       },
     ],
   },
@@ -7315,53 +7315,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7371,21 +7371,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7395,13 +7395,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ClientTokenService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ClientTokenService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7411,29 +7411,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ClientTokenService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ClientErrorHandlingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ClientTokenService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ClientErrorHandlingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7443,13 +7443,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -7459,21 +7459,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -7483,61 +7483,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -7547,29 +7547,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsStructureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsComponentAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsStructureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsComponentAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7579,7 +7579,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -7587,17 +7587,17 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CmsFeaturesService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -7605,11 +7605,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CmsFeaturesService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7619,21 +7619,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7643,21 +7643,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7667,29 +7667,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationChunkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationChunkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7699,21 +7699,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -7723,21 +7723,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsPageAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsStructureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsPageAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsStructureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7747,45 +7747,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProtectedRoutesGuard',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsPageGuardService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProtectedRoutesGuard',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsPageGuardService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7795,61 +7795,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsRoutesService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsI18nService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsGuardsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsRoutesService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsI18nService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsGuardsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7859,21 +7859,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7883,13 +7883,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsStructureConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsStructureConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7899,13 +7899,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SmartEditLauncherService',
-        importPath: '',
+        importPath: '@spartacus/smartedit/root',
       },
     ],
     removeParams: [
       {
         className: 'SmartEditLauncherService',
-        importPath: '',
+        importPath: '@spartacus/smartedit/root',
       },
     ],
   },
@@ -7915,13 +7915,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -7947,69 +7947,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'DynamicAttributeService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ComponentHandlerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsInjectorService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'DynamicAttributeService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ComponentHandlerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsInjectorService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -8051,13 +8051,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfigurationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConfigurationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -8067,29 +8067,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlMatcherService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlMatcherService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -8107,7 +8107,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Config',
@@ -8125,7 +8125,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Config',
@@ -8139,93 +8139,93 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCartService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'IntersectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCartService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'IntersectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8235,21 +8235,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8259,37 +8259,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8299,21 +8299,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8323,45 +8323,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8371,21 +8371,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8395,45 +8395,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8443,37 +8443,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8483,29 +8483,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8515,29 +8515,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8547,53 +8547,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeNumericInputFieldService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeNumericInputFieldService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8603,29 +8603,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -8635,13 +8635,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8651,45 +8651,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8699,21 +8699,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8723,45 +8723,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8771,45 +8771,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8819,21 +8819,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorAttributeCompositionContext',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8843,13 +8843,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -8859,45 +8859,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCartEntryBundleInfoService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCartEntryBundleInfoService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -8907,21 +8907,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -8931,53 +8931,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -8987,45 +8987,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCartService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCartService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9035,21 +9035,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -9059,37 +9059,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -9099,29 +9099,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9131,13 +9131,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorConflictSolverDialogLauncherService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorConflictSolverDialogLauncherService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9147,61 +9147,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
     ],
   },
@@ -9211,53 +9211,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -9267,45 +9267,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9315,23 +9315,23 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupMenuService',
@@ -9339,37 +9339,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupMenuService',
@@ -9377,15 +9377,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9395,37 +9395,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupStatusService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupStatusService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9435,21 +9435,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9459,61 +9459,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -9523,21 +9523,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -9547,29 +9547,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9579,13 +9579,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -9595,21 +9595,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -9619,13 +9619,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9635,29 +9635,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -9667,13 +9667,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9683,13 +9683,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -9699,29 +9699,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9731,13 +9731,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9747,29 +9747,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -9779,29 +9779,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9811,37 +9811,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9851,13 +9851,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -9867,21 +9867,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -9891,37 +9891,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -9931,37 +9931,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -9971,21 +9971,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -9995,29 +9995,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCartService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCartService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorQuantityService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -10027,13 +10027,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorRouterListener',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorRouterListener',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -10043,13 +10043,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -10059,13 +10059,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorStorefrontUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -10075,29 +10075,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorGroupsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -10107,21 +10107,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -10151,7 +10151,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
@@ -10161,7 +10161,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -10171,29 +10171,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorMessageConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorMessageConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -10203,37 +10203,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCommonsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -10243,13 +10243,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -10259,21 +10259,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductListItemContext',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductListItemContext',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -10283,7 +10283,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MessageData',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'any',
@@ -10291,13 +10291,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'MessageData',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'any',
@@ -10305,7 +10305,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -10315,53 +10315,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserConsentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConsentManagementComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'UserConsentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConsentManagementComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -10371,13 +10371,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10387,21 +10387,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10411,21 +10411,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserConsentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserConsentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10435,29 +10435,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -10467,13 +10467,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10483,13 +10483,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'RoutingContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -10499,13 +10499,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10515,29 +10515,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CostCenterService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CostCenterService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -10547,13 +10547,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CostCenterAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CostCenterAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -10563,13 +10563,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -10579,29 +10579,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10611,21 +10611,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CostCenterService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CostCenterService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -10635,21 +10635,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10659,29 +10659,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MyCouponsComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'MyCouponsComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -10691,29 +10691,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10723,21 +10723,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -10747,21 +10747,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CpqConfiguratorNormalizerUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased/cpq',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CpqConfiguratorNormalizerUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased/cpq',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10771,13 +10771,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10787,13 +10787,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CpqConfiguratorOccService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased/cpq',
       },
     ],
     removeParams: [
       {
         className: 'CpqConfiguratorOccService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased/cpq',
       },
     ],
   },
@@ -10803,29 +10803,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10835,21 +10835,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CpqConfiguratorNormalizerUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased/cpq',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CpqConfiguratorNormalizerUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased/cpq',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -10859,21 +10859,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CpqQuoteService',
-        importPath: '',
+        importPath: '@spartacus/cpq-quote',
+        importPaths: [
+          '@spartacus/cpq-quote',
+          '@spartacus/cpq-quote/cpq-quote-discount',
+        ],
       },
     ],
     removeParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CpqQuoteService',
-        importPath: '',
+        importPath: '@spartacus/cpq-quote',
+        importPaths: [
+          '@spartacus/cpq-quote',
+          '@spartacus/cpq-quote/cpq-quote-discount',
+        ],
       },
     ],
   },
@@ -10883,29 +10891,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CpqQuoteService',
-        importPath: '',
+        importPath: '@spartacus/cpq-quote',
+        importPaths: [
+          '@spartacus/cpq-quote',
+          '@spartacus/cpq-quote/cpq-quote-discount',
+        ],
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CpqQuoteService',
-        importPath: '',
+        importPath: '@spartacus/cpq-quote',
+        importPaths: [
+          '@spartacus/cpq-quote',
+          '@spartacus/cpq-quote/cpq-quote-discount',
+        ],
       },
     ],
   },
@@ -10915,13 +10931,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -10931,13 +10947,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CpqQuoteService',
-        importPath: '',
+        importPath: '@spartacus/cpq-quote',
+        importPaths: [
+          '@spartacus/cpq-quote',
+          '@spartacus/cpq-quote/cpq-quote-discount',
+        ],
       },
     ],
     removeParams: [
       {
         className: 'CpqQuoteService',
-        importPath: '',
+        importPath: '@spartacus/cpq-quote',
+        importPaths: [
+          '@spartacus/cpq-quote',
+          '@spartacus/cpq-quote/cpq-quote-discount',
+        ],
       },
     ],
   },
@@ -10947,53 +10971,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmAuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
     ],
   },
@@ -11003,13 +11027,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
     removeParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
   },
@@ -11019,29 +11043,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrencyStatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrencyStatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11051,21 +11075,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11075,29 +11099,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11107,21 +11131,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BudgetService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11131,21 +11155,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CostCenterService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CostCenterService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11155,13 +11179,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11171,21 +11195,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11195,21 +11219,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11219,21 +11243,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11243,21 +11267,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11267,21 +11291,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11291,21 +11315,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11315,21 +11339,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -11339,13 +11363,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerCouponAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CustomerCouponAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11355,21 +11379,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11379,37 +11403,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AsmComponentService',
-        importPath: '',
+        importPath: '@spartacus/asm/components',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11419,53 +11443,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmCustomerListFacade',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmCustomerListFacade',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11475,45 +11499,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AsmService',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'AsmService',
-        importPath: '',
+        importPath: '@spartacus/asm/core',
       },
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'DirectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -11523,29 +11547,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -11555,13 +11579,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerTicketingAdapter',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/core',
       },
     ],
     removeParams: [
       {
         className: 'CustomerTicketingAdapter',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/core',
       },
     ],
   },
@@ -11571,21 +11595,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -11595,37 +11619,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11635,53 +11659,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CustomerTicketingConfig',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CustomerTicketingConfig',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11691,21 +11715,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11715,13 +11739,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerTicketingEventListener',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
     ],
     removeParams: [
       {
         className: 'CustomerTicketingEventListener',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
     ],
   },
@@ -11731,37 +11755,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingConfig',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
     ],
     removeParams: [
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingConfig',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
     ],
   },
@@ -11771,29 +11795,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerTicketingConfig',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CustomerTicketingConfig',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11803,53 +11827,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11859,29 +11883,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CustomerTicketingFacade',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -11891,53 +11915,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingConnector',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CustomerTicketingConnector',
-        importPath: '',
+        importPath: '@spartacus/customer-ticketing/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11947,13 +11971,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11963,13 +11987,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -11979,13 +12003,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'DatePickerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'DatePickerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -11995,21 +12019,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12019,37 +12043,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12059,13 +12083,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12079,11 +12103,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'IntersectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
@@ -12093,11 +12117,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'IntersectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -12107,21 +12131,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -12131,11 +12155,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RequestedDeliveryDateFacade',
-        importPath: '',
+        importPath: '@spartacus/requested-delivery-date/root',
       },
       {
         className: 'DateValidationService',
@@ -12143,29 +12167,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RequestedDeliveryDateFacade',
-        importPath: '',
+        importPath: '@spartacus/requested-delivery-date/root',
       },
       {
         className: 'DateValidationService',
@@ -12173,19 +12197,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -12195,29 +12219,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12227,21 +12251,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'DisableInfoService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'DisableInfoService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -12255,15 +12279,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
@@ -12273,15 +12297,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12291,13 +12315,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12307,13 +12331,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FileDownloadService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'FileDownloadService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -12323,21 +12347,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ExportOrderEntriesToCsvService',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/components',
       },
       {
         className: 'ContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ExportOrderEntriesToCsvService',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/components',
       },
       {
         className: 'ContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -12347,37 +12371,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ExportCsvFileService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportExportConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ExportCsvFileService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportExportConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12387,53 +12411,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutConfigService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -12443,7 +12467,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -12453,7 +12477,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -12467,29 +12491,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ExternalRoutesConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlMatcherService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ExternalRoutesConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlMatcherService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -12499,21 +12523,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'FeatureModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -12523,29 +12547,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -12555,29 +12579,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'FacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -12587,13 +12611,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductFacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductFacetService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -12603,13 +12627,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FeaturesConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'FeaturesConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12619,29 +12643,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'FeatureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'FeatureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12651,29 +12675,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'FeatureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'FeatureConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12683,21 +12707,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LazyModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LazyModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12707,21 +12731,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LoggerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'LoggerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -12731,29 +12755,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -12763,21 +12787,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'NavigationService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'NavigationService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -12787,29 +12811,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12819,13 +12843,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ForgotPasswordComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
     removeParams: [
       {
         className: 'ForgotPasswordComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
   },
@@ -12835,37 +12859,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12875,21 +12899,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -12899,13 +12923,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -12915,13 +12939,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FutureStockFacade',
-        importPath: '',
+        importPath: '@spartacus/product/future-stock/root',
       },
     ],
     removeParams: [
       {
         className: 'FutureStockFacade',
-        importPath: '',
+        importPath: '@spartacus/product/future-stock/root',
       },
     ],
   },
@@ -12931,13 +12955,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FutureStockAdapter',
-        importPath: '',
+        importPath: '@spartacus/product/future-stock/core',
       },
     ],
     removeParams: [
       {
         className: 'FutureStockAdapter',
-        importPath: '',
+        importPath: '@spartacus/product/future-stock/core',
       },
     ],
   },
@@ -12947,29 +12971,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FutureStockConnector',
-        importPath: '',
+        importPath: '@spartacus/product/future-stock/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FutureStockConnector',
-        importPath: '',
+        importPath: '@spartacus/product/future-stock/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -12979,21 +13003,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'GenericLinkComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'GenericLinkComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13003,61 +13027,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcConfig',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'NgZone',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcConfig',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdcJsService',
-        importPath: '',
+        importPath: '@spartacus/cdc/root',
       },
       {
         className: 'NgZone',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -13067,13 +13091,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13083,13 +13107,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -13099,29 +13123,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderConfig',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderConfig',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13131,13 +13155,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13147,13 +13171,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13163,13 +13187,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -13179,13 +13203,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13195,13 +13219,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HomePageEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'HomePageEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13211,7 +13235,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -13221,7 +13245,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -13235,21 +13259,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13259,13 +13283,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13291,37 +13315,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
       {
         className: 'I18nextHttpBackendClient',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
       {
         className: 'I18nextHttpBackendClient',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13331,37 +13355,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'I18nextBackendService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'I18nextBackendService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13371,21 +13395,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
     ],
     removeParams: [
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
     ],
   },
@@ -13395,29 +13419,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationChunkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
     ],
     removeParams: [
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationChunkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'i18n',
-        importPath: '',
+        importPath: 'i18next',
       },
     ],
   },
@@ -13427,29 +13451,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'IconLoaderService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'IconLoaderService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -13459,29 +13483,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'IconConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'DomSanitizer',
-        importPath: '',
+        importPath: '@angular/platform-browser',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'IconConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'DomSanitizer',
-        importPath: '',
+        importPath: '@angular/platform-browser',
       },
     ],
   },
@@ -13491,13 +13515,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'FileReaderService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'FileReaderService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13507,13 +13531,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13523,45 +13547,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportProductsFromCsvService',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/components',
       },
       {
         className: 'ImportCsvFileService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportExportConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportProductsFromCsvService',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/components',
       },
       {
         className: 'ImportCsvFileService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportExportConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/core',
       },
     ],
   },
@@ -13571,13 +13595,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13587,21 +13611,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ContextService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13611,53 +13635,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportProductsFromCsvService',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/components',
       },
       {
         className: 'ImportCsvFileService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportExportConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/core',
       },
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportProductsFromCsvService',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/components',
       },
       {
         className: 'ImportCsvFileService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ImportExportConfig',
-        importPath: '',
+        importPath: '@spartacus/cart/import-export/core',
       },
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13723,77 +13747,77 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'DynamicAttributeService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ComponentHandlerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsInjectorService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'DynamicAttributeService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ComponentHandlerService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsInjectorService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13803,13 +13827,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -13819,45 +13843,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PDFInvoicesFacade',
-        importPath: '',
+        importPath: '@spartacus/pdf-invoices/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FileDownloadService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PDFInvoicesFacade',
-        importPath: '',
+        importPath: '@spartacus/pdf-invoices/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FileDownloadService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -13867,21 +13891,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -13891,21 +13915,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -13915,29 +13939,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'CurrentItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -13947,29 +13971,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'JsonLdScriptFactory',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'JsonLdScriptFactory',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -13979,21 +14003,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductReviewService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SeoConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductReviewService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SeoConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14007,15 +14031,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SeoConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
@@ -14025,15 +14049,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SeoConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14043,29 +14067,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageStatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageStatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14075,21 +14099,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14099,29 +14123,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14135,7 +14159,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
@@ -14145,7 +14169,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14159,7 +14183,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
@@ -14169,7 +14193,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -14179,13 +14203,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'DefaultComponentHandler',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'DefaultComponentHandler',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14195,29 +14219,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Compiler',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Compiler',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14227,21 +14251,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -14251,13 +14275,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14267,21 +14291,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ListService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ListService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -14291,13 +14315,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14307,13 +14331,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14323,29 +14347,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14355,13 +14379,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LoginFormComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/account/components',
       },
     ],
     removeParams: [
       {
         className: 'LoginFormComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/account/components',
       },
     ],
   },
@@ -14371,29 +14395,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14403,29 +14427,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsPageGuard',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsPageGuard',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14435,13 +14459,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -14451,7 +14475,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
@@ -14459,21 +14483,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProtectedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
@@ -14481,15 +14505,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProtectedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -14499,13 +14523,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MediaService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'MediaService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14515,13 +14539,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Config',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Config',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14531,45 +14555,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'MerchandisingCarouselComponentService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'IntersectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'MerchandisingCarouselComponentService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'IntersectionService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -14579,37 +14603,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CdsMerchandisingProductService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsConfig',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
     removeParams: [
       {
         className: 'CdsMerchandisingProductService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsConfig',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
   },
@@ -14619,13 +14643,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MerchandisingStrategyAdapter',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
     removeParams: [
       {
         className: 'MerchandisingStrategyAdapter',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
   },
@@ -14635,21 +14659,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageRenderService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageRenderService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -14659,21 +14683,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FilesFormValidators',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14683,13 +14707,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'MiniCartComponentService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components/mini-cart',
       },
     ],
     removeParams: [
       {
         className: 'MiniCartComponentService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/components/mini-cart',
       },
     ],
   },
@@ -14699,45 +14723,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14747,21 +14771,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -14771,21 +14795,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14795,29 +14819,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14827,21 +14851,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MyCouponsComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CustomerCouponService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MyCouponsComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14851,21 +14875,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14875,37 +14899,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserInterestsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserInterestsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14915,45 +14939,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PreferredStoreFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StoreFinderFacade',
-        importPath: '',
+        importPath: '@spartacus/storefinder/root',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PreferredStoreFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StoreFinderFacade',
-        importPath: '',
+        importPath: '@spartacus/storefinder/root',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -14963,21 +14987,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'NavigationService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'NavigationService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -14987,21 +15011,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15011,13 +15035,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'NavigationEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'NavigationEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -15027,21 +15051,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15051,45 +15075,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15099,37 +15123,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductImportInfoService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
     ],
     removeParams: [
       {
         className: 'ProductImportInfoService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
     ],
   },
@@ -15139,21 +15163,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -15163,29 +15187,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -15195,37 +15219,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -15235,11 +15259,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -15249,11 +15273,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -15267,13 +15291,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserNotificationPreferenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserNotificationPreferenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15283,11 +15307,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OAuthService',
-        importPath: '',
+        importPath: 'angular-oauth2-oidc',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -15295,17 +15319,17 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OAuthService',
-        importPath: '',
+        importPath: 'angular-oauth2-oidc',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Object',
@@ -15313,7 +15337,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15323,29 +15347,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15355,29 +15379,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15387,45 +15411,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AsmConfig',
-        importPath: '',
+        importPath: '@spartacus/asm/root',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15435,37 +15459,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15475,29 +15499,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15507,21 +15531,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15531,29 +15555,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15563,13 +15587,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15579,29 +15603,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15611,29 +15635,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15643,13 +15667,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15659,29 +15683,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15691,29 +15715,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15723,29 +15747,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15755,29 +15779,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15787,29 +15811,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15819,29 +15843,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15851,29 +15875,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15883,29 +15907,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15915,29 +15939,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15947,29 +15971,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -15979,29 +16003,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16011,29 +16035,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorUISettingsConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -16043,21 +16067,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16067,13 +16091,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16083,29 +16107,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16115,13 +16139,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16131,29 +16155,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16163,29 +16187,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16195,21 +16219,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16219,13 +16243,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
     ],
   },
@@ -16235,29 +16259,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16267,29 +16291,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16299,29 +16323,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16331,13 +16355,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16347,13 +16371,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16363,29 +16387,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16395,13 +16419,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16411,29 +16435,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16443,29 +16467,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16475,29 +16499,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16507,13 +16531,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16523,13 +16547,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16539,29 +16563,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PersonalizationConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/root',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PersonalizationConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/root',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16571,29 +16595,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PersonalizationConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/root',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PersonalizationConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/root',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16603,21 +16627,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16627,37 +16651,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccRequestsOptimizerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccRequestsOptimizerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16667,29 +16691,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16699,13 +16723,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16715,29 +16739,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16747,29 +16771,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16779,13 +16803,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16795,29 +16819,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16827,13 +16851,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16843,21 +16867,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16867,21 +16891,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccFieldsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccFieldsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16891,13 +16915,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16907,29 +16931,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16939,29 +16963,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -16971,29 +16995,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17003,21 +17027,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17027,29 +17051,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17059,29 +17083,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17091,29 +17115,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17123,29 +17147,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17155,29 +17179,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17187,29 +17211,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17219,13 +17243,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17235,37 +17259,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17275,13 +17299,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17291,13 +17315,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17307,29 +17331,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17339,29 +17363,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17371,29 +17395,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17403,29 +17427,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17435,37 +17459,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OnNavigateConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ViewportScroller',
-        importPath: '',
+        importPath: '@angular/common',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'OnNavigateConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ViewportScroller',
-        importPath: '',
+        importPath: '@angular/common',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -17475,53 +17499,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutQueryFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
     ],
   },
@@ -17531,13 +17555,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -17547,13 +17571,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderApprovalAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
     ],
     removeParams: [
       {
         className: 'OrderApprovalAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
     ],
   },
@@ -17563,29 +17587,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderApprovalDetailService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
       {
         className: 'OrderApprovalService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
     removeParams: [
       {
         className: 'OrderApprovalDetailService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
       {
         className: 'OrderApprovalService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
   },
@@ -17595,21 +17619,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderApprovalService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderApprovalService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
     ],
   },
@@ -17619,29 +17643,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderApprovalService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderApprovalService',
-        importPath: '',
+        importPath: '@spartacus/organization/order-approval',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17651,21 +17675,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17675,29 +17699,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderCancellationService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'OrderCancellationService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -17707,37 +17731,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17747,29 +17771,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17779,13 +17803,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -17795,13 +17819,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -17811,37 +17835,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -17851,29 +17875,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17883,13 +17907,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -17899,13 +17923,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
   },
@@ -17915,13 +17939,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -17931,21 +17955,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -17955,21 +17979,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -17979,13 +18003,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -17995,29 +18019,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -18027,13 +18051,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -18043,21 +18067,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18067,13 +18091,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -18083,29 +18107,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
     removeParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
   },
@@ -18115,37 +18139,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -18155,13 +18179,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderHistoryAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderHistoryAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
   },
@@ -18171,37 +18195,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18211,29 +18235,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18247,11 +18271,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
@@ -18261,11 +18285,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18275,29 +18299,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderReturnService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'OrderReturnService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -18307,21 +18331,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderReturnRequestFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderReturnRequestFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18331,29 +18355,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18363,37 +18387,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'OrderReturnRequestFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderDetailsService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
       {
         className: 'OrderReturnRequestFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18403,45 +18427,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderConnector',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderConnector',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18451,13 +18475,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18467,37 +18491,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ContentPageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ContentPageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18507,13 +18531,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrgUnitAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'OrgUnitAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -18523,37 +18547,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -18563,21 +18587,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18587,45 +18611,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'DeferLoaderService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OutletRendererService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'DeferLoaderService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OutletRendererService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18635,21 +18659,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'OutletService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18699,13 +18723,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PageLayoutService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'PageLayoutService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18715,37 +18739,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18755,21 +18779,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PageMetaConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PageMetaConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -18779,21 +18803,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -18803,15 +18827,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PageMetaConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'string',
@@ -18821,15 +18845,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PageMetaConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'string',
@@ -18843,53 +18867,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'DynamicAttributeService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'PageSlotService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'DynamicAttributeService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'PageSlotService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18899,13 +18923,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PageSlotService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'PageSlotService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -18915,7 +18939,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'any',
@@ -18929,7 +18953,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'CmsComponentsService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'any',
@@ -18947,37 +18971,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PageLayoutService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'PageLayoutService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'TemplateRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -18987,21 +19011,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19011,13 +19035,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PaginationConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'PaginationConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -19027,21 +19051,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PaginationBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'PaginationBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -19051,21 +19075,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -19075,45 +19099,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -19123,29 +19147,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserPaymentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19155,21 +19179,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'MediaService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'MediaService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -19179,13 +19203,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PDFInvoicesAdapter',
-        importPath: '',
+        importPath: '@spartacus/pdf-invoices/core',
       },
     ],
     removeParams: [
       {
         className: 'PDFInvoicesAdapter',
-        importPath: '',
+        importPath: '@spartacus/pdf-invoices/core',
       },
     ],
   },
@@ -19195,29 +19219,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PDFInvoicesConnector',
-        importPath: '',
+        importPath: '@spartacus/pdf-invoices/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PDFInvoicesConnector',
-        importPath: '',
+        importPath: '@spartacus/pdf-invoices/core',
       },
     ],
   },
@@ -19227,61 +19251,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PickupOptionFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PreferredStoreFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PickupOptionFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PreferredStoreFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -19291,13 +19315,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PermissionAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'PermissionAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -19307,13 +19331,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -19323,37 +19347,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -19363,37 +19387,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentPermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PermissionFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentPermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PermissionFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -19403,21 +19427,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -19427,21 +19451,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19451,21 +19475,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PersonalizationConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/root',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'PersonalizationConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/root',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19475,21 +19499,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
     ],
   },
@@ -19499,13 +19523,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -19515,7 +19539,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'DeliveryPointsService',
@@ -19525,7 +19549,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'DeliveryPointsService',
@@ -19539,13 +19563,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PickupLocationAdapter',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
     removeParams: [
       {
         className: 'PickupLocationAdapter',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
   },
@@ -19555,21 +19579,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'PickupLocationConnector',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
     removeParams: [
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'PickupLocationConnector',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
   },
@@ -19579,13 +19603,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -19595,53 +19619,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupOptionFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupOptionFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
     ],
   },
@@ -19651,13 +19675,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -19667,45 +19691,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PositioningService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'PositioningService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -19771,13 +19795,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19787,37 +19811,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PickupInStoreConfig',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'PickupInStoreConfig',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -19827,13 +19851,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -19843,13 +19867,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductAvailabilityAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductAvailabilityAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19859,21 +19883,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19883,13 +19907,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -19899,21 +19923,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19923,13 +19947,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19939,29 +19963,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19971,21 +19995,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -19995,13 +20019,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20011,13 +20035,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20027,21 +20051,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductListComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductListComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20051,13 +20075,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20067,13 +20091,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20083,13 +20107,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20099,21 +20123,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -20123,13 +20147,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20139,21 +20163,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -20163,37 +20187,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20203,13 +20227,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -20219,37 +20243,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20259,37 +20283,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'PageLayoutService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ProductListComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'PageLayoutService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ProductListComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20299,61 +20323,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ViewConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ViewConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20363,13 +20387,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20379,15 +20403,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'LoadingScopesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'any',
@@ -20395,21 +20419,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'LoadingScopesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'any',
@@ -20417,7 +20441,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20427,13 +20451,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20443,29 +20467,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20475,13 +20499,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductPageEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductPageEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20491,45 +20515,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PageLinkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PageLinkService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20539,29 +20563,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ProductReferenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ProductReferenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20571,13 +20595,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductReferencesAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductReferencesAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20587,13 +20611,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -20603,37 +20627,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductReviewService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductReviewService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -20643,13 +20667,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductReviewsAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductReviewsAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20659,13 +20683,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -20675,7 +20699,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'JsonLdBuilder',
@@ -20685,7 +20709,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'JsonLdBuilder',
@@ -20699,21 +20723,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductListComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductListComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -20723,13 +20747,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductSearchAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductSearchAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20739,13 +20763,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -20755,21 +20779,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ProductLoadingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'ProductLoadingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20779,13 +20803,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20795,13 +20819,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20811,13 +20835,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20827,13 +20851,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20843,29 +20867,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -20875,21 +20899,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20899,21 +20923,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductListItemContext',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductListItemContext',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -20923,29 +20947,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -20955,13 +20979,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProfileTagInjectorService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
     removeParams: [
       {
         className: 'ProfileTagInjectorService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
   },
@@ -20971,15 +20995,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdsConfig',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'any',
@@ -20989,15 +21013,15 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdsConfig',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'any',
@@ -21011,29 +21035,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsBackendConnector',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagLifecycleService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
     removeParams: [
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'CdsBackendConnector',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagLifecycleService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
   },
@@ -21043,29 +21067,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConsentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdsConfig',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'ConsentService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CdsConfig',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -21075,29 +21099,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PersonalizationContextService',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PersonalizationContextService',
-        importPath: '',
+        importPath: '@spartacus/tracking/personalization/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -21107,21 +21131,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProtectedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthGuard',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProtectedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthGuard',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21131,21 +21155,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlParsingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlParsingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21155,61 +21179,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OAuthLibWrapperService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21219,21 +21243,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'QualtricsLoaderService',
-        importPath: '',
+        importPath: '@spartacus/qualtrics/components',
       },
       {
         className: 'QualtricsConfig',
-        importPath: '',
+        importPath: '@spartacus/qualtrics/components',
       },
     ],
     removeParams: [
       {
         className: 'QualtricsLoaderService',
-        importPath: '',
+        importPath: '@spartacus/qualtrics/components',
       },
       {
         className: 'QualtricsConfig',
-        importPath: '',
+        importPath: '@spartacus/qualtrics/components',
       },
     ],
   },
@@ -21243,7 +21267,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'any',
@@ -21251,13 +21275,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'any',
@@ -21265,7 +21289,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21275,13 +21299,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21291,45 +21315,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'QuickOrderStatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'QuickOrderStatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/core',
       },
     ],
   },
@@ -21339,37 +21363,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Config',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Config',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21379,21 +21403,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
     ],
     removeParams: [
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
     ],
   },
@@ -21403,21 +21427,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'ProductConnector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'ProductConnector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21427,37 +21451,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'Config',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchConnector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'Config',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchConnector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21467,29 +21491,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'QuickOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/quick-order/root',
       },
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StatePersistenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21499,13 +21523,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21515,13 +21539,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'QuoteCartEventListener',
-        importPath: '',
+        importPath: '@spartacus/quote/core',
       },
     ],
     removeParams: [
       {
         className: 'QuoteCartEventListener',
-        importPath: '',
+        importPath: '@spartacus/quote/core',
       },
     ],
   },
@@ -21531,13 +21555,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21547,61 +21571,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RegisterComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AnonymousConsentsConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RegisterComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
   },
@@ -21611,29 +21635,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
     removeParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UntypedFormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
   },
@@ -21643,29 +21667,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ReorderOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ReorderOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -21675,13 +21699,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ReorderOrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
     removeParams: [
       {
         className: 'ReorderOrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
   },
@@ -21691,45 +21715,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReorderOrderConnector',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReorderOrderConnector',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -21739,29 +21763,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -21771,37 +21795,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -21811,21 +21835,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -21835,45 +21859,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ReplenishmentOrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -21883,13 +21907,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ReplenishmentOrderHistoryAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
     removeParams: [
       {
         className: 'ReplenishmentOrderHistoryAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
   },
@@ -21899,29 +21923,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -21931,13 +21955,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RequestedDeliveryDateAdapter',
-        importPath: '',
+        importPath: '@spartacus/requested-delivery-date/core',
       },
     ],
     removeParams: [
       {
         className: 'RequestedDeliveryDateAdapter',
-        importPath: '',
+        importPath: '@spartacus/requested-delivery-date/core',
       },
     ],
   },
@@ -21947,13 +21971,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RequestedDeliveryDateConnector',
-        importPath: '',
+        importPath: '@spartacus/requested-delivery-date/core',
       },
     ],
     removeParams: [
       {
         className: 'RequestedDeliveryDateConnector',
-        importPath: '',
+        importPath: '@spartacus/requested-delivery-date/core',
       },
     ],
   },
@@ -21963,13 +21987,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ResetPasswordComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
     removeParams: [
       {
         className: 'ResetPasswordComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
   },
@@ -21979,29 +22003,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22011,13 +22035,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -22027,13 +22051,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
     removeParams: [
       {
         className: 'OrderAmendService',
-        importPath: '',
+        importPath: '@spartacus/order/components',
       },
     ],
   },
@@ -22091,13 +22115,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22107,21 +22131,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActivatedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActivatedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnifiedInjector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22131,21 +22155,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActivatedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'ActivatedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -22155,21 +22179,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ActivatedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'ActivatedRoutesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22183,11 +22207,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
@@ -22197,11 +22221,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22211,53 +22235,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
     ],
   },
@@ -22271,11 +22295,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCoreConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
@@ -22285,11 +22309,11 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'ConfiguratorCoreConfig',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -22299,21 +22323,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorLogoutEventListener',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorLanguageSetEventListener',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorLogoutEventListener',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
       {
         className: 'ConfiguratorLanguageSetEventListener',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -22323,13 +22347,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SavedCartAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/core',
       },
     ],
     removeParams: [
       {
         className: 'SavedCartAdapter',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/core',
       },
     ],
   },
@@ -22339,29 +22363,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SavedCartDetailsService',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/components',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'SavedCartDetailsService',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/components',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -22371,53 +22395,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SavedCartDetailsService',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/components',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SavedCartDetailsService',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/components',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22427,37 +22451,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SavedCartDetailsService',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/components',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'SavedCartDetailsService',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/components',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -22467,21 +22491,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
     ],
   },
@@ -22491,37 +22515,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -22531,13 +22555,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SavedCartEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/core',
       },
     ],
     removeParams: [
       {
         className: 'SavedCartEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/core',
       },
     ],
   },
@@ -22547,53 +22571,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22603,37 +22627,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -22643,45 +22667,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductImportInfoService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ProductImportInfoService',
-        importPath: '',
+        importPath: '@spartacus/cart/base/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SavedCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/saved-cart/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22691,45 +22715,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22739,29 +22763,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
     removeParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'SelectiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
     ],
   },
@@ -22771,13 +22795,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ScheduledReplenishmentOrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
     removeParams: [
       {
         className: 'ScheduledReplenishmentOrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
     ],
   },
@@ -22787,53 +22811,53 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ScheduledReplenishmentOrderConnector',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
     removeParams: [
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ScheduledReplenishmentOrderConnector',
-        importPath: '',
+        importPath: '@spartacus/order/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OrderFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
     ],
   },
@@ -22843,29 +22867,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CartItemContext',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CxDatePipe',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22899,29 +22923,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SelectFocusUtility',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SelectFocusUtility',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -22931,37 +22955,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SearchBoxComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SearchBoxComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -22971,45 +22995,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SearchboxService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SearchboxService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23019,37 +23043,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ProductSearchService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23059,21 +23083,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfigInitializerService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23083,37 +23107,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23123,21 +23147,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlParsingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UrlParsingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23147,37 +23171,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Title',
-        importPath: '',
+        importPath: '@angular/platform-browser',
       },
       {
         className: 'Meta',
-        importPath: '',
+        importPath: '@angular/platform-browser',
       },
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PageMetaLinkService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'Title',
-        importPath: '',
+        importPath: '@angular/platform-browser',
       },
       {
         className: 'Meta',
-        importPath: '',
+        importPath: '@angular/platform-browser',
       },
       {
         className: 'PageMetaService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'PageMetaLinkService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -23187,77 +23211,77 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CheckoutDeliveryAddressFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'ActiveCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CheckoutStepService',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/components',
       },
       {
         className: 'CheckoutDeliveryModesFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/base/root',
       },
       {
         className: 'CheckoutPaymentTypeFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'CheckoutCostCenterFacade',
-        importPath: '',
+        importPath: '@spartacus/checkout/b2b/root',
       },
       {
         className: 'UserCostCenterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23267,13 +23291,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SiteAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SiteAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23283,29 +23307,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ContextServiceMap',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ContextServiceMap',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -23315,29 +23339,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'JavaRegExpConverter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'JavaRegExpConverter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23347,21 +23371,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23371,13 +23395,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SiteContextEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SiteContextEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23387,37 +23411,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'LanguageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CurrencyService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23427,29 +23451,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ContextServiceMap',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ContextServiceMap',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23459,13 +23483,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SiteContextComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'SiteContextComponentService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -23475,13 +23499,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SiteContextParamsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23491,13 +23515,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SkipLinkService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'SkipLinkService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -23507,21 +23531,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SkipLinkService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SkipLinkService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -23531,21 +23555,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SkipLinkConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'SkipLinkConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -23555,13 +23579,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SmartEditService',
-        importPath: '',
+        importPath: '@spartacus/smartedit/core',
       },
     ],
     removeParams: [
       {
         className: 'SmartEditService',
-        importPath: '',
+        importPath: '@spartacus/smartedit/core',
       },
     ],
   },
@@ -23571,29 +23595,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SmartEditConfig',
-        importPath: '',
+        importPath: '@spartacus/smartedit/root',
       },
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SmartEditConfig',
-        importPath: '',
+        importPath: '@spartacus/smartedit/root',
       },
       {
         className: 'Location',
-        importPath: '',
+        importPath: '@angular/common',
       },
       {
         className: 'ScriptLoader',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23603,61 +23627,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'NgZone',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SmartEditConfig',
-        importPath: '',
+        importPath: '@spartacus/smartedit/root',
       },
     ],
     removeParams: [
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'BaseSiteService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'NgZone',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'SmartEditConfig',
-        importPath: '',
+        importPath: '@spartacus/smartedit/root',
       },
     ],
   },
@@ -23667,29 +23691,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SplitViewService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'SplitViewService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -23699,21 +23723,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ActionsSubject',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23723,13 +23747,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23739,13 +23763,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StockAdapter',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
     removeParams: [
       {
         className: 'StockAdapter',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
   },
@@ -23755,21 +23779,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'StockConnector',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
     removeParams: [
       {
         className: 'Actions',
-        importPath: '',
+        importPath: '@ngrx/effects',
       },
       {
         className: 'StockConnector',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/core',
       },
     ],
   },
@@ -23779,69 +23803,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserInterestsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserNotificationPreferenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentProductService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserInterestsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserNotificationPreferenceService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ViewContainerRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -23851,29 +23875,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserInterestsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'UserInterestsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -23883,13 +23907,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderAdapter',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderAdapter',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -23899,21 +23923,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -23923,7 +23947,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'any',
@@ -23933,7 +23957,7 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'any',
@@ -23947,13 +23971,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -23963,13 +23987,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GoogleMapRendererService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
       {
         className: 'GoogleMapRendererService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -23979,13 +24003,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -23995,29 +24019,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'StoreFinderConfig',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'StoreFinderConfig',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -24027,19 +24051,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'any',
@@ -24049,19 +24073,19 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'any',
@@ -24075,29 +24099,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
       {
         className: 'ActivatedRoute',
-        importPath: '',
+        importPath: '@angular/router',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24107,13 +24131,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -24123,13 +24147,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
     removeParams: [
       {
         className: 'StoreFinderService',
-        importPath: '',
+        importPath: '@spartacus/storefinder/core',
       },
     ],
   },
@@ -24139,37 +24163,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'HamburgerMenuService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'KeyboardFocusService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -24179,21 +24203,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
     ],
     removeParams: [
       {
         className: 'IntendedPickupLocationFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
       {
         className: 'PickupLocationsSearchFacade',
-        importPath: '',
+        importPath: '@spartacus/pickup-in-store/root',
       },
     ],
   },
@@ -24219,21 +24243,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24243,13 +24267,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SubscriptionBillingEventListener',
-        importPath: '',
+        importPath: '@spartacus/subscription-billing/root',
       },
     ],
     removeParams: [
       {
         className: 'SubscriptionBillingEventListener',
-        importPath: '',
+        importPath: '@spartacus/subscription-billing/root',
       },
     ],
   },
@@ -24259,21 +24283,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'BasePageMetaResolver',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24283,21 +24307,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -24307,21 +24331,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Renderer2',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24331,13 +24355,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableRendererService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'TableRendererService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -24347,13 +24371,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -24363,13 +24387,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -24403,21 +24427,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TableConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'TableConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -24427,29 +24451,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24459,21 +24483,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'SiteContextConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RendererFactory2',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -24483,37 +24507,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TmsConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/tms/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'WindowRef',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'TmsConfig',
-        importPath: '',
+        importPath: '@spartacus/tracking/tms/core',
       },
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -24523,21 +24547,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UnitTreeService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UnitTreeService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -24547,29 +24571,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'DisableInfoService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'DisableInfoService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -24579,21 +24603,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'AuthStorageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24603,29 +24627,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'OrderHistoryFacade',
-        importPath: '',
+        importPath: '@spartacus/order/root',
       },
       {
         className: 'LaunchDialogService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -24635,29 +24659,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProfileTagLifecycleService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagPushEventsService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
     removeParams: [
       {
         className: 'ProfileTagLifecycleService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagPushEventsService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
       {
         className: 'ProfileTagEventService',
-        importPath: '',
+        importPath: '@spartacus/cds',
       },
     ],
   },
@@ -24667,21 +24691,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -24691,13 +24715,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'I18nConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24707,21 +24731,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LazyModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Injector',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'LazyModulesService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24731,29 +24755,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -24763,29 +24787,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UnitAddressFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UnitAddressFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -24795,21 +24819,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
     ],
     removeParams: [
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
     ],
   },
@@ -24819,37 +24843,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitAddressService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitAddressFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitAddressService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitAddressFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -24859,21 +24883,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -24883,29 +24907,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -24915,13 +24939,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -24931,37 +24955,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitChildService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitChildService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -24971,13 +24995,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -24987,21 +25011,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25011,13 +25035,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -25027,13 +25051,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -25043,21 +25067,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25067,21 +25091,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25091,21 +25115,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25115,37 +25139,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25155,21 +25179,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UnitOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UnitOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25179,29 +25203,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitOrderFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25211,29 +25235,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25243,21 +25267,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UnitTreeService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'UnitTreeService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25267,37 +25291,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UnitItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UnitTreeService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UnitItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UnitTreeService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -25307,13 +25331,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UnitOrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/core',
       },
     ],
     removeParams: [
       {
         className: 'UnitOrderAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/core',
       },
     ],
   },
@@ -25323,13 +25347,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UnitLevelOrderDetailService',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/components',
       },
     ],
     removeParams: [
       {
         className: 'UnitLevelOrderDetailService',
-        importPath: '',
+        importPath: '@spartacus/organization/unit-order/components',
       },
     ],
   },
@@ -25339,29 +25363,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25371,13 +25395,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -25387,21 +25411,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25411,21 +25435,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25435,29 +25459,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25467,37 +25491,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UnitUserRolesFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UserItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UnitUserRolesFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UserItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -25507,13 +25531,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25523,45 +25547,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUnitUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitUserRolesFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUnitUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UnitUserRolesFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25571,13 +25595,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UpdateEmailComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
     removeParams: [
       {
         className: 'UpdateEmailComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
   },
@@ -25587,45 +25611,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserEmailFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserEmailFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25635,13 +25659,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UpdatePasswordComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
     removeParams: [
       {
         className: 'UpdatePasswordComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
   },
@@ -25651,45 +25675,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserPasswordFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthRedirectService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25699,13 +25723,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UpdateProfileComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
     removeParams: [
       {
         className: 'UpdateProfileComponentService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/components',
       },
     ],
   },
@@ -25715,21 +25739,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25739,13 +25763,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'GlobService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25755,13 +25779,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -25771,13 +25795,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25787,13 +25811,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAccountAdapter',
-        importPath: '',
+        importPath: '@spartacus/user/account/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAccountAdapter',
-        importPath: '',
+        importPath: '@spartacus/user/account/core',
       },
     ],
   },
@@ -25803,21 +25827,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25827,13 +25851,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAccountEventListener',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
     ],
     removeParams: [
       {
         className: 'UserAccountEventListener',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
     ],
   },
@@ -25843,29 +25867,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAccountConnector',
-        importPath: '',
+        importPath: '@spartacus/user/account/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAccountConnector',
-        importPath: '',
+        importPath: '@spartacus/user/account/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25875,13 +25899,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAddressAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAddressAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25891,37 +25915,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserAddressConnector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserAddressConnector',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25931,21 +25955,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -25955,29 +25979,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -25987,13 +26011,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAuthEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAuthEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26003,29 +26027,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserChangePasswordFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'UserItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserChangePasswordFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'MessageService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -26035,13 +26059,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserConsentAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserConsentAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26051,29 +26075,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26083,13 +26107,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserCostCenterAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserCostCenterAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26099,21 +26123,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26123,21 +26147,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'OutletContextData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -26147,21 +26171,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26171,29 +26195,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26203,13 +26227,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'StateEventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26219,13 +26243,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserEventBuilder',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26235,37 +26259,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UserProfileFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26275,13 +26299,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserGroupAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'UserGroupAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26291,13 +26315,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -26307,21 +26331,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'ItemService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'OrgUnitService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26331,37 +26355,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserGroupFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserGroupFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26371,21 +26395,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26395,29 +26419,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26427,21 +26451,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26451,21 +26475,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserGroupUserListService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'UserGroupUserListService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
     ],
   },
@@ -26475,29 +26499,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26507,37 +26531,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
     removeParams: [
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Router',
-        importPath: '',
+        importPath: '@angular/router',
       },
     ],
   },
@@ -26547,13 +26571,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserInterestsAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserInterestsAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26563,21 +26587,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26587,37 +26611,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CurrentUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'CurrentUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/components',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26627,21 +26651,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26651,21 +26675,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26675,29 +26699,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26707,13 +26731,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserPaymentAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserPaymentAdapter',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26723,21 +26747,21 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26747,29 +26771,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'PermissionService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -26779,13 +26803,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserProfileAdapter',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
     ],
     removeParams: [
       {
         className: 'UserProfileAdapter',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
     ],
   },
@@ -26795,61 +26819,61 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'EventService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'QueryService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -26859,45 +26883,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserProfileService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
     removeParams: [
       {
         className: 'UserProfileService',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'UserProfileConnector',
-        importPath: '',
+        importPath: '@spartacus/user/profile/core',
       },
       {
         className: 'AuthService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CommandService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
     ],
   },
@@ -26907,13 +26931,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserRegistrationAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/core',
       },
     ],
     removeParams: [
       {
         className: 'UserRegistrationAdapter',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/core',
       },
     ],
   },
@@ -26923,13 +26947,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserRegistrationFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/components',
       },
     ],
     removeParams: [
       {
         className: 'UserRegistrationFormService',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/components',
       },
     ],
   },
@@ -26939,69 +26963,69 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserRegistrationFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
     removeParams: [
       {
         className: 'UserRegisterFacade',
-        importPath: '',
+        importPath: '@spartacus/user/profile/root',
       },
       {
         className: 'UserAddressService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'UserRegistrationFacade',
-        importPath: '',
+        importPath: '@spartacus/organization/user-registration/root',
       },
       {
         className: 'TranslationService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'GlobalMessageService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'AuthConfigService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'RoutingService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'FormBuilder',
-        importPath: '',
+        importPath: '@angular/forms',
       },
     ],
   },
@@ -27011,29 +27035,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
     removeParams: [
       {
         className: 'TableService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'B2BUserService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
       {
         className: 'UserGroupService',
-        importPath: '',
+        importPath: '@spartacus/organization/administration/core',
       },
     ],
   },
@@ -27043,37 +27067,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
     removeParams: [
       {
         className: 'HttpClient',
-        importPath: '',
+        importPath: '@angular/common/http',
       },
       {
         className: 'OccEndpointsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConverterService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ConfiguratorExpertModeService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/rulebased',
       },
     ],
   },
@@ -27083,37 +27107,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
     removeParams: [
       {
         className: 'ConfiguratorRouterExtractorService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
       {
         className: 'BreakpointService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'LayoutConfig',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'CommonConfiguratorUtilsService',
-        importPath: '',
+        importPath: '@spartacus/product-configurator/common',
       },
     ],
   },
@@ -27123,45 +27147,45 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'MediaService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'CmsComponentData',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'MediaService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'SemanticPathService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'CmsService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -27171,29 +27195,29 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'SplitViewService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
     removeParams: [
       {
         className: 'SplitViewService',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
       {
         className: 'ElementRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
       {
         className: 'ChangeDetectorRef',
-        importPath: '',
+        importPath: '@angular/core',
       },
     ],
   },
@@ -27243,13 +27267,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'WishListFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/wish-list/root',
       },
     ],
     removeParams: [
       {
         className: 'WishListFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/wish-list/root',
       },
     ],
   },
@@ -27259,13 +27283,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
     removeParams: [
       {
         className: 'ProductListItemContextSource',
-        importPath: '',
+        importPath: '@spartacus/storefront',
       },
     ],
   },
@@ -27275,37 +27299,37 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'Store',
-        importPath: '',
+        importPath: '@ngrx/store',
       },
       {
         className: 'UserAccountFacade',
-        importPath: '',
+        importPath: '@spartacus/user/account/root',
       },
       {
         className: 'MultiCartFacade',
-        importPath: '',
+        importPath: '@spartacus/cart/base/root',
       },
       {
         className: 'UserIdService',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },
@@ -27315,13 +27339,13 @@ export const GENERATED_CONSTRUCTOR_MIGRATIONS: ConstructorDeprecation[] = [
     deprecatedParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
     removeParams: [
       {
         className: 'OccConfig',
-        importPath: '',
+        importPath: '@spartacus/core',
       },
     ],
   },

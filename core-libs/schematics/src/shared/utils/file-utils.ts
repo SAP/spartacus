@@ -41,6 +41,8 @@ export enum InsertDirection {
 export interface ClassType {
   className: string;
   importPath?: string;
+  /** Equivalent public entrypoints exporting the same original type. */
+  importPaths?: string[];
   literalInference?: string;
   injectionToken?: {
     token: string;

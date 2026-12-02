@@ -547,4 +547,32 @@ describe('Angular 22 inject() constructor migration (221121_24)', () => {
       expect(appTree.readContent('/src/index.ts')).toEqual(fixture);
     }
   );
+  it('warns and preserves constructor overload signatures for manual review', async () => {
+    const fixture = CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+      '  constructor(',
+      '  constructor(...args: unknown[]);\n  constructor('
+    );
+    writeFile(host, '/src/index.ts', fixture);
+    const warnings: string[] = [];
+    const subscription = schematicRunner.logger.subscribe((entry) =>
+      warnings.push(entry.message)
+    );
+    await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+    expect(appTree.readContent('/src/index.ts')).toBe(fixture);
+    expect(
+      warnings.some((message) => message.includes('constructor overloads'))
+    ).toBe(true);
+    subscription.unsubscribe();
+  });
+
+  it('preserves a same-named dependency imported from another framework module', async () => {
+    const fixture = CUSTOMER_EXTENDS_ADD_TO_CART.replace(
+      "import { EventService } from '@spartacus/core';",
+      "import { EventService } from '@spartacus/customer-events';"
+    );
+    expect(fixture).not.toBe(CUSTOMER_EXTENDS_ADD_TO_CART);
+    writeFile(host, '/src/index.ts', fixture);
+    await runMigration(appTree, schematicRunner, MIGRATION_SCRIPT_NAME);
+    expect(appTree.readContent('/src/index.ts')).toBe(fixture);
+  });
 });

@@ -83,9 +83,17 @@ function migrateClass(
   context: SchematicContext
 ): ReplaceChange[] {
   const record = getBaseMigration(declaration, imports);
-  const classConstructor = declaration.members.find(
-    ts.isConstructorDeclaration
-  );
+  const constructors = declaration.members.filter(ts.isConstructorDeclaration);
+  if (record && constructors.length > 1) {
+    context.logger.warn(
+      source.fileName +
+        ': review constructor overloads of ' +
+        declaration.name?.text +
+        ' manually; overload signatures must be updated together.'
+    );
+    return [];
+  }
+  const classConstructor = constructors[0];
   if (!record || !classConstructor?.body) {
     return [];
   }
@@ -155,23 +163,27 @@ function matchesDeprecatedParameters(
 ): boolean {
   return (
     parameters.length === record.deprecatedParams.length &&
-    parameters.every(
-      (parameter, index) =>
-        getParameterTypeName(source, parameter, imports) ===
-        record.deprecatedParams[index].className
+    parameters.every((parameter, index) =>
+      matchesParameterType(
+        source,
+        parameter,
+        imports,
+        record.deprecatedParams[index]
+      )
     )
   );
 }
 
-function getParameterTypeName(
+function matchesParameterType(
   source: ts.SourceFile,
   parameter: ts.ParameterDeclaration | undefined,
-  imports: ts.ImportSpecifier[]
-): string | undefined {
+  imports: ts.ImportSpecifier[],
+  expected: ConstructorDeprecation['deprecatedParams'][number]
+): boolean {
   // Customer DI decorators can select a different token or injector scope.
   // The generated type fingerprint cannot prove the same provider identity.
   if (parameter && ts.getDecorators(parameter)?.length) {
-    return undefined;
+    return false;
   }
   const type = parameter?.type;
   const name =
@@ -186,12 +198,18 @@ function getParameterTypeName(
       ts.isStringLiteral(declaration.moduleSpecifier) &&
       isFrameworkDependency(declaration.moduleSpecifier.text)
     ) {
-      return typeImport.propertyName?.text ?? name;
+      return (
+        (typeImport.propertyName?.text ?? name) === expected.className &&
+        (expected.importPaths ?? [expected.importPath]).includes(
+          declaration.moduleSpecifier.text
+        )
+      );
     }
-    return undefined;
+    return false;
   }
   // Never match an unrelated customer class merely by its unqualified name.
-  return name &&
+  return (
+    name === expected.className &&
     [
       'any',
       'unknown',
@@ -200,9 +218,9 @@ function getParameterTypeName(
       'string',
       'number',
       'boolean',
-    ].includes(name)
-    ? name
-    : undefined;
+    ].includes(name) &&
+    !expected.importPath
+  );
 }
 
 function isFrameworkDependency(importPath: string): boolean {
