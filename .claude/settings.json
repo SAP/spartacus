@@ -30,7 +30,6 @@
       "Bash(git worktree prune *)",
       
       "Bash(npx vitest *)",
-      "Bash(npx tsc *)",
 
       "mcp__ide__getDiagnostics",
 
