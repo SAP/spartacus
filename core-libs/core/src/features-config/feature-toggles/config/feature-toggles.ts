@@ -406,6 +406,11 @@ export interface FeatureTogglesInterface {
   enableRemoveVoucherEndpoint?: boolean;
 
   /**
+   * In `PageLayoutComponent`, When enabled, should render the layout with custom page templates
+   */
+  enableCustomPageTemplate?: boolean;
+
+  /**
    * When enabled, shows sort fields only at the top of the table.
    * When disabled, shows sort fields at both top and bottom.
    */
@@ -1082,6 +1087,7 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   useEnhancedSecurePasswordValidators: true,
   enableApplyVoucherEndpoint: false,
   enableRemoveVoucherEndpoint: true,
+  enableCustomPageTemplate: false,
   showSortFieldsOnlyAtTop: true,
   showRequiredAsterisks: true,
   enableExpiredRefreshTokenHandlers: true,
