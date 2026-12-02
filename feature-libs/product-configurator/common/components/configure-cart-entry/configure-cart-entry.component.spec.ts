@@ -73,6 +73,7 @@ describe('ConfigureCartEntryComponent', () => {
         },
         ...provideMockFeatureToggles({
           productConfiguratorCPQContainer: false,
+          productConfiguratorAlertRestyling: false,
         }),
       ],
     }).overrideComponent(ConfigureCartEntryComponent, {
@@ -84,6 +85,7 @@ describe('ConfigureCartEntryComponent', () => {
   function assignTestArtifacts(): void {
     featureToggles = TestBed.inject(MockFeatureTogglesController);
     featureToggles.set('productConfiguratorCPQContainer', false);
+    featureToggles.set('productConfiguratorAlertRestyling', false);
     mockRouterState = structuredClone(mockBaseRouterState);
     fixture = TestBed.createComponent(ConfigureCartEntryComponent);
     component = fixture.componentInstance;
@@ -461,6 +463,7 @@ describe('ConfigureCartEntryComponent', () => {
       describe('with productConfiguratorCPQContainer enabled', () => {
         beforeEach(() => {
           featureToggles.set('productConfiguratorCPQContainer', true);
+          featureToggles.set('productConfiguratorAlertRestyling', true);
         });
 
         it("should be 'Edit Bundle Configuration' in edit mode for configurator type CLOUDCPQCONFIGURATOR", () => {
@@ -475,7 +478,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementToContainText(
             expect,
             htmlElem,
-            'a',
+            'button',
             'configurator.header.editBundleConfiguration'
           );
         });
@@ -493,7 +496,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementToContainText(
             expect,
             htmlElem,
-            'a',
+            'button',
             'configurator.header.editProductConfiguration'
           );
         });
@@ -509,7 +512,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementToContainText(
             expect,
             htmlElem,
-            'a',
+            'button',
             'configurator.header.displayBundleConfiguration'
           );
         });
@@ -629,6 +632,57 @@ describe('ConfigureCartEntryComponent', () => {
             expect,
             htmlElem,
             'a.link'
+          );
+          CommonConfiguratorTestUtilsService.expectElementNotPresent(
+            expect,
+            htmlElem,
+            'button.link'
+          );
+        });
+
+        it('should render a button when productConfiguratorCPQContainer and productConfiguratorAlertRestyling are enabled', () => {
+          featureToggles.set('productConfiguratorCPQContainer', true);
+          featureToggles.set('productConfiguratorAlertRestyling', true);
+          component.disabled = false;
+          component.readOnly = false;
+          component.cartEntry = {
+            entryNumber: 0,
+            product: { configuratorType: ConfiguratorType.CPQ },
+          };
+          fixture.detectChanges();
+
+          CommonConfiguratorTestUtilsService.expectElementPresent(
+            expect,
+            htmlElem,
+            'button.link.cx-action-link'
+          );
+          CommonConfiguratorTestUtilsService.expectElementNotPresent(
+            expect,
+            htmlElem,
+            'a.link.cx-action-link'
+          );
+        });
+
+        it('should render an anchor when productConfiguratorCPQContainer is enabled and productConfiguratorAlertRestyling is disabled', () => {
+          featureToggles.set('productConfiguratorCPQContainer', true);
+          featureToggles.set('productConfiguratorAlertRestyling', false);
+          component.disabled = false;
+          component.readOnly = false;
+          component.cartEntry = {
+            entryNumber: 0,
+            product: { configuratorType: ConfiguratorType.CPQ },
+          };
+          fixture.detectChanges();
+
+          CommonConfiguratorTestUtilsService.expectElementPresent(
+            expect,
+            htmlElem,
+            'a.link.cx-action-link'
+          );
+          CommonConfiguratorTestUtilsService.expectElementNotPresent(
+            expect,
+            htmlElem,
+            'button.link.cx-action-link'
           );
         });
 
@@ -855,6 +909,7 @@ describe('ConfigureCartEntryComponent', () => {
       describe('with productConfiguratorCPQContainer enabled', () => {
         beforeEach(() => {
           featureToggles.set('productConfiguratorCPQContainer', true);
+          featureToggles.set('productConfiguratorAlertRestyling', true);
           component.readOnly = false;
           component.disabled = false;
           component.msgBanner = false;
@@ -869,7 +924,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementContainsA11y(
             expect,
             htmlElem,
-            'a',
+            'button',
             'cx-action-link',
             undefined,
             'aria-label',
@@ -888,7 +943,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementContainsA11y(
             expect,
             htmlElem,
-            'a',
+            'button',
             'cx-action-link',
             undefined,
             'aria-label',
@@ -905,7 +960,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementContainsA11y(
             expect,
             htmlElem,
-            'a',
+            'button',
             'cx-action-link',
             undefined,
             'aria-label',
@@ -923,7 +978,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementContainsA11y(
             expect,
             htmlElem,
-            'a',
+            'button',
             'cx-action-link',
             undefined,
             'aria-label',
@@ -932,7 +987,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementContainsA11y(
             expect,
             htmlElem,
-            'a',
+            'button',
             'cx-action-link',
             undefined,
             'aria-describedby',
@@ -950,7 +1005,7 @@ describe('ConfigureCartEntryComponent', () => {
           CommonConfiguratorTestUtilsService.expectElementContainsA11y(
             expect,
             htmlElem,
-            'a',
+            'button',
             'cx-action-link',
             undefined,
             'aria-label',
@@ -966,9 +1021,9 @@ describe('ConfigureCartEntryComponent', () => {
             product: { configuratorType: ConfiguratorType.CPQ, name: 'Train' },
           };
           fixture.detectChanges();
-          expect(htmlElem.querySelector('a')?.hasAttribute('aria-label')).toBe(
-            false
-          );
+          expect(
+            htmlElem.querySelector('button')?.hasAttribute('aria-label')
+          ).toBe(false);
         });
       });
 

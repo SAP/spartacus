@@ -189,6 +189,7 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
         },
         ...provideMockFeatureToggles({
           productConfiguratorCPQContainer: false,
+          productConfiguratorAlertRestyling: true,
         }),
       ],
     }).overrideComponent(ConfiguratorConflictAndErrorMessagesComponent, {
@@ -201,6 +202,7 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
   beforeEach(() => {
     featureToggles = TestBed.inject(MockFeatureTogglesController);
     featureToggles.set('productConfiguratorCPQContainer', false);
+    featureToggles.set('productConfiguratorAlertRestyling', true);
 
     fixture = TestBed.createComponent(
       ConfiguratorConflictAndErrorMessagesComponent
@@ -230,7 +232,7 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
     CommonConfiguratorTestUtilsService.expectElementNotPresent(
       expect,
       htmlElem,
-      '.alert-message'
+      '.alert'
     );
   });
   it('should not render all messages initially', () => {
@@ -241,7 +243,7 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
     CommonConfiguratorTestUtilsService.expectElementPresent(
       expect,
       htmlElem,
-      '.alert-message'
+      '.alert'
     );
     CommonConfiguratorTestUtilsService.expectElementPresent(
       expect,
@@ -277,7 +279,7 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
     CommonConfiguratorTestUtilsService.expectElementPresent(
       expect,
       htmlElem,
-      '.alert-message'
+      '.alert'
     );
     CommonConfiguratorTestUtilsService.expectElementToContainText(
       expect,
@@ -324,7 +326,7 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
     CommonConfiguratorTestUtilsService.expectElementPresent(
       expect,
       htmlElem,
-      '.alert-message'
+      '.alert'
     );
     CommonConfiguratorTestUtilsService.expectElementNotPresent(
       expect,
@@ -473,7 +475,7 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
       CommonConfiguratorTestUtilsService.expectElementNotPresent(
         expect,
         htmlElem,
-        '.alert-message'
+        '.alert'
       );
     });
 
@@ -712,54 +714,99 @@ describe('ConfiguratorConflictAndErrorMessagesComponent', () => {
     });
   });
 
-  describe('Accessibility', () => {
+  describe('productConfiguratorAlertRestyling', () => {
+    it('should render Spartacus alert markup when enabled', () => {
+      configuration = configWithMessages;
+      featureToggles.set('productConfiguratorAlertRestyling', true);
+      fixture.detectChanges();
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.alert.alert-warning'
+      );
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.alert.alert-danger'
+      );
+      CommonConfiguratorTestUtilsService.expectElementNotPresent(
+        expect,
+        htmlElem,
+        '.alert-message'
+      );
+    });
+
+    it('should render legacy alert-message markup when disabled', () => {
+      configuration = configWithMessages;
+      featureToggles.set('productConfiguratorAlertRestyling', false);
+      fixture.detectChanges();
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.alert-message-invalid-warning'
+      );
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.alert-message-error'
+      );
+      CommonConfiguratorTestUtilsService.expectElementNotPresent(
+        expect,
+        htmlElem,
+        '.alert.alert-warning'
+      );
+    });
+  });
+
+  describe('Accessibility with productConfiguratorAlertRestyling enabled', () => {
     beforeEach(() => {
       configuration = configWithMessages;
+      featureToggles.set('productConfiguratorAlertRestyling', true);
       fixture.detectChanges();
     });
 
-    it("should contain div element with class name 'alert-message-invalid-warning' and 'aria-live' attribute that indicates that an element will be updated, and describes the types of updates a user can expect from the live region", () => {
+    it("should contain div element with class name 'alert-warning' and 'aria-live' attribute that indicates that an element will be updated, and describes the types of updates a user can expect from the live region", () => {
       CommonConfiguratorTestUtilsService.expectElementContainsA11y(
         expect,
         htmlElem,
         'div',
-        'alert-message-invalid-warning',
+        'alert-warning',
         0,
         'aria-live',
         'assertive'
       );
     });
 
-    it("should contain div element with class name 'alert-message-invalid-warning' and 'aria-atomic' attribute that indicates whether a screen reader will present a changed region based on the change notifications defined by the aria-relevant attribute", () => {
+    it("should contain div element with class name 'alert-warning' and 'aria-atomic' attribute that indicates whether a screen reader will present a changed region based on the change notifications defined by the aria-relevant attribute", () => {
       CommonConfiguratorTestUtilsService.expectElementContainsA11y(
         expect,
         htmlElem,
         'div',
-        'alert-message-invalid-warning',
+        'alert-warning',
         0,
         'aria-atomic',
         'true'
       );
     });
 
-    it("should contain div element with class name 'alert-message-error' and 'aria-live' attribute that indicates that an element will be updated, and describes the types of updates a user can expect from the live region", () => {
+    it("should contain div element with class name 'alert-danger' and 'aria-live' attribute that indicates that an element will be updated, and describes the types of updates a user can expect from the live region", () => {
       CommonConfiguratorTestUtilsService.expectElementContainsA11y(
         expect,
         htmlElem,
         'div',
-        'alert-message-error',
+        'alert-danger',
         0,
         'aria-live',
         'assertive'
       );
     });
 
-    it("should contain div element with class name 'alert-message-error' and 'aria-atomic' attribute that indicates whether a screen reader will present a changed region based on the change notifications defined by the aria-relevant attribute", () => {
+    it("should contain div element with class name 'alert-danger' and 'aria-atomic' attribute that indicates whether a screen reader will present a changed region based on the change notifications defined by the aria-relevant attribute", () => {
       CommonConfiguratorTestUtilsService.expectElementContainsA11y(
         expect,
         htmlElem,
         'div',
-        'alert-message-error',
+        'alert-danger',
         0,
         'aria-atomic',
         'true'

@@ -7,7 +7,13 @@
 import { AsyncPipe, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FeatureToggles, TranslatePipe, UrlPipe } from '@spartacus/core';
+import {
+  FeatureDirective,
+  FeatureToggles,
+  TranslatePipe,
+  UrlPipe,
+  useFeatureStyles,
+} from '@spartacus/core';
 import {
   CommonConfigurator,
   CommonConfiguratorUtilsService,
@@ -25,7 +31,15 @@ import { ConfiguratorStorefrontUtilsService } from '../service/configurator-stor
   selector: 'cx-configurator-overview-notification-banner',
   templateUrl: './configurator-overview-notification-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, IconComponent, RouterLink, AsyncPipe, TranslatePipe, UrlPipe],
+  imports: [
+    NgIf,
+    IconComponent,
+    RouterLink,
+    AsyncPipe,
+    TranslatePipe,
+    UrlPipe,
+    FeatureDirective,
+  ],
 })
 export class ConfiguratorOverviewNotificationBannerComponent {
   routerData$: Observable<ConfiguratorRouter.Data> =
@@ -87,7 +101,9 @@ export class ConfiguratorOverviewNotificationBannerComponent {
     protected configuratorCommonsService: ConfiguratorCommonsService,
     protected configRouterExtractorService: ConfiguratorRouterExtractorService,
     protected commonConfigUtilsService: CommonConfiguratorUtilsService
-  ) {}
+  ) {
+    useFeatureStyles('productConfiguratorAlertRestyling');
+  }
 
   /**
    * Verifies whether the links that navigate to the configuration for resolving

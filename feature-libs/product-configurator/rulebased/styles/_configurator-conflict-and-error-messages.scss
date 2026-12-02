@@ -105,5 +105,87 @@
         text-decoration: underline;
       }
     }
+
+    @include forFeature('productConfiguratorAlertRestyling') {
+      @include cx-configurator-alert-restyling-icon();
+
+      .alert {
+        @include cx-configurator-alert-restyling-layout(
+          $text-align: var(--cx-text-align, center),
+          $justify-content: center,
+          $padding-block-start: 10px,
+          $padding-block-end: 10px,
+          $padding-inline-start: 20px,
+          $padding-inline-end: 20px,
+          $margin-block-end: 1rem,
+          $align-self: center
+        );
+        color: var(--cx-color, var(--cx-color-text));
+        @include type('6', 'semi');
+        line-height: var(--cx-line-height, 1.5);
+        flex-direction: row;
+        display: flex;
+        flex-wrap: wrap;
+        @include media-breakpoint-up(lg) {
+          width: 1140px;
+        }
+
+        @include media-breakpoint-down(lg) {
+          width: 100%;
+        }
+
+        @include cx-configurator-alert-restyling-icon-slot(
+          $danger: true,
+          $warning: true,
+          $positioned-icon: true
+        );
+
+        @include cx-highContrastTheme-dark {
+          &.alert-warning {
+            color: var(--cx-color-light);
+          }
+        }
+
+        .cx-warning-text,
+        .cx-error-text {
+          padding-inline-end: 10px;
+        }
+        .cx-warning-messages.inline,
+        .cx-error-messages.inline {
+          flex-basis: auto;
+        }
+
+        .cx-warning-messages,
+        .cx-error-messages {
+          flex-basis: 100%;
+          display: flex;
+          flex-direction: column;
+
+          .cx-warning-message,
+          .cx-error-message {
+            display: none;
+            align-self: center;
+          }
+
+          .cx-warning-message.open,
+          .cx-error-message.open {
+            display: list-item;
+            list-style: disc;
+          }
+          .cx-warning-message.open:only-child,
+          .cx-error-message.open:only-child {
+            display: inline;
+          }
+        }
+
+        .cx-error-toggle,
+        .cx-warning-toggle {
+          border: none;
+          background-color: transparent;
+          outline-offset: 0px;
+          text-decoration: underline;
+        }
+      }
+    }
   }
 }

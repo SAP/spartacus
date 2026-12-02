@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { I18nTestingModule } from '@spartacus/core';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { IconComponent, IconTestingModule } from '@spartacus/storefront';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
 import { Configurator } from '../../core/model/configurator.model';
@@ -11,11 +15,16 @@ describe('ConfigurationConflictSuggestionComponent', () => {
   let component: ConfiguratorConflictSuggestionComponent;
   let fixture: ComponentFixture<ConfiguratorConflictSuggestionComponent>;
   let htmlElem: HTMLElement;
+  let featureToggles: MockFeatureTogglesController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [I18nTestingModule, ConfiguratorConflictSuggestionComponent],
-      providers: [],
+      providers: [
+        ...provideMockFeatureToggles({
+          productConfiguratorAlertRestyling: true,
+        }),
+      ],
     })
       .overrideComponent(ConfiguratorConflictSuggestionComponent, {
         remove: { imports: [IconComponent] },
@@ -30,6 +39,8 @@ describe('ConfigurationConflictSuggestionComponent', () => {
   });
 
   beforeEach(() => {
+    featureToggles = TestBed.inject(MockFeatureTogglesController);
+    featureToggles.set('productConfiguratorAlertRestyling', true);
     fixture = TestBed.createComponent(ConfiguratorConflictSuggestionComponent);
     component = fixture.componentInstance;
     htmlElem = fixture.nativeElement;
@@ -65,8 +76,50 @@ describe('ConfigurationConflictSuggestionComponent', () => {
     expect(component.displayConflictSuggestion(group)).toBe(false);
   });
 
-  describe('Accessibility', () => {
+  describe('productConfiguratorAlertRestyling', () => {
+    it('should render Spartacus alert markup when enabled', () => {
+      const conflictGroup = {
+        ...ConfiguratorTestUtils.createGroup('1'),
+        groupType: Configurator.GroupType.CONFLICT_GROUP,
+        attributes: [{ name: 'attribute_01', label: 'attribute_label_01' }],
+      };
+      component.currentGroup = conflictGroup;
+      component.attribute = conflictGroup.attributes[0];
+      featureToggles.set('productConfiguratorAlertRestyling', true);
+      fixture.detectChanges();
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.alert.alert-info'
+      );
+    });
+
+    it('should render legacy markup when disabled', () => {
+      const conflictGroup = {
+        ...ConfiguratorTestUtils.createGroup('1'),
+        groupType: Configurator.GroupType.CONFLICT_GROUP,
+        attributes: [{ name: 'attribute_01', label: 'attribute_label_01' }],
+      };
+      component.currentGroup = conflictGroup;
+      component.attribute = conflictGroup.attributes[0];
+      featureToggles.set('productConfiguratorAlertRestyling', false);
+      fixture.detectChanges();
+      CommonConfiguratorTestUtilsService.expectElementNotPresent(
+        expect,
+        htmlElem,
+        '.alert'
+      );
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.cx-title'
+      );
+    });
+  });
+
+  describe('Accessibility with productConfiguratorAlertRestyling enabled', () => {
     beforeEach(() => {
+      featureToggles.set('productConfiguratorAlertRestyling', true);
       const conflictGroup = {
         ...ConfiguratorTestUtils.createGroup('1'),
 

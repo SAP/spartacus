@@ -1,38 +1,74 @@
 %cx-configurator-conflict-suggestion {
-  .alert {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    align-items: start;
-    min-height: auto;
-    text-align: start;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  background-color: mix(#ffffff, theme-color('light'), 90%);
+  border: 1px solid var(--cx-color-light);
+  @include cx-highContrastTheme {
+    border: 1px solid var(--cx-color-dark);
+    background: var(--cx-color-background) none;
+  }
+  border-radius: 2px;
+  padding-inline-start: 15px;
+  padding-inline-end: 15px;
+  padding-block-start: 15px;
+  padding-block-end: 15px;
+  margin-inline-start: -15px;
+  margin-inline-end: -15px;
+  margin-block-start: 0px;
+  margin-block-end: 15px;
 
-    padding-inline-start: 15px;
-    padding-inline-end: 15px;
+  @include media-breakpoint-down(sm) {
+    padding-inline-start: 35px;
+    padding-inline-end: 35px;
     padding-block-start: 15px;
     padding-block-end: 15px;
-    margin-inline-start: -15px;
-    margin-inline-end: -15px;
-    margin-block-start: 0;
-    margin-block-end: 15px;
-
-    @include media-breakpoint-down(sm) {
-      padding-inline-start: 35px;
-      padding-inline-end: 35px;
-    }
-  }
-
-  .cx-suggestion-content {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
   }
 
   .cx-title {
     font-weight: bold;
     padding-inline-end: 5px;
-    padding-inline-start: 0;
+    padding-inline-start: 0px;
+  }
+
+  @include forFeature('productConfiguratorAlertRestyling') {
+    display: block;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    @include cx-configurator-alert-restyling-icon();
+
+    .alert {
+      @include cx-configurator-alert-restyling-layout(
+        $width: null,
+        $padding-inline-start: 15px,
+        $padding-inline-end: 15px,
+        $margin-inline-start: -15px,
+        $margin-inline-end: -15px,
+        $margin-block-start: 0,
+        $margin-block-end: 15px
+      );
+      @include cx-configurator-alert-restyling-inline-padding-sm(35px, 35px);
+      @include cx-configurator-alert-restyling-icon-slot(
+        $danger: false,
+        $warning: false,
+        $reset-icon-padding: true
+      );
+    }
+
+    .cx-suggestion-content {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cx-title {
+      padding-inline-start: 0;
+    }
   }
 }

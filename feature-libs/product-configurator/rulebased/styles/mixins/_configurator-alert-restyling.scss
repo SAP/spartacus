@@ -1,0 +1,131 @@
+/// @param {Number | null} $padding - When set (e.g. `0`), applied to host-level `cx-icon`.
+@mixin cx-configurator-alert-restyling-icon($padding: null) {
+  cx-icon {
+    font-size: 20px;
+
+    @if $padding != null {
+      padding: $padding;
+    }
+  }
+}
+
+/// Layout and spacing for a restyled `.alert` element.
+@mixin cx-configurator-alert-restyling-layout(
+  $text-align: var(--cx-text-align, start),
+  $justify-content: flex-start,
+  $width: 100%,
+  $padding-inline-start: 20px,
+  $padding-inline-end: 25px,
+  $padding-block-start: 15px,
+  $padding-block-end: 15px,
+  $margin-block-start: null,
+  $margin-block-end: null,
+  $margin-inline-start: null,
+  $margin-inline-end: null,
+  $font-weight: null,
+  $align-self: null
+) {
+  @if $width != null {
+    width: $width;
+  }
+  justify-content: $justify-content;
+  text-align: $text-align;
+  align-items: center;
+  min-height: auto;
+  padding-inline-start: $padding-inline-start;
+  padding-inline-end: $padding-inline-end;
+  padding-block-start: $padding-block-start;
+  padding-block-end: $padding-block-end;
+
+  @if $margin-block-start != null {
+    margin-block-start: $margin-block-start;
+  }
+  @if $margin-block-end != null {
+    margin-block-end: $margin-block-end;
+  }
+  @if $margin-inline-start != null {
+    margin-inline-start: $margin-inline-start;
+  }
+  @if $margin-inline-end != null {
+    margin-inline-end: $margin-inline-end;
+  }
+  @if $font-weight != null {
+    font-weight: $font-weight;
+  }
+  @if $align-self != null {
+    align-self: $align-self;
+  }
+}
+
+/// Reduces horizontal padding on small viewports (overview banner, conflict solver).
+@mixin cx-configurator-alert-restyling-inline-padding-sm(
+  $padding-inline-start: 20px,
+  $padding-inline-end: 20px
+) {
+  @include media-breakpoint-down(sm) {
+    padding-inline-start: $padding-inline-start;
+    padding-inline-end: $padding-inline-end;
+  }
+}
+
+/// Icon column and severity-colored icons inside `.alert`.
+@mixin cx-configurator-alert-restyling-icon-slot(
+  $danger: true,
+  $warning: false,
+  $danger-margin-block-end: null,
+  $reset-icon-padding: false,
+  $positioned-icon: false
+) {
+  .alert-icon {
+    margin-inline-end: var(--cx-margin-right, 1rem);
+
+    @if $reset-icon-padding or $danger or $warning or $positioned-icon {
+      cx-icon {
+        @if $reset-icon-padding or $danger or $warning {
+          padding: 0;
+        }
+
+        @if $positioned-icon {
+          position: var(--cx-position, relative);
+          display: var(--cx-display, inline-block);
+          vertical-align: var(--cx-vertical-align, middle);
+        }
+      }
+    }
+  }
+
+  @if $danger {
+    &.alert-danger {
+      @if $danger-margin-block-end != null {
+        margin-block-end: $danger-margin-block-end;
+      }
+
+      .alert-icon cx-icon {
+        color: var(--cx-color, var(--cx-color-danger));
+      }
+    }
+  }
+
+  @if $warning {
+    &.alert-warning {
+      .alert-icon cx-icon {
+        color: var(--cx-color, var(--cx-color-warning));
+      }
+    }
+  }
+}
+
+@mixin cx-configurator-alert-restyling-high-contrast() {
+  @include cx-highContrastTheme {
+    .alert {
+      background-color: var(--cx-color-background);
+    }
+  }
+}
+
+/// Full-width alert with flush horizontal margins (nested alerts in conflict solver).
+@mixin cx-configurator-alert-restyling-full-width() {
+  width: 100%;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+}

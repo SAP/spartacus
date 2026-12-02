@@ -11,7 +11,11 @@ import {
   HostBinding,
   Input,
 } from '@angular/core';
-import { TranslatePipe } from '@spartacus/core';
+import {
+  FeatureDirective,
+  TranslatePipe,
+  useFeatureStyles,
+} from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
 import { Configurator } from '../../core/model/configurator.model';
 
@@ -19,7 +23,7 @@ import { Configurator } from '../../core/model/configurator.model';
   selector: 'cx-configurator-conflict-suggestion',
   templateUrl: './configurator-conflict-suggestion.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, TranslatePipe, IconComponent],
+  imports: [NgIf, TranslatePipe, IconComponent, FeatureDirective],
 })
 export class ConfiguratorConflictSuggestionComponent {
   @Input() currentGroup: Configurator.Group;
@@ -33,7 +37,7 @@ export class ConfiguratorConflictSuggestionComponent {
   @HostBinding('attr.role') role = 'note';
 
   constructor() {
-    // Intentional empty constructor
+    useFeatureStyles('productConfiguratorAlertRestyling');
   }
 
   /**

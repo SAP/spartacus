@@ -1,24 +1,55 @@
 %cx-configurator-conflict-description {
-  .alert {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    align-items: start;
-
-    min-height: auto;
-    text-align: start;
-    padding-inline-start: 15px;
-    padding-inline-end: 15px;
-    padding-block-start: 15px;
-    padding-block-end: 15px;
-    margin-block-start: 10px;
-    margin-block-end: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-inline-start: 5px;
+  padding-inline-end: 5px;
+  padding-block-start: 5px;
+  padding-block-end: 5px;
+  background-color: mix(#ffffff, theme-color('warning'), 78%);
+  @include cx-highContrastTheme-dark {
+    color: var(--cx-color-light);
   }
 
-  @include cx-highContrastTheme-dark {
+  cx-icon {
+    color: var(--cx-color-warning);
+    align-self: center;
+    font-size: 30px;
+    padding-inline-start: 15px;
+    padding-inline-end: 15px;
+    padding-block-start: 5px;
+    padding-block-end: 15px;
+  }
+
+  @include forFeature('productConfiguratorAlertRestyling') {
+    display: block;
+    padding: 0;
+    background-color: transparent;
+
+    @include cx-configurator-alert-restyling-icon(0);
+
     .alert {
-      color: var(--cx-color-light);
+      @include cx-configurator-alert-restyling-layout(
+        $width: null,
+        $padding-inline-start: 15px,
+        $padding-inline-end: 15px,
+        $margin-block-start: 10px,
+        $margin-block-end: 0
+      );
+
+      .alert-icon {
+        margin-inline-end: var(--cx-margin-right, 1rem);
+      }
+
+      .alert-icon cx-icon {
+        color: var(--cx-color-warning);
+      }
+    }
+
+    @include cx-highContrastTheme-dark {
+      .alert {
+        color: var(--cx-color-light);
+      }
     }
   }
 }

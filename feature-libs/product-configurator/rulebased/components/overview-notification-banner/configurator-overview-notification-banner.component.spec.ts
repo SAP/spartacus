@@ -116,6 +116,8 @@ class MockActivatedRoute {
 }
 
 describe('ConfigOverviewNotificationBannerComponent', () => {
+  let featureToggles: MockFeatureTogglesController;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule, ConfiguratorOverviewNotificationBannerComponent],
@@ -135,6 +137,7 @@ describe('ConfigOverviewNotificationBannerComponent', () => {
         },
         ...provideMockFeatureToggles({
           productConfiguratorReadOnlyCartEntryConfiguration: false,
+          productConfiguratorAlertRestyling: true,
         }),
       ],
     })
@@ -147,6 +150,8 @@ describe('ConfigOverviewNotificationBannerComponent', () => {
         },
       })
       .compileComponents();
+    featureToggles = TestBed.inject(MockFeatureTogglesController);
+    featureToggles.set('productConfiguratorAlertRestyling', true);
   });
 
   it('should create', () => {
@@ -173,6 +178,44 @@ describe('ConfigOverviewNotificationBannerComponent', () => {
       htmlElem,
       '.cx-conflict-msg'
     );
+  });
+
+  describe('productConfiguratorAlertRestyling', () => {
+    it('should render Spartacus alerts when enabled', () => {
+      configurationObs = of(
+        productConfigurationWithDetailedIssuesCountedInOverview
+      );
+      featureToggles.set('productConfiguratorAlertRestyling', true);
+      initialize(routerData);
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.alert.alert-danger'
+      );
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.alert.alert-warning'
+      );
+    });
+
+    it('should render legacy notification banners when disabled', () => {
+      configurationObs = of(
+        productConfigurationWithDetailedIssuesCountedInOverview
+      );
+      featureToggles.set('productConfiguratorAlertRestyling', false);
+      initialize(routerData);
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.cx-error-notification-banner'
+      );
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.cx-conflict-notification-banner'
+      );
+    });
   });
 
   it('should display banner when there are issues', () => {
