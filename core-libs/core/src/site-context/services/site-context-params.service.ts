@@ -73,7 +73,7 @@ export class SiteContextParamsService {
         .unsubscribe();
     }
 
-    return value !== undefined ? value : this.getParamDefaultValue(param);
+    return value ?? this.getParamDefaultValue(param);
   }
 
   setValue(param: string, value: string) {

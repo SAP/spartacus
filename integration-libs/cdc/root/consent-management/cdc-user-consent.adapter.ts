@@ -37,13 +37,7 @@ export class CdcUserConsentAdapter extends OccUserConsentAdapter {
     consentTemplateId: string,
     consentTemplateVersion: number
   ): Observable<ConsentTemplate> {
-    if (!this.cdcConsentsStorage.checkIfConsentExists(consentTemplateId)) {
-      return super.giveConsent(
-        userId,
-        consentTemplateId,
-        consentTemplateVersion
-      );
-    } else {
+    if (this.cdcConsentsStorage.checkIfConsentExists(consentTemplateId)) {
       return this.cdcUserConsentService
         .updateCdcUserPreferences([
           { id: consentTemplateId, isConsentGranted: true },
@@ -62,6 +56,8 @@ export class CdcUserConsentAdapter extends OccUserConsentAdapter {
           })
         );
     }
+
+    return super.giveConsent(userId, consentTemplateId, consentTemplateVersion);
   }
 
   withdrawConsent(
@@ -69,9 +65,7 @@ export class CdcUserConsentAdapter extends OccUserConsentAdapter {
     consentCode: string,
     consentId?: string
   ): Observable<{}> {
-    if (!this.cdcConsentsStorage.checkIfConsentExists(consentId ?? '')) {
-      return super.withdrawConsent(userId, consentCode);
-    } else {
+    if (this.cdcConsentsStorage.checkIfConsentExists(consentId ?? '')) {
       return this.cdcUserConsentService
         .updateCdcUserPreferences([
           { id: consentId ?? '', isConsentGranted: false },
@@ -85,6 +79,8 @@ export class CdcUserConsentAdapter extends OccUserConsentAdapter {
             return EMPTY;
           })
         );
+    } else {
+      return super.withdrawConsent(userId, consentCode);
     }
   }
 }

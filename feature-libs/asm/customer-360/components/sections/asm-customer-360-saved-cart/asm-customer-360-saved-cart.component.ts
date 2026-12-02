@@ -51,26 +51,26 @@ export class AsmCustomer360SavedCartComponent {
       concatMap((cart) => {
         if (!cart?.entries?.length) {
           return of([]);
-        } else {
-          return forkJoin(
-            cart.entries.map((entry) => {
-              return this.productService
-                .get(entry.productCode, ProductScope.DETAILS)
-                .pipe(
-                  filter((product): product is Product => Boolean(product)),
-                  map((product) => {
-                    return {
-                      ...product,
-                      quantity: entry.quantity,
-                      basePrice: entry.basePrice,
-                      totalPrice: entry.totalPrice,
-                    } as ProductItem;
-                  }),
-                  take(1)
-                );
-            })
-          );
         }
+
+        return forkJoin(
+          cart.entries.map((entry) => {
+            return this.productService
+              .get(entry.productCode, ProductScope.DETAILS)
+              .pipe(
+                filter((product): product is Product => Boolean(product)),
+                map((product) => {
+                  return {
+                    ...product,
+                    quantity: entry.quantity,
+                    basePrice: entry.basePrice,
+                    totalPrice: entry.totalPrice,
+                  } as ProductItem;
+                }),
+                take(1)
+              );
+          })
+        );
       })
     );
   }

@@ -10,22 +10,23 @@ import { Store, StoreModule } from '@ngrx/store';
 import { Cart, CartType } from '@spartacus/cart/base/root';
 import {
   CLIENT_AUTH_FEATURE,
+  FeatureToggles,
   LoggerService,
   OCC_CART_ID_CURRENT,
   OCC_USER_ID_CURRENT,
   OccConfig,
   SiteContextActions,
-  USER_FEATURE,
   tryNormalizeHttpError,
+  USER_FEATURE,
 } from '@spartacus/core';
-import { cold, hot } from 'jasmine-marbles';
 import * as fromClientAuthReducers from '@spartacus/core/testing/client-auth-reducers';
 import * as fromUserReducers from '@spartacus/core/testing/user-reducers';
+import { cold, hot } from 'jasmine-marbles';
 import {
   firstValueFrom,
-  ReplaySubject,
   Observable,
   of,
+  ReplaySubject,
   Subject,
   throwError,
 } from 'rxjs';
@@ -35,7 +36,6 @@ import * as fromCartReducers from '../../store/reducers/index';
 import { CartActions } from '../actions/index';
 import { MULTI_CART_FEATURE, StateWithMultiCart } from '../multi-cart-state';
 import * as fromEffects from './cart.effect';
-import { provideMockFeatureToggles } from '@spartacus/core/testing/mock-feature-toggles';
 
 const testCart: Cart = {
   code: 'xxx',
@@ -112,10 +112,13 @@ describe('Cart effect', () => {
         provideMockActions(() => actions$),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
-        provideMockFeatureToggles({
-          enableCartReloadOnContextChange: true,
-          enableCartSlowNetworkResilience: true,
-        }),
+        {
+          provide: FeatureToggles,
+          useValue: {
+            enableCartReloadOnContextChange: true,
+            enableCartSlowNetworkResilience: true,
+          },
+        },
       ],
     });
 
@@ -863,17 +866,20 @@ describe('Cart effect — enableCartSlowNetworkResilience OFF (legacy refreshWit
         provideMockActions(() => actions$),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
-        provideMockFeatureToggles({
-          enableCartReloadOnContextChange: true,
-          enableCartSlowNetworkResilience: false,
-        }),
+        {
+          provide: FeatureToggles,
+          useValue: {
+            enableCartReloadOnContextChange: true,
+            enableCartSlowNetworkResilience: false,
+          },
+        },
       ],
     });
 
     cartEffects = TestBed.inject(fromEffects.CartEffects);
   });
 
-  // Legacy behaviour: every success action dispatches a single LoadCart
+  // Legacy behavior: every success action dispatches a single LoadCart
   // synchronously, regardless of pending processes count.
   const cartChangesSuccessActions = [
     'CartAddEntrySuccess',

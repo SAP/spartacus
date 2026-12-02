@@ -280,11 +280,11 @@ export class CartItemListComponent implements OnInit, OnDestroy {
         if (this._items[index]) {
           this.form?.removeControl(this.getControlName(this._items[index]));
         }
-        if (!items[index]) {
+        if (items[index]) {
+          this._items[index] = items[index];
+        } else {
           this._items.splice(index, 1);
           offset++;
-        } else {
-          this._items[index] = items[index];
         }
       }
     }

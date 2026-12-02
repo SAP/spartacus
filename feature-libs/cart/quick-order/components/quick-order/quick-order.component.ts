@@ -69,7 +69,7 @@ export class QuickOrderComponent implements OnInit, OnDestroy {
   isCartStable$: Observable<boolean> = combineLatest([
     this.activeCartService.getActiveCartId(),
     this.activeCartService.isStable(),
-  ]).pipe(map(([activeCartId, isStable]) => (!activeCartId ? true : isStable)));
+  ]).pipe(map(([activeCartId, isStable]) => (activeCartId ? isStable : true)));
   globalMessageType = GlobalMessageType;
   listLimitReached$: Observable<boolean>;
 
@@ -161,10 +161,10 @@ export class QuickOrderComponent implements OnInit, OnDestroy {
         this.extractErrors(errors);
         this.extractWarnings(errors);
 
-        if (!errors.length) {
-          this.showAddedToCartSuccessMessage();
-        } else {
+        if (errors.length) {
           this.extractSuccesses(errors, entries);
+        } else {
+          this.showAddedToCartSuccessMessage();
         }
       });
   }

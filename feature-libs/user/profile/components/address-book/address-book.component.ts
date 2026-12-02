@@ -288,10 +288,10 @@ export class AddressBookComponent implements OnInit, OnDestroy {
   }
 
   setEdit(addressId: string): void {
-    if (this.editCard !== addressId) {
-      this.editCard = addressId;
-    } else {
+    if (this.editCard === addressId) {
       this.deleteAddress(addressId);
+    } else {
+      this.editCard = addressId;
     }
   }
 

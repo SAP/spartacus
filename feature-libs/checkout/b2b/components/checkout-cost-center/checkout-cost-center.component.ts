@@ -72,10 +72,10 @@ export class CheckoutCostCenterComponent implements OnInit, OnDestroy {
     ]).pipe(
       take(1),
       tap(([costCenters, costCenter]) => {
-        if (!costCenter) {
-          this.setCostCenter(costCenters[0].code as string);
-        } else {
+        if (costCenter) {
           this.costCenterId = costCenter.code;
+        } else {
+          this.setCostCenter(costCenters[0].code as string);
         }
       }),
       map(([costCenters]) => costCenters)

@@ -24,16 +24,16 @@ export class OrderReturnGuard {
   canActivate(): Observable<GuardResult> {
     return this.orderAmendService.getForm().pipe(
       map((form) => {
-        if (!form.valid) {
-          // the order code is not available in the route
-          // as long as we're inside a guard, hence we redirect
-          // to the common orders page.
-          return this.router.parseUrl(
-            this.semanticPathService.get('orders') ?? ''
-          );
-        } else {
+        if (form.valid) {
           return true;
         }
+
+        // the order code is not available in the route
+        // as long as we're inside a guard, hence we redirect
+        // to the common orders page.
+        return this.router.parseUrl(
+          this.semanticPathService.get('orders') ?? ''
+        );
       })
     );
   }

@@ -32,22 +32,19 @@ export class CmsPageConnector {
       .shouldIgnoreBackend(pageContext.id)
       .pipe(
         switchMap((loadFromConfig) => {
-          if (!loadFromConfig) {
-            return this.cmsPageAdapter.load(pageContext).pipe(
-              catchError((error) => {
-                if (
-                  error instanceof HttpErrorResponse &&
-                  error.status === 400
-                ) {
-                  return of({});
-                } else {
-                  throw error;
-                }
-              })
-            );
-          } else {
+          if (loadFromConfig) {
             return of({});
           }
+
+          return this.cmsPageAdapter.load(pageContext).pipe(
+            catchError((error) => {
+              if (error instanceof HttpErrorResponse && error.status === 400) {
+                return of({});
+              } else {
+                throw error;
+              }
+            })
+          );
         }),
         switchMap((page) => this.mergeDefaultPageStructure(pageContext, page))
       );

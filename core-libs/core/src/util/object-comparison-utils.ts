@@ -32,15 +32,18 @@ export class ObjectComparisonUtils {
   static deepEqualObjects(objA: object, objB: object): boolean {
     if (objA === objB) {
       return true; // if both objA and objB are null or undefined and exactly the same
-    } else if (!(objA instanceof Object) || !(objB instanceof Object)) {
-      return false; // if they are not strictly equal, they both need to be Objects
-    } else if (objA.constructor !== objB.constructor) {
+    }
+
+    // if they are not strictly equal, they both need to be Objects
+    if (objA instanceof Object && objB instanceof Object) {
       // they must have the exact same prototype chain, the closest we can do is
       // test their constructor.
-      return false;
-    } else {
-      return this.compareObjectProperties(objA, objB);
+      if (objA.constructor == objB.constructor) {
+        return this.compareObjectProperties(objA, objB);
+      }
     }
+
+    return false;
   }
 
   protected static compareObjectProperties(objA: object, objB: object) {

@@ -33,7 +33,7 @@ export class AtMessageDirective {
   ) {}
 
   protected get host(): HTMLElement {
-    return !!this.templateRef
+    return this.templateRef
       ? this.templateRef.elementRef.nativeElement.parentElement
       : this.elementRef.nativeElement;
   }

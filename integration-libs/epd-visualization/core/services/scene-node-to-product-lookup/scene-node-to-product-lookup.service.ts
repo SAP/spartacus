@@ -129,12 +129,12 @@ export class SceneNodeToProductLookupService {
       ) => {
         nodeIdProductCodeTuple.productCodes.forEach((productCode) => {
           const nodeIds = nodeIdByProductCodeMap.get(productCode);
-          if (nodeIds !== undefined) {
-            nodeIds.push(nodeIdProductCodeTuple.nodeId);
-          } else {
+          if (nodeIds === undefined) {
             nodeIdByProductCodeMap.set(productCode, [
               nodeIdProductCodeTuple.nodeId,
             ]);
+          } else {
+            nodeIds.push(nodeIdProductCodeTuple.nodeId);
           }
         });
         return nodeIdByProductCodeMap;

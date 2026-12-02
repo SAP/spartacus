@@ -87,15 +87,15 @@ function updateBootstrapCall(content: string): string {
             prop.name.getText() === 'ngZoneEventCoalescing'
         );
 
-        if (!existingProperty) {
-          // Add to other existing options
-          const start = options.getStart() + 1; // After {
-          content = `${content.slice(0, start)}ngZoneEventCoalescing: true,${content.slice(start)}`;
-        } else {
+        if (existingProperty) {
           // Update existing property
           const valueStart = existingProperty.initializer.getStart();
           const valueEnd = existingProperty.initializer.getEnd();
           content = `${content.slice(0, valueStart)}true${content.slice(valueEnd)}`;
+        } else {
+          // Add to other existing options
+          const start = options.getStart() + 1; // After {
+          content = `${content.slice(0, start)}ngZoneEventCoalescing: true,${content.slice(start)}`;
         }
         return { updated: true };
       }

@@ -71,36 +71,37 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
     if (!item.active) {
       // we do ask for confirmation when the entity gets activated
       this.update(item);
-    } else {
-      if (!this.confirmation) {
-        this.confirmation = this.messageService.add({
-          message: {
-            key: this.i18nRoot + '.messages.deactivate',
-            params: { item },
-          },
-          messageTitle: {
-            key: this.i18nRoot + '.messages.deactivateTitle',
-            params: { item },
-          },
-          confirm: {
-            key: 'organization.confirmation.disable',
-          },
-          component: ConfirmationMessageComponent,
-        });
+      return;
+    }
 
-        this.subscription.add(
-          this.confirmation.pipe(first()).subscribe((event) => {
-            if (event.close) {
-              this.confirmation = null;
-            }
-            if (event.confirm) {
-              this.messageService.close(this.confirmation);
-              this.update(item);
-              this.confirmation = null;
-            }
-          })
-        );
-      }
+    if (!this.confirmation) {
+      this.confirmation = this.messageService.add({
+        message: {
+          key: this.i18nRoot + '.messages.deactivate',
+          params: { item },
+        },
+        messageTitle: {
+          key: this.i18nRoot + '.messages.deactivateTitle',
+          params: { item },
+        },
+        confirm: {
+          key: 'organization.confirmation.disable',
+        },
+        component: ConfirmationMessageComponent,
+      });
+
+      this.subscription.add(
+        this.confirmation.pipe(first()).subscribe((event) => {
+          if (event.close) {
+            this.confirmation = null;
+          }
+          if (event.confirm) {
+            this.messageService.close(this.confirmation);
+            this.update(item);
+            this.confirmation = null;
+          }
+        })
+      );
     }
   }
 

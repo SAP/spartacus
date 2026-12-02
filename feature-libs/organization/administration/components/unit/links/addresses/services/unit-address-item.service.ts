@@ -85,14 +85,15 @@ export class UnitAddressItemService extends ItemService<Address> {
       // since the ID is generated in the backend
       // we redirect to the list instead.
       this.launchList();
-    } else {
-      this.unitRouteParam$.pipe(first()).subscribe((unitCode) => {
-        this.routingService.go({
-          cxRoute: this.getDetailsRoute(),
-          params: { ...item, uid: unitCode },
-        });
-      });
+      return;
     }
+
+    this.unitRouteParam$.pipe(first()).subscribe((unitCode) => {
+      this.routingService.go({
+        cxRoute: this.getDetailsRoute(),
+        params: { ...item, uid: unitCode },
+      });
+    });
   }
 
   protected launchList() {
