@@ -12,8 +12,8 @@ import {
   FeatureToggles,
   LoggerService,
   OCC_CART_ID_CURRENT,
-  OCC_USER_ID_CURRENT,
   SiteContextActions,
+  UserIdService,
   isNotUndefined,
   tryNormalizeHttpError,
   withdrawOn,
@@ -42,6 +42,7 @@ import {
 @Injectable()
 export class CartEffects {
   private featureToggles = inject(FeatureToggles);
+  private userIdService = inject(UserIdService);
 
   private enableCartReloadOnContextChange =
     this.featureToggles.enableCartReloadOnContextChange;
@@ -361,8 +362,11 @@ export class CartEffects {
   > = createEffect(() =>
     this.contextChange$.pipe(
       filter(() => !!this.enableCartReloadOnContextChange),
-      withLatestFrom(this.store.pipe(select(getMultiCartState))),
-      mergeMap(([_, multiCartState]) => {
+      withLatestFrom(
+        this.store.pipe(select(getMultiCartState)),
+        this.userIdService.getUserId()
+      ),
+      mergeMap(([_, multiCartState, userId]) => {
         const activeCartId = multiCartState?.index?.[CartType.ACTIVE];
         const allCartIds = Object.keys(multiCartState?.carts?.entities ?? {});
         const nonActiveCartIds = allCartIds.filter((id) => id !== activeCartId);
@@ -382,7 +386,7 @@ export class CartEffects {
           actions.push(
             new CartActions.LoadCart({
               cartId: activeCartId,
-              userId: OCC_USER_ID_CURRENT,
+              userId,
             })
           );
         }
