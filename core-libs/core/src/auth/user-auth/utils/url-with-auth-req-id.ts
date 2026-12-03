@@ -5,50 +5,70 @@
  */
 
 /**
- * Appends auth_req_id as a query parameter to a URL, supporting both absolute
- * and relative URLs as well as path-against-base resolution.
- *
- * When called with two arguments the first is treated as an absolute or relative
- * URL and the second as the auth_req_id value to append. When called with three
- * arguments the first is a path, the second is the base URL to resolve it against
- * (mirroring the two-argument form of the native URL constructor), and the third
- * is the auth_req_id value.
- *
- * The native URL constructor throws a TypeError for relative URLs and for
- * malformed base values. Relative CSRF endpoints are valid in deployments where
- * auth.baseUrl or backend.occ.baseUrl is not configured as an absolute URL, so
- * a string-concatenation fallback is used in that case. For the path-against-base
- * form a null return signals that the base was malformed, allowing the caller to
- * fall back to a safe alternative rather than navigating to a broken URL.
- *
- * @param urlOrPath an absolute or relative URL, or a path to resolve against base
- * @param baseOrId the auth_req_id value in the two-argument form, or the base URL
- *   against which urlOrPath is resolved in the three-argument form
- * @param authReqId the auth_req_id value in the three-argument form
- * @returns the URL string with auth_req_id appended, or null if the base URL is
- *   malformed in the three-argument form
+ * Options for {@link appendAuthReqId}.
  */
-export function appendAuthReqId(
-  urlOrPath: string,
-  baseOrId: string,
-  authReqId?: string
-): string | null {
-  if (authReqId === undefined) {
-    // Two-argument call (url + id): baseOrId IS the auth_req_id.
-    return appendToSingleUrl(urlOrPath, baseOrId);
-  }
-  // Three-argument call (path + base + id): resolve path against base, then append.
-  try {
-    const resolved = new URL(urlOrPath, baseOrId);
-    resolved.searchParams.set('auth_req_id', authReqId);
-    return resolved.href;
-  } catch {
-    // base is malformed — cannot resolve a safe URL.
-    return null;
-  }
+export interface AppendAuthReqIdOptions {
+  /**
+   * Base URL against which `url` is resolved before appending the parameter
+   * (mirrors the two-argument form of the native `URL` constructor).
+   *
+   * When omitted, `url` is treated as an absolute or relative URL and the
+   * parameter is appended directly — no resolution is performed.
+   *
+   * When provided and malformed, `appendAuthReqId` returns `null` so the
+   * caller can fall back to a safe alternative rather than navigating to a
+   * broken URL.
+   */
+  base?: string;
 }
 
-function appendToSingleUrl(rawUrl: string, id: string): string {
+/**
+ * Appends `auth_req_id` as a query parameter to a URL.
+ *
+ * Without `options.base`: treats `url` as an absolute or relative URL and
+ * appends the parameter directly. Uses the native `URL` constructor for
+ * absolute URLs (correct encoding, deduplication of an already-present
+ * `auth_req_id`) and falls back to string manipulation for relative URLs,
+ * where the native constructor would throw. Always returns a `string`.
+ *
+ * With `options.base`: resolves `url` against `base` first (mirroring the
+ * two-argument `new URL(url, base)` form), then appends the parameter.
+ * Returns `null` when `base` is malformed — callers should treat `null` as a
+ * signal to fall back to a safe alternative rather than navigating to a
+ * broken URL.
+ *
+ * @param url an absolute or relative URL, or a path to resolve against `options.base`
+ * @param authReqId the value to set for the `auth_req_id` parameter
+ * @param options optional configuration; supply `base` to resolve `url` against an origin
+ * @returns the URL string with `auth_req_id` appended, or `null` when `options.base`
+ *   is provided and malformed
+ */
+export function appendAuthReqId(url: string, authReqId: string): string;
+export function appendAuthReqId(
+  url: string,
+  authReqId: string,
+  options: AppendAuthReqIdOptions & { base: string }
+): string | null;
+export function appendAuthReqId(
+  url: string,
+  authReqId: string,
+  options?: AppendAuthReqIdOptions
+): string | null {
+  if (options?.base !== undefined) {
+    try {
+      const resolved = new URL(url, options.base);
+      resolved.searchParams.set('auth_req_id', authReqId);
+      return resolved.href;
+    } catch {
+      // base is malformed — cannot resolve a safe URL.
+      return null;
+    }
+  }
+
+  return appendToUrlDirectly(url, authReqId);
+}
+
+function appendToUrlDirectly(rawUrl: string, id: string): string {
   try {
     const parsed = new URL(rawUrl);
     parsed.searchParams.set('auth_req_id', id);

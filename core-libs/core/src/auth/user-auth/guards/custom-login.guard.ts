@@ -138,11 +138,9 @@ export class CustomLoginGuard implements CanActivate {
             // to the Angular router retry route rather than setting location.href
             // to a broken URL. See appendAuthReqId JSDoc for the full rationale
             // behind the try/catch it encapsulates.
-            const targetHref = appendAuthReqId(
-              originLoginPath,
-              originBase,
-              authReqId
-            );
+            const targetHref = appendAuthReqId(originLoginPath, authReqId, {
+              base: originBase,
+            });
             if (targetHref === null) {
               return this.createRetryLoginRoute(authReqId);
             }

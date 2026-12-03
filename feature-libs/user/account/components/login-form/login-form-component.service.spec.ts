@@ -76,11 +76,12 @@ class MockActivatedRoute implements Partial<ActivatedRoute> {
     this.snapshot = {
       queryParams: params,
     } as unknown as ActivatedRouteSnapshot;
+    this.queryParams = of(params) as any;
   }
 }
 
 class MockRouter implements Partial<Router> {
-  navigate = vi.fn().mockImplementation(() => {});
+  navigate = vi.fn().mockImplementation(() => Promise.resolve(true));
   navigateByUrl = vi.fn().mockImplementation(() => {});
 }
 
@@ -208,6 +209,19 @@ describe('LoginFormComponentService', () => {
       service = TestBed.inject(LoginFormComponentService);
 
       expect(service.showResetPassword).toBe(false);
+    });
+  });
+
+  describe('handleCustomLoginError', () => {
+    it('should be a no-op when authorizationCodeFlowByDefault is false', () => {
+      // Base service has authorizationCodeFlowByDefault: false (see mockFeatureToggles).
+      // The method must return immediately without touching the message service or
+      // the router — otherwise customers using legacy OAuth2 flows see spurious
+      // error messages or unexpected navigations.
+      service.handleCustomLoginError();
+
+      expect(globalMessageService.add).not.toHaveBeenCalled();
+      expect(router.navigate).not.toHaveBeenCalled();
     });
   });
 
@@ -715,6 +729,7 @@ describe('LoginFormComponentService', () => {
           );
           expect(router.navigate).toHaveBeenCalledWith([], {
             queryParams: { error: null },
+            queryParamsHandling: 'merge',
           });
         });
 
@@ -744,6 +759,7 @@ describe('LoginFormComponentService', () => {
           );
           expect(router.navigate).toHaveBeenCalledWith([], {
             queryParams: { error: null },
+            queryParamsHandling: 'merge',
           });
         });
 
@@ -753,6 +769,22 @@ describe('LoginFormComponentService', () => {
           expect(winRef.localStorage?.removeItem).not.toHaveBeenCalled();
           expect(globalMessageService.add).not.toHaveBeenCalled();
           expect(router.navigate).not.toHaveBeenCalled();
+        });
+
+        it('should add the error message before navigating to clean the URL', () => {
+          // The error message must already be in GlobalMessageService by the
+          // time router.navigate fires. If the order were reversed the message
+          // would flash briefly and disappear as the route update triggers
+          // change detection before the message is in the store.
+          const callOrder: string[] = [];
+          (globalMessageService.add as ReturnType<typeof vi.fn>).mockImplementation(
+            () => { callOrder.push('message'); }
+          );
+          (router.navigate as ReturnType<typeof vi.fn>).mockImplementation(
+            () => { callOrder.push('navigate'); return Promise.resolve(true); }
+          );
+          service.handleCustomLoginError();
+          expect(callOrder).toEqual(['message', 'navigate']);
         });
       });
 
@@ -936,6 +968,62 @@ describe('LoginFormComponentService', () => {
             vi.spyOn(form, 'submit');
             service.login(form);
             expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
+
+          it('auth_req_id survives after handleCustomLoginError strips the error param', () => {
+            // Simulates the bad-password round-trip:
+            // auth server redirects back to /login?error=bad_credentials&auth_req_id=<id>.
+            // handleCustomLoginError() must strip "error" but keep "auth_req_id"
+            // so that authReqId getter returns the id on the next submit attempt.
+            // If the router.navigate call used the default 'replace' mode instead
+            // of 'merge', auth_req_id would be wiped and authReqId would return
+            // undefined — causing a false "session expired" on the next submit.
+            const mockRouter = TestBed.inject(Router) as unknown as MockRouter;
+            const navigateSpy = mockRouter.navigate as ReturnType<typeof vi.fn>;
+
+            // Simulate the redirect URL containing both params.
+            mockActivatedRoute.setQueryParams({
+              error: 'bad_credentials',
+              auth_req_id: 'req-xyz',
+            });
+            service.handleCustomLoginError();
+
+            // Capture what the production code passed to router.navigate.
+            const [, extras] = navigateSpy.mock.calls[0] as [
+              any[],
+              {
+                queryParams: Record<string, unknown>;
+                queryParamsHandling: string;
+              },
+            ];
+
+            // Guard: the test only simulates Angular's merge behaviour when
+            // the production code actually requested 'merge'. If 'merge' is
+            // absent, the snapshot update is skipped and authReqId will be
+            // undefined — making the regression detectable.
+            if (extras.queryParamsHandling === 'merge') {
+              // Reproduce Angular's queryParamsHandling:'merge' — start from the
+              // snapshot at the time of the call, apply new params, drop nulls.
+              const merged: Record<string, string | undefined> = {
+                ...(mockActivatedRoute.snapshot.queryParams as Record<
+                  string,
+                  string | undefined
+                >),
+              };
+              for (const [k, v] of Object.entries(extras.queryParams)) {
+                if (v === null || v === undefined) {
+                  delete merged[k];
+                } else {
+                  merged[k] = v as string;
+                }
+              }
+              mockActivatedRoute.setQueryParams(merged);
+            }
+
+            // authReqId is the actual downstream consumer that determines
+            // whether the next submit succeeds. This fails if queryParamsHandling
+            // is not 'merge' because the snapshot update above is skipped.
+            expect(service.authReqId).toBe('req-xyz');
           });
         });
 

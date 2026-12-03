@@ -272,8 +272,16 @@ export class LoginFormComponentService {
           { key: this.resolveLoginErrorKey(error) },
           GlobalMessageType.MSG_TYPE_ERROR
         );
+        // 'merge' preserves all other query params (e.g. auth_req_id) while
+        // removing only the error param. The default 'replace' mode would
+        // wipe the entire query string, causing auth_req_id to be lost and
+        // the next login attempt to fail with a false "session expired" error.
+        // globalMessage.add() above fires synchronously before this navigation
+        // completes, so the bad_credentials message is already in the store
+        // and visible to the user by the time the URL changes.
         this.router.navigate([], {
           queryParams: { error: null },
+          queryParamsHandling: 'merge',
         });
       }
     });
