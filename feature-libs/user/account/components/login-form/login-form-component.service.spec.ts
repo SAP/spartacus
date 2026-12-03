@@ -71,10 +71,17 @@ class MockActivatedRoute implements Partial<ActivatedRoute> {
     queryParams: { error: 'bad_credentials' },
   } as unknown as ActivatedRouteSnapshot;
   queryParams = of<{ error: string | null }>({ error: 'bad_credentials' });
+
+  setQueryParams(params: Record<string, string | undefined>) {
+    this.snapshot = {
+      queryParams: params,
+    } as unknown as ActivatedRouteSnapshot;
+    this.queryParams = of(params) as any;
+  }
 }
 
 class MockRouter implements Partial<Router> {
-  navigate = vi.fn().mockImplementation(() => {});
+  navigate = vi.fn().mockImplementation(() => Promise.resolve(true));
   navigateByUrl = vi.fn().mockImplementation(() => {});
 }
 
@@ -87,6 +94,15 @@ class MockAuthConfigService implements Partial<AuthConfigService> {
 class MockCsrfStateService implements Partial<CsrfStateService> {
   get = vi.fn().mockReturnValue({ token: 'token' });
   set = vi.fn().mockImplementation(() => {});
+  getAuthReqId = vi.fn().mockReturnValue(undefined);
+  setAuthReqId = vi.fn();
+  // consumeAuthReqId was removed in favour of URL-first resolution in the
+  // authReqId getter; this stub keeps the mock complete for any legacy callers.
+  consumeAuthReqId = vi.fn().mockImplementation(function (
+    this: MockCsrfStateService
+  ) {
+    return this.getAuthReqId();
+  });
 }
 
 class MockAuthMultisiteIsolationService
@@ -193,6 +209,19 @@ describe('LoginFormComponentService', () => {
       service = TestBed.inject(LoginFormComponentService);
 
       expect(service.showResetPassword).toBe(false);
+    });
+  });
+
+  describe('handleCustomLoginError', () => {
+    it('should be a no-op when authorizationCodeFlowByDefault is false', () => {
+      // Base service has authorizationCodeFlowByDefault: false (see mockFeatureToggles).
+      // The method must return immediately without touching the message service or
+      // the router — otherwise customers using legacy OAuth2 flows see spurious
+      // error messages or unexpected navigations.
+      service.handleCustomLoginError();
+
+      expect(globalMessageService.add).not.toHaveBeenCalled();
+      expect(router.navigate).not.toHaveBeenCalled();
     });
   });
 
@@ -315,6 +344,67 @@ describe('LoginFormComponentService', () => {
             OAUTH_REDIRECT_FLOW_KEY,
             'true'
           );
+        });
+
+        describe('when concurrentLoginPagesSupport is enabled and siteIsolation is OFF', () => {
+          beforeEach(() => {
+            // Re-create the module so the constructor (which reads the route
+            // snapshot to seed the auth_req_id control) picks up the injected
+            // query param.
+            TestBed.resetTestingModule();
+            TestBed.configureTestingModule({
+              providers: [...providers],
+            });
+            TestBed.overrideProvider(FeatureToggles, {
+              useFactory: () => TestBed.inject(MockFeatureTogglesController),
+            });
+            mockFeatureTogglesController = TestBed.inject(
+              MockFeatureTogglesController
+            );
+            mockFeatureTogglesController.set(
+              'authorizationCodeFlowByDefault',
+              true
+            );
+            mockFeatureTogglesController.set(
+              'authorizationCodeFlowByDefaultCsrfTokenRefresh',
+              false
+            );
+            mockFeatureTogglesController.set(
+              'concurrentLoginPagesSupport',
+              true
+            );
+            mockFeatureTogglesController.set(
+              'siteIsolationForCustomLoginPage',
+              false
+            );
+            const mockRoute = TestBed.inject(
+              ActivatedRoute
+            ) as unknown as MockActivatedRoute;
+            mockRoute.setQueryParams({ auth_req_id: 'req-else' });
+            service = TestBed.inject(LoginFormComponentService);
+            authService = TestBed.inject(AuthService);
+            winRef = TestBed.inject(WindowRef);
+          });
+
+          it('should set auth_req_id form control from URL query param (authReqId getter) before submit', () => {
+            // This covers the else branch:
+            //   authorizationCodeFlowByDefault ON
+            //   + csrfTokenRefresh OFF
+            //   + siteIsolation OFF
+            // The control must be populated from this.authReqId (URL-first),
+            // NOT from csrfStateService.getAuthReqId() which always returns
+            // undefined (the guard never writes to CsrfStateService).
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: '',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(service.form.get('auth_req_id')?.value).toBe('req-else');
+          });
         });
 
         describe('when siteIsolationForCustomLoginPage is enabled', () => {
@@ -521,6 +611,67 @@ describe('LoginFormComponentService', () => {
           expect(authService.refreshCsrfToken).not.toHaveBeenCalled();
         });
 
+        describe('when concurrentLoginPagesSupport is enabled and siteIsolation is OFF', () => {
+          beforeEach(() => {
+            // Re-create the module so the constructor (which reads the route
+            // snapshot to seed the auth_req_id control) picks up the injected
+            // query param.
+            TestBed.resetTestingModule();
+            TestBed.configureTestingModule({
+              providers: [...providers],
+            });
+            TestBed.overrideProvider(FeatureToggles, {
+              useFactory: () => TestBed.inject(MockFeatureTogglesController),
+            });
+            mockFeatureTogglesController = TestBed.inject(
+              MockFeatureTogglesController
+            );
+            mockFeatureTogglesController.set(
+              'authorizationCodeFlowByDefault',
+              true
+            );
+            mockFeatureTogglesController.set(
+              'authorizationCodeFlowByDefaultCsrfTokenRefresh',
+              false
+            );
+            mockFeatureTogglesController.set(
+              'concurrentLoginPagesSupport',
+              true
+            );
+            mockFeatureTogglesController.set(
+              'siteIsolationForCustomLoginPage',
+              false
+            );
+            const mockRoute = TestBed.inject(
+              ActivatedRoute
+            ) as unknown as MockActivatedRoute;
+            mockRoute.setQueryParams({ auth_req_id: 'req-else' });
+            service = TestBed.inject(LoginFormComponentService);
+            authService = TestBed.inject(AuthService);
+            winRef = TestBed.inject(WindowRef);
+          });
+
+          it('should set auth_req_id form control from URL query param (authReqId getter) before submit', () => {
+            // This covers the else branch:
+            //   authorizationCodeFlowByDefault ON
+            //   + csrfTokenRefresh OFF
+            //   + siteIsolation OFF
+            // The control must be populated from this.authReqId (URL-first),
+            // NOT from csrfStateService.getAuthReqId() which always returns
+            // undefined (the guard never writes to CsrfStateService).
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: '',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(service.form.get('auth_req_id')?.value).toBe('req-else');
+          });
+        });
+
         describe('when siteIsolationForCustomLoginPage is enabled', () => {
           beforeEach(() => {
             mockFeatureTogglesController.set(
@@ -578,6 +729,7 @@ describe('LoginFormComponentService', () => {
           );
           expect(router.navigate).toHaveBeenCalledWith([], {
             queryParams: { error: null },
+            queryParamsHandling: 'merge',
           });
         });
 
@@ -607,6 +759,7 @@ describe('LoginFormComponentService', () => {
           );
           expect(router.navigate).toHaveBeenCalledWith([], {
             queryParams: { error: null },
+            queryParamsHandling: 'merge',
           });
         });
 
@@ -616,6 +769,22 @@ describe('LoginFormComponentService', () => {
           expect(winRef.localStorage?.removeItem).not.toHaveBeenCalled();
           expect(globalMessageService.add).not.toHaveBeenCalled();
           expect(router.navigate).not.toHaveBeenCalled();
+        });
+
+        it('should add the error message before navigating to clean the URL', () => {
+          // The error message must already be in GlobalMessageService by the
+          // time router.navigate fires. If the order were reversed the message
+          // would flash briefly and disappear as the route update triggers
+          // change detection before the message is in the store.
+          const callOrder: string[] = [];
+          (globalMessageService.add as ReturnType<typeof vi.fn>).mockImplementation(
+            () => { callOrder.push('message'); }
+          );
+          (router.navigate as ReturnType<typeof vi.fn>).mockImplementation(
+            () => { callOrder.push('navigate'); return Promise.resolve(true); }
+          );
+          service.handleCustomLoginError();
+          expect(callOrder).toEqual(['message', 'navigate']);
         });
       });
 
@@ -665,6 +834,337 @@ describe('LoginFormComponentService', () => {
           expect(
             (service as any).resolveLoginErrorKey('some_unknown_error')
           ).toBe('customLoginPage.badRequest.unknown_error');
+        });
+      });
+
+      describe('concurrentLoginPagesSupport', () => {
+        let mockFeatureTogglesController: MockFeatureTogglesController;
+        let csrfStateService: CsrfStateService;
+        let mockActivatedRoute: MockActivatedRoute;
+
+        function setupWithToggles(
+          toggles: Record<string, boolean>,
+          authReqIdValue: string | undefined = undefined
+        ) {
+          TestBed.resetTestingModule();
+          TestBed.configureTestingModule({
+            providers: [...providers],
+          });
+          TestBed.overrideProvider(FeatureToggles, {
+            useFactory: () => TestBed.inject(MockFeatureTogglesController),
+          });
+          mockFeatureTogglesController = TestBed.inject(
+            MockFeatureTogglesController
+          );
+          mockFeatureTogglesController.set(
+            'authorizationCodeFlowByDefault',
+            true
+          );
+          mockFeatureTogglesController.set(
+            'authorizationCodeFlowByDefaultCsrfTokenRefresh',
+            true
+          );
+          for (const [key, value] of Object.entries(toggles)) {
+            mockFeatureTogglesController.set(key as any, value);
+          }
+          csrfStateService = TestBed.inject(CsrfStateService);
+          // auth_req_id is now read from ActivatedRoute.snapshot.queryParams
+          // (URL-first), not from CsrfStateService. Inject the value via the
+          // route so tests mirror the real runtime flow.
+          mockActivatedRoute = TestBed.inject(
+            ActivatedRoute
+          ) as unknown as MockActivatedRoute;
+          if (authReqIdValue !== undefined) {
+            mockActivatedRoute.setQueryParams({ auth_req_id: authReqIdValue });
+          }
+          service = TestBed.inject(LoginFormComponentService);
+          authService = TestBed.inject(AuthService);
+          winRef = TestBed.inject(WindowRef);
+        }
+
+        describe('when concurrentLoginPagesSupport is disabled (default)', () => {
+          beforeEach(() => {
+            setupWithToggles({ concurrentLoginPagesSupport: false });
+          });
+          it('should not add auth_req_id form control', () => {
+            expect(service.form.get('auth_req_id')).toBeNull();
+          });
+
+          it('authReqId getter should return undefined', () => {
+            expect(service.authReqId).toBeUndefined();
+          });
+
+          it('should not update auth_req_id control on login submit', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
+        });
+
+        describe('when concurrentLoginPagesSupport is enabled and auth_req_id is present', () => {
+          beforeEach(() => {
+            setupWithToggles({ concurrentLoginPagesSupport: true }, 'req-xyz');
+          });
+
+          it('should add auth_req_id form control in initCustomLogin', () => {
+            expect(service.form.get('auth_req_id')).not.toBeNull();
+            expect(service.form.get('auth_req_id')?.value).toBe('req-xyz');
+          });
+
+          it('authReqId getter should return the value from the URL query param', () => {
+            expect(service.authReqId).toBe('req-xyz');
+          });
+
+          it('should pass auth_req_id to refreshCsrfToken on login submit', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: 'req-xyz',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(authService.refreshCsrfToken).toHaveBeenCalledWith(
+              'req-xyz'
+            );
+          });
+
+          it('should update auth_req_id control value from URL (not CsrfStateService) before submit (CSRF refresh path)', () => {
+            // The value must come from this.authReqId (URL-first getter) — the
+            // guard never writes to CsrfStateService so getAuthReqId() always
+            // returns undefined. setupWithToggles injected auth_req_id=req-xyz
+            // into the route snapshot, so authReqId returns 'req-xyz'.
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: 'stale-value',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(service.form.get('auth_req_id')?.value).toBe('req-xyz');
+            // CsrfStateService must never be consulted for auth_req_id — it is
+            // a shared singleton that could carry a stale id from a concurrent
+            // activation.
+            expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
+
+          it('should NOT call csrfStateService.getAuthReqId at any point during login (race-free contract)', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: 'req-xyz',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
+
+          it('auth_req_id survives after handleCustomLoginError strips the error param', () => {
+            // Simulates the bad-password round-trip:
+            // auth server redirects back to /login?error=bad_credentials&auth_req_id=<id>.
+            // handleCustomLoginError() must strip "error" but keep "auth_req_id"
+            // so that authReqId getter returns the id on the next submit attempt.
+            // If the router.navigate call used the default 'replace' mode instead
+            // of 'merge', auth_req_id would be wiped and authReqId would return
+            // undefined — causing a false "session expired" on the next submit.
+            const mockRouter = TestBed.inject(Router) as unknown as MockRouter;
+            const navigateSpy = mockRouter.navigate as ReturnType<typeof vi.fn>;
+
+            // Simulate the redirect URL containing both params.
+            mockActivatedRoute.setQueryParams({
+              error: 'bad_credentials',
+              auth_req_id: 'req-xyz',
+            });
+            service.handleCustomLoginError();
+
+            // Capture what the production code passed to router.navigate.
+            const [, extras] = navigateSpy.mock.calls[0] as [
+              any[],
+              {
+                queryParams: Record<string, unknown>;
+                queryParamsHandling: string;
+              },
+            ];
+
+            // Guard: the test only simulates Angular's merge behaviour when
+            // the production code actually requested 'merge'. If 'merge' is
+            // absent, the snapshot update is skipped and authReqId will be
+            // undefined — making the regression detectable.
+            if (extras.queryParamsHandling === 'merge') {
+              // Reproduce Angular's queryParamsHandling:'merge' — start from the
+              // snapshot at the time of the call, apply new params, drop nulls.
+              const merged: Record<string, string | undefined> = {
+                ...(mockActivatedRoute.snapshot.queryParams as Record<
+                  string,
+                  string | undefined
+                >),
+              };
+              for (const [k, v] of Object.entries(extras.queryParams)) {
+                if (v === null || v === undefined) {
+                  delete merged[k];
+                } else {
+                  merged[k] = v as string;
+                }
+              }
+              mockActivatedRoute.setQueryParams(merged);
+            }
+
+            // authReqId is the actual downstream consumer that determines
+            // whether the next submit succeeds. This fails if queryParamsHandling
+            // is not 'merge' because the snapshot update above is skipped.
+            expect(service.authReqId).toBe('req-xyz');
+          });
+        });
+
+        describe('when concurrentLoginPagesSupport is enabled and no auth_req_id', () => {
+          beforeEach(() => {
+            setupWithToggles({ concurrentLoginPagesSupport: true }, undefined);
+          });
+
+          it('should add auth_req_id form control with empty value when auth_req_id is absent', () => {
+            // The control is always added when the flag is on so the CSRF-refresh
+            // tap can update it before submit — even when no ID was present at
+            // construction time.
+            expect(service.form.get('auth_req_id')).not.toBeNull();
+            expect(service.form.get('auth_req_id')?.value).toBe('');
+          });
+
+          it('authReqId getter should return undefined when no auth_req_id stored', () => {
+            expect(service.authReqId).toBeUndefined();
+          });
+        });
+
+        describe('when concurrentLoginPagesSupport is OFF — csrfStateService is never consulted for auth_req_id', () => {
+          beforeEach(() => {
+            setupWithToggles({ concurrentLoginPagesSupport: false });
+          });
+
+          it('should not call getAuthReqId during csrfTokenRefresh submit branch', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
+        });
+
+        describe('csrfTokenRefresh ON + siteIsolation ON + concurrentLoginPagesSupport ON', () => {
+          beforeEach(() => {
+            setupWithToggles(
+              {
+                concurrentLoginPagesSupport: true,
+                siteIsolationForCustomLoginPage: true,
+              },
+              'req-siteiso'
+            );
+          });
+
+          it('should set auth_req_id from URL before submit (not from CsrfStateService)', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: 'stale',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit').mockImplementation(() => {});
+            vi.spyOn(
+              TestBed.inject(AuthMultisiteIsolationService),
+              'decorateUserId'
+            ).mockReturnValue(of('test@email.com'));
+            service.login(form);
+            expect(service.form.get('auth_req_id')?.value).toBe('req-siteiso');
+            expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
+        });
+
+        describe('csrfTokenRefresh OFF + siteIsolation ON + concurrentLoginPagesSupport ON', () => {
+          beforeEach(() => {
+            setupWithToggles(
+              {
+                concurrentLoginPagesSupport: true,
+                authorizationCodeFlowByDefaultCsrfTokenRefresh: false,
+                siteIsolationForCustomLoginPage: true,
+              },
+              'req-siteiso-nocsrf'
+            );
+          });
+
+          it('should set auth_req_id from URL before submit in siteIsolation branch', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: 'stale',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit').mockImplementation(() => {});
+            vi.spyOn(
+              TestBed.inject(AuthMultisiteIsolationService),
+              'decorateUserId'
+            ).mockReturnValue(of('test@email.com'));
+            service.login(form);
+            expect(service.form.get('auth_req_id')?.value).toBe(
+              'req-siteiso-nocsrf'
+            );
+            expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
+        });
+
+        describe('csrfTokenRefresh OFF + siteIsolation OFF + concurrentLoginPagesSupport ON (else branch)', () => {
+          beforeEach(() => {
+            setupWithToggles(
+              {
+                concurrentLoginPagesSupport: true,
+                authorizationCodeFlowByDefaultCsrfTokenRefresh: false,
+                siteIsolationForCustomLoginPage: false,
+              },
+              'req-else-branch'
+            );
+          });
+
+          it('should set auth_req_id from URL query param before submit', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: 'stale',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(service.form.get('auth_req_id')?.value).toBe(
+              'req-else-branch'
+            );
+          });
+
+          it('should NOT call csrfStateService.getAuthReqId in else branch', () => {
+            service.form.setValue({
+              userId: 'test@email.com',
+              password: 'secret',
+              csrf: 'token',
+              auth_req_id: '',
+            });
+            const form = createForm('test@email.com', 'secret', 'token');
+            vi.spyOn(form, 'submit');
+            service.login(form);
+            expect(csrfStateService.getAuthReqId).not.toHaveBeenCalled();
+          });
         });
       });
     });
