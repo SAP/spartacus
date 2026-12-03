@@ -3,6 +3,7 @@ import {
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
 import {
   provideConfigFactory,
   provideDefaultConfigFactory,
@@ -45,7 +46,7 @@ describe('VisualizationApiService', () => {
     httpMock = TestBed.inject(HttpTestingController);
     visualizationAdapter = TestBed.inject(VisualizationAdapter);
 
-    spyOn(visualizationAdapter, 'lookupVisualization').and.callThrough();
+    vi.spyOn(visualizationAdapter, 'lookupVisualization');
   });
 
   afterEach(() => {
@@ -53,7 +54,7 @@ describe('VisualizationApiService', () => {
   });
 
   describe('lookupVisualization', () => {
-    it('should construct URL as expected', () => {
+    it('should construct URL as expected', async () => {
       const visualizationUsageId: UsageId = {
         name: 'CommerceCloud-SpareParts',
         keys: [
@@ -74,11 +75,12 @@ describe('VisualizationApiService', () => {
         ],
       };
 
-      visualizationAdapter
-        .lookupVisualization(visualizationUsageId, folderUsageId)
-        .subscribe((result) => {
-          expect(result).toEqual(fakeResponse);
-        });
+      const emission = firstValueFrom(
+        visualizationAdapter.lookupVisualization(
+          visualizationUsageId,
+          folderUsageId
+        )
+      );
 
       const mockReq = httpMock.expectOne(
         (req) =>
@@ -90,6 +92,10 @@ describe('VisualizationApiService', () => {
       expect(mockReq.cancelled).toBeFalsy();
       expect(mockReq.request.responseType).toEqual('json');
       mockReq.flush(fakeResponse);
+
+      const result = await emission;
+
+      expect(result).toEqual(fakeResponse);
     });
   });
 });

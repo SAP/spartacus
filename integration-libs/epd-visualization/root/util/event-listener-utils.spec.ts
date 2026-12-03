@@ -35,7 +35,7 @@ describe('EventListenerUtils', () => {
 
   describe('detachEventListeners', () => {
     it('should detach only event handlers for named events', () => {
-      mockRenderer.endListenCallback = jasmine.createSpy();
+      mockRenderer.endListenCallback = vi.fn();
       const eventCallback = () => {};
 
       const listeners = () => eventListenerUtils['listeners'];
@@ -68,7 +68,7 @@ describe('EventListenerUtils', () => {
 
   describe('detachAllEventListeners', () => {
     it('should detach event handlers for all events', () => {
-      mockRenderer.endListenCallback = jasmine.createSpy();
+      mockRenderer.endListenCallback = vi.fn();
       const eventCallback1 = () => {};
       const eventCallback2 = () => {};
 

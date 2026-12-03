@@ -200,16 +200,12 @@ describe('VisualPickingTabService', () => {
       const mockVisualizationLoadInfoChange =
         new EventEmitter<VisualizationLoadInfo>();
 
-      const getVisualViewerServiceVisualizationLoadInfoChangePropertySpy =
-        spyOnProperty(
-          mockVisualViewerService,
-          'visualizationLoadInfoChange',
-          'get'
-        ).and.returnValue(mockVisualizationLoadInfoChange);
-      const mockVisualizationLoadInfoChangeSubscribeSpy = spyOn(
-        mockVisualizationLoadInfoChange,
-        'subscribe'
-      );
+      const getVisualViewerServiceVisualizationLoadInfoChangePropertySpy = vi
+        .spyOn(mockVisualViewerService, 'visualizationLoadInfoChange', 'get')
+        .mockReturnValue(mockVisualizationLoadInfoChange);
+      const mockVisualizationLoadInfoChangeSubscribeSpy = vi
+        .spyOn(mockVisualizationLoadInfoChange, 'subscribe')
+        .mockImplementation(vi.fn());
 
       const visualPickingProductListServiceMock1 = {
         getProductReferences: () => {
@@ -223,26 +219,27 @@ describe('VisualPickingTabService', () => {
         currentProduct$: of(currentProduct),
       };
 
-      const getVisualPickingProductListServicePropertySpy = spyOnProperty<any>(
-        visualPickingTabService,
-        'visualPickingProductListService',
-        'get'
-      ).and.returnValue(visualPickingProductListServiceMock1);
+      const getVisualPickingProductListServicePropertySpy = vi
+        .spyOn(
+          visualPickingTabService as any,
+          'visualPickingProductListService',
+          'get'
+        )
+        .mockReturnValue(visualPickingProductListServiceMock1);
 
       mockVisualViewerService.expectedIncludedProductCodes =
         filteredProductReferences.map(
           (productReference) => productReference.target?.code as string
         );
 
-      const loadVisualizationSpy = spyOn(
-        visualViewerService,
-        'loadVisualization'
-      ).and.returnValue(
-        of(<VisualizationLoadInfo>{
-          lookupResult: VisualizationLookupResult.UniqueMatchFound,
-          loadStatus: VisualizationLoadStatus.Loaded,
-        })
-      );
+      const loadVisualizationSpy = vi
+        .spyOn(visualViewerService, 'loadVisualization')
+        .mockReturnValue(
+          of(<VisualizationLoadInfo>{
+            lookupResult: VisualizationLookupResult.UniqueMatchFound,
+            loadStatus: VisualizationLoadStatus.Loaded,
+          })
+        );
 
       visualPickingTabService.initialize(
         visualViewerService,
@@ -264,16 +261,12 @@ describe('VisualPickingTabService', () => {
       const mockVisualizationLoadInfoChange =
         new EventEmitter<VisualizationLoadInfo>();
 
-      const getVisualViewerServiceVisualizationLoadInfoChangePropertySpy =
-        spyOnProperty(
-          mockVisualViewerService,
-          'visualizationLoadInfoChange',
-          'get'
-        ).and.returnValue(mockVisualizationLoadInfoChange);
-      const mockVisualizationLoadInfoChangeSubscribeSpy = spyOn(
-        mockVisualizationLoadInfoChange,
-        'subscribe'
-      );
+      const getVisualViewerServiceVisualizationLoadInfoChangePropertySpy = vi
+        .spyOn(mockVisualViewerService, 'visualizationLoadInfoChange', 'get')
+        .mockReturnValue(mockVisualizationLoadInfoChange);
+      const mockVisualizationLoadInfoChangeSubscribeSpy = vi
+        .spyOn(mockVisualizationLoadInfoChange, 'subscribe')
+        .mockImplementation(vi.fn());
 
       const visualPickingProductListServiceMock2 = {
         getProductReferences: () => {
@@ -287,21 +280,22 @@ describe('VisualPickingTabService', () => {
         currentProduct$: of(currentProduct),
       };
 
-      const getVisualPickingProductListServicePropertySpy = spyOnProperty<any>(
-        visualPickingTabService,
-        'visualPickingProductListService',
-        'get'
-      ).and.returnValue(visualPickingProductListServiceMock2);
+      const getVisualPickingProductListServicePropertySpy = vi
+        .spyOn(
+          visualPickingTabService as any,
+          'visualPickingProductListService',
+          'get'
+        )
+        .mockReturnValue(visualPickingProductListServiceMock2);
 
-      const loadVisualizationSpy = spyOn(
-        visualViewerService,
-        'loadVisualization'
-      ).and.returnValue(
-        of(<VisualizationLoadInfo>{
-          lookupResult: VisualizationLookupResult.UniqueMatchFound,
-          loadStatus: VisualizationLoadStatus.Loaded,
-        })
-      );
+      const loadVisualizationSpy = vi
+        .spyOn(visualViewerService, 'loadVisualization')
+        .mockReturnValue(
+          of(<VisualizationLoadInfo>{
+            lookupResult: VisualizationLookupResult.UniqueMatchFound,
+            loadStatus: VisualizationLoadStatus.Loaded,
+          })
+        );
 
       visualPickingTabService.initialize(
         visualViewerService,
@@ -320,12 +314,9 @@ describe('VisualPickingTabService', () => {
     });
 
     it('should not do anything when not running in browser', () => {
-      const getVisualViewerServiceVisualizationLoadInfoChangePropertySpy =
-        spyOnProperty(
-          mockVisualViewerService,
-          'visualizationLoadInfoChange',
-          'get'
-        );
+      const getVisualViewerServiceVisualizationLoadInfoChangePropertySpy = vi
+        .spyOn(mockVisualViewerService, 'visualizationLoadInfoChange', 'get')
+        .mockImplementation(vi.fn());
 
       mockVisualPickingProductListService.getProductReferences = () => {
         return of([]);
@@ -335,23 +326,26 @@ describe('VisualPickingTabService', () => {
       };
       mockVisualPickingProductListService.currentProduct$ = of(currentProduct);
 
-      const getVisualPickingProductListServicePropertySpy = spyOnProperty<any>(
-        visualPickingTabService,
-        'visualPickingProductListService',
-        'get'
-      );
+      const getVisualPickingProductListServicePropertySpy = vi
+        .spyOn(
+          visualPickingTabService as any,
+          'visualPickingProductListService',
+          'get'
+        )
+        .mockImplementation(vi.fn());
 
       mockVisualViewerService.expectedIncludedProductCodes =
         filteredProductReferences.map(
           (productReference) => productReference.target?.code as string
         );
 
-      const loadVisualizationSpy = spyOn(
-        visualViewerService,
-        'loadVisualization'
-      );
+      const loadVisualizationSpy = vi
+        .spyOn(visualViewerService, 'loadVisualization')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
 
       visualPickingTabService.initialize(
         visualViewerService,
@@ -384,19 +378,29 @@ describe('VisualPickingTabService', () => {
         visualPickingProductListService
       );
 
-      const visualizationLoadInfoChangeSubscriptionUnsubscribeSpy = spyOn(
-        visualPickingTabService['visualizationLoadInfoChangeSubscription'],
-        'unsubscribe'
-      );
-      const getProductReferencesSubscriptionUnsubscribeSpy = spyOn(
-        visualPickingTabService['getProductReferencesSubscription'],
-        'unsubscribe'
-      );
-      const getFilteredProductReferencesSubscriptionUnsubscribeSpy = spyOn<any>(
-        visualPickingTabService['getFilteredProductReferencesSubscription'],
-        'unsubscribe'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const visualizationLoadInfoChangeSubscriptionUnsubscribeSpy = vi
+        .spyOn(
+          visualPickingTabService['visualizationLoadInfoChangeSubscription'],
+          'unsubscribe'
+        )
+        .mockImplementation(vi.fn());
+      const getProductReferencesSubscriptionUnsubscribeSpy = vi
+        .spyOn(
+          visualPickingTabService['getProductReferencesSubscription'],
+          'unsubscribe'
+        )
+        .mockImplementation(vi.fn());
+      const getFilteredProductReferencesSubscriptionUnsubscribeSpy = vi
+        .spyOn(
+          visualPickingTabService[
+            'getFilteredProductReferencesSubscription'
+          ] as any,
+          'unsubscribe'
+        )
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
 
       visualPickingTabService.ngOnDestroy();
 
@@ -426,18 +430,26 @@ describe('VisualPickingTabService', () => {
         visualPickingProductListService
       );
 
-      const visualizationLoadInfoChangeSubscriptionUnsubscribeSpy = spyOn(
-        visualPickingTabService['visualizationLoadInfoChangeSubscription'],
-        'unsubscribe'
-      );
-      const getProductReferencesSubscriptionUnsubscribeSpy = spyOn(
-        visualPickingTabService['getProductReferencesSubscription'],
-        'unsubscribe'
-      );
-      const getFilteredProductReferencesSubscriptionUnsubscribeSpy = spyOn<any>(
-        visualPickingTabService['getFilteredProductReferencesSubscription'],
-        'unsubscribe'
-      );
+      const visualizationLoadInfoChangeSubscriptionUnsubscribeSpy = vi
+        .spyOn(
+          visualPickingTabService['visualizationLoadInfoChangeSubscription'],
+          'unsubscribe'
+        )
+        .mockImplementation(vi.fn());
+      const getProductReferencesSubscriptionUnsubscribeSpy = vi
+        .spyOn(
+          visualPickingTabService['getProductReferencesSubscription'],
+          'unsubscribe'
+        )
+        .mockImplementation(vi.fn());
+      const getFilteredProductReferencesSubscriptionUnsubscribeSpy = vi
+        .spyOn(
+          visualPickingTabService[
+            'getFilteredProductReferencesSubscription'
+          ] as any,
+          'unsubscribe'
+        )
+        .mockImplementation(vi.fn());
 
       visualPickingTabService.ngOnDestroy();
 
@@ -521,7 +533,9 @@ describe('VisualPickingTabService', () => {
     });
 
     it('should return true when not running in browser', () => {
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualPickingTabService['setProductReferences']([]);
       expect(visualPickingTabService.hideNoProductReferencesText).toEqual(true);
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
@@ -545,7 +559,9 @@ describe('VisualPickingTabService', () => {
     });
 
     it('should return true when not running in browser', () => {
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualPickingTabService['setProductReferences'](productReferences);
       expect(visualPickingTabService.hideProductList).toEqual(true);
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
@@ -565,52 +581,54 @@ describe('VisualPickingTabService', () => {
 
     it('should return true when one or more product references of required type exists for current product and visualizationLoadStatus is NotStarted', () => {
       visualPickingTabService['setProductReferences'](productReferences);
-      spyOnProperty<any>(
-        visualPickingTabService,
+      vi.spyOn(
+        visualPickingTabService as any,
         'visualizationLoadStatus',
         'get'
-      ).and.returnValue(VisualizationLoadStatus.NotStarted);
+      ).mockReturnValue(VisualizationLoadStatus.NotStarted);
       expect(visualPickingTabService.hideViewport).toEqual(true);
     });
 
     it('should return false when one or more product references of required type exists for current product and visualizationLoadStatus is Loading', () => {
       visualPickingTabService['setProductReferences'](productReferences);
-      spyOnProperty<any>(
-        visualPickingTabService,
+      vi.spyOn(
+        visualPickingTabService as any,
         'visualizationLoadStatus',
         'get'
-      ).and.returnValue(VisualizationLoadStatus.Loading);
+      ).mockReturnValue(VisualizationLoadStatus.Loading);
       expect(visualPickingTabService.hideViewport).toEqual(false);
     });
 
     it('should return false when one or more product references of required type exists for current product and visualizationLoadStatus is Loaded', () => {
       visualPickingTabService['setProductReferences'](productReferences);
-      spyOnProperty<any>(
-        visualPickingTabService,
+      vi.spyOn(
+        visualPickingTabService as any,
         'visualizationLoadStatus',
         'get'
-      ).and.returnValue(VisualizationLoadStatus.Loading);
+      ).mockReturnValue(VisualizationLoadStatus.Loading);
       expect(visualPickingTabService.hideViewport).toEqual(false);
     });
 
     it('should return true when one or more product references of required type exists for current product and visualizationLoadStatus is UnexpectedError', () => {
       visualPickingTabService['setProductReferences'](productReferences);
-      spyOnProperty<any>(
-        visualPickingTabService,
+      vi.spyOn(
+        visualPickingTabService as any,
         'visualizationLoadStatus',
         'get'
-      ).and.returnValue(VisualizationLoadStatus.UnexpectedError);
+      ).mockReturnValue(VisualizationLoadStatus.UnexpectedError);
       expect(visualPickingTabService.hideViewport).toEqual(true);
     });
 
     it('should return true when not running in browser', () => {
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualPickingTabService['setProductReferences'](productReferences);
-      spyOnProperty<any>(
-        visualPickingTabService,
+      vi.spyOn(
+        visualPickingTabService as any,
         'visualizationLoadStatus',
         'get'
-      ).and.returnValue(VisualizationLoadStatus.Loading);
+      ).mockReturnValue(VisualizationLoadStatus.Loading);
       expect(visualPickingTabService.hideViewport).toEqual(true);
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
     });
@@ -620,10 +638,9 @@ describe('VisualPickingTabService', () => {
     it('should not do anything when showErrorMessages is false', () => {
       visualPickingTabService['showErrorMessages'] = false;
 
-      const mockGlobalMessageServiceAddSpy = spyOn(
-        mockGlobalMessageService,
-        'add'
-      );
+      const mockGlobalMessageServiceAddSpy = vi
+        .spyOn(mockGlobalMessageService, 'add')
+        .mockImplementation(vi.fn());
 
       visualPickingTabService['showErrorMessage']('some error message');
       visualPickingTabService['showErrorMessage'](<Translatable>{
@@ -636,10 +653,9 @@ describe('VisualPickingTabService', () => {
     it('should call globalMessageService.add when showErrorMessages is true', () => {
       expect(visualPickingTabService['showErrorMessages']).toEqual(true);
 
-      const mockGlobalMessageServiceAddSpy = spyOn(
-        mockGlobalMessageService,
-        'add'
-      );
+      const mockGlobalMessageServiceAddSpy = vi
+        .spyOn(mockGlobalMessageService, 'add')
+        .mockImplementation(vi.fn());
 
       visualPickingTabService['showErrorMessage']('some error message');
       visualPickingTabService['showErrorMessage'](<Translatable>{
@@ -652,10 +668,9 @@ describe('VisualPickingTabService', () => {
 
   describe('handleLoadVisualizationInfoChange', () => {
     it('should not produce an error when scene loading started', () => {
-      const mockGlobalMessageServiceAddSpy = spyOn(
-        mockGlobalMessageService,
-        'add'
-      );
+      const mockGlobalMessageServiceAddSpy = vi
+        .spyOn(mockGlobalMessageService, 'add')
+        .mockImplementation(vi.fn());
 
       visualPickingTabService['handleLoadVisualizationInfoChange']({
         lookupResult: VisualizationLookupResult.UniqueMatchFound,
@@ -666,10 +681,9 @@ describe('VisualPickingTabService', () => {
     });
 
     it('should not produce an error when when scene loaded successfully', () => {
-      const mockGlobalMessageServiceAddSpy = spyOn(
-        mockGlobalMessageService,
-        'add'
-      );
+      const mockGlobalMessageServiceAddSpy = vi
+        .spyOn(mockGlobalMessageService, 'add')
+        .mockImplementation(vi.fn());
 
       visualPickingTabService['handleLoadVisualizationInfoChange']({
         lookupResult: VisualizationLookupResult.UniqueMatchFound,
@@ -692,10 +706,9 @@ describe('VisualPickingTabService', () => {
 
     it('should not do anything (except change ref detection) when no match found', () => {
       // This is a common expected scenario that should not produce an error message.
-      const mockGlobalMessageServiceAddSpy = spyOn(
-        mockGlobalMessageService,
-        'add'
-      );
+      const mockGlobalMessageServiceAddSpy = vi
+        .spyOn(mockGlobalMessageService, 'add')
+        .mockImplementation(vi.fn());
 
       visualPickingTabService['handleLoadVisualizationInfoChange']({
         lookupResult: VisualizationLookupResult.NoMatchFound,
