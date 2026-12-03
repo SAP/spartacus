@@ -38,7 +38,7 @@ export class ObjectComparisonUtils {
     if (objA instanceof Object && objB instanceof Object) {
       // they must have the exact same prototype chain, the closest we can do is
       // test their constructor.
-      if (objA.constructor == objB.constructor) {
+      if (objA.constructor === objB.constructor) {
         return this.compareObjectProperties(objA, objB);
       }
     }

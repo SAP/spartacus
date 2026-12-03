@@ -222,6 +222,7 @@ export default defineConfig(
       'quote-props': ['error', 'as-needed'],
       quotes: 'off',
       'space-before-function-paren': 'off',
+      'no-negated-condition': 'error',
     },
   },
   {
