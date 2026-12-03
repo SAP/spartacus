@@ -90,22 +90,22 @@ export class ConfiguratorGroupTitleComponent
             '0'
           );
           this.focusFirstElementInMobileGroupList = true;
+        } else {
+          this.configuratorStorefrontUtilsService.changeStyling(
+            this.PRE_HEADER,
+            'display',
+            'none'
+          );
+          this.configuratorStorefrontUtilsService.changeStyling(
+            this.ADD_TO_CART_BUTTON,
+            'z-index',
+            'calc(var(--cx-popover-z-index) + 10)'
+          );
+
+          this.configuratorStorefrontUtilsService.focusFirstActiveElement(
+            '.cx-group-title'
+          );
         }
-
-        this.configuratorStorefrontUtilsService.changeStyling(
-          this.PRE_HEADER,
-          'display',
-          'none'
-        );
-        this.configuratorStorefrontUtilsService.changeStyling(
-          this.ADD_TO_CART_BUTTON,
-          'z-index',
-          'calc(var(--cx-popover-z-index) + 10)'
-        );
-
-        this.configuratorStorefrontUtilsService.focusFirstActiveElement(
-          '.cx-group-title'
-        );
       })
     );
   }
