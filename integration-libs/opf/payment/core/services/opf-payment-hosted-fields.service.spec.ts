@@ -16,7 +16,7 @@ import {
   WindowRef,
 } from '@spartacus/core';
 import { Order, OrderFacade } from '@spartacus/order/root';
-import { of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import {
   OpfPaymentErrorType,
   OpfPaymentMethod,
@@ -172,32 +172,28 @@ describe('OpfPaymentHostedFieldsService', () => {
       });
     });
 
-    it('should forward cardNickName in the submit request', (done) => {
-      mockOpfPaymentConnector.submitPayment.and.returnValue(
+    it('should forward cardNickName in the submit request', async () => {
+      mockOpfPaymentConnector.submitPayment.mockReturnValue(
         of({ status: OpfPaymentSubmitStatus.ACCEPTED })
       );
 
-      service
-        .submitPayment({ ...mockInput, cardNickName: 'Corporate Card' })
-        .subscribe(() => {
-          const request =
-            mockOpfPaymentConnector.submitPayment.calls.mostRecent().args[0];
-          expect(request.cardNickName).toBe('Corporate Card');
-          done();
-        });
+      await firstValueFrom(
+        service.submitPayment({ ...mockInput, cardNickName: 'Corporate Card' })
+      );
+
+      const request = mockOpfPaymentConnector.submitPayment.mock.lastCall[0];
+      expect(request.cardNickName).toBe('Corporate Card');
     });
 
-    it('should not include cardNickName in submit request when omitted', (done) => {
-      mockOpfPaymentConnector.submitPayment.and.returnValue(
+    it('should not include cardNickName in submit request when omitted', async () => {
+      mockOpfPaymentConnector.submitPayment.mockReturnValue(
         of({ status: OpfPaymentSubmitStatus.ACCEPTED })
       );
 
-      service.submitPayment(mockInput).subscribe(() => {
-        const request =
-          mockOpfPaymentConnector.submitPayment.calls.mostRecent().args[0];
-        expect(request.cardNickName).toBeUndefined();
-        done();
-      });
+      await firstValueFrom(service.submitPayment(mockInput));
+
+      const request = mockOpfPaymentConnector.submitPayment.mock.lastCall[0];
+      expect(request.cardNickName).toBeUndefined();
     });
   });
 
@@ -245,37 +241,35 @@ describe('OpfPaymentHostedFieldsService', () => {
       });
     });
 
-    it('should forward cardNickName in the submit-complete request', (done) => {
-      mockOpfPaymentConnector.submitCompletePayment.and.returnValue(
+    it('should forward cardNickName in the submit-complete request', async () => {
+      mockOpfPaymentConnector.submitCompletePayment.mockReturnValue(
         of({ status: OpfPaymentSubmitStatus.ACCEPTED })
       );
 
-      service
-        .submitCompletePayment({
+      await firstValueFrom(
+        service.submitCompletePayment({
           ...mockSubmitCompleteInput,
           cardNickName: 'Travel Card',
         })
-        .subscribe(() => {
-          const request =
-            mockOpfPaymentConnector.submitCompletePayment.calls.mostRecent()
-              .args[0];
-          expect(request.cardNickName).toBe('Travel Card');
-          done();
-        });
+      );
+
+      const request =
+        mockOpfPaymentConnector.submitCompletePayment.mock.lastCall[0];
+      expect(request.cardNickName).toBe('Travel Card');
     });
 
-    it('should not include cardNickName in submit-complete request when omitted', (done) => {
-      mockOpfPaymentConnector.submitCompletePayment.and.returnValue(
+    it('should not include cardNickName in submit-complete request when omitted', async () => {
+      mockOpfPaymentConnector.submitCompletePayment.mockReturnValue(
         of({ status: OpfPaymentSubmitStatus.ACCEPTED })
       );
 
-      service.submitCompletePayment(mockSubmitCompleteInput).subscribe(() => {
-        const request =
-          mockOpfPaymentConnector.submitCompletePayment.calls.mostRecent()
-            .args[0];
-        expect(request.cardNickName).toBeUndefined();
-        done();
-      });
+      await firstValueFrom(
+        service.submitCompletePayment(mockSubmitCompleteInput)
+      );
+
+      const request =
+        mockOpfPaymentConnector.submitCompletePayment.mock.lastCall[0];
+      expect(request.cardNickName).toBeUndefined();
     });
   });
 

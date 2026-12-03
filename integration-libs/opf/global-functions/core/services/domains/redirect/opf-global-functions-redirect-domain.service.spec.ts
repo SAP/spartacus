@@ -127,7 +127,7 @@ describe('OpfGlobalFunctionsRedirectDomainService', () => {
     });
 
     it('should forward cardNickName to runSubmitComplete', async () => {
-      spyOn(sharedService, 'runSubmitComplete').and.returnValue(
+      vi.spyOn(sharedService, 'runSubmitComplete').mockReturnValue(
         Promise.resolve(true)
       );
 
@@ -146,7 +146,7 @@ describe('OpfGlobalFunctionsRedirectDomainService', () => {
 
       expect(sharedService.runSubmitComplete).toHaveBeenCalledWith(
         [],
-        jasmine.any(Object),
+        expect.any(Object),
         mockPaymentSessionId,
         OpfPage.CHECKOUT_REVIEW_PAGE,
         undefined,

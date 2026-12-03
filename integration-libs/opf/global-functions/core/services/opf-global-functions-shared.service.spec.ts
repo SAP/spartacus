@@ -203,25 +203,23 @@ describe('OpfGlobalFunctionsSharedService', () => {
     });
 
     it('should forward cardNickName to submitPayment facade', async () => {
-      opfPaymentFacadeMock.submitPayment.and.returnValue(of(true));
+      opfPaymentFacadeMock.submitPayment.mockReturnValue(of(true));
 
       await service.submit(
         { ...submitOptions, cardNickName: 'Corporate Card' },
         mockPaymentSessionId
       );
 
-      const callArgs =
-        opfPaymentFacadeMock.submitPayment.calls.mostRecent().args[0];
+      const callArgs = opfPaymentFacadeMock.submitPayment.mock.lastCall[0];
       expect(callArgs.cardNickName).toBe('Corporate Card');
     });
 
     it('should not include cardNickName when omitted', async () => {
-      opfPaymentFacadeMock.submitPayment.and.returnValue(of(true));
+      opfPaymentFacadeMock.submitPayment.mockReturnValue(of(true));
 
       await service.submit({ ...submitOptions }, mockPaymentSessionId);
 
-      const callArgs =
-        opfPaymentFacadeMock.submitPayment.calls.mostRecent().args[0];
+      const callArgs = opfPaymentFacadeMock.submitPayment.mock.lastCall[0];
       expect(callArgs.cardNickName).toBeUndefined();
     });
 
@@ -296,7 +294,7 @@ describe('OpfGlobalFunctionsSharedService', () => {
     });
 
     it('should forward cardNickName to submitCompletePayment facade', async () => {
-      opfPaymentFacadeMock.submitCompletePayment.and.returnValue(of(true));
+      opfPaymentFacadeMock.submitCompletePayment.mockReturnValue(of(true));
 
       await service.submitComplete(
         { ...submitOptions, cardNickName: 'Travel Card' },
@@ -304,17 +302,17 @@ describe('OpfGlobalFunctionsSharedService', () => {
       );
 
       const callArgs =
-        opfPaymentFacadeMock.submitCompletePayment.calls.mostRecent().args[0];
+        opfPaymentFacadeMock.submitCompletePayment.mock.lastCall[0];
       expect(callArgs.cardNickName).toBe('Travel Card');
     });
 
     it('should not include cardNickName when omitted', async () => {
-      opfPaymentFacadeMock.submitCompletePayment.and.returnValue(of(true));
+      opfPaymentFacadeMock.submitCompletePayment.mockReturnValue(of(true));
 
       await service.submitComplete({ ...submitOptions }, mockPaymentSessionId);
 
       const callArgs =
-        opfPaymentFacadeMock.submitCompletePayment.calls.mostRecent().args[0];
+        opfPaymentFacadeMock.submitCompletePayment.mock.lastCall[0];
       expect(callArgs.cardNickName).toBeUndefined();
     });
 

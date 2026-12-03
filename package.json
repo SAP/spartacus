@@ -141,10 +141,11 @@
     "start:punchout": "env-cmd --no-override -e punchout,$SPA_ENV -- nx serve storefrontapp --configuration=development",
     "start:prod": "env-cmd --no-override -e dev,b2c,$SPA_ENV -- nx serve storefrontapp --configuration=production",
     "start:pwa": " cd ./dist/storefrontapp/browser && http-server -p 4200 --silent --proxy http://localhost:4200?",
-    "test": "nx test",
+    "test": "nx test-vitest storefrontapp",
+    "test:storefrontapp": "nx test-vitest storefrontapp --coverage",
     "test:schematics": "npm --prefix ./core-libs/schematics test --",
     "test:all-schematics": "set -e; npm --prefix ./core-libs/schematics test -- -u; for dir in feature-libs/* integration-libs/*; do (cd $dir && npm run test:schematics -- -u); done",
-    "test:libs": "concurrently \"nx test-vitest core\" \"nx test-vitest storefrontlib\" \"nx test-vitest cart\" \"nx test-vitest organization\" \"nx test-vitest storefinder\" \"nx test-vitest smartedit\" \"nx test-vitest asm\" \"nx test-vitest qualtrics\" \"nx test-vitest product\" \"nx test-vitest product-configurator\" \"nx test-vitest product-multi-dimensional\" \"nx test-vitest customer-ticketing\" \"nx test-vitest subscription-billing\" \"nx test cdc --code-coverage\" \"nx test s4-service --code-coverage\" \"nx test cdp --code-coverage\" \"nx test-vitest opps --code-coverage\" \"nx test setup --code-coverage\" \"nx test-vitest checkout\" \"nx test-vitest order\" \"nx test digital-payments --code-coverage\" \"nx test-vitest epd-visualization --coverage\" \"nx test-vitest pickup-in-store\" \"nx test-vitest s4om --code-coverage\" \"nx test cpq-quote --code-coverage\" \"nx test-vitest omf --code-coverage\" \"nx test-vitest segment-refs --code-coverage\" \"nx test-vitest requested-delivery-date\" \"nx test-vitest estimated-delivery-date\" \"nx test-vitest pdf-invoices\" \"nx test-vitest quote\" \"nx test-vitest opf --coverage\" \"nx test-vitest punchout --coverage\" \"nx test-vitest tracking\" \"nx test-vitest user\"",
+    "test:libs": "concurrently \"nx test-vitest core --coverage\" \"nx test-vitest storefrontlib --coverage\" \"nx test-vitest cart --coverage\" \"nx test-vitest organization --coverage\" \"nx test-vitest storefinder --coverage\" \"nx test-vitest smartedit --coverage\" \"nx test-vitest asm --coverage\" \"nx test-vitest qualtrics --coverage\" \"nx test-vitest product --coverage\" \"nx test-vitest product-configurator --coverage\" \"nx test-vitest product-multi-dimensional --coverage\" \"nx test-vitest customer-ticketing --coverage\" \"nx test-vitest subscription-billing --coverage\" \"nx test-vitest cdc --coverage\" \"nx test-vitest s4-service --coverage\" \"nx test-vitest cdp --coverage\" \"nx test-vitest opps --coverage\" \"nx test-jest setup --coverage --runInBand\" \"nx test-vitest checkout --coverage\" \"nx test-vitest order --coverage\" \"nx test-vitest digital-payments --coverage\" \"nx test-vitest epd-visualization --coverage\" \"nx test-vitest pickup-in-store --coverage\" \"nx test-vitest s4om --coverage\" \"nx test-vitest cpq-quote --coverage\" \"nx test-vitest omf --coverage\" \"nx test-vitest segment-refs --coverage\" \"nx test-vitest requested-delivery-date --coverage\" \"nx test-vitest estimated-delivery-date --coverage\" \"nx test-vitest pdf-invoices --coverage\" \"nx test-vitest quote --coverage\" \"nx test-vitest opf --coverage\" \"nx test-vitest punchout --coverage\" \"nx test-vitest tracking --coverage\" \"nx test-vitest user --coverage\"",
     "test:storefront:lib": "nx test storefrontlib --source-map --code-coverage",
     "test:opf:lib": "nx test-vitest opf --coverage",
     "delete:ssr-dist": "rimraf dist/storefrontapp/server",
@@ -261,13 +262,6 @@
     "jest-util": "^30.5.1",
     "jsdom": "^30.0.1",
     "jsonc-parser": "~3.3.1",
-    "karma": "~6.4.4",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-cli": "^2.0.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "^2.0.0",
-    "karma-junit-reporter": "^2.0.1",
     "ng-packagr": "^21.2.3",
     "npm-cli-login": "^1.0.0",
     "nx": "^22.7.6",
@@ -321,9 +315,6 @@
     "js-yaml@^4": "4.3.2",
     "jsdom": {
       "undici": "8.12.3"
-    },
-    "karma": {
-      "minimatch": "3.1.5"
     },
     "lodash": "4.18.1",
     "minimatch": "10.2.4",
