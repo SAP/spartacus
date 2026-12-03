@@ -1,13 +1,16 @@
 {
   "compilerOptions": {
     /* Basic Options */
-    "target": "es2019" /* Specify ECMAScript target version: 'ES3' (default), 'ES5', 'ES2015', 'ES2016', 'ES2017', 'ES2018', 'ES2019' or 'ESNEXT'. */,
-    "module": "commonjs" /* Specify module code generation: 'none', 'commonjs', 'amd', 'system', 'umd', 'es2015', or 'ESNext'. */,
+    "target": "es2022" /* es2022 matches node:22 runtime. */,
+    /* nodenext required: @octokit/core@7+ uses subpath exports (e.g. '@octokit/core/types')
+       which are only resolvable with node16/nodenext moduleResolution.
+       The old 'node' resolution predates the exports field in package.json. */
+    "module": "nodenext",
     "lib": [
-      "es2019",
+      "es2022",
       "esnext.bigint",
       "es2022.string",
-      "es2022.symbol.wellknown"
+      "es2020.symbol.wellknown"
     ] /* Specify library files to be included in the compilation. */,
     "allowJs": false /* Allow javascript files to be compiled. */,
     "checkJs": false /* Report errors in .js files. */,
@@ -25,10 +28,19 @@
     "noFallthroughCasesInSwitch": true /* Report errors for fallthrough cases in switch statement. */,
 
     /* Module Resolution Options */
-    "moduleResolution": "node" /* Specify module resolution strategy: 'node' (Node.js) or 'classic' (TypeScript pre-1.6). */,
-    "esModuleInterop": false /* Enables emit interoperability between CommonJS and ES Modules via creation of namespace objects for all imports. Implies 'allowSyntheticDefaultImports'. */,
+    "moduleResolution": "nodenext",
+    /* esModuleInterop required for `import normalizeNewline from 'normalize-newline'` —
+       normalize-newline@4 is ESM-only with a default export. */
+    "esModuleInterop": true,
+    /* typeRoots scopes type lookup to this action's own node_modules only.
+       Without this, TypeScript walks up to the monorepo root and picks up
+       @types/jasmine and @types/jest which conflict with each other. */
+    "typeRoots": ["./node_modules/@types"],
 
     /* Advanced Options */
     "forceConsistentCasingInFileNames": true /* Disallow inconsistently-cased references to the same file. */
-  }
+  },
+  /* include: tell tsc which file is the root; it follows all imports from index.ts automatically,
+     so all 5 src/*.ts files are compiled without listing them individually. */
+  "include": ["src/index.ts"]
 }

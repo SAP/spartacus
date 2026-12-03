@@ -2,9 +2,9 @@
   "name": "api-extractor-action",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
-    "build": "tsc index.ts"
+    "build": "tsc -p ."
   },
   "author": "",
   "license": "ISC",
@@ -26,6 +26,7 @@
     "normalize-newline": "^4.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "@types/node": "^22.0.0"
   }
 }
