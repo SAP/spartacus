@@ -44,12 +44,25 @@ export interface CreateBaseSiteAwareRouteOptions {
   /** Route without a base-site prefix, for example `/llms.txt`. */
   route: BaseSiteRouteMatcher;
   /**
-   * Adds a leading `/:baseSite` segment to the route. Default: `true`.
-   * Set to `false` to resolve the full URL through OCC without a UID prefix;
+   * When `true`, adds a leading `/:baseSite` segment to the configured `route`.
+   * When `false`, keeps `route` as is and resolves the full URL through OCC;
    * this requires a resolver with `supportsOccResolution`.
+   * Default: `true`.
+   *
+   * @example
+   * With `route: '/robots.txt'`:
+   * - `true` matches e.g. `/electronics-spa/robots.txt`.
+   * - `false` matches `/robots.txt`.
    */
   withBaseSiteInPath?: boolean;
-  /** Receives the original Express objects and the resolved base-site uid. */
+  /**
+   * Receives the original Express objects and the resolved base-site uid.
+   * When `withBaseSiteInPath` is `true` (the default), the uid must match the
+   * leading path segment. When `false`, the uid is resolved through OCC
+   * from the full URL without a base-site prefix.
+   * If no base site matches, the request continues to the next Express
+   * middleware without invoking the handler.
+   */
   handler: BaseSiteAwareRequestHandler;
   /** Retry delays returned for recoverable resolver failures. */
   retryAfterSeconds?: {
