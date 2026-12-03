@@ -9,8 +9,8 @@ import {
 } from '@spartacus/core';
 import { getEpdVisualizationDefaultConfig } from '@spartacus/epd-visualization/root';
 import { CurrentProductService } from '@spartacus/storefront';
-import { from, Observable, of } from 'rxjs';
-import { skip } from 'rxjs/operators';
+import { firstValueFrom, from, Observable, of } from 'rxjs';
+import { skip, take, toArray } from 'rxjs/operators';
 import { getTestConfig } from '../../../../root/testing/epd-visualization-test-config';
 import { VisualPickingProductFilterService } from '../product-filter/visual-picking-product-filter.service';
 import { VisualPickingProductListItem } from './model/visual-picking-product-list-item.model';
@@ -106,8 +106,8 @@ describe('VisualPickingProductListService', () => {
   let visualPickingProductListService: VisualPickingProductListService;
   let visualPickingProductFilterService: VisualPickingProductFilterService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       providers: [
         provideConfigFactory(getTestConfig),
         provideDefaultConfigFactory(getEpdVisualizationDefaultConfig),
@@ -137,52 +137,51 @@ describe('VisualPickingProductListService', () => {
 
   describe('getProductReferences()', () => {
     it('should clear filter during initialization', () => {
-      const filterSetterSpy = spyOnProperty(
-        visualPickingProductFilterService,
-        'filter',
-        'set'
-      );
+      const filterSetterSpy = vi
+        .spyOn(visualPickingProductFilterService, 'filter', 'set')
+        .mockImplementation(vi.fn());
 
       visualPickingProductListService.initialize();
 
       expect(filterSetterSpy).toHaveBeenCalledWith('');
     });
 
-    it('should filter out undefined values returned by ProductReferenceService', (done) => {
+    it('should filter out undefined values returned by ProductReferenceService', async () => {
       visualPickingProductListService['currentProduct$'] = of(currentProduct);
 
-      spyOn(
+      vi.spyOn(
         visualPickingProductListService['productReferenceService'],
         'loadProductReferences'
-      );
+      ).mockImplementation(vi.fn());
 
       const fromValues: ArrayLike<ProductReference[] | undefined> = [
         undefined,
         productReferences,
       ];
 
-      spyOn(
+      vi.spyOn(
         visualPickingProductListService['productReferenceService'],
         'getProductReferences'
-      ).and.returnValue(from(fromValues));
+      ).mockReturnValue(from(fromValues));
 
-      visualPickingProductListService
-        .getProductReferences()
-        .subscribe((productRefs: ProductReference[]) => {
-          expect(productRefs).toEqual(productReferences);
-          done();
-        });
+      const emission = firstValueFrom(
+        visualPickingProductListService.getProductReferences()
+      );
 
       visualPickingProductListService.initialize();
+
+      const productRefs: ProductReference[] = await emission;
+
+      expect(productRefs).toEqual(productReferences);
     });
 
-    it('should produce one value for each set of product references', (done) => {
+    it('should produce one value for each set of product references', async () => {
       visualPickingProductListService['currentProduct$'] = of(currentProduct);
 
-      spyOn(
+      vi.spyOn(
         visualPickingProductListService['productReferenceService'],
         'loadProductReferences'
-      );
+      ).mockImplementation(vi.fn());
 
       const oneProductReference = [sparePart1];
 
@@ -193,125 +192,114 @@ describe('VisualPickingProductListService', () => {
         oneProductReference,
         productReferences,
       ];
-      spyOn(
+      vi.spyOn(
         visualPickingProductListService['productReferenceService'],
         'getProductReferences'
-      ).and.returnValue(from(fromValues));
+      ).mockReturnValue(from(fromValues));
 
-      let count = 0;
-      visualPickingProductListService
-        .getProductReferences()
-        .subscribe((productRefs: ProductReference[]) => {
-          switch (count) {
-            case 0:
-            case 1:
-              expect(productRefs).toEqual([]);
-              break;
-            case 2:
-            case 3:
-              expect(productRefs).toEqual(oneProductReference);
-              break;
-            case 4:
-              expect(productRefs).toEqual(productReferences);
-              done();
-              break;
-          }
-          count++;
-        });
-
+      const emissions = firstValueFrom(
+        visualPickingProductListService
+          .getProductReferences()
+          .pipe(take(5), toArray())
+      );
       visualPickingProductListService.initialize();
+      expect(await emissions).toEqual([
+        [],
+        [],
+        oneProductReference,
+        oneProductReference,
+        productReferences,
+      ]);
     });
   });
 
   describe('getCurrentProductReferences', () => {
-    it('should produce product references for the current product', (done) => {
-      visualPickingProductListService
-        .getProductReferences()
-        .subscribe((productReferencesList: ProductReference[]) => {
-          expect(productReferencesList).toBeTruthy();
-          expect(productReferencesList.length).toBe(3);
-          expect(productReferencesList[0].referenceType).toBe(SPAREPART);
-          expect(productReferencesList[0].target?.code).toBe(
-            sparePart1.target?.code
-          );
-          expect(productReferencesList[1].referenceType).toBe(SPAREPART);
-          expect(productReferencesList[1].target?.code).toBe(
-            sparePart2.target?.code
-          );
-          expect(productReferencesList[2].referenceType).toBe(SPAREPART);
-          expect(productReferencesList[2].target?.code).toBe(
-            sparePart3.target?.code
-          );
-          done();
-        });
+    it('should produce product references for the current product', async () => {
+      const emission = firstValueFrom(
+        visualPickingProductListService.getProductReferences()
+      );
 
       visualPickingProductListService.initialize();
+
+      const productReferencesList: ProductReference[] = await emission;
+
+      expect(productReferencesList).toBeTruthy();
+      expect(productReferencesList.length).toBe(3);
+      expect(productReferencesList[0].referenceType).toBe(SPAREPART);
+      expect(productReferencesList[0].target?.code).toBe(
+        sparePart1.target?.code
+      );
+      expect(productReferencesList[1].referenceType).toBe(SPAREPART);
+      expect(productReferencesList[1].target?.code).toBe(
+        sparePart2.target?.code
+      );
+      expect(productReferencesList[2].referenceType).toBe(SPAREPART);
+      expect(productReferencesList[2].target?.code).toBe(
+        sparePart3.target?.code
+      );
     });
   });
 
   describe('getFilteredProductReferences', () => {
-    it('should produce product references for the current product that have been filtered by the VisualPickingProductFilterService', (done) => {
-      const filterSetterSpy = spyOnProperty(
-        visualPickingProductFilterService,
-        'filter',
-        'set'
-      );
+    it('should produce product references for the current product that have been filtered by the VisualPickingProductFilterService', async () => {
+      const filterSetterSpy = vi
+        .spyOn(visualPickingProductFilterService, 'filter', 'set')
+        .mockImplementation(vi.fn());
 
       visualPickingProductFilterService.filter = '2';
-      visualPickingProductListService
-        .getFilteredProductReferences()
-        .subscribe((filteredProductReferences: ProductReference[]) => {
-          expect(filteredProductReferences).toBeTruthy();
-          expect(filteredProductReferences.length).toBe(2);
-          expect(filteredProductReferences[0].referenceType).toBe(SPAREPART);
-          expect(filteredProductReferences[0].target?.code).toBe(
-            sparePart2.target?.code
-          );
-          expect(filteredProductReferences[1].referenceType).toBe(SPAREPART);
-          expect(filteredProductReferences[1].target?.code).toBe(
-            sparePart3.target?.code
-          );
+      const filteredProductReferences: ProductReference[] =
+        await firstValueFrom(
+          visualPickingProductListService.getFilteredProductReferences()
+        );
 
-          expect(filterSetterSpy).toHaveBeenCalledWith('2');
-          expect(filterSetterSpy).toHaveBeenCalledTimes(1);
-          done();
-        });
+      expect(filteredProductReferences).toBeTruthy();
+      expect(filteredProductReferences.length).toBe(2);
+      expect(filteredProductReferences[0].referenceType).toBe(SPAREPART);
+      expect(filteredProductReferences[0].target?.code).toBe(
+        sparePart2.target?.code
+      );
+      expect(filteredProductReferences[1].referenceType).toBe(SPAREPART);
+      expect(filteredProductReferences[1].target?.code).toBe(
+        sparePart3.target?.code
+      );
+
+      expect(filterSetterSpy).toHaveBeenCalledWith('2');
+      expect(filterSetterSpy).toHaveBeenCalledTimes(1);
     });
   });
 
   describe('getVisualPickingProductListItems', () => {
-    it('should create VisualPickingProductListItem from provided product references and list of selected product codes', () => {
-      visualPickingProductListService
-        .getVisualPickingProductListItems(
-          of([sparePart1, sparePart2, sparePart3]),
-          of([
-            sparePart1.target?.code as string,
-            sparePart3.target?.code as string,
-          ])
-        )
-        .subscribe(
-          (visualPickingProductListItems: VisualPickingProductListItem[]) => {
-            expect(visualPickingProductListItems).toBeTruthy();
-            expect(visualPickingProductListItems.length).toBe(3);
-            expect(visualPickingProductListItems[0].selected).toBe(true);
-            expect(visualPickingProductListItems[0].product?.code).toBe(
-              sparePart1.target?.code
-            );
-            expect(visualPickingProductListItems[1].selected).toBe(false);
-            expect(visualPickingProductListItems[1].product?.code).toBe(
-              sparePart2.target?.code
-            );
-            expect(visualPickingProductListItems[2].selected).toBe(true);
-            expect(visualPickingProductListItems[2].product?.code).toBe(
-              sparePart3.target?.code
-            );
-          }
+    it('should create VisualPickingProductListItem from provided product references and list of selected product codes', async () => {
+      const visualPickingProductListItems: VisualPickingProductListItem[] =
+        await firstValueFrom(
+          visualPickingProductListService.getVisualPickingProductListItems(
+            of([sparePart1, sparePart2, sparePart3]),
+            of([
+              sparePart1.target?.code as string,
+              sparePart3.target?.code as string,
+            ])
+          )
         );
+
+      expect(visualPickingProductListItems).toBeTruthy();
+      expect(visualPickingProductListItems.length).toBe(3);
+      expect(visualPickingProductListItems[0].selected).toBe(true);
+      expect(visualPickingProductListItems[0].product?.code).toBe(
+        sparePart1.target?.code
+      );
+      expect(visualPickingProductListItems[1].selected).toBe(false);
+      expect(visualPickingProductListItems[1].product?.code).toBe(
+        sparePart2.target?.code
+      );
+      expect(visualPickingProductListItems[2].selected).toBe(true);
+      expect(visualPickingProductListItems[2].product?.code).toBe(
+        sparePart3.target?.code
+      );
     });
   });
 
   describe('set selectedProductCodes', () => {
-    it('activeSlideIndex should be updated if required', (done) => {
+    it('activeSlideIndex should be updated if required', async () => {
       visualPickingProductListService.itemsPerSlide = 1;
 
       const expectedSelectedProductCodes = ['sparePart3'];
@@ -319,28 +307,9 @@ describe('VisualPickingProductListService', () => {
 
       expect(visualPickingProductListService.activeSlideStartIndex).toBe(0);
 
-      visualPickingProductListService.filteredItems$
-        .pipe(skip(1))
-        .subscribe((filteredItems: VisualPickingProductListItem[]) => {
-          expect(filteredItems.length).toEqual(2);
-          expect(filteredItems[0].product.code).toEqual(
-            sparePart2.target?.code
-          );
-          expect(filteredItems[0].selected).toEqual(false);
-
-          expect(filteredItems[1].product.code).toEqual(
-            sparePart3.target?.code
-          );
-          expect(filteredItems[1].selected).toEqual(true);
-
-          setTimeout(() => {
-            expect(visualPickingProductListService.activeSlideStartIndex).toBe(
-              expectedSelectedIndex
-            );
-
-            done();
-          }, 0);
-        });
+      const emission = firstValueFrom(
+        visualPickingProductListService.filteredItems$.pipe(skip(1))
+      );
 
       visualPickingProductListService.initialize();
 
@@ -351,6 +320,18 @@ describe('VisualPickingProductListService', () => {
 
       expect(visualPickingProductListService.selectedProductCodes).toEqual(
         expectedSelectedProductCodes
+      );
+      const filteredItems = await emission;
+      expect(filteredItems.length).toEqual(2);
+      expect(filteredItems[0].product.code).toEqual(sparePart2.target?.code);
+      expect(filteredItems[0].selected).toEqual(false);
+
+      expect(filteredItems[1].product.code).toEqual(sparePart3.target?.code);
+      expect(filteredItems[1].selected).toEqual(true);
+
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(visualPickingProductListService.activeSlideStartIndex).toBe(
+        expectedSelectedIndex
       );
     });
   });

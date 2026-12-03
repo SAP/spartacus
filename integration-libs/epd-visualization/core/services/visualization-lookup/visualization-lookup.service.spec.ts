@@ -9,7 +9,7 @@ import {
   UsageId,
   VisualizationInfo,
 } from '@spartacus/epd-visualization/root';
-import { Observable, of } from 'rxjs';
+import { firstValueFrom, Observable, of } from 'rxjs';
 import { getTestConfig } from '../../../root/testing/epd-visualization-test-config';
 import { LookupVisualizationsResponse } from '../../connectors/visualization/lookup-visualizations-response';
 import { VisualizationAdapter } from '../../connectors/visualization/visualization.adapter';
@@ -32,7 +32,7 @@ class MockVisualizationAdapter extends VisualizationAdapter {
 
 describe('VisualizationLookupService', () => {
   describe('findMatchingVisualizations', () => {
-    it('should filter content types', (done) => {
+    it('should filter content types', async () => {
       const vis2DDrawing = {
         visualizationId: '2DDrawingVis',
         contentType: ContentType.Drawing2D,
@@ -90,15 +90,16 @@ describe('VisualizationLookupService', () => {
       const visualizationLookupService: VisualizationLookupService =
         TestBed.inject(VisualizationLookupService);
 
-      visualizationLookupService
-        .findMatchingVisualizations('irrelevant value')
-        .subscribe((matchingVisualizations) => {
-          expect(matchingVisualizations).toBeTruthy();
-          expect(matchingVisualizations.length).toEqual(2);
-          expect(matchingVisualizations[0]).toBe(vis2DDrawing);
-          expect(matchingVisualizations[1]).toBe(vis3DModel);
-          done();
-        });
+      const matchingVisualizations = await firstValueFrom(
+        visualizationLookupService.findMatchingVisualizations(
+          'irrelevant value'
+        )
+      );
+
+      expect(matchingVisualizations).toBeTruthy();
+      expect(matchingVisualizations.length).toEqual(2);
+      expect(matchingVisualizations[0]).toBe(vis2DDrawing);
+      expect(matchingVisualizations[1]).toBe(vis3DModel);
     });
   });
 });

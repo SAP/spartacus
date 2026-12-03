@@ -143,8 +143,8 @@ describe('VisualPickingProductListComponent', () => {
   let mockVisualPickingProductListService: MockVisualPickingProductListService =
     new MockVisualPickingProductListService();
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         CommonModule,
         StoreModule.forRoot({}),
@@ -208,16 +208,20 @@ describe('VisualPickingProductListComponent', () => {
 
   describe('selectedProductCodes', () => {
     it('should delegate to VisualPickingProductListService', () => {
-      const setterSpy = spyOnProperty(
-        mockVisualPickingProductListService,
-        'selectedProductCodes',
-        'set'
-      );
-      const getterSpy = spyOnProperty(
-        mockVisualPickingProductListService,
-        'selectedProductCodes',
-        'get'
-      );
+      const setterSpy = vi
+        .spyOn(
+          mockVisualPickingProductListService,
+          'selectedProductCodes',
+          'set'
+        )
+        .mockImplementation(vi.fn());
+      const getterSpy = vi
+        .spyOn(
+          mockVisualPickingProductListService,
+          'selectedProductCodes',
+          'get'
+        )
+        .mockImplementation(vi.fn());
       visualPickingProductListComponent.selectedProductCodes =
         visualPickingProductListComponent.selectedProductCodes;
       expect(setterSpy).toHaveBeenCalledTimes(1);
@@ -227,16 +231,12 @@ describe('VisualPickingProductListComponent', () => {
 
   describe('itemsPerSlide', () => {
     it('should delegate to VisualPickingProductListService', () => {
-      const setterSpy = spyOnProperty(
-        mockVisualPickingProductListService,
-        'itemsPerSlide',
-        'set'
-      );
-      const getterSpy = spyOnProperty(
-        mockVisualPickingProductListService,
-        'itemsPerSlide',
-        'get'
-      );
+      const setterSpy = vi
+        .spyOn(mockVisualPickingProductListService, 'itemsPerSlide', 'set')
+        .mockImplementation(vi.fn());
+      const getterSpy = vi
+        .spyOn(mockVisualPickingProductListService, 'itemsPerSlide', 'get')
+        .mockImplementation(vi.fn());
       visualPickingProductListComponent.itemsPerSlide =
         visualPickingProductListComponent.itemsPerSlide;
       expect(setterSpy).toHaveBeenCalledTimes(1);
@@ -246,16 +246,20 @@ describe('VisualPickingProductListComponent', () => {
 
   describe('activeSlideStartIndex', () => {
     it('should delegate to VisualPickingProductListService', () => {
-      const setterSpy = spyOnProperty(
-        mockVisualPickingProductListService,
-        'activeSlideStartIndex',
-        'set'
-      );
-      const getterSpy = spyOnProperty(
-        mockVisualPickingProductListService,
-        'activeSlideStartIndex',
-        'get'
-      );
+      const setterSpy = vi
+        .spyOn(
+          mockVisualPickingProductListService,
+          'activeSlideStartIndex',
+          'set'
+        )
+        .mockImplementation(vi.fn());
+      const getterSpy = vi
+        .spyOn(
+          mockVisualPickingProductListService,
+          'activeSlideStartIndex',
+          'get'
+        )
+        .mockImplementation(vi.fn());
       visualPickingProductListComponent.activeSlideStartIndex =
         visualPickingProductListComponent.activeSlideStartIndex;
       expect(setterSpy).toHaveBeenCalledTimes(1);

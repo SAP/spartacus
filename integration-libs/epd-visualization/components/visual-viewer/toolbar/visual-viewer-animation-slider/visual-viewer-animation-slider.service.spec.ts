@@ -8,8 +8,7 @@ import { TestBed } from '@angular/core/testing';
 import { LanguageService, TranslationService } from '@spartacus/core';
 import { EventListenerUtils } from '@spartacus/epd-visualization/root';
 import { DirectionMode, DirectionService } from '@spartacus/storefront';
-import { Observable, of } from 'rxjs';
-import { first } from 'rxjs/operators';
+import { firstValueFrom, Observable, of } from 'rxjs';
 import { VisualViewerAnimationSliderService } from './visual-viewer-animation-slider.service';
 
 class MockRenderer2 {}
@@ -66,7 +65,17 @@ describe('VisualViewerAnimationSliderService', () => {
   // eslint-disable-next-line @typescript-eslint/no-shadow
   let clampToRange: (value: number) => number;
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   beforeEach(() => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      vi.fn().mockImplementation(function () {
+        return { observe: vi.fn(), unobserve: vi.fn(), disconnect: vi.fn() };
+      })
+    );
     TestBed.configureTestingModule({
       providers: [
         {
@@ -115,20 +124,17 @@ describe('VisualViewerAnimationSliderService', () => {
 
   describe('initialize', () => {
     it('should update event bindings, setup resize observer and set initialized property', () => {
-      const updateEventBindingsSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'updateEventBindings'
-      );
+      const updateEventBindingsSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'updateEventBindings')
+        .mockImplementation(vi.fn());
 
-      const setupResizeObserverSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'setupResizeObserver'
-      );
+      const setupResizeObserverSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'setupResizeObserver')
+        .mockImplementation(vi.fn());
 
-      const setInitializedSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'setInitialized'
-      );
+      const setInitializedSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'setInitialized')
+        .mockImplementation(vi.fn());
 
       visualViewerAnimationSliderService.initialize();
 
@@ -143,8 +149,12 @@ describe('VisualViewerAnimationSliderService', () => {
       const initializedChange = visualViewerAnimationSliderService[
         'initializedChange'
       ] as EventEmitter<boolean>;
-      const initializedChangeEmitSpy = spyOn(initializedChange, 'emit');
-      const initializedChangeCompleteSpy = spyOn(initializedChange, 'complete');
+      const initializedChangeEmitSpy = vi
+        .spyOn(initializedChange, 'emit')
+        .mockImplementation(vi.fn());
+      const initializedChangeCompleteSpy = vi
+        .spyOn(initializedChange, 'complete')
+        .mockImplementation(vi.fn());
 
       expect(visualViewerAnimationSliderService.initialized).toEqual(false);
 
@@ -160,10 +170,9 @@ describe('VisualViewerAnimationSliderService', () => {
     it('should not do anything when value (after clamping) has not changed', () => {
       expect(visualViewerAnimationSliderService.value).toEqual(0);
 
-      const valueChangeEmitSpy = spyOn(
-        visualViewerAnimationSliderService.valueChange,
-        'emit'
-      );
+      const valueChangeEmitSpy = vi
+        .spyOn(visualViewerAnimationSliderService.valueChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerAnimationSliderService.value = 0;
       expect(visualViewerAnimationSliderService.value).toEqual(0);
@@ -176,10 +185,9 @@ describe('VisualViewerAnimationSliderService', () => {
 
     it('should emit valueChange when value has changed', () => {
       expect(visualViewerAnimationSliderService.value).toEqual(0);
-      const valueChangeEmitSpy = spyOn(
-        visualViewerAnimationSliderService.valueChange,
-        'emit'
-      );
+      const valueChangeEmitSpy = vi
+        .spyOn(visualViewerAnimationSliderService.valueChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerAnimationSliderService.value = 0.5;
       expect(visualViewerAnimationSliderService.value).toEqual(0.5);
@@ -194,10 +202,9 @@ describe('VisualViewerAnimationSliderService', () => {
   describe('disabled', () => {
     it('should not do anything when value has not changed', () => {
       expect(visualViewerAnimationSliderService.disabled).toEqual(false);
-      const updateEventBindingsSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'updateEventBindings'
-      );
+      const updateEventBindingsSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'updateEventBindings')
+        .mockImplementation(vi.fn());
       visualViewerAnimationSliderService.disabled = false;
       expect(visualViewerAnimationSliderService.disabled).toEqual(false);
 
@@ -206,10 +213,9 @@ describe('VisualViewerAnimationSliderService', () => {
 
     it('should update event bindings when value has changed', () => {
       expect(visualViewerAnimationSliderService.disabled).toEqual(false);
-      const updateEventBindingsSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'updateEventBindings'
-      );
+      const updateEventBindingsSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'updateEventBindings')
+        .mockImplementation(vi.fn());
       visualViewerAnimationSliderService.disabled = true;
       expect(visualViewerAnimationSliderService.disabled).toEqual(true);
 
@@ -244,12 +250,12 @@ describe('VisualViewerAnimationSliderService', () => {
 
   describe('setupResizeObserver', () => {
     it('should do nothing if resize observers not supported', () => {
-      const resizeObserverConstructorSpy = spyOn(window, 'ResizeObserver');
+      const resizeObserverConstructorSpy = vi.mocked(ResizeObserver);
 
-      spyOn<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'resizeObserverSupported'
-      ).and.returnValue(false);
+      ).mockReturnValue(false);
 
       visualViewerAnimationSliderService['setupResizeObserver']();
 
@@ -263,23 +269,27 @@ describe('VisualViewerAnimationSliderService', () => {
       const mockElementRef2 = {
         nativeElement: {},
       };
-      spyOn<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'resizeObserverSupported'
-      ).and.returnValue(true);
+      ).mockReturnValue(true);
 
-      const resizeObserverConstructorSpy = spyOn<any>(
-        window,
-        'ResizeObserver'
-      ).and.returnValue(mockResizeObserver);
-      const setResizeObserverPropertySpy = spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'resizeObserver'
-      ).and.callThrough();
+      const resizeObserverConstructorSpy = vi
+        .mocked(ResizeObserver)
+        .mockImplementation(function () {
+          return mockResizeObserver as unknown as ResizeObserver;
+        });
+      const setResizeObserverPropertySpy = vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'resizeObserver',
+        'set'
+      );
 
       visualViewerAnimationSliderService['elementRef'] = mockElementRef2;
 
-      const resizeObserverObserveSpy = spyOn(mockResizeObserver, 'observe');
+      const resizeObserverObserveSpy = vi
+        .spyOn(mockResizeObserver, 'observe')
+        .mockImplementation(vi.fn());
 
       visualViewerAnimationSliderService['setupResizeObserver']();
 
@@ -291,10 +301,9 @@ describe('VisualViewerAnimationSliderService', () => {
 
   describe('onResize', () => {
     it('should trigger change detection', () => {
-      const detectChangesSpy = spyOn<any>(
-        mockChangeDetectorRef,
-        'detectChanges'
-      );
+      const detectChangesSpy = vi
+        .spyOn(mockChangeDetectorRef as any, 'detectChanges')
+        .mockImplementation(vi.fn());
 
       visualViewerAnimationSliderService['onResize']();
 
@@ -311,25 +320,24 @@ describe('VisualViewerAnimationSliderService', () => {
       const mockBarElementRef = {
         nativeElement: 'bar',
       };
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'barElement',
         'get'
-      ).and.returnValue(mockBarElementRef);
+      ).mockReturnValue(mockBarElementRef);
 
       const mockHandleElementRef = {
         nativeElement: 'handle',
       };
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'handleElement',
         'get'
-      ).and.returnValue(mockHandleElementRef);
+      ).mockReturnValue(mockHandleElementRef);
 
-      const detachAllEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachAllEventListeners'
-      );
+      const detachAllEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachAllEventListeners')
+        .mockImplementation(vi.fn());
       visualViewerAnimationSliderService.disabled = true;
 
       expect(detachAllEventListenersSpy).toHaveBeenCalledTimes(3);
@@ -351,25 +359,24 @@ describe('VisualViewerAnimationSliderService', () => {
       const mockHandleElementRef = {
         nativeElement: 'handle',
       };
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'handleElement',
         'get'
-      ).and.returnValue(mockHandleElementRef);
+      ).mockReturnValue(mockHandleElementRef);
 
       const mockBarElementRef = {
         nativeElement: 'bar',
       };
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'barElement',
         'get'
-      ).and.returnValue(mockBarElementRef);
+      ).mockReturnValue(mockBarElementRef);
 
-      const attachEventListenerSpy = spyOn(
-        eventListenerUtils,
-        'attachEventListener'
-      );
+      const attachEventListenerSpy = vi
+        .spyOn(eventListenerUtils, 'attachEventListener')
+        .mockImplementation(vi.fn());
 
       visualViewerAnimationSliderService.disabled = false;
 
@@ -377,27 +384,27 @@ describe('VisualViewerAnimationSliderService', () => {
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
         mockHandleElementRef.nativeElement,
         'mousedown',
-        jasmine.any(Function)
+        expect.any(Function)
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
         mockBarElementRef.nativeElement,
         'mousedown',
-        jasmine.any(Function)
+        expect.any(Function)
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
         mockHandleElementRef.nativeElement,
         'touchstart',
-        jasmine.any(Function)
+        expect.any(Function)
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
         mockBarElementRef.nativeElement,
         'touchstart',
-        jasmine.any(Function)
+        expect.any(Function)
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
         mockHandleElementRef.nativeElement,
         'focus',
-        jasmine.any(Function)
+        expect.any(Function)
       );
     });
   });
@@ -409,14 +416,14 @@ describe('VisualViewerAnimationSliderService', () => {
       ].bind(visualViewerAnimationSliderService) as (value: number) => number;
 
       const handleMaxPosition = 50;
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'handleMaxPosition'
-      ).and.returnValue(handleMaxPosition);
-      const rightToLeftSpy = spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'rightToLeft'
-      ).and.returnValue(false);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'handleMaxPosition',
+        'get'
+      ).mockReturnValue(handleMaxPosition);
+      const rightToLeftSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'rightToLeft', 'get')
+        .mockReturnValue(false);
 
       expect(valueToPosition(0)).toEqual(0);
       expect(valueToPosition(0.5)).toEqual(handleMaxPosition / 2);
@@ -425,7 +432,7 @@ describe('VisualViewerAnimationSliderService', () => {
       expect(valueToPosition(-1)).toEqual(0);
       expect(valueToPosition(1.05)).toEqual(handleMaxPosition);
 
-      rightToLeftSpy.and.returnValue(true);
+      rightToLeftSpy.mockReturnValue(true);
 
       expect(valueToPosition(0)).toEqual(handleMaxPosition);
       expect(valueToPosition(0.5)).toEqual(handleMaxPosition / 2);
@@ -449,20 +456,20 @@ describe('VisualViewerAnimationSliderService', () => {
       ) => number;
 
       const handleMaxPosition = 50;
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'handleMaxPosition'
-      ).and.returnValue(handleMaxPosition);
-      const rightToLeftSpy = spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'rightToLeft'
-      ).and.returnValue(false);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'handleMaxPosition',
+        'get'
+      ).mockReturnValue(handleMaxPosition);
+      const rightToLeftSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'rightToLeft', 'get')
+        .mockReturnValue(false);
 
       expect(positionToValue(valueToPosition(0))).toEqual(0);
       expect(positionToValue(valueToPosition(0.5))).toEqual(0.5);
       expect(positionToValue(valueToPosition(1))).toEqual(1);
 
-      rightToLeftSpy.and.returnValue(true);
+      rightToLeftSpy.mockReturnValue(true);
 
       expect(positionToValue(valueToPosition(0))).toEqual(0);
       expect(positionToValue(valueToPosition(0.5))).toEqual(0.5);
@@ -534,14 +541,12 @@ describe('VisualViewerAnimationSliderService', () => {
         'onTouchStart'
       ].bind(visualViewerAnimationSliderService) as (event: TouchEvent) => void;
 
-      const detachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachEventListeners'
-      );
-      const attachEventListenerSpy = spyOn(
-        eventListenerUtils,
-        'attachEventListener'
-      );
+      const detachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachEventListeners')
+        .mockImplementation(vi.fn());
+      const attachEventListenerSpy = vi
+        .spyOn(eventListenerUtils, 'attachEventListener')
+        .mockImplementation(vi.fn());
       const touchEventWithChangedTouches = <TouchEvent>(<any>{
         stopPropagation: () => {},
         preventDefault: () => {},
@@ -552,14 +557,12 @@ describe('VisualViewerAnimationSliderService', () => {
         ],
       });
 
-      const stopPropagationSpy = spyOn(
-        touchEventWithChangedTouches,
-        'stopPropagation'
-      );
-      const preventDefault = spyOn(
-        touchEventWithChangedTouches,
-        'preventDefault'
-      );
+      const stopPropagationSpy = vi
+        .spyOn(touchEventWithChangedTouches, 'stopPropagation')
+        .mockImplementation(vi.fn());
+      const preventDefault = vi
+        .spyOn(touchEventWithChangedTouches, 'preventDefault')
+        .mockImplementation(vi.fn());
 
       onTouchStart(touchEventWithChangedTouches);
 
@@ -569,22 +572,22 @@ describe('VisualViewerAnimationSliderService', () => {
       expect(detachEventListenersSpy).toHaveBeenCalledTimes(2);
       expect(attachEventListenerSpy).toHaveBeenCalledTimes(2);
       expect(detachEventListenersSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'touchmove'
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'touchmove',
-        jasmine.any(Function)
+        expect.any(Function)
       );
       expect(detachEventListenersSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'touchend'
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'touchend',
-        jasmine.any(Function)
+        expect.any(Function)
       );
 
       expect(visualViewerAnimationSliderService['touchIdentifier']).toBe(
@@ -601,14 +604,12 @@ describe('VisualViewerAnimationSliderService', () => {
         'onTouchStart'
       ].bind(visualViewerAnimationSliderService) as (event: TouchEvent) => void;
 
-      const detachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachEventListeners'
-      );
-      const attachEventListenerSpy = spyOn(
-        eventListenerUtils,
-        'attachEventListener'
-      );
+      const detachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachEventListeners')
+        .mockImplementation(vi.fn());
+      const attachEventListenerSpy = vi
+        .spyOn(eventListenerUtils, 'attachEventListener')
+        .mockImplementation(vi.fn());
 
       const oldTouch = <Touch>{
         identifier: 789,
@@ -624,27 +625,27 @@ describe('VisualViewerAnimationSliderService', () => {
         changedTouches: new MockTouchList([newTouch]).asTouchList(),
       });
 
-      const stopPropagationSpy = spyOn(
-        touchEventWithAdditionalTouch,
-        'stopPropagation'
-      );
-      const preventDefault = spyOn(
-        touchEventWithAdditionalTouch,
-        'preventDefault'
-      );
+      const stopPropagationSpy = vi
+        .spyOn(touchEventWithAdditionalTouch, 'stopPropagation')
+        .mockImplementation(vi.fn());
+      const preventDefault = vi
+        .spyOn(touchEventWithAdditionalTouch, 'preventDefault')
+        .mockImplementation(vi.fn());
 
       // When a previous touch on the bar or handle has been initiated, the touchIdentifier property will have been set.
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'touchIdentifier',
         'get'
-      ).and.returnValue(oldTouch.identifier);
+      ).mockReturnValue(oldTouch.identifier);
 
-      const setTouchIdentifierPropertySpy = spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'touchIdentifier',
-        'set'
-      );
+      const setTouchIdentifierPropertySpy = vi
+        .spyOn(
+          visualViewerAnimationSliderService as any,
+          'touchIdentifier',
+          'set'
+        )
+        .mockImplementation(vi.fn());
 
       onTouchStart(touchEventWithAdditionalTouch);
 
@@ -664,20 +665,18 @@ describe('VisualViewerAnimationSliderService', () => {
         'onTouchStartOnBar'
       ].bind(visualViewerAnimationSliderService) as (event: TouchEvent) => void;
 
-      const onTouchMoveSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'onTouchMove'
-      );
+      const onTouchMoveSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'onTouchMove')
+        .mockImplementation(vi.fn());
 
       const touchEventWithoutChangedTouches = <TouchEvent>(<any>{
         stopPropagation: () => {},
         preventDefault: () => {},
       });
 
-      const onTouchStartSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'onTouchStart'
-      );
+      const onTouchStartSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'onTouchStart')
+        .mockImplementation(vi.fn());
 
       onTouchStartOnBar(touchEventWithoutChangedTouches);
 
@@ -703,26 +702,27 @@ describe('VisualViewerAnimationSliderService', () => {
         'onMouseDown'
       ].bind(visualViewerAnimationSliderService) as (event: MouseEvent) => void;
 
-      const detachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachEventListeners'
-      );
-      const attachEventListenerSpy = spyOn(
-        eventListenerUtils,
-        'attachEventListener'
-      );
-      const onTouchMoveSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'onMouseMove'
-      );
+      const detachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachEventListeners')
+        .mockImplementation(vi.fn());
+      const attachEventListenerSpy = vi
+        .spyOn(eventListenerUtils, 'attachEventListener')
+        .mockImplementation(vi.fn());
+      const onTouchMoveSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'onMouseMove')
+        .mockImplementation(vi.fn());
 
       const mouseEvent = <MouseEvent>(<any>{
         stopPropagation: () => {},
         preventDefault: () => {},
       });
 
-      const stopPropagationSpy = spyOn(mouseEvent, 'stopPropagation');
-      const preventDefault = spyOn(mouseEvent, 'preventDefault');
+      const stopPropagationSpy = vi
+        .spyOn(mouseEvent, 'stopPropagation')
+        .mockImplementation(vi.fn());
+      const preventDefault = vi
+        .spyOn(mouseEvent, 'preventDefault')
+        .mockImplementation(vi.fn());
 
       onMouseDown(mouseEvent);
 
@@ -732,22 +732,22 @@ describe('VisualViewerAnimationSliderService', () => {
       expect(detachEventListenersSpy).toHaveBeenCalledTimes(2);
       expect(attachEventListenerSpy).toHaveBeenCalledTimes(2);
       expect(detachEventListenersSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'mousemove'
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'mousemove',
-        jasmine.any(Function)
+        expect.any(Function)
       );
       expect(detachEventListenersSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'mouseup'
       );
       expect(attachEventListenerSpy).toHaveBeenCalledWith(
-        jasmine.any(Object),
+        expect.any(Object),
         'mouseup',
-        jasmine.any(Function)
+        expect.any(Function)
       );
 
       expect(onTouchMoveSpy).toHaveBeenCalledTimes(0);
@@ -760,14 +760,12 @@ describe('VisualViewerAnimationSliderService', () => {
         'onMouseDownOnBar'
       ].bind(visualViewerAnimationSliderService) as (event: MouseEvent) => void;
 
-      const onMouseDownSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'onMouseDown'
-      );
-      const onMouseMoveSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'onMouseMove'
-      );
+      const onMouseDownSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'onMouseDown')
+        .mockImplementation(vi.fn());
+      const onMouseMoveSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'onMouseMove')
+        .mockImplementation(vi.fn());
 
       const mouseEvent = <MouseEvent>(<any>{
         stopPropagation: () => {},
@@ -789,10 +787,9 @@ describe('VisualViewerAnimationSliderService', () => {
       const eventListenerUtils: EventListenerUtils =
         visualViewerAnimationSliderService['eventListenerUtils'];
 
-      const detachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachEventListeners'
-      );
+      const detachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachEventListeners')
+        .mockImplementation(vi.fn());
 
       const onMouseUp = visualViewerAnimationSliderService['onMouseUp'].bind(
         visualViewerAnimationSliderService
@@ -824,30 +821,31 @@ describe('VisualViewerAnimationSliderService', () => {
       const sliderClientPosition = 400;
       const handleWidth = 10;
 
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'sliderClientPosition'
-      ).and.returnValue(sliderClientPosition);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'sliderClientPosition',
+        'get'
+      ).mockReturnValue(sliderClientPosition);
 
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'handleWidth'
-      ).and.returnValue(handleWidth);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'handleWidth',
+        'get'
+      ).mockReturnValue(handleWidth);
 
       const expectedPosition =
         mouseEvent.clientX - sliderClientPosition - handleWidth / 2;
       expect(expectedPosition).toEqual(25);
 
       const expectedValue = 0.25; // assume a handleMaxPosition of 100
-      spyOn<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'positionToValue'
-      ).and.returnValue(expectedValue);
+      ).mockReturnValue(expectedValue);
 
-      const applyValueSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'applyValue'
-      );
+      const applyValueSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'applyValue')
+        .mockImplementation(vi.fn());
 
       onMouseMove(mouseEvent);
 
@@ -859,19 +857,19 @@ describe('VisualViewerAnimationSliderService', () => {
   describe('onTouchMove', () => {
     it('should not do anything when touch gesture not initiated on slider bar or handle', () => {
       const touchIdentifier = undefined;
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'touchIdentifier'
-      ).and.returnValue(touchIdentifier);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'touchIdentifier',
+        'get'
+      ).mockReturnValue(touchIdentifier);
 
       const onTouchMove = visualViewerAnimationSliderService[
         'onTouchMove'
       ].bind(visualViewerAnimationSliderService) as (event: TouchEvent) => void;
 
-      const applyValueSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'applyValue'
-      );
+      const applyValueSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'applyValue')
+        .mockImplementation(vi.fn());
 
       const touch = <Touch>{
         identifier: 222,
@@ -889,19 +887,19 @@ describe('VisualViewerAnimationSliderService', () => {
 
     it('should not do anything when no touch point matches one initiated on slider bar or handle', () => {
       const touchIdentifier = 888;
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'touchIdentifier'
-      ).and.returnValue(touchIdentifier);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'touchIdentifier',
+        'get'
+      ).mockReturnValue(touchIdentifier);
 
       const onTouchMove = visualViewerAnimationSliderService[
         'onTouchMove'
       ].bind(visualViewerAnimationSliderService) as (event: TouchEvent) => void;
 
-      const applyValueSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'applyValue'
-      );
+      const applyValueSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'applyValue')
+        .mockImplementation(vi.fn());
 
       const touch = <Touch>{
         identifier: 222,
@@ -919,10 +917,11 @@ describe('VisualViewerAnimationSliderService', () => {
 
     it('should calculate and apply position when gesture initiated on slider bar or handle', () => {
       const touchIdentifier = 222;
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'touchIdentifier'
-      ).and.returnValue(touchIdentifier);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'touchIdentifier',
+        'get'
+      ).mockReturnValue(touchIdentifier);
 
       const onTouchMove = visualViewerAnimationSliderService[
         'onTouchMove'
@@ -942,30 +941,31 @@ describe('VisualViewerAnimationSliderService', () => {
       const sliderClientPosition = 400;
       const handleWidth = 10;
 
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'sliderClientPosition'
-      ).and.returnValue(sliderClientPosition);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'sliderClientPosition',
+        'get'
+      ).mockReturnValue(sliderClientPosition);
 
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'handleWidth'
-      ).and.returnValue(handleWidth);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'handleWidth',
+        'get'
+      ).mockReturnValue(handleWidth);
 
       const expectedPosition =
         touchClientX - sliderClientPosition - handleWidth / 2;
       expect(expectedPosition).toEqual(25);
 
       const expectedValue = 0.25; // assume a handleMaxPosition of 100
-      spyOn<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'positionToValue'
-      ).and.returnValue(expectedValue);
+      ).mockReturnValue(expectedValue);
 
-      const applyValueSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'applyValue'
-      );
+      const applyValueSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'applyValue')
+        .mockImplementation(vi.fn());
 
       onTouchMove(touchEvent);
 
@@ -977,18 +977,18 @@ describe('VisualViewerAnimationSliderService', () => {
   describe('onTouchEnd', () => {
     it('should do nothing if gesture was not initiated on slider bar or handle', () => {
       const touchIdentifier = 222;
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'touchIdentifier'
-      ).and.returnValue(touchIdentifier);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'touchIdentifier',
+        'get'
+      ).mockReturnValue(touchIdentifier);
 
       const eventListenerUtils: EventListenerUtils =
         visualViewerAnimationSliderService['eventListenerUtils'];
 
-      const detachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachEventListeners'
-      );
+      const detachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachEventListeners')
+        .mockImplementation(vi.fn());
 
       const onTouchEnd = visualViewerAnimationSliderService['onTouchEnd'].bind(
         visualViewerAnimationSliderService
@@ -1010,18 +1010,18 @@ describe('VisualViewerAnimationSliderService', () => {
 
     it('should detach touchmove and touchend event listeners if gesture was initiated on slider bar or handle', () => {
       const touchIdentifier = 222;
-      spyOnProperty<any>(
-        visualViewerAnimationSliderService,
-        'touchIdentifier'
-      ).and.returnValue(touchIdentifier);
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
+        'touchIdentifier',
+        'get'
+      ).mockReturnValue(touchIdentifier);
 
       const eventListenerUtils: EventListenerUtils =
         visualViewerAnimationSliderService['eventListenerUtils'];
 
-      const detachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachEventListeners'
-      );
+      const detachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachEventListeners')
+        .mockImplementation(vi.fn());
 
       const onTouchEnd = visualViewerAnimationSliderService['onTouchEnd'].bind(
         visualViewerAnimationSliderService
@@ -1055,17 +1055,16 @@ describe('VisualViewerAnimationSliderService', () => {
       const eventListenerUtils: EventListenerUtils =
         visualViewerAnimationSliderService['eventListenerUtils'];
 
-      const attachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'attachEventListener'
-      );
+      const attachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'attachEventListener')
+        .mockImplementation(vi.fn());
 
       const mockNativeElement = {};
-      spyOnProperty(
+      vi.spyOn(
         visualViewerAnimationSliderService,
         'handleElement',
         'get'
-      ).and.returnValue({ nativeElement: mockNativeElement });
+      ).mockReturnValue({ nativeElement: mockNativeElement });
 
       const onHandleFocus = visualViewerAnimationSliderService[
         'onHandleFocus'
@@ -1077,12 +1076,12 @@ describe('VisualViewerAnimationSliderService', () => {
       expect(attachEventListenersSpy).toHaveBeenCalledWith(
         mockNativeElement,
         'blur',
-        jasmine.any(Function)
+        expect.any(Function)
       );
       expect(attachEventListenersSpy).toHaveBeenCalledWith(
         mockNativeElement,
         'keydown',
-        jasmine.any(Function)
+        expect.any(Function)
       );
     });
   });
@@ -1092,17 +1091,16 @@ describe('VisualViewerAnimationSliderService', () => {
       const eventListenerUtils: EventListenerUtils =
         visualViewerAnimationSliderService['eventListenerUtils'];
 
-      const detachEventListenersSpy = spyOn(
-        eventListenerUtils,
-        'detachEventListeners'
-      );
+      const detachEventListenersSpy = vi
+        .spyOn(eventListenerUtils, 'detachEventListeners')
+        .mockImplementation(vi.fn());
 
       const mockNativeElement = {};
-      spyOnProperty(
+      vi.spyOn(
         visualViewerAnimationSliderService,
         'handleElement',
         'get'
-      ).and.returnValue({ nativeElement: mockNativeElement });
+      ).mockReturnValue({ nativeElement: mockNativeElement });
 
       const onHandleBlur = visualViewerAnimationSliderService[
         'onHandleBlur'
@@ -1128,15 +1126,14 @@ describe('VisualViewerAnimationSliderService', () => {
 
   describe('onKeyboardEvent', () => {
     it('should not do anything if unhandled key pressed', () => {
-      const applyValueSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'applyValue'
-      );
+      const applyValueSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'applyValue')
+        .mockImplementation(vi.fn());
 
-      spyOn<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'getKeyHandler'
-      ).and.returnValue(undefined);
+      ).mockReturnValue(undefined);
 
       const onKeyboardEvent = visualViewerAnimationSliderService[
         'onKeyboardEvent'
@@ -1154,15 +1151,14 @@ describe('VisualViewerAnimationSliderService', () => {
     });
 
     it('should prevent default action and apply modified value if handled key pressed', () => {
-      const applyValueSpy = spyOn<any>(
-        visualViewerAnimationSliderService,
-        'applyValue'
-      );
+      const applyValueSpy = vi
+        .spyOn(visualViewerAnimationSliderService as any, 'applyValue')
+        .mockImplementation(vi.fn());
       const keyHandler = (value: number) => value + 0.02;
-      spyOn<any>(
-        visualViewerAnimationSliderService,
+      vi.spyOn(
+        visualViewerAnimationSliderService as any,
         'getKeyHandler'
-      ).and.returnValue(keyHandler);
+      ).mockReturnValue(keyHandler);
 
       const onKeyboardEvent = visualViewerAnimationSliderService[
         'onKeyboardEvent'
@@ -1175,7 +1171,9 @@ describe('VisualViewerAnimationSliderService', () => {
         preventDefault: () => {},
       };
 
-      const preventDefaultSpy = spyOn(event, 'preventDefault');
+      const preventDefaultSpy = vi
+        .spyOn(event, 'preventDefault')
+        .mockImplementation(vi.fn());
 
       onKeyboardEvent(event);
 
@@ -1412,32 +1410,32 @@ describe('VisualViewerAnimationSliderService', () => {
   });
 
   describe('applyValue', () => {
-    it('should set value property if clamped value has changed', (done) => {
+    it('should set value property if clamped value has changed', async () => {
       expect(visualViewerAnimationSliderService.position).toEqual(0);
 
-      spyOnProperty(
+      vi.spyOn(
         visualViewerAnimationSliderService,
-        'handleMaxPosition'
-      ).and.returnValue(45);
+        'handleMaxPosition',
+        'get'
+      ).mockReturnValue(45);
 
-      visualViewerAnimationSliderService.valueChange
-        .pipe(first())
-        .subscribe((value) => {
-          expect(value).toEqual(1);
-          done();
-        });
+      const emission = firstValueFrom(
+        visualViewerAnimationSliderService.valueChange
+      );
 
       applyValue(1.2);
+
+      const value = await emission;
+
+      expect(value).toEqual(1);
     });
 
     it('should not do anything if clamped value has not changed', () => {
       expect(visualViewerAnimationSliderService.position).toEqual(0);
 
-      const setValuePropertySpy = spyOnProperty(
-        visualViewerAnimationSliderService,
-        'value',
-        'set'
-      );
+      const setValuePropertySpy = vi
+        .spyOn(visualViewerAnimationSliderService, 'value', 'set')
+        .mockImplementation(vi.fn());
 
       applyValue(-1); // 0 after clamping
 

@@ -43,8 +43,8 @@ describe('VisualPickingProductFilterComponent', () => {
   let mockVisualPickingProductFilterService =
     new MockVisualPickingProductFilterService();
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         I18nModule,
         CommonModule,

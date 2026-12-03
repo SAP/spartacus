@@ -7,8 +7,8 @@ describe('VisualViewerToolbarButtonComponent', () => {
   let toolbarButtonComponent: VisualViewerToolbarButtonComponent;
   let fixture: ComponentFixture<VisualViewerToolbarButtonComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [CommonModule, IconModule, VisualViewerToolbarButtonComponent],
     }).compileComponents();
 
