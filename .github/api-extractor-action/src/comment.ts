@@ -4,18 +4,25 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Context } from '@actions/github/lib/context';
+// @actions/github@9 no longer exports the Context class via a subpath
+// (only '.' and './lib/utils' are in the exports map). We derive the type
+// from the exported `context` instance instead.
+import { context as githubContext } from '@actions/github';
 import * as fs from 'fs';
 import {
   EntryPoints,
   EntryPointStatus,
   FailedStatus,
   Status,
-} from './api-extractor';
-import { BASE_BRANCH_DIR, REPORT_DIR } from './const';
+} from './api-extractor.js';
+import { BASE_BRANCH_DIR, REPORT_DIR } from './const.js';
 
 const diff = require('diff-lines');
-const normalizeNewline = require('normalize-newline');
+// normalize-newline@4 is ESM-only; `require()` on Node 22 returns the namespace
+// object { default: fn } instead of fn directly, so we must use a default import.
+import normalizeNewline from 'normalize-newline';
+
+type Context = typeof githubContext;
 
 const COMMENT_HEADER = '## Public API changes';
 

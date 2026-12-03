@@ -45,6 +45,10 @@
    *
    * SUPPORTED TOKENS: <projectFolder>, <packageName>, <unscopedPackageName>
    */
+  // This placeholder is overwritten at runtime by patchMainEntryPointFilePath()
+  // in src/api-extractor.ts before each per-entry-point run. ng-packagr v20+
+  // no longer emits public_api.d.ts; the real path comes from each entry point's
+  // package.json "typings" field (e.g. "types/spartacus-core.d.ts").
   "mainEntryPointFilePath": "./public_api.d.ts",
 
   /**
