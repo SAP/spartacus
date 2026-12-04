@@ -164,9 +164,9 @@ export class SavedCartService implements SavedCartFacade {
       map(([carts, user]) =>
         carts.filter(
           (cart) =>
-            (user?.customerId !== undefined
-              ? cart?.name !== `wishlist${user?.customerId}`
-              : true) &&
+            (user?.customerId === undefined
+              ? true
+              : cart?.name !== `wishlist${user?.customerId}`) &&
             !isSelectiveCart(cart?.code) &&
             cart?.saveTime
         )

@@ -35,10 +35,10 @@ export class BulkPricingTableComponent implements OnInit {
 
   formatQuantity(tier: BulkPrice): string {
     let formattedQuantityRange = '';
-    if (!tier.maxQuantity) {
-      formattedQuantityRange = tier.minQuantity + '+';
-    } else {
+    if (tier.maxQuantity) {
       formattedQuantityRange = tier.minQuantity + ' - ' + tier.maxQuantity;
+    } else {
+      formattedQuantityRange = tier.minQuantity + '+';
     }
     return formattedQuantityRange;
   }

@@ -52,13 +52,12 @@ export class ConfiguratorOverviewNotificationBannerComponent {
       //otherwise configuration's number will be accurate
       const configOv = configuration.overview;
       if (configOv?.totalNumberOfIssues) {
-        return configOv.numberOfIncompleteCharacteristics !== undefined
-          ? configOv.numberOfIncompleteCharacteristics
-          : configOv.totalNumberOfIssues;
+        return (
+          configOv.numberOfIncompleteCharacteristics ??
+          configOv.totalNumberOfIssues
+        );
       } else {
-        return configuration.totalNumberOfIssues
-          ? configuration.totalNumberOfIssues
-          : 0;
+        return configuration.totalNumberOfIssues || 0;
       }
     })
   );

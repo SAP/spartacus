@@ -36,24 +36,24 @@ export function updateTsConfigApp(): Rule {
     context.logger.info(
       `  ↳ Updating path in "files" array from "${oldPath}" to "${newPath}"`
     );
-    if (Array.isArray(tsConfig.files)) {
-      const serverTsIndex = tsConfig.files.indexOf(oldPath);
-      if (serverTsIndex !== -1) {
-        tsConfig.files[serverTsIndex] = newPath;
-      } else {
-        printErrorWithDocs(
-          `Path "${oldPath}" not found in "files" array`,
-          context
-        );
-        return;
-      }
-    } else {
+    if (!Array.isArray(tsConfig.files)) {
       printErrorWithDocs(
         `"files" array not found in ${tsconfigAppPath}`,
         context
       );
       return;
     }
+
+    const serverTsIndex = tsConfig.files.indexOf(oldPath);
+    if (serverTsIndex === -1) {
+      printErrorWithDocs(
+        `Path "${oldPath}" not found in "files" array`,
+        context
+      );
+      return;
+    }
+
+    tsConfig.files[serverTsIndex] = newPath;
 
     const JSON_INDENT = 2;
     tree.overwrite(

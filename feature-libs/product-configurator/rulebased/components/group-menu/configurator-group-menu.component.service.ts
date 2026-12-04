@@ -48,9 +48,7 @@ export class ConfiguratorGroupMenuService {
     focusedGroupIndex?: number
   ): number {
     if (focusedGroupIndex) {
-      return focusedGroupIndex !== currentGroupIndex
-        ? focusedGroupIndex
-        : currentGroupIndex;
+      return focusedGroupIndex;
     }
     return currentGroupIndex;
   }

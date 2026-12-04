@@ -205,10 +205,10 @@ export class ConfiguratorAttributeMultiSelectionBundleComponent
   onChangeAttributeQuantity(eventObject: any): void {
     this.loading$.next(true);
 
-    if (!eventObject) {
-      this.onDeselectAll();
-    } else {
+    if (eventObject) {
       this.onHandleAttributeQuantity(eventObject);
+    } else {
+      this.onDeselectAll();
     }
   }
 

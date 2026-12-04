@@ -264,7 +264,14 @@ export class QuoteService implements QuoteFacade {
             this.saveActiveCart();
             //no cartId present: ensure that we re-fetch quote cart id from quote
             const cartId = payload.quote.cartId;
-            if (!cartId) {
+            if (cartId) {
+              this.loadQuoteCartAndProceed(
+                userId,
+                cartId,
+                payload.quote.code,
+                payload.quoteAction
+              );
+            } else {
               this.quoteConnector
                 .getQuote(userId, payload.quote.code)
                 .pipe(
@@ -279,13 +286,6 @@ export class QuoteService implements QuoteFacade {
                     payload.quoteAction
                   );
                 });
-            } else {
-              this.loadQuoteCartAndProceed(
-                userId,
-                cartId,
-                payload.quote.code,
-                payload.quoteAction
-              );
             }
           } else {
             this.isActionPerforming$.next(false);

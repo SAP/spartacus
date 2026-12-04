@@ -109,7 +109,7 @@ export class OAuthLibWrapperService {
         this.authConfigService.getBaseUrl(),
       redirectUri:
         this.authConfigService.getOAuthLibConfig()?.redirectUri ??
-        (!isSSR ? this.winRef.nativeWindow?.location.origin : ''),
+        (isSSR ? '' : this.winRef.nativeWindow?.location.origin),
       ...this.authConfigService.getOAuthLibConfig(),
     };
   }

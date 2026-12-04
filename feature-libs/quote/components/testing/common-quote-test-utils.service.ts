@@ -212,9 +212,7 @@ export class CommonQuoteTestUtilsService {
   ): Element | undefined {
     const foundElements: Element[] = [];
     const elements = Array.from(htmlElements.getElementsByTagName(tagName));
-    if (!tagClass) {
-      return !tagIndex ? elements[0] : elements[tagIndex];
-    } else {
+    if (tagClass) {
       CommonQuoteTestUtilsService.collectElementsWithClassName(
         elements,
         tagClass,
@@ -222,6 +220,8 @@ export class CommonQuoteTestUtilsService {
       );
       return tagIndex ? foundElements[tagIndex] : foundElements[0];
     }
+
+    return tagIndex ? elements[tagIndex] : elements[0];
   }
 
   /**

@@ -146,7 +146,7 @@ export class AuthConfigInitializer implements ConfigInitializer {
   }
 
   protected getDefaultRedirectUri() {
-    return !this.isSSR ? this.windowRef.nativeWindow?.location.origin : '';
+    return this.isSSR ? '' : this.windowRef.nativeWindow?.location.origin;
   }
 
   protected trimLeadingSlash(path: string): string {

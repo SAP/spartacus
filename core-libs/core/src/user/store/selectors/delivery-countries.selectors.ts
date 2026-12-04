@@ -38,5 +38,5 @@ export const countrySelectorFactory = (
   isocode: string
 ): MemoizedSelector<StateWithUser, Country | null> =>
   createSelector(getDeliveryCountriesEntites, (entities) =>
-    Object.keys(entities).length !== 0 ? entities[isocode] : null
+    Object.keys(entities).length ? entities[isocode] : null
   );

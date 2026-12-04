@@ -30,10 +30,12 @@ export default defineConfig({
       include: ['**/*.ts'],
       exclude: [
         '**/*.spec.ts',
+        '**/*.spec.js',
         '**/public_api.ts',
         '**/index.ts',
         '**/*.module.ts',
         '**/vitest.config.ts',
+        '**/jest.schematics.config.js',
         '**/assets/**',
         '**/testing/**',
         '**/schematics/**',

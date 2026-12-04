@@ -610,9 +610,8 @@ export class ConfiguratorStorefrontUtilsService {
       const spaHeaderHeight = this.getHeight('header');
       const ovHeaderHeight = this.getOverviewHeaderHeight();
       const addToCartHeight =
-        this.getHeight('cx-configurator-add-to-cart-button') !== 0
-          ? this.getHeight('cx-configurator-add-to-cart-button')
-          : this.ADD_TO_CART_BUTTON_HEIGHT;
+        this.getHeight('cx-configurator-add-to-cart-button') ||
+        this.ADD_TO_CART_BUTTON_HEIGHT;
 
       const occupiedHeight =
         spaHeaderHeight + ovHeaderHeight + addToCartHeight * 2;

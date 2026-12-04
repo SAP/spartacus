@@ -9,12 +9,12 @@ import {
   EventService,
   FeatureToggles,
   isNotUndefined,
+  ProductActions,
   ProductSearchPage,
   RoutingService,
   SearchboxService,
   TranslationService,
   WindowRef,
-  ProductActions,
 } from '@spartacus/core';
 import {
   BehaviorSubject,
@@ -24,7 +24,7 @@ import {
   ReplaySubject,
   Subject,
 } from 'rxjs';
-import { map, switchMap, tap, filter, take } from 'rxjs/operators';
+import { filter, map, switchMap, take, tap } from 'rxjs/operators';
 import {
   SearchBoxProductSelectedEvent,
   SearchBoxSuggestionSelectedEvent,
@@ -287,24 +287,24 @@ export class SearchBoxComponentService {
   protected getProductSuggestions(
     config: SearchBoxConfig
   ): Observable<string[]> {
-    if (!config.displaySuggestions) {
-      return of([]);
-    } else {
+    if (config.displaySuggestions) {
       return this.searchService.getSuggestionResults().pipe(
         map((res) =>
           res.map((suggestion) => suggestion.value).filter(isNotUndefined)
         ),
         switchMap((suggestions) => {
-          if (suggestions.length === 0) {
-            return this.getExactSuggestion(config).pipe(
-              map((match) => (match ? [match] : []))
-            );
-          } else {
+          if (suggestions.length) {
             return of(suggestions);
           }
+
+          return this.getExactSuggestion(config).pipe(
+            map((match) => (match ? [match] : []))
+          );
         })
       );
     }
+
+    return of([]);
   }
 
   /**

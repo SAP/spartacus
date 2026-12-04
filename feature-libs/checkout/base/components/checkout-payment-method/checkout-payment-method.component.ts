@@ -129,10 +129,10 @@ export class CheckoutPaymentMethodComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    if (!getLastValueSync(this.activeCartFacade.isGuestCart())) {
-      this.userPaymentService.loadPaymentMethods();
-    } else {
+    if (getLastValueSync(this.activeCartFacade.isGuestCart())) {
       this.isGuestCheckout = true;
+    } else {
+      this.userPaymentService.loadPaymentMethods();
     }
 
     this.checkoutDeliveryAddressFacade
@@ -149,24 +149,26 @@ export class CheckoutPaymentMethodComponent implements OnInit, OnDestroy {
     this.cards$ = combineLatest([
       this.existingPaymentMethods$.pipe(
         switchMap((methods) => {
-          return !methods?.length
-            ? of([])
-            : combineLatest(
-                methods.map((method) =>
-                  combineLatest([
-                    of(method),
-                    this.translationService.translate('paymentCard.expires', {
-                      month: method.expiryMonth,
-                      year: method.expiryYear,
-                    }),
-                  ]).pipe(
-                    map(([payment, translation]) => ({
-                      payment,
-                      expiryTranslation: translation,
-                    }))
-                  )
-                )
-              );
+          if (!methods?.length) {
+            return of([]);
+          }
+
+          return combineLatest(
+            methods.map((method) =>
+              combineLatest([
+                of(method),
+                this.translationService.translate('paymentCard.expires', {
+                  month: method.expiryMonth,
+                  year: method.expiryYear,
+                }),
+              ]).pipe(
+                map(([payment, translation]) => ({
+                  payment,
+                  expiryTranslation: translation,
+                }))
+              )
+            )
+          );
         })
       ),
       this.selectedMethod$,
@@ -346,7 +348,7 @@ export class CheckoutPaymentMethodComponent implements OnInit, OnDestroy {
     selected: PaymentDetails | undefined
   ): Card {
     const isSelected = selected?.id === paymentDetails.id;
-    const role = !isSelected ? 'button' : 'application';
+    const role = isSelected ? 'application' : 'button';
 
     return {
       role,

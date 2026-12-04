@@ -19,7 +19,7 @@ import {
   OrderView,
   ReturnRequestList,
 } from '@spartacus/order/root';
-import { Observable, of, using, combineLatest } from 'rxjs';
+import { combineLatest, Observable, of, using } from 'rxjs';
 import { auditTime, filter, map, switchMap, tap } from 'rxjs/operators';
 import { OrderActions } from '../store';
 import {
@@ -76,11 +76,10 @@ export class MyAccountV2OrderHistoryService {
         }
         return combineLatest(requests).pipe(
           switchMap((orders: OrderView[] | undefined) => {
-            if (orders !== undefined) {
+            if (orders) {
               return of(orders[0]);
-            } else {
-              return of(order);
             }
+            return of(order);
           })
         );
         //<-----------------
@@ -123,11 +122,10 @@ export class MyAccountV2OrderHistoryService {
         return combineLatest(requests);
       }),
       map((requests: OrderHistoryListView[] | undefined) => {
-        if (requests !== undefined) {
+        if (requests) {
           return requests[0];
-        } else {
-          return {};
         }
+        return {};
       })
     );
   }

@@ -23,7 +23,9 @@ export class ExportCsvFileService {
   protected convert(objectsArray: string[][], separator: string): string {
     return objectsArray.reduce((csvString: string, row: string[]) => {
       const line = row.reduce((currentLine, column) => {
-        currentLine += currentLine !== '' ? separator : '';
+        if (currentLine) {
+          currentLine += separator;
+        }
         const cell = column.includes(separator) ? `"${column}"` : column;
         return `${currentLine}${cell}`;
       }, '');

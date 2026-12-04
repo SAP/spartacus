@@ -73,7 +73,7 @@ export class SelectFocusUtility {
     }
     const selector = this.focusableSelectors.map((s) => s + suffix).join(',');
     return this.query(host, selector).filter((el) =>
-      !invisible ? !this.isHidden(el) : Boolean(el)
+      invisible ? Boolean(el) : !this.isHidden(el)
     );
   }
 

@@ -154,9 +154,7 @@ export class CommonConfiguratorTestUtilsService {
   ): Element | undefined {
     const foundElement: Element[] = [];
     const elements = htmlElements.getElementsByTagName(tag);
-    if (!tagClass) {
-      return !tagIndex ? elements[0] : elements[tagIndex];
-    } else {
+    if (tagClass) {
       CommonConfiguratorTestUtilsService.collectElements(
         elements,
         tagClass,
@@ -164,6 +162,8 @@ export class CommonConfiguratorTestUtilsService {
       );
       return tagIndex ? foundElement[tagIndex] : foundElement[0];
     }
+
+    return tagIndex ? elements[tagIndex] : elements[0];
   }
 
   protected static collectElements(
