@@ -4,21 +4,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  AsyncPipe,
-  NgClass,
-  NgFor,
-  NgIf,
-  NgTemplateOutlet,
-} from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
   OnInit,
-  Output,
   TemplateRef,
+  inject,
+  output,
+  input,
 } from '@angular/core';
 import { Product, TranslatePipe } from '@spartacus/core';
 import { BREAKPOINT, BreakpointService } from '@spartacus/storefront';
@@ -32,21 +27,19 @@ import { ProductItem } from './product-item.model';
   templateUrl: './asm-customer-360-product-listing.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgIf,
     NgTemplateOutlet,
-    NgClass,
-    NgFor,
     AsmCustomer360ProductItemComponent,
     AsyncPipe,
     TranslatePipe,
   ],
 })
 export class AsmCustomer360ProductListingComponent implements OnInit {
+  protected breakpointService = inject(BreakpointService);
+
   @Input()
   emptyResultDescription: string;
 
-  @Input()
-  headerInactive: boolean;
+  readonly headerInactive = input<boolean>();
 
   @Input()
   headerText: string;
@@ -57,17 +50,13 @@ export class AsmCustomer360ProductListingComponent implements OnInit {
   @Input()
   headerTemplate: TemplateRef<void>;
 
-  @Output()
-  clickHeader: EventEmitter<void> = new EventEmitter();
+  readonly clickHeader = output<void>();
 
-  @Output()
-  selectProduct: EventEmitter<Product> = new EventEmitter();
+  readonly selectProduct = output<Product>();
 
   numberofColumns$: Observable<number>;
 
   showMore: boolean;
-
-  constructor(protected breakpointService: BreakpointService) {}
 
   ngOnInit(): void {
     this.numberofColumns$ = this.getNumberofColumns();

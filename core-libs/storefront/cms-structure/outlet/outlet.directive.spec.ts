@@ -1,14 +1,15 @@
-import { ApplicationRef, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  ComponentFactoryResolver,
-  Inject,
+  inject as inject_1,
+  signal,
+  provideCheckNoChangesConfig,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { getLastValueSync } from '@spartacus/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, firstValueFrom, of } from 'rxjs';
 import { DeferLoaderService } from '../../layout/loading/defer-loader.service';
 import { OutletRefDirective } from './outlet-ref/outlet-ref.directive';
 import { OutletDirective } from './outlet.directive';
@@ -246,6 +247,28 @@ describe('OutletDirective', () => {
       load(_eventValue: boolean) {}
     }
 
+    @Component({
+      template: `
+        <span>{{ isLoaded }}</span>
+        <ng-template
+          cxOutlet="deferred"
+          [cxOutletDefer]="{}"
+          (loaded)="onLoaded($event)"
+          >Deferred content</ng-template
+        >
+      `,
+      imports: [OutletDirective],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+    })
+    class BoundLoadingStateComponent {
+      isLoaded = true;
+      readonly events = new Subject<boolean>();
+      onLoaded(value: boolean): void {
+        this.isLoaded = value;
+        this.events.next(value);
+      }
+    }
+
     let deferLoaderService: DeferLoaderService;
 
     beforeEach(async () => {
@@ -253,9 +276,11 @@ describe('OutletDirective', () => {
         imports: [
           MockInstantOutletComponent,
           MockDeferredOutletComponent,
+          BoundLoadingStateComponent,
           OutletDirective,
         ],
         providers: [
+          provideCheckNoChangesConfig({ exhaustive: true }),
           {
             provide: DeferLoaderService,
             useClass: MockDeferLoaderService,
@@ -279,6 +304,28 @@ describe('OutletDirective', () => {
       fixture.detectChanges();
       expect(deferLoaderService.load).toHaveBeenCalled();
     });
+
+    it('delivers loading events asynchronously without changing checked bindings', async () => {
+      const ready = new Subject<boolean>();
+      vi.spyOn(deferLoaderService, 'load').mockReturnValue(ready);
+      const fixture = TestBed.createComponent(BoundLoadingStateComponent);
+      const loading = firstValueFrom(fixture.componentInstance.events);
+      expect(() => fixture.detectChanges()).not.toThrow();
+      expect(fixture.componentInstance.isLoaded).toBe(true);
+      expect(await loading).toBe(false);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('span').textContent).toBe(
+        'false'
+      );
+      const loaded = firstValueFrom(fixture.componentInstance.events);
+      ready.next(true);
+      expect(fixture.componentInstance.isLoaded).toBe(false);
+      expect(await loaded).toBe(true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('span').textContent).toBe(
+        'true'
+      );
+    });
   });
 
   describe('on outlet name change', () => {
@@ -286,12 +333,12 @@ describe('OutletDirective', () => {
       template: `
         <ng-template cxOutletRef="A">A</ng-template>
         <ng-template cxOutletRef="B">B</ng-template>
-        <ng-container *cxOutlet="outletName" />
+        <ng-container *cxOutlet="outletName()" />
       `,
       imports: [OutletDirective, OutletRefDirective],
     })
     class HostComponent {
-      outletName = 'A';
+      outletName = signal('A');
     }
 
     let hostFixture: ComponentFixture<HostComponent>;
@@ -318,15 +365,14 @@ describe('OutletDirective', () => {
       hostFixture.detectChanges();
       expect(getContent(hostFixture)).toContain('A');
 
-      hostFixture.componentInstance.outletName = 'B';
-      hostFixture.componentRef.changeDetectorRef.markForCheck();
+      hostFixture.componentInstance.outletName.set('B');
       hostFixture.detectChanges(false);
 
       expect(getContent(hostFixture)).toContain('B');
     });
   });
 
-  describe('ComponentFactory in outlet', () => {
+  describe('Component in outlet', () => {
     let mockContextSubject$: BehaviorSubject<string>;
 
     @Component({
@@ -343,9 +389,7 @@ describe('OutletDirective', () => {
       imports: [OutletDirective, AsyncPipe],
     })
     class MockTemplateComponent {
-      constructor(
-        @Inject('mockContext') public mockContext$: Observable<string>
-      ) {}
+      mockContext$ = inject_1<Observable<string>>('mockContext' as any);
     }
 
     @Component({
@@ -353,7 +397,7 @@ describe('OutletDirective', () => {
       selector: 'cx-test-component',
     })
     class MockOutletComponent {
-      constructor(public outlet: OutletContextData) {}
+      outlet = inject_1(OutletContextData);
     }
 
     beforeEach(async () => {
@@ -381,11 +425,7 @@ describe('OutletDirective', () => {
 
     it('should render component', () => {
       const outletService = TestBed.inject(OutletService);
-      const cfr = TestBed.inject(ComponentFactoryResolver);
-      outletService.add(
-        keptOutlet,
-        cfr.resolveComponentFactory(MockOutletComponent)
-      );
+      outletService.add(keptOutlet, MockOutletComponent);
       const fixture = TestBed.createComponent(MockTemplateComponent);
       fixture.detectChanges();
       const compiled = fixture.debugElement.nativeElement;
@@ -395,12 +435,7 @@ describe('OutletDirective', () => {
 
     it('should render component BEFORE', () => {
       const outletService = TestBed.inject(OutletService);
-      const cfr = TestBed.inject(ComponentFactoryResolver);
-      outletService.add(
-        keptOutlet,
-        cfr.resolveComponentFactory(MockOutletComponent),
-        OutletPosition.BEFORE
-      );
+      outletService.add(keptOutlet, MockOutletComponent, OutletPosition.BEFORE);
       const fixture = TestBed.createComponent(MockTemplateComponent);
       fixture.detectChanges();
       const compiled = fixture.debugElement.nativeElement;
@@ -413,12 +448,7 @@ describe('OutletDirective', () => {
 
     it('should render component AFTER', () => {
       const outletService = TestBed.inject(OutletService);
-      const cfr = TestBed.inject(ComponentFactoryResolver);
-      outletService.add(
-        keptOutlet,
-        cfr.resolveComponentFactory(MockOutletComponent),
-        OutletPosition.AFTER
-      );
+      outletService.add(keptOutlet, MockOutletComponent, OutletPosition.AFTER);
       const fixture = TestBed.createComponent(MockTemplateComponent);
       fixture.detectChanges();
       const compiled = fixture.debugElement.nativeElement;
@@ -431,11 +461,7 @@ describe('OutletDirective', () => {
 
     it('should inject OutletContextData into component', () => {
       const outletService = TestBed.inject(OutletService);
-      const cfr = TestBed.inject(ComponentFactoryResolver);
-      outletService.add(
-        keptOutlet,
-        cfr.resolveComponentFactory(MockOutletComponent)
-      );
+      outletService.add(keptOutlet, MockOutletComponent);
       const fixture = TestBed.createComponent(MockTemplateComponent);
       fixture.detectChanges();
       const testComponent = fixture.debugElement.query(
@@ -445,18 +471,13 @@ describe('OutletDirective', () => {
         testComponent.componentInstance.outlet;
 
       expect(outletData.reference).toEqual(keptOutlet);
-      expect(outletData.context).toEqual('fakeContext');
       expect(getLastValueSync(outletData.context$)).toEqual('fakeContext');
       expect(outletData.position).toEqual(OutletPosition.REPLACE);
     });
 
     it('should emit new context to OutletContextData.context$ observable', () => {
       const outletService = TestBed.inject(OutletService);
-      const cfr = TestBed.inject(ComponentFactoryResolver);
-      outletService.add(
-        keptOutlet,
-        cfr.resolveComponentFactory(MockOutletComponent)
-      );
+      outletService.add(keptOutlet, MockOutletComponent);
       const fixture = TestBed.createComponent(MockTemplateComponent);
       fixture.detectChanges();
       const testComponent = fixture.debugElement.query(
@@ -512,11 +533,7 @@ describe('OutletDirective', () => {
     describe('with angular component', () => {
       it('should be able to get componentRef or viewRef', () => {
         const outletService = TestBed.inject(OutletService);
-        const cfr = TestBed.inject(ComponentFactoryResolver);
-        outletService.add(
-          keptOutlet,
-          cfr.resolveComponentFactory(MockOutletComponent)
-        );
+        outletService.add(keptOutlet, MockOutletComponent);
 
         const fixture = TestBed.createComponent(MockTestOutletComponent);
         fixture.detectChanges();

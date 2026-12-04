@@ -1,4 +1,4 @@
-import { Component, DebugElement, ElementRef, Input } from '@angular/core';
+import { Component, DebugElement, ElementRef, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
@@ -23,17 +23,17 @@ import { NavigationUIComponent } from './navigation-ui.component';
   template: '',
 })
 class MockIconComponent {
-  @Input() type: string;
+  readonly type = input<string>();
 }
 
 @Component({
   selector: 'cx-generic-link',
-  template: '<a href={{url}}>{{title}}</a>',
+  template: '<a href={{url()}}>{{title()}}</a>',
 })
 class MockGenericLinkComponent {
-  @Input() url: string | any[];
-  @Input() target: string;
-  @Input() title: string;
+  readonly url = input<string | any[]>();
+  readonly target = input<string>();
+  readonly title = input<string>();
 }
 
 class MockHamburgerMenuService {
@@ -162,7 +162,59 @@ describe('Navigation UI Component', () => {
     element = fixture.debugElement;
 
     navigationComponent.node = mockNode;
-    navigationComponent['resetMenuOnClose'] = false;
+    fixture.componentRef.setInput('resetMenuOnClose', false);
+  });
+
+  it('retains nested menu controls and open state when CMS nodes are refreshed', () => {
+    const tree = {
+      children: [
+        {
+          uid: 'brands',
+          title: 'Brands',
+          children: [
+            {
+              uid: 'cameras',
+              title: 'Cameras',
+              children: [{ uid: 'canon', title: 'Canon', url: '/canon' }],
+            },
+          ],
+        },
+      ],
+    };
+    vi.spyOn(TestBed.inject(BreakpointService), 'isUp').mockReturnValue(
+      of(false)
+    );
+    navigationComponent.isDesktop$ = of(false);
+    fixture.componentRef.setInput('node', tree);
+    fixture.detectChanges();
+    const brands: HTMLButtonElement = fixture.nativeElement.querySelector(
+      'button[aria-controls="Brands"]'
+    );
+    brands.click();
+    fixture.detectChanges();
+    const cameras: HTMLButtonElement = fixture.nativeElement.querySelector(
+      'button[aria-controls="Cameras"]'
+    );
+    cameras.click();
+    fixture.detectChanges();
+    expect(brands.parentElement?.classList.contains('is-opened')).toBe(true);
+    expect(cameras.parentElement?.classList.contains('is-open')).toBe(true);
+
+    fixture.componentRef.setInput('node', structuredClone(tree));
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('button[aria-controls="Brands"]')
+    ).toBe(brands);
+    expect(
+      fixture.nativeElement.querySelector('button[aria-controls="Cameras"]')
+    ).toBe(cameras);
+    expect(brands.isConnected).toBe(true);
+    expect(cameras.getAttribute('aria-expanded')).toBe('true');
+    expect(cameras.parentElement?.classList.contains('is-open')).toBe(true);
+
+    navigationComponent.back();
+    fixture.detectChanges();
+    expect(brands.parentElement?.classList.contains('is-open')).toBe(true);
   });
 
   describe('calculate columns', () => {
@@ -196,6 +248,31 @@ describe('Navigation UI Component', () => {
   });
 
   describe('UI tests', () => {
+    it('uses sequential heading levels for non-flyout navigation groups', () => {
+      navigationComponent.flyout = false;
+      navigationComponent.node = {
+        children: [
+          {
+            title: 'Footer group',
+            children: [
+              {
+                title: 'Nested group',
+                children: [{ title: 'Link', url: '/link' }],
+              },
+            ],
+          },
+        ],
+      };
+      fixture.detectChanges();
+
+      const headings = fixture.debugElement.queryAll(
+        By.css('[role="heading"]')
+      );
+      expect(
+        headings.map((heading) => heading.attributes['aria-level'])
+      ).toEqual(['2', '3']);
+    });
+
     it('should be created', () => {
       expect(navigationComponent).toBeTruthy();
     });
@@ -303,7 +380,7 @@ describe('Navigation UI Component', () => {
     });
 
     it('should reinitialize menu, when menu is expanded', () => {
-      navigationComponent['resetMenuOnClose'] = true;
+      fixture.componentRef.setInput('resetMenuOnClose', true);
       vi.spyOn(navigationComponent, 'reinitializeMenu').mockImplementation(
         () => {}
       );
@@ -349,7 +426,7 @@ describe('Navigation UI Component', () => {
 
       const links = element.queryAll(By.css('cx-generic-link'));
       const targetLink = links.find(
-        (link) => link.componentInstance.url === '/sub-sub-child-1a'
+        (link) => link.componentInstance.url() === '/sub-sub-child-1a'
       );
       targetLink?.nativeElement.click();
       expect(

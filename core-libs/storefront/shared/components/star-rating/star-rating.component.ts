@@ -4,15 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   HostBinding,
   HostListener,
   Input,
-  Output,
+  output,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { IconComponent } from '../../../cms-components/misc/icon/icon.component';
@@ -27,7 +26,7 @@ import { ICON_TYPE } from '../../../cms-components/misc/index';
   host: { role: 'group' },
   templateUrl: './star-rating.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, NgTemplateOutlet, NgFor, IconComponent, TranslatePipe],
+  imports: [NgTemplateOutlet, IconComponent, TranslatePipe],
 })
 export class StarRatingComponent {
   protected initialRate = 0;
@@ -55,7 +54,7 @@ export class StarRatingComponent {
    * Emits the given rating when the user clicks on a star.
    */
   // eslint-disable-next-line @angular-eslint/no-output-native
-  @Output() change = new EventEmitter<number>();
+  readonly change = output<number>();
 
   setRate(value: number): void {
     if (this.disabled) {

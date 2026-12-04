@@ -41,6 +41,8 @@ export enum InsertDirection {
 export interface ClassType {
   className: string;
   importPath?: string;
+  /** Equivalent public entrypoints exporting the same original type. */
+  importPaths?: string[];
   literalInference?: string;
   injectionToken?: {
     token: string;
@@ -971,10 +973,9 @@ function getImportDeclarationNode(
 }
 
 function getConstructorParameterList(constructorNode: ts.Node): ts.Node[] {
-  const syntaxList = constructorNode
-    .getChildren()
-    .filter((node) => node.kind === ts.SyntaxKind.SyntaxList)[0];
-  return findNodes(syntaxList, ts.SyntaxKind.Parameter);
+  return ts.isConstructorDeclaration(constructorNode)
+    ? Array.from(constructorNode.parameters)
+    : [];
 }
 
 function removeConstructorParamInternal(
@@ -988,15 +989,22 @@ function removeConstructorParamInternal(
     const constructorParameter = constructorParameters[i];
     if (constructorParameter.getText().includes(importToRemove.className)) {
       const changes: RemoveChange[] = [];
-      // if it's not the first parameter that should be removed, we should remove the comma after the previous parameter
-      if (i !== 0) {
-        const previousParameter = constructorParameters[i - 1];
-        changes.push(new RemoveChange(sourcePath, previousParameter.end, ','));
-        // if removing the first param, cleanup the comma after it
-      } else if (i === 0 && constructorParameters.length > 1) {
-        const commas = findNodes(constructorNode, ts.SyntaxKind.CommaToken);
-        // get the comma that matches the constructor parameter's position
-        const comma = commas[i];
+      const parameterList = constructorNode
+        .getChildren()
+        .find(
+          (node, index, children) =>
+            node.kind === ts.SyntaxKind.SyntaxList &&
+            children[index - 1]?.kind === ts.SyntaxKind.OpenParenToken
+        );
+      const commas =
+        parameterList
+          ?.getChildren()
+          .filter((node) => node.kind === ts.SyntaxKind.CommaToken) ?? [];
+      // Prefer the following comma, including a trailing comma on the only
+      // remaining parameter. For a last parameter without one, remove the
+      // preceding separator instead. Only inspect the parameter list itself.
+      const comma = commas[i] ?? commas[i - 1];
+      if (comma) {
         changes.push(new RemoveChange(sourcePath, comma.getStart(), ','));
       }
 
@@ -1041,8 +1049,11 @@ function removeParamFromSuper(
         const previousCommaPosition = commas[i - 1].getStart();
         changes.push(new RemoveChange(sourcePath, previousCommaPosition, ','));
         // if removing the first param, cleanup the comma after it
-      } else if (i === 0 && params.length > 0) {
-        // get the comma that matches the constructor parameter's position
+      } else if (i === 0 && commas[i]) {
+        // get the comma that matches the constructor parameter's position.
+        // guarded with `commas[i]`: when this is the only remaining super()
+        // argument (e.g. when every param is being removed) there is no
+        // trailing comma to clean up.
         const comma = commas[i];
         changes.push(new RemoveChange(sourcePath, comma.getStart(), ','));
       }
@@ -1177,29 +1188,136 @@ export function insertCommentAboveIdentifier(
   comment: string,
   identifierType = ts.SyntaxKind.Identifier
 ): Change[] {
-  const changes: InsertChange[] = [];
+  const identifierNodes: ts.Node[] = [];
 
   getSourceNodes(source).forEach((node) => {
     if (node.kind !== ts.SyntaxKind.ClassDeclaration) {
       return;
     }
 
-    const identifierNodes = findNodes(node, identifierType).filter(
-      (identifierNode) => identifierNode.getText() === identifierName
-    );
-
-    identifierNodes.forEach((n) =>
-      changes.push(
-        new InsertChange(
-          sourcePath,
-          getLineStartFromTSFile(source, n.getStart()),
-          `${comment}`
-        )
+    identifierNodes.push(
+      ...findNodes(node, identifierType).filter(
+        (identifierNode) => identifierNode.getText() === identifierName
       )
     );
   });
 
+  return insertCommentsAboveNodes(sourcePath, source, identifierNodes, comment);
+}
+
+function insertCommentsAboveNodes(
+  sourcePath: string,
+  source: ts.SourceFile,
+  nodes: readonly ts.Node[],
+  comment: string
+): InsertChange[] {
+  if (nodes.length === 0) {
+    return [];
+  }
+
+  const existingComments = getLeadingCommentsByLine(source);
+  const positions = new Set<number>();
+  const changes: InsertChange[] = [];
+  const expectedComment = `\n${normalizeComment(comment)}\n`;
+
+  for (const node of nodes) {
+    const position = getCommentInsertionPosition(source, node);
+    if (positions.has(position)) {
+      continue;
+    }
+    positions.add(position);
+
+    const precedingComments = `\n${existingComments.get(position) ?? ''}\n`;
+    if (!precedingComments.includes(expectedComment)) {
+      const content =
+        position === getLineStartFromTSFile(source, position)
+          ? comment
+          : `\n${comment}`;
+      changes.push(new InsertChange(sourcePath, position, content));
+    }
+  }
+
   return changes;
+}
+
+function getCommentInsertionPosition(
+  source: ts.SourceFile,
+  node: ts.Node
+): number {
+  let anchor = node;
+  while (
+    anchor.parent &&
+    !ts.isStatement(anchor) &&
+    !ts.isClassElement(anchor)
+  ) {
+    anchor = anchor.parent;
+  }
+
+  if (ts.isClassDeclaration(anchor)) {
+    return getLineStartFromTSFile(source, node.getStart());
+  }
+
+  const position = anchor.getStart();
+  const lineStart = getLineStartFromTSFile(source, position);
+  // Split inline statements so formatting keeps the comment with its reference.
+  return source.text.slice(lineStart, position).trim() ? position : lineStart;
+}
+
+function normalizeComment(comment: string): string {
+  return comment
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .join('\n');
+}
+
+/** Associates leading comments with their next code line, excluding trailing comments. */
+function getLeadingCommentsByLine(source: ts.SourceFile): Map<number, string> {
+  const scanner = ts.createScanner(
+    ts.ScriptTarget.Latest,
+    false,
+    source.languageVariant,
+    source.text
+  );
+  const result = new Map<number, string>();
+  let comments: string[] = [];
+  let lineHasCode = false;
+
+  for (
+    let token = scanner.scan();
+    token !== ts.SyntaxKind.EndOfFileToken;
+    token = scanner.scan()
+  ) {
+    switch (token) {
+      case ts.SyntaxKind.NewLineTrivia:
+        lineHasCode = false;
+        break;
+      case ts.SyntaxKind.WhitespaceTrivia:
+        break;
+      case ts.SyntaxKind.SingleLineCommentTrivia:
+      case ts.SyntaxKind.MultiLineCommentTrivia:
+        if (lineHasCode) {
+          comments = [];
+        } else {
+          comments.push(scanner.getTokenText());
+        }
+        if (scanner.getTokenText().includes('\n')) {
+          lineHasCode = false;
+        }
+        break;
+      default:
+        if (comments.length > 0) {
+          result.set(
+            getLineStartFromTSFile(source, scanner.getTokenStart()),
+            normalizeComment(comments.join('\n'))
+          );
+        }
+        comments = [];
+        lineHasCode = true;
+    }
+  }
+
+  return result;
 }
 
 function getImportDeclarations(
@@ -1263,29 +1381,12 @@ export function insertCommentAboveImportIdentifier(
     .filter((member) => identifierName === (member as any)?.name?.escapedText)
     .filter(Boolean);
 
-  const changes: InsertChange[] = [];
-
-  namedImportsWithIdentifierName.forEach((n) =>
-    changes.push(
-      new InsertChange(
-        sourcePath,
-        getLineStartFromTSFile(source, n.getStart()),
-        comment
-      )
-    )
+  return insertCommentsAboveNodes(
+    sourcePath,
+    source,
+    [...namedImportsWithIdentifierName, ...accessPropertiesToIdentifierName],
+    comment
   );
-
-  accessPropertiesToIdentifierName.forEach((n) =>
-    changes.push(
-      new InsertChange(
-        sourcePath,
-        getLineStartFromTSFile(source, n.getStart()),
-        comment
-      )
-    )
-  );
-
-  return changes;
 }
 
 export function findMultiLevelNodesByTextAndKind(

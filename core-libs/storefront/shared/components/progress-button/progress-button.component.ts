@@ -4,13 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgClass, NgIf } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, output } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 @Component({
   selector: 'cx-progress-button',
   templateUrl: './progress-button.component.html',
-  imports: [NgClass, NgIf, TranslatePipe],
+  imports: [TranslatePipe],
 })
 export class ProgressButtonComponent {
   @Input()
@@ -25,8 +24,7 @@ export class ProgressButtonComponent {
   @Input()
   loading: boolean = false;
 
-  @Output()
-  clickEvent = new EventEmitter<void>();
+  readonly clickEvent = output<void>();
 
   constructor() {
     // Intentional empty constructor

@@ -4,8 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgClass, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  input,
+} from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { PopoverDirective } from '../popover/popover.directive';
 import { TruncatePipe } from './truncate.pipe';
@@ -14,7 +18,7 @@ import { TruncatePipe } from './truncate.pipe';
   selector: 'cx-truncate-text-popover',
   templateUrl: './truncate-text-popover.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, NgIf, PopoverDirective, TranslatePipe, TruncatePipe],
+  imports: [PopoverDirective, TranslatePipe, TruncatePipe],
 })
 export class TruncateTextPopoverComponent {
   /**
@@ -27,7 +31,7 @@ export class TruncateTextPopoverComponent {
    */
   @Input() charactersLimit: number = 100;
 
-  @Input() customClass?: string;
+  readonly customClass = input<string>();
 
   get isTruncated(): boolean {
     return this.content.length > +this.charactersLimit;

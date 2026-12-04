@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -12,6 +11,8 @@ import {
   Input,
   OnDestroy,
   OnInit,
+  inject,
+  input,
 } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -26,7 +27,6 @@ import { Subscription } from 'rxjs';
   templateUrl: './quick-order-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgClass,
     RouterLink,
     MediaComponent,
     ItemCounterComponent,
@@ -35,6 +35,9 @@ import { Subscription } from 'rxjs';
   ],
 })
 export class QuickOrderItemComponent implements OnInit, OnDestroy {
+  protected cd = inject(ChangeDetectorRef);
+  protected quickOrderService = inject(QuickOrderFacade);
+
   quantityControl: UntypedFormControl;
 
   get entry(): OrderEntry {
@@ -51,16 +54,10 @@ export class QuickOrderItemComponent implements OnInit, OnDestroy {
   @Input()
   index: number;
 
-  @Input()
-  loading: boolean = false;
+  readonly loading = input<boolean>(false);
 
   protected _entry: OrderEntry;
   protected subscription = new Subscription();
-
-  constructor(
-    protected cd: ChangeDetectorRef,
-    protected quickOrderService: QuickOrderFacade
-  ) {}
 
   ngOnInit(): void {
     this.subscription.add(

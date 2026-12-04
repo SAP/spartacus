@@ -7,10 +7,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
   OnInit,
-  Output,
+  output,
 } from '@angular/core';
 import {
   FormsModule,
@@ -31,8 +30,7 @@ export class ConfiguratorTextfieldInputFieldComponent implements OnInit {
   attributeInputForm = new UntypedFormControl('');
 
   @Input() attribute: ConfiguratorTextfield.ConfigurationInfo;
-  @Output()
-  inputChange = new EventEmitter<ConfiguratorTextfield.ConfigurationInfo>();
+  readonly inputChange = output<ConfiguratorTextfield.ConfigurationInfo>();
 
   constructor() {
     // Intentional empty constructor

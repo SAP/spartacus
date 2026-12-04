@@ -298,6 +298,40 @@ describe('NavigationComponentService', () => {
   });
 
   describe('populate nodes', () => {
+    it('preserves CMS identities when reconstructing a nested tree', async () => {
+      mockCmsService.getNavigationEntryItems.mockReturnValue(of({}));
+      const data = {
+        navigationNode: {
+          uid: 'root',
+          title: 'Root',
+          children: [{ uid: 'child', title: 'Child' }],
+        },
+      };
+      const first = await firstValueFrom(
+        navigationService.getNavigationNode(of(data))
+      );
+      const refreshed = await firstValueFrom(
+        navigationService.getNavigationNode(of(structuredClone(data)))
+      );
+
+      expect(refreshed).not.toBe(first);
+      expect(refreshed.uid).toBe(first.uid);
+      expect(refreshed.uid).toBe('root');
+      expect(refreshed.children?.[0]).not.toBe(first.children?.[0]);
+      expect(refreshed.children?.[0].uid).toBe('child');
+    });
+
+    it('retains nodes without a CMS identity without inventing one', async () => {
+      mockCmsService.getNavigationEntryItems.mockReturnValue(of({}));
+      const result = await firstValueFrom(
+        navigationService.getNavigationNode(
+          of({ navigationNode: { title: 'Root' } })
+        )
+      );
+
+      expect(result).toEqual({ title: 'Root' });
+    });
+
     it('should populate node with title', () => {
       mockCmsService.getNavigationEntryItems.mockReturnValue(of({}));
 

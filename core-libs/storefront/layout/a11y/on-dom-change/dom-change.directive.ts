@@ -7,11 +7,10 @@
 import {
   Directive,
   ElementRef,
-  EventEmitter,
   inject,
   Input,
   OnDestroy,
-  Output,
+  output,
 } from '@angular/core';
 
 /**
@@ -34,8 +33,7 @@ export class DomChangeDirective implements OnDestroy {
    */
   @Input() cxDomChangeTargetSelector?: string;
 
-  @Output()
-  public cxDomChange = new EventEmitter<MutationRecord>();
+  public readonly cxDomChange = output<MutationRecord>();
 
   protected elementRef: ElementRef;
 

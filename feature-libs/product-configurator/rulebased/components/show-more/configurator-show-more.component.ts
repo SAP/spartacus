@@ -4,13 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgIf } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   Input,
+  inject,
+  input,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 
@@ -18,18 +19,20 @@ import { TranslatePipe } from '@spartacus/core';
   selector: 'cx-configurator-show-more',
   templateUrl: './configurator-show-more.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, TranslatePipe],
+  imports: [TranslatePipe],
 })
 export class ConfiguratorShowMoreComponent implements AfterViewInit {
+  protected cdRef = inject(ChangeDetectorRef);
+
   showMore = false;
   showHiddenText = false;
   textToShow: string;
   textNormalized: string;
 
   @Input() text: string;
-  @Input() textSize = 60;
-  @Input() productName: string;
-  @Input() tabIndex = -1;
+  readonly textSize = input(60);
+  readonly productName = input<string>();
+  readonly tabIndex = input(-1);
   /**
    * Label of the attribute the description belongs to. Used for the
    * accessible name of the show more/less button.
@@ -45,8 +48,6 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
    * accessible name of the show more/less button, together with `attributeLabel`.
    */
   @Input() itemLabel?: string;
-
-  constructor(protected cdRef: ChangeDetectorRef) {}
 
   /**
    * Translation key for the accessible name of the show more/less button.
@@ -70,9 +71,9 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.textNormalized = this.normalize(this.text);
 
-    if (this.textNormalized.length > this.textSize) {
+    if (this.textNormalized.length > this.textSize()) {
       this.showMore = true;
-      this.textToShow = this.textNormalized.substring(0, this.textSize);
+      this.textToShow = this.textNormalized.substring(0, this.textSize());
     } else {
       this.textToShow = this.textNormalized;
     }
@@ -84,7 +85,7 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
 
     this.showHiddenText
       ? (this.textToShow = this.textNormalized)
-      : (this.textToShow = this.textNormalized.substring(0, this.textSize));
+      : (this.textToShow = this.textNormalized.substring(0, this.textSize()));
 
     this.cdRef.detectChanges();
   }

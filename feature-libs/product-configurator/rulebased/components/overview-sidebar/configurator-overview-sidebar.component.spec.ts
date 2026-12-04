@@ -6,6 +6,7 @@ import {
   Input,
   TemplateRef,
   ViewContainerRef,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -146,8 +147,8 @@ class MockProductService {
   template: '',
 })
 class MockConfiguratorOverviewFilterComponent {
-  @Input() showFilterBar: boolean = true;
-  @Input() config: Configurator.ConfigurationWithOverview;
+  readonly showFilterBar = input<boolean>(true);
+  readonly config = input<Configurator.ConfigurationWithOverview>();
 }
 
 @Component({
@@ -155,7 +156,7 @@ class MockConfiguratorOverviewFilterComponent {
   template: '',
 })
 class MockConfiguratorOverviewMenuComponent {
-  @Input() config: Configurator.ConfigurationWithOverview;
+  readonly config = input<Configurator.ConfigurationWithOverview>();
 }
 
 /**
@@ -252,7 +253,7 @@ describe('ConfiguratorOverviewSidebarComponent', () => {
         },
       })
       .overrideComponent(ConfiguratorOverviewSidebarComponent, {
-        set: { changeDetection: ChangeDetectionStrategy.Default },
+        set: { changeDetection: ChangeDetectionStrategy.Eager },
       })
       .compileComponents();
     initTestComponent();
