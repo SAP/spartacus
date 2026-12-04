@@ -49,7 +49,7 @@
     "cy:run:ci:vendor:product-configurator-vc": "cypress run --spec \"cypress/e2e/**/*-configurator*.*e2e.cy.ts\"",
     "cy:run:ci:vendor:asm": "cypress run --config-file cypress.config.ci.ts --spec \"cypress/e2e/vendor/asm/**/*e2e.cy.ts\"",
     "cy:run:ci:vendor:cds": "cypress run --config-file cypress.config.ci.ts --spec \"cypress/e2e/vendor/cds/**/*.core-e2e.cy.ts\"",
-    "cy:run:ci:vendor:cdc-b2b": "cypress run --config-file cypress.config.ci.ts --env BASE_SITE=powertools-spa,OCC_PREFIX_USER_ENDPOINT=orgUsers,API_URL=https://api.cg79x9wuu9-eccommerc1-s1-public.model-t.myhybris.cloud/ --spec \"cypress/integration/vendor/cdc/b2b/*.core-e2e.cy.ts\"",
+    "cy:run:ci:vendor:cdc-b2b": "cypress run --config-file cypress.config.ci.ts --env BASE_SITE=powertools-spa,OCC_PREFIX_USER_ENDPOINT=orgUsers,API_URL=https://api.cg79x9wuu9-eccommerc1-s1-public.model-t.myhybris.cloud/ --spec \"cypress/e2e/vendor/cdc/b2b/*.core-e2e.cy.ts\"",
     "cy:run:ci:vendor:cdp": "cypress run --config-file cypress.config.ci.ts --env API_URL=https://api.cg79x9wuu9-eccommerc1-s5-public.model-t.myhybris.cloud/ --spec \"cypress/e2e/vendor/cdp/*-e2e.cy.ts\"",
     "cy:run:ci:vendor:digital-payments": "cypress run --config-file cypress.config.ci.ts --env API_URL=https://backoffice.cp96avkh5f-sapcxteam1-d5-public.model-t.cc.commerce.ondemand.com --spec \"cypress/e2e/vendor/digital-payments/*-e2e.cy.ts\"",
     "cy:run:ci:vendor:s4-service": "cypress run --config-file cypress.config.ci.ts --env API_URL=https://api.cg79x9wuu9-eccommerc1-s1-public.model-t.myhybris.cloud/ --spec \"cypress/e2e/vendor/s4-service/*-e2e.cy.ts\"",
