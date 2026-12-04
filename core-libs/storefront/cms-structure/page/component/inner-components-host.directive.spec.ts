@@ -4,6 +4,7 @@ import {
   Renderer2,
   ViewContainerRef,
 } from '@angular/core';
+import { By } from '@angular/platform-browser';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   CmsComponent,
@@ -150,9 +151,8 @@ describe('InnerComponentsHostDirective', () => {
 
     it('should set nested: true on inner component wrappers', () => {
       fixture.detectChanges();
-      const directive = fixture.debugElement.childNodes[0].injector.get(
-        InnerComponentsHostDirective
-      );
+      const el = fixture.debugElement.query(By.directive(InnerComponentsHostDirective));
+      const directive = el.injector.get(InnerComponentsHostDirective);
       const wrappers: ComponentWrapperDirective[] = (directive as any)
         .componentWrappers;
       expect(wrappers.length).toBeGreaterThan(0);
@@ -165,9 +165,8 @@ describe('InnerComponentsHostDirective', () => {
       fixture.detectChanges();
       const contentBefore = fixture.debugElement.nativeElement.textContent;
       expect(contentBefore).toEqual('_A__B__A_');
-      const directive = fixture.debugElement.childNodes[0].injector.get(
-        InnerComponentsHostDirective
-      );
+      const el = fixture.debugElement.query(By.directive(InnerComponentsHostDirective));
+      const directive = el.injector.get(InnerComponentsHostDirective);
       directive.ngOnDestroy();
       const contentAfter = fixture.debugElement.nativeElement.textContent;
       expect(contentAfter).toEqual('');
