@@ -30,6 +30,9 @@ export default defineConfig({
       'core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module': `${root}/core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module.ts`,
       'core-libs/storefront/shared/components/split-view/view/view.component': `${root}/core-libs/storefront/shared/components/split-view/view/view.component.ts`,
       'core-libs/core/src/features-config/feature-toggles/testing': `${root}/core-libs/core/src/features-config/feature-toggles/testing/index.ts`,
+      // Keep library imports and test helpers on the same source DI tokens.
+      '@spartacus/core': `${root}/core-libs/core/public_api.ts`,
+      '@spartacus/storefront': `${root}/core-libs/storefront/public_api.ts`,
     },
   },
   test: {

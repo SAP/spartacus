@@ -435,8 +435,8 @@ describe('Cart effect', () => {
       actions$ = actionsSubject.asObservable();
 
       const send = (action: any) => {
-        actionsSubject.next(action);
         store.dispatch(action);
+        actionsSubject.next(action);
       };
 
       // Two CartAddEntry → processesCount = 2.
@@ -472,7 +472,6 @@ describe('Cart effect', () => {
         })
       );
 
-      await new Promise((r) => setTimeout(r, 0));
       expect(emissions.length).toBe(0);
 
       // Final success drains the queue → processesCount = 0 → trailing
@@ -486,7 +485,6 @@ describe('Cart effect', () => {
         })
       );
 
-      await new Promise((r) => setTimeout(r, 0));
       expect(emissions.length).toBeGreaterThanOrEqual(1);
       emissions.forEach((a) => {
         expect(a).toEqual(new CartActions.LoadCart({ userId, cartId }));
@@ -499,8 +497,8 @@ describe('Cart effect', () => {
       actions$ = actionsSubject.asObservable();
 
       const send = (action: any) => {
-        actionsSubject.next(action);
         store.dispatch(action);
+        actionsSubject.next(action);
       };
 
       // Five CartAddEntry on the same cart → processesCount = 5.
@@ -532,7 +530,6 @@ describe('Cart effect', () => {
         );
       }
 
-      await new Promise((r) => setTimeout(r, 0));
       expect(emissions.length).toBe(0);
 
       // Final success drains the queue.
@@ -545,7 +542,6 @@ describe('Cart effect', () => {
         })
       );
 
-      await new Promise((r) => setTimeout(r, 0));
       // All queued successes resolve at quiescence; groupBy + concatMap
       // means we may see ≥ 1 LoadCarts but they all target the same
       // cartId — the important property is "at least one trailing
@@ -562,8 +558,8 @@ describe('Cart effect', () => {
       actions$ = actionsSubject.asObservable();
 
       const send = (action: any) => {
-        actionsSubject.next(action);
         store.dispatch(action);
+        actionsSubject.next(action);
       };
 
       // Open processes on both carts.
@@ -599,7 +595,6 @@ describe('Cart effect', () => {
         })
       );
 
-      await new Promise((r) => setTimeout(r, 0));
       const aLoads = emissions.filter((e) => e.payload.cartId === cartIdA);
       const bLoads = emissions.filter((e) => e.payload.cartId === cartIdB);
       expect(aLoads.length).toBeGreaterThanOrEqual(1);
@@ -615,7 +610,6 @@ describe('Cart effect', () => {
         })
       );
 
-      await new Promise((r) => setTimeout(r, 0));
       expect(
         emissions.filter((e) => e.payload.cartId === cartIdB).length
       ).toBeGreaterThanOrEqual(1);
@@ -627,8 +621,8 @@ describe('Cart effect', () => {
       actions$ = actionsSubject.asObservable();
 
       const send = (action: any) => {
-        actionsSubject.next(action);
         store.dispatch(action);
+        actionsSubject.next(action);
       };
 
       const emissions: CartActions.LoadCart[] = [];
@@ -654,7 +648,6 @@ describe('Cart effect', () => {
         })
       );
 
-      await new Promise((r) => setTimeout(r, 0));
       const round1Count = emissions.length;
       expect(round1Count).toBeGreaterThanOrEqual(1);
 
@@ -677,7 +670,6 @@ describe('Cart effect', () => {
         })
       );
 
-      await new Promise((r) => setTimeout(r, 0));
       expect(emissions.length).toBeGreaterThan(round1Count);
       emissions.forEach((a) => expect(a.payload.cartId).toBe(cartId));
       sub.unsubscribe();

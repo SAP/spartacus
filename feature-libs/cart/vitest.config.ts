@@ -21,8 +21,11 @@ export default defineConfig({
       '@spartacus/core/testing/user-reducers': `${root}/core-libs/core/src/user/store/reducers/index.ts`,
       '@spartacus/core/testing/mock-occ-endpoints': `${root}/core-libs/core/src/occ/adapters/user/unit-test.helper.ts`,
       '@spartacus/core/testing/mock-url-pipe': `${root}/core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe.ts`,
+      // Keep library imports and test helpers on the same source DI tokens.
+      '@spartacus/core': `${root}/core-libs/core/public_api.ts`,
       '@spartacus/storefront/testing/mock-feature-directive': `${root}/core-libs/storefront/shared/test/mock-feature-directive.ts`,
       '@spartacus/storefront/testing/mock-feature-level-directive': `${root}/core-libs/storefront/shared/test/mock-feature-level-directive.ts`,
+      '@spartacus/storefront': `${root}/core-libs/storefront/public_api.ts`,
       'core-libs/storefront/shared/test/mock-window-ref': `${root}/core-libs/storefront/shared/test/mock-window-ref.ts`,
     },
   },
