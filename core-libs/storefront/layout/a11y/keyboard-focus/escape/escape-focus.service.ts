@@ -27,16 +27,16 @@ export class EscapeFocusService extends PersistFocusService {
     event: KeyboardEvent
   ): void {
     if (this.shouldFocus(config)) {
-      if (host !== event.target) {
-        host.focus({ preventScroll: true });
-        event.preventDefault();
-        event.stopPropagation();
-      } else {
+      if (host === event.target) {
         if (config?.focusOnDoubleEscape) {
           this.selectFocusUtil
             .findFirstFocusable(host, { autofocus: true })
             ?.focus();
         }
+      } else {
+        host.focus({ preventScroll: true });
+        event.preventDefault();
+        event.stopPropagation();
       }
     }
   }

@@ -220,8 +220,8 @@ export class MediaService {
           const orderB = pictureFormatsOrder.indexOf(b.code);
 
           return (
-            (orderA !== -1 ? orderA : Infinity) -
-            (orderB !== -1 ? orderB : Infinity)
+            (orderA > -1 ? orderA : Infinity) -
+            (orderB > -1 ? orderB : Infinity)
           );
         });
       }

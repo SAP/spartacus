@@ -45,10 +45,7 @@ export class SemanticPathService {
 
     const result: (string | undefined)[] = [];
     for (const command of commands) {
-      if (!this.isRouteCommand(command)) {
-        // don't modify segment that is not route command:
-        result.push(command);
-      } else {
+      if (this.isRouteCommand(command)) {
         // generate array with url segments for given route command:
         const partialResult = this.generateUrlPart(command);
 
@@ -57,6 +54,9 @@ export class SemanticPathService {
         }
 
         result.push(...partialResult);
+      } else {
+        // don't modify segment that is not route command:
+        result.push(command);
       }
     }
 

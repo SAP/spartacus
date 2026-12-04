@@ -322,7 +322,9 @@ export class AsmMainUiComponent implements OnInit, OnDestroy {
         take(1)
       )
       .subscribe((curCustomer) => {
-        if (curCustomer?.customerId !== switchCustomerId) {
+        if (curCustomer?.customerId === switchCustomerId) {
+          this.asmComponentService.setEmulatedByDeepLink(true);
+        } else {
           this.userAccountFacade.getById(switchCustomerId).subscribe({
             next: (switchCustomer) => {
               this.launchDialogService.openDialogAndSubscribe(
@@ -338,8 +340,6 @@ export class AsmMainUiComponent implements OnInit, OnDestroy {
               );
             },
           });
-        } else {
-          this.asmComponentService.setEmulatedByDeepLink(true);
         }
       });
   }

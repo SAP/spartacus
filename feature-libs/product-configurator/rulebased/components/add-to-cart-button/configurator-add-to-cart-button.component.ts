@@ -238,13 +238,13 @@ export class ConfiguratorAddToCartButtonComponent implements OnInit, OnDestroy {
       map((isActive) => {
         if (isActive) {
           return 'configurator.addToCart.confirmationQuoteUpdate';
-        } else {
-          if (!isAddToCart) {
-            return 'configurator.addToCart.confirmationUpdate';
-          } else {
-            return 'configurator.addToCart.confirmation';
-          }
         }
+
+        if (isAddToCart) {
+          return 'configurator.addToCart.confirmation';
+        }
+
+        return 'configurator.addToCart.confirmationUpdate';
       })
     );
   }
@@ -355,7 +355,7 @@ export class ConfiguratorAddToCartButtonComponent implements OnInit, OnDestroy {
     const isOwnerCartEntry =
       routerData.owner.type === CommonConfigurator.OwnerType.CART_ENTRY;
     const owner = configuration.owner;
-    const productCode = !!routerData.productCode
+    const productCode = routerData.productCode
       ? routerData.productCode
       : configuration.productCode;
 

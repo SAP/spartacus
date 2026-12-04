@@ -62,12 +62,12 @@ export class GlobalMessageService {
    */
   remove(type: GlobalMessageType, index?: number): void {
     this.store.dispatch(
-      index !== undefined
-        ? new GlobalMessageActions.RemoveMessage({
+      index === undefined
+        ? new GlobalMessageActions.RemoveMessagesByType(type)
+        : new GlobalMessageActions.RemoveMessage({
             type: type,
             index: index,
           })
-        : new GlobalMessageActions.RemoveMessagesByType(type)
     );
   }
 }

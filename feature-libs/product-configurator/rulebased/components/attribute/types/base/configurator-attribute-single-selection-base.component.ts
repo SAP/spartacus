@@ -129,20 +129,20 @@ export abstract class ConfiguratorAttributeSingleSelectionBaseComponent extends 
   }
 
   onChangeQuantity(eventObject: any, form?: UntypedFormControl): void {
-    if (!eventObject) {
+    if (eventObject) {
+      this.onHandleQuantity(eventObject);
+    } else {
       if (form) {
         form.setValue('0');
       }
       this.onSelect('');
-    } else {
-      this.onHandleQuantity(eventObject);
     }
   }
 
   protected getInitialQuantity(form?: UntypedFormControl): number {
     const quantity: number = this.attribute.quantity ?? 0;
     if (form) {
-      return form.value !== '0' ? quantity : 0;
+      return form.value === '0' ? 0 : quantity;
     } else {
       return this.attribute.selectedSingleValue ? quantity : 0;
     }

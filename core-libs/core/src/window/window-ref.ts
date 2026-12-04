@@ -97,12 +97,12 @@ export class WindowRef {
   get resize$(): Observable<any> {
     if (!this.nativeWindow) {
       return of(null);
-    } else {
-      return fromEvent(this.nativeWindow, 'resize').pipe(
-        debounceTime(300),
-        startWith({ target: this.nativeWindow }),
-        distinctUntilChanged()
-      );
     }
+
+    return fromEvent(this.nativeWindow, 'resize').pipe(
+      debounceTime(300),
+      startWith({ target: this.nativeWindow }),
+      distinctUntilChanged()
+    );
   }
 }

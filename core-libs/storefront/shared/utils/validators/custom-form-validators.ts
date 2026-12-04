@@ -363,7 +363,7 @@ export class CustomFormValidators {
       str.includes(char)
     );
 
-    return !containsSpecialChars ? null : { cxContainsSpecialCharacters: true };
+    return containsSpecialChars ? { cxContainsSpecialCharacters: true } : null;
   }
 
   /**

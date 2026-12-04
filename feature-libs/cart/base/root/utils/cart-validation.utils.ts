@@ -32,8 +32,8 @@ export function parseCartModificationQuantityInfo(
   const min = statusMessage?.match(/Min=(\d+)/i)?.[1];
   const max = statusMessage?.match(/Max=(\d+)/i)?.[1];
   return {
-    min: min != null ? Number(min) : undefined,
-    max: max != null ? Number(max) : undefined,
+    min: min == null ? undefined : Number(min),
+    max: max == null ? undefined : Number(max),
   };
 }
 

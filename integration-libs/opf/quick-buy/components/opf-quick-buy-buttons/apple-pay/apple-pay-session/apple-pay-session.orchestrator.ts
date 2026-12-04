@@ -142,13 +142,13 @@ export class ApplePaySessionOrchestrator {
             .subscribe({
               next: (authResult) => {
                 session.completePayment(authResult);
-                if (!authResult?.errors?.length) {
-                  observer.next(authResult);
-                  observer.complete();
-                } else {
+                if (authResult?.errors?.length) {
                   handleUnspecifiedError({
                     message: authResult?.errors[0]?.message,
                   });
+                } else {
+                  observer.next(authResult);
+                  observer.complete();
                 }
               },
               error: handleUnspecifiedError,

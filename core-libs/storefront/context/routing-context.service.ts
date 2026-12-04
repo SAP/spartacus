@@ -55,7 +55,7 @@ export class RoutingContextService {
     return this.contextTokenMapping$.pipe(
       switchMap((contextMapping) => {
         const providerToken = contextMapping?.[contextToken];
-        return !!providerToken
+        return providerToken
           ? this.injector.get<T>(providerToken)
           : of(undefined);
       })

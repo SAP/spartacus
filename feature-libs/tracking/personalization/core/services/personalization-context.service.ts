@@ -28,27 +28,27 @@ export class PersonalizationContextService {
   ) {}
 
   getPersonalizationContext(): Observable<PersonalizationContext | undefined> {
-    if (!this.config.personalization?.context) {
+    const context = this.config.personalization.context;
+    if (!context) {
       if (isDevMode()) {
         this.logger.warn(`There is no context configured in Personalization.`);
       }
       return EMPTY;
-    } else {
-      const context = this.config.personalization.context;
-      return this.cmsService.getCurrentPage().pipe(
-        filter<Page>(Boolean),
-        map((page: Page) => page.slots?.[context.slotPosition]),
-        filter<any>(Boolean),
-        map((slot) => {
-          const scriptComponent = slot.components?.find(
-            (i: ContentSlotComponentData) => i.uid === context.componentId
-          );
-          return this.buildPersonalizationContext(
-            scriptComponent?.properties?.script?.data
-          );
-        })
-      );
     }
+
+    return this.cmsService.getCurrentPage().pipe(
+      filter<Page>(Boolean),
+      map((page: Page) => page.slots?.[context.slotPosition]),
+      filter<any>(Boolean),
+      map((slot) => {
+        const scriptComponent = slot.components?.find(
+          (i: ContentSlotComponentData) => i.uid === context.componentId
+        );
+        return this.buildPersonalizationContext(
+          scriptComponent?.properties?.script?.data
+        );
+      })
+    );
   }
 
   private buildPersonalizationContext(

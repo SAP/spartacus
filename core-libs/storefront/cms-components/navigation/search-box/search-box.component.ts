@@ -376,31 +376,29 @@ export class SearchBoxComponent implements OnInit, OnDestroy {
    */
   search(query: string): void {
     if (this.featureToggles.searchBoxEmptyQueryResultsPanel) {
-      const trimmedQuery = query?.trim() ?? '';
+      const trimmedQuery = query?.trim();
 
-      if (!trimmedQuery) {
+      if (trimmedQuery) {
+        this.hasQuery = true;
+        this.searchBoxComponentService.search(trimmedQuery, this.config);
+      } else {
         this.hasQuery = false;
         this.searchBoxComponentService.clearResults();
-        this.open();
-        this.checkOuterResults();
-      } else {
+      }
+      this.open();
+      this.checkOuterResults();
+    } else if (this.featureToggles.searchBoxRecentSearchesRemoval) {
+      const trimmedQuery = query?.trim();
+
+      if (trimmedQuery) {
         this.hasQuery = true;
         this.searchBoxComponentService.search(trimmedQuery, this.config);
         this.checkOuterResults();
         this.open();
-      }
-    } else if (this.featureToggles.searchBoxRecentSearchesRemoval) {
-      const trimmedQuery = query?.trim() ?? '';
-
-      if (!trimmedQuery) {
+      } else {
         this.hasQuery = false;
         this.searchBoxComponentService.clearResults();
         this.close(true);
-      } else {
-        this.hasQuery = true;
-        this.searchBoxComponentService.search(trimmedQuery, this.config);
-        this.checkOuterResults();
-        this.open();
       }
     } else {
       this.searchBoxComponentService.search(query, this.config);
@@ -430,7 +428,7 @@ export class SearchBoxComponent implements OnInit, OnDestroy {
    * Clears leftover OCC results when the input is empty.
    */
   protected clearLeftoverResultsForEmptyQuery(): void {
-    const emptyQuery = !(this.searchInputEl?.nativeElement?.value ?? '').trim();
+    const emptyQuery = !this.searchInputEl?.nativeElement?.value?.trim();
     if (emptyQuery) {
       this.hasQuery = false;
       this.searchBoxComponentService.clearResults();

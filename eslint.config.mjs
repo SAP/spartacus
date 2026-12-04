@@ -1,11 +1,11 @@
-import { defineConfig, globalIgnores } from 'eslint/config';
-import tseslint from 'typescript-eslint';
-import angular from 'angular-eslint';
 import nxPlugin from '@nx/eslint-plugin';
 import stylisticTs from '@stylistic/eslint-plugin-ts';
+import angular from 'angular-eslint';
 import importPlugin from 'eslint-plugin-import';
 import jsdocPlugin from 'eslint-plugin-jsdoc';
 import preferArrowPlugin from 'eslint-plugin-prefer-arrow';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import tseslint from 'typescript-eslint';
 
 const TAG = {
   APP: 'type:app',
@@ -222,6 +222,7 @@ export default defineConfig(
       'quote-props': ['error', 'as-needed'],
       quotes: 'off',
       'space-before-function-paren': 'off',
+      'no-negated-condition': 'error',
     },
   },
   {

@@ -25,7 +25,7 @@ export class TimeUtils {
 
   static convertDateToDatetime(date: string, endOfDay?: boolean): string {
     return `${date}T${
-      !endOfDay ? '00:00:00' : '23:59:59'
+      endOfDay ? '23:59:59' : '00:00:00'
     }${TimeUtils.getLocalTimezoneOffset()}`;
   }
 
