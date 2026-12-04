@@ -8,6 +8,7 @@ import {
   OCC_USER_ID_ANONYMOUS,
   OCC_USER_ID_CURRENT,
   UserIdService,
+  WindowRef,
 } from '@spartacus/core';
 import { UserAccountFacade } from '@spartacus/user/account/root';
 import { TokenResponse } from 'angular-oauth2-oidc';
@@ -22,9 +23,12 @@ import { CsAgentAuthService } from './csagent-auth.service';
 
 class MockAuthService implements Partial<AuthService> {
   logout() {}
+  updateIsUsingASMClient = vi.fn();
 }
 
 class MockOAuthLibWrapperService implements Partial<OAuthLibWrapperService> {
+  refreshAuthConfig = vi.fn();
+
   authorizeWithPasswordFlow() {
     return Promise.resolve({} as TokenResponse);
   }
@@ -59,6 +63,15 @@ describe('CsAgentAuthService', () => {
         StoreModule.forFeature(ASM_FEATURE, fromReducers.getReducers()),
       ],
       providers: [
+        {
+          provide: WindowRef,
+          useValue: {
+            localStorage: {
+              getItem: vi.fn().mockReturnValue(null),
+              removeItem: vi.fn(),
+            },
+          },
+        },
         AsmAuthStorageService,
         UserIdService,
         { provide: AuthService, useClass: MockAuthService },
@@ -402,7 +415,13 @@ describe('CsAgentAuthService', () => {
     });
 
     it('should logout user, when we can not restore old session', async () => {
-      vi.spyOn(authService, 'logout');
+      vi.spyOn(authService, 'logout').mockImplementation(() => {
+        expect(
+          TestBed.inject(WindowRef).localStorage?.removeItem
+        ).toHaveBeenCalledWith('asm_enabled');
+        expect(oAuthLibWrapperService.refreshAuthConfig).toHaveBeenCalled();
+        expect(authService.updateIsUsingASMClient).toHaveBeenCalledWith(false);
+      });
 
       await service.logoutCustomerSupportAgent();
 
