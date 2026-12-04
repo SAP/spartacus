@@ -40,10 +40,6 @@
       .alert-icon {
         margin-inline-end: var(--cx-margin-right, 1rem);
       }
-
-      .alert-icon cx-icon {
-        color: var(--cx-color-warning);
-      }
     }
 
     @include cx-highContrastTheme-dark {

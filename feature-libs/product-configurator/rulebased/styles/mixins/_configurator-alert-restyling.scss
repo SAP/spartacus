@@ -68,10 +68,8 @@
   }
 }
 
-/// Icon column and severity-colored icons inside `.alert`.
+/// Icon column inside `.alert` (icon severity colors come from global `alert.scss`).
 @mixin cx-configurator-alert-restyling-icon-slot(
-  $danger: true,
-  $warning: false,
   $danger-margin-block-end: null,
   $reset-icon-padding: false,
   $positioned-icon: false
@@ -79,9 +77,9 @@
   .alert-icon {
     margin-inline-end: var(--cx-margin-right, 1rem);
 
-    @if $reset-icon-padding or $danger or $warning or $positioned-icon {
+    @if $reset-icon-padding or $positioned-icon {
       cx-icon {
-        @if $reset-icon-padding or $danger or $warning {
+        @if $reset-icon-padding {
           padding: 0;
         }
 
@@ -94,23 +92,9 @@
     }
   }
 
-  @if $danger {
+  @if $danger-margin-block-end != null {
     &.alert-danger {
-      @if $danger-margin-block-end != null {
-        margin-block-end: $danger-margin-block-end;
-      }
-
-      .alert-icon cx-icon {
-        color: var(--cx-color, var(--cx-color-danger));
-      }
-    }
-  }
-
-  @if $warning {
-    &.alert-warning {
-      .alert-icon cx-icon {
-        color: var(--cx-color, var(--cx-color-warning));
-      }
+      margin-block-end: $danger-margin-block-end;
     }
   }
 }

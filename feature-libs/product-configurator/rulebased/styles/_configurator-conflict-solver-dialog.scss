@@ -134,7 +134,8 @@
             .alert {
               @include cx-configurator-alert-restyling-layout();
               @include cx-configurator-alert-restyling-icon-slot(
-                $danger-margin-block-end: 0
+                $danger-margin-block-end: 0,
+                $reset-icon-padding: true
               );
             }
 

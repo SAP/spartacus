@@ -11,6 +11,44 @@
 
     <!-- TODO: Remove feature flag next major release. -->
     <ng-container *cxFeature="'!productConfiguratorCPQContainer'">
+      <ng-container
+        [ngTemplateOutlet]="configureLink"
+        [ngTemplateOutletContext]="{
+          a11yKey: null,
+          queryParams: queryParams$ | async,
+          textTemplate: configureTextLegacy,
+        }"
+      />
+    </ng-container>
+    <ng-container *cxFeature="'productConfiguratorCPQContainer'">
+      <ng-container
+        [ngTemplateOutlet]="configureLink"
+        [ngTemplateOutletContext]="{
+          a11yKey: getCpqContainerLinkA11yResourceKey(),
+          queryParams: cpqContainerQueryParams$ | async,
+          fragment: getCpqContainerFragment(),
+          textTemplate: configureTextCpqContainer,
+        }"
+      />
+    </ng-container>
+  </ng-container>
+
+  <ng-template #configureTextLegacy>
+    {{ getLegacyLinkTextResourceKey() | cxTranslate }}
+  </ng-template>
+
+  <ng-template #configureTextCpqContainer>
+    {{ getCpqContainerLinkTextResourceKey() | cxTranslate }}
+  </ng-template>
+
+  <ng-template
+    #configureLink
+    let-a11yKey="a11yKey"
+    let-queryParams="queryParams"
+    let-fragment="fragment"
+    let-textTemplate="textTemplate"
+  >
+    <ng-container *cxFeature="'!productConfiguratorAlertRestyling'">
       <a
         *ngIf="!isDisabled()"
         class="link cx-action-link"
@@ -25,84 +63,45 @@
             },
           } | cxUrl
         "
-        [queryParams]="queryParams$ | async"
-        cxAutoFocus
+        [queryParams]="queryParams"
+        [fragment]="fragment"
+        [attr.aria-label]="
+          a11yKey
+            ? (a11yKey | cxTranslate: { product: getLinkProductName() })
+            : null
+        "
         attr.aria-describedby="{{ getResolveIssuesA11yDescription() }}"
       >
-        <ng-container *ngTemplateOutlet="configureTextLegacy" />
+        <ng-container *ngTemplateOutlet="textTemplate" />
       </a>
     </ng-container>
-    <ng-container
-      *cxFeature="'productConfiguratorCPQContainer'"
-      [ngTemplateOutlet]="cpqContainerLink"
-      [ngTemplateOutletContext]="{
-        a11yKey: getCpqContainerLinkA11yResourceKey(),
-      }"
-    />
-    <ng-template #cpqContainerLink let-a11yKey="a11yKey">
-      <ng-container *cxFeature="'!productConfiguratorAlertRestyling'">
-        <a
-          *ngIf="!isDisabled()"
-          class="link cx-action-link"
-          [routerLink]="
-            {
-              cxRoute: getRoute(),
-              params: {
-                ownerType:
-                  retrieveOwnerTypeFromAbstractOrderType(abstractOrderKey),
-                entityKey: retrieveEntityKey(abstractOrderKey),
-                displayOnly: getDisplayOnly(),
-              },
-            } | cxUrl
-          "
-          [queryParams]="cpqContainerQueryParams$ | async"
-          [fragment]="getCpqContainerFragment()"
-          [attr.aria-label]="
-            a11yKey
-              ? (a11yKey | cxTranslate: { product: getLinkProductName() })
-              : null
-          "
-          attr.aria-describedby="{{ getResolveIssuesA11yDescription() }}"
-        >
-          <ng-container *ngTemplateOutlet="configureTextCpqContainer" />
-        </a>
-      </ng-container>
-      <ng-container *cxFeature="'productConfiguratorAlertRestyling'">
-        <button
-          *ngIf="!isDisabled()"
-          type="button"
-          class="link cx-action-link"
-          [routerLink]="
-            {
-              cxRoute: getRoute(),
-              params: {
-                ownerType:
-                  retrieveOwnerTypeFromAbstractOrderType(abstractOrderKey),
-                entityKey: retrieveEntityKey(abstractOrderKey),
-                displayOnly: getDisplayOnly(),
-              },
-            } | cxUrl
-          "
-          [queryParams]="cpqContainerQueryParams$ | async"
-          [fragment]="getCpqContainerFragment()"
-          [attr.aria-label]="
-            a11yKey
-              ? (a11yKey | cxTranslate: { product: getLinkProductName() })
-              : null
-          "
-          attr.aria-describedby="{{ getResolveIssuesA11yDescription() }}"
-        >
-          <ng-container *ngTemplateOutlet="configureTextCpqContainer" />
-        </button>
-      </ng-container>
-    </ng-template>
-  </ng-container>
-
-  <ng-template #configureTextLegacy>
-    {{ getLegacyLinkTextResourceKey() | cxTranslate }}
-  </ng-template>
-
-  <ng-template #configureTextCpqContainer>
-    {{ getCpqContainerLinkTextResourceKey() | cxTranslate }}
+    <ng-container *cxFeature="'productConfiguratorAlertRestyling'">
+      <button
+        *ngIf="!isDisabled()"
+        type="button"
+        class="link cx-action-link"
+        [routerLink]="
+          {
+            cxRoute: getRoute(),
+            params: {
+              ownerType:
+                retrieveOwnerTypeFromAbstractOrderType(abstractOrderKey),
+              entityKey: retrieveEntityKey(abstractOrderKey),
+              displayOnly: getDisplayOnly(),
+            },
+          } | cxUrl
+        "
+        [queryParams]="queryParams"
+        [fragment]="fragment"
+        [attr.aria-label]="
+          a11yKey
+            ? (a11yKey | cxTranslate: { product: getLinkProductName() })
+            : null
+        "
+        attr.aria-describedby="{{ getResolveIssuesA11yDescription() }}"
+      >
+        <ng-container *ngTemplateOutlet="textTemplate" />
+      </button>
+    </ng-container>
   </ng-template>
 </ng-container>

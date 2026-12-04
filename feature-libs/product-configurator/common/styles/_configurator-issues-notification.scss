@@ -27,7 +27,7 @@
       padding-block-end: 5px;
     }
 
-    [id^='cx-error-msg'] {
+    #cx-error-msg {
       word-break: break-word;
       padding-inline-end: 15px;
 
@@ -82,7 +82,6 @@
         &.alert-danger {
           .alert-icon cx-icon {
             padding: 0;
-            color: var(--cx-color, var(--cx-color-danger));
           }
         }
       }

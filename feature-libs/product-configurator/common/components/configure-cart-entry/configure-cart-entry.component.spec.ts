@@ -686,6 +686,51 @@ describe('ConfigureCartEntryComponent', () => {
           );
         });
 
+        describe('productConfiguratorAlertRestyling feature toggle', () => {
+          beforeEach(() => {
+            component.disabled = false;
+            component.readOnly = false;
+            component.cartEntry = {
+              entryNumber: 0,
+              product: { configuratorType: configuratorType },
+            };
+          });
+
+          it('should render an anchor on the legacy link path when alert restyling is disabled', () => {
+            featureToggles.set('productConfiguratorCPQContainer', false);
+            featureToggles.set('productConfiguratorAlertRestyling', false);
+            fixture.detectChanges();
+
+            CommonConfiguratorTestUtilsService.expectElementPresent(
+              expect,
+              htmlElem,
+              'a.link.cx-action-link'
+            );
+            CommonConfiguratorTestUtilsService.expectElementNotPresent(
+              expect,
+              htmlElem,
+              'button.link.cx-action-link'
+            );
+          });
+
+          it('should render a button on the legacy link path when alert restyling is enabled', () => {
+            featureToggles.set('productConfiguratorCPQContainer', false);
+            featureToggles.set('productConfiguratorAlertRestyling', true);
+            fixture.detectChanges();
+
+            CommonConfiguratorTestUtilsService.expectElementPresent(
+              expect,
+              htmlElem,
+              'button.link.cx-action-link'
+            );
+            CommonConfiguratorTestUtilsService.expectElementNotPresent(
+              expect,
+              htmlElem,
+              'a.link.cx-action-link'
+            );
+          });
+        });
+
         describe('fragment of a bundle line item link to the overview', () => {
           function getRouterLink(): RouterLink {
             return fixture.debugElement

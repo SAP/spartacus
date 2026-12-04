@@ -135,8 +135,7 @@
         }
 
         @include cx-configurator-alert-restyling-icon-slot(
-          $danger: true,
-          $warning: true,
+          $reset-icon-padding: true,
           $positioned-icon: true
         );
 

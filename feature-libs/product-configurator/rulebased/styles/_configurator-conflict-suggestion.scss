@@ -54,8 +54,6 @@
       );
       @include cx-configurator-alert-restyling-inline-padding-sm(35px, 35px);
       @include cx-configurator-alert-restyling-icon-slot(
-        $danger: false,
-        $warning: false,
         $reset-icon-padding: true
       );
     }
