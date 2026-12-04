@@ -93,19 +93,24 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Cache dependencies
+        # hashFiles derives the cache key from package-lock.json content — unlike
+        # github.event.pull_request.base.sha, it resolves correctly on schedule and
+        # workflow_dispatch triggers where no pull_request object exists.
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             node_modules
             projects/storefrontapp-e2e-cypress/node_modules
             ~/.cache/Cypress
-          key: nodemodules-${{ github.event.pull_request.base.sha }}
-          restore-keys: nodemodules-${{ github.event.pull_request.base.sha }}
+          key: nodemodules-${{ hashFiles('**/package-lock.json') }}
+          # Falls back to the most recent cache with this prefix when the exact key misses
+          # (e.g. after a package-lock.json change). npm ci reconciles any stale entries.
+          restore-keys: nodemodules-
 
       - name: Run ${{ matrix.test_name }}
         env:
           SPA_ENV: ${{ matrix.spa_env }}
-          BUILD_NUMBER: ci-build-number-${{ github.event.pull_request.head.sha || github.run_id }}
+          BUILD_NUMBER: ci-build-number-${{ github.sha || github.run_id }}
         run: |
           ci-scripts/e2e-cypress.sh -s ${{ matrix.suite }}
   build_conclusion:
