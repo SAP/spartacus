@@ -43,16 +43,16 @@
         padding-inline-start: 20px;
         padding-inline-end: 20px;
       }
-    }
 
-    cx-icon,
-    .cx-icon {
-      align-self: flex-start;
-      font-size: 30px;
-      padding-inline-start: 5px;
-      padding-inline-end: 15px;
-      padding-block-start: 5px;
-      padding-block-end: 5px;
+      cx-icon,
+      .cx-icon {
+        align-self: flex-start;
+        font-size: 30px;
+        padding-inline-start: 5px;
+        padding-inline-end: 15px;
+        padding-block-start: 5px;
+        padding-block-end: 5px;
+      }
     }
 
     .cx-error-msg,
@@ -66,6 +66,28 @@
 
     @include cx-highContrastTheme {
       background-color: var(--cx-color-background);
+    }
+
+    @include forFeature('productConfiguratorAlertRestyling') {
+      @include cx-configurator-alert-restyling-icon();
+
+      .alert {
+        @include cx-configurator-alert-restyling-layout(
+          $margin-block-end: 1.25rem
+        );
+        @include cx-configurator-alert-restyling-inline-padding-sm();
+        @include cx-configurator-alert-restyling-icon-slot(
+          $reset-icon-padding: true
+        );
+      }
+
+      .alert.alert-warning {
+        @include cx-highContrastTheme-dark {
+          color: var(--cx-color-light);
+        }
+      }
+
+      @include cx-configurator-alert-restyling-high-contrast();
     }
   }
 }

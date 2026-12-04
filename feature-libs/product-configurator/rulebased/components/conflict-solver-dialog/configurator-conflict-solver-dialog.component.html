@@ -37,10 +37,20 @@
 
     <!-- Modal Body -->
     <div class="cx-dialog-body modal-body">
-      <div class="cx-msg-warning">
-        <cx-icon [type]="iconTypes.ERROR" />
-        {{ 'configurator.header.conflictWarning' | cxTranslate }}
-      </div>
+      <ng-container *cxFeature="'!productConfiguratorAlertRestyling'">
+        <div class="cx-msg-warning">
+          <cx-icon [type]="iconTypes.ERROR" />
+          {{ 'configurator.header.conflictWarning' | cxTranslate }}
+        </div>
+      </ng-container>
+      <ng-container *cxFeature="'productConfiguratorAlertRestyling'">
+        <div class="alert alert-danger">
+          <span class="alert-icon">
+            <cx-icon [type]="iconTypes.ERROR" aria-hidden="true" />
+          </span>
+          <span>{{ 'configurator.header.conflictWarning' | cxTranslate }}</span>
+        </div>
+      </ng-container>
       <ng-container *ngIf="routerData$ | async as routerData">
         <ng-container *ngIf="conflictGroup$ | async as conflictGroup">
           <cx-configurator-group

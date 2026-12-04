@@ -31,4 +31,42 @@
     padding-inline-end: 5px;
     padding-inline-start: 0px;
   }
+
+  @include forFeature('productConfiguratorAlertRestyling') {
+    display: block;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    @include cx-configurator-alert-restyling-icon();
+
+    .alert {
+      @include cx-configurator-alert-restyling-layout(
+        $width: null,
+        $padding-inline-start: 15px,
+        $padding-inline-end: 15px,
+        $margin-inline-start: -15px,
+        $margin-inline-end: -15px,
+        $margin-block-start: 0,
+        $margin-block-end: 15px
+      );
+      @include cx-configurator-alert-restyling-inline-padding-sm(35px, 35px);
+      @include cx-configurator-alert-restyling-icon-slot(
+        $reset-icon-padding: true
+      );
+    }
+
+    .cx-suggestion-content {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cx-title {
+      padding-inline-start: 0;
+    }
+  }
 }

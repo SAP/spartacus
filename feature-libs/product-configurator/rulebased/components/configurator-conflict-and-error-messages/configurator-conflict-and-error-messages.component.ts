@@ -6,7 +6,12 @@
 
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FeatureToggles, TranslatePipe } from '@spartacus/core';
+import {
+  FeatureDirective,
+  FeatureToggles,
+  TranslatePipe,
+  useFeatureStyles,
+} from '@spartacus/core';
 import { ConfiguratorRouterExtractorService } from '@spartacus/product-configurator/common';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
 import { Observable } from 'rxjs';
@@ -23,7 +28,14 @@ import { Configurator } from '../../core/model/configurator.model';
   selector: 'cx-configuration-conflict-and-error-messages',
   templateUrl: './configurator-conflict-and-error-messages.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, IconComponent, NgFor, AsyncPipe, TranslatePipe],
+  imports: [
+    NgIf,
+    IconComponent,
+    NgFor,
+    AsyncPipe,
+    TranslatePipe,
+    FeatureDirective,
+  ],
 })
 export class ConfiguratorConflictAndErrorMessagesComponent {
   protected configuratorUtilsService = inject(ConfiguratorUtilsService);
@@ -76,7 +88,9 @@ export class ConfiguratorConflictAndErrorMessagesComponent {
   constructor(
     protected configuratorCommonsService: ConfiguratorCommonsService,
     protected configRouterExtractorService: ConfiguratorRouterExtractorService
-  ) {}
+  ) {
+    useFeatureStyles('productConfiguratorAlertRestyling');
+  }
 
   /**
    * Determines the messages to display for the given configuration, taking the

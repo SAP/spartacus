@@ -1,11 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import {
-  CxDatePipe,
-  FeatureDirective,
-  I18nTestingModule,
-  TranslatePipe,
-} from '@spartacus/core';
+import { CxDatePipe, I18nTestingModule, TranslatePipe } from '@spartacus/core';
 import {
   CommonConfigurator,
   ConfiguratorRouter,
@@ -19,7 +14,10 @@ import {
   KeyboardFocusTestingModule,
   LaunchDialogService,
 } from '@spartacus/storefront';
-import { MockFeatureDirective } from 'core-libs/storefront/shared/test/mock-feature-directive';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { BehaviorSubject, NEVER, Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
@@ -83,6 +81,7 @@ describe('ConfiguratorConflictSolverDialogComponent', () => {
   let launchDialogService: LaunchDialogService;
   let configuratorStorefrontUtilsService: ConfiguratorStorefrontUtilsService;
   let focusService: KeyboardFocusService;
+  let featureToggles: MockFeatureTogglesController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -97,6 +96,9 @@ describe('ConfiguratorConflictSolverDialogComponent', () => {
           useClass: MockConfiguratorCommonsService,
         },
         { provide: LaunchDialogService, useClass: MockLaunchDialogService },
+        ...provideMockFeatureToggles({
+          productConfiguratorAlertRestyling: true,
+        }),
       ],
     })
       .overrideComponent(ConfiguratorConflictSolverDialogComponent, {
@@ -104,7 +106,6 @@ describe('ConfiguratorConflictSolverDialogComponent', () => {
           imports: [
             ConfiguratorGroupComponent,
             FocusDirective,
-            FeatureDirective,
             TranslatePipe,
             CxDatePipe,
             IconComponent,
@@ -115,7 +116,6 @@ describe('ConfiguratorConflictSolverDialogComponent', () => {
             I18nTestingModule,
             IconTestingModule,
             KeyboardFocusTestingModule,
-            MockFeatureDirective,
             MockConfiguratorDefaultFormComponent,
           ],
         },
@@ -124,6 +124,8 @@ describe('ConfiguratorConflictSolverDialogComponent', () => {
   });
 
   beforeEach(() => {
+    featureToggles = TestBed.inject(MockFeatureTogglesController);
+    featureToggles.set('productConfiguratorAlertRestyling', true);
     fixture = TestBed.createComponent(
       ConfiguratorConflictSolverDialogComponent
     );
@@ -205,20 +207,36 @@ describe('ConfiguratorConflictSolverDialogComponent', () => {
       CommonConfiguratorTestUtilsService.expectElementPresent(
         expect,
         htmlElem,
-        '.cx-msg-warning'
+        '.alert.alert-danger'
       );
 
       CommonConfiguratorTestUtilsService.expectElementToContainText(
         expect,
         htmlElem,
-        '.cx-msg-warning',
-        'ERROR configurator.header.conflictWarning'
+        '.alert.alert-danger > span:nth-of-type(2)',
+        'configurator.header.conflictWarning'
       );
 
       CommonConfiguratorTestUtilsService.expectElementPresent(
         expect,
         htmlElem,
         'cx-configurator-group'
+      );
+    });
+
+    it('should render legacy warning strip when productConfiguratorAlertRestyling is disabled', () => {
+      featureToggles.set('productConfiguratorAlertRestyling', false);
+      fixture.detectChanges();
+
+      CommonConfiguratorTestUtilsService.expectElementPresent(
+        expect,
+        htmlElem,
+        '.cx-msg-warning'
+      );
+      CommonConfiguratorTestUtilsService.expectElementNotPresent(
+        expect,
+        htmlElem,
+        '.alert.alert-danger'
       );
     });
   });

@@ -1,110 +1,222 @@
 <ng-container *ngIf="messages$ | async as messages">
-  <ng-container
-    *ngIf="messages.infoMessages.length + messages.warningMessages.length > 0"
-  >
-    <div
-      aria-live="assertive"
-      aria-atomic="true"
-      class="alert-message alert-message-invalid-warning"
+  <ng-container *cxFeature="'!productConfiguratorAlertRestyling'">
+    <ng-container
+      *ngIf="messages.infoMessages.length + messages.warningMessages.length > 0"
     >
-      <span class="alert-icon">
-        <cx-icon type="WARNING" />
-      </span>
-      <span
-        class="cx-warning-text"
-        *ngIf="
-          messages.infoMessages.length + messages.warningMessages.length > 1
-        "
-      >
-        {{ 'configurator.header.multipleWarnings' | cxTranslate }}</span
-      >
-      <button
-        (click)="toggleWarnings()"
-        *ngIf="
-          messages.infoMessages.length + messages.warningMessages.length > 1
-        "
-        class="cx-warning-toggle"
-        [attr.aria-expanded]="showWarnings"
-      >
-        {{ 'configurator.header.reviewWarnings' | cxTranslate }}
-
-        <ng-container *ngIf="!showWarnings">
-          <cx-icon type="CARET_DOWN" />
-        </ng-container>
-
-        <ng-container *ngIf="showWarnings">
-          <cx-icon type="CARET_UP" />
-        </ng-container>
-      </button>
       <div
-        class="cx-warning-messages"
-        [class.inline]="
-          messages.infoMessages.length + messages.warningMessages.length === 1
-        "
+        aria-live="assertive"
+        aria-atomic="true"
+        class="alert-message alert-message-invalid-warning"
       >
+        <span class="alert-icon">
+          <cx-icon type="WARNING" />
+        </span>
+        <span
+          class="cx-warning-text"
+          *ngIf="
+            messages.infoMessages.length + messages.warningMessages.length > 1
+          "
+        >
+          {{ 'configurator.header.multipleWarnings' | cxTranslate }}</span
+        >
+        <button
+          (click)="toggleWarnings()"
+          *ngIf="
+            messages.infoMessages.length + messages.warningMessages.length > 1
+          "
+          class="cx-warning-toggle"
+          [attr.aria-expanded]="showWarnings"
+        >
+          {{ 'configurator.header.reviewWarnings' | cxTranslate }}
+
+          <ng-container *ngIf="!showWarnings">
+            <cx-icon type="CARET_DOWN" />
+          </ng-container>
+
+          <ng-container *ngIf="showWarnings">
+            <cx-icon type="CARET_UP" />
+          </ng-container>
+        </button>
         <div
-          class="cx-warning-message"
-          [class.open]="
-            showWarnings ||
+          class="cx-warning-messages"
+          [class.inline]="
             messages.infoMessages.length + messages.warningMessages.length === 1
           "
-          *ngFor="let warningMessage of messages.infoMessages"
         >
-          {{ warningMessage }}
-        </div>
-        <div
-          class="cx-warning-message"
-          [class.open]="
-            showWarnings ||
-            messages.infoMessages.length + messages.warningMessages.length === 1
-          "
-          *ngFor="let warningMessage of messages.warningMessages"
-        >
-          {{ warningMessage }}
+          <div
+            class="cx-warning-message"
+            [class.open]="
+              showWarnings ||
+              messages.infoMessages.length + messages.warningMessages.length ===
+                1
+            "
+            *ngFor="let warningMessage of messages.infoMessages"
+          >
+            {{ warningMessage }}
+          </div>
+          <div
+            class="cx-warning-message"
+            [class.open]="
+              showWarnings ||
+              messages.infoMessages.length + messages.warningMessages.length ===
+                1
+            "
+            *ngFor="let warningMessage of messages.warningMessages"
+          >
+            {{ warningMessage }}
+          </div>
         </div>
       </div>
-    </div>
+    </ng-container>
+    <ng-container *ngIf="messages.errorMessages.length > 0">
+      <div
+        aria-live="assertive"
+        aria-atomic="true"
+        role="alert"
+        class="alert-message alert-message-error"
+      >
+        <span class="alert-icon">
+          <cx-icon type="ERROR" />
+        </span>
+        <span class="cx-error-text" *ngIf="messages.errorMessages.length > 1">
+          {{ 'configurator.header.multipleErrors' | cxTranslate }}</span
+        >
+        <button
+          (click)="toggleErrors()"
+          *ngIf="messages.errorMessages.length > 1"
+          class="cx-error-toggle"
+          [attr.aria-expanded]="showErrors"
+        >
+          {{ 'configurator.header.reviewErrors' | cxTranslate }}
+          <ng-container *ngIf="!showErrors">
+            <cx-icon type="CARET_DOWN" />
+          </ng-container>
+
+          <ng-container *ngIf="showErrors">
+            <cx-icon type="CARET_UP" />
+          </ng-container>
+        </button>
+        <div
+          class="cx-error-messages"
+          [class.inline]="messages.errorMessages.length === 1"
+        >
+          <div
+            class="cx-error-message"
+            [class.open]="showErrors || messages.errorMessages.length === 1"
+            *ngFor="let errorMessage of messages.errorMessages"
+          >
+            {{ errorMessage }}
+          </div>
+        </div>
+      </div>
+    </ng-container>
   </ng-container>
-  <ng-container *ngIf="messages.errorMessages.length > 0">
-    <div
-      aria-live="assertive"
-      aria-atomic="true"
-      role="alert"
-      class="alert-message alert-message-error"
+  <ng-container *cxFeature="'productConfiguratorAlertRestyling'">
+    <ng-container
+      *ngIf="messages.infoMessages.length + messages.warningMessages.length > 0"
     >
-      <span class="alert-icon">
-        <cx-icon type="ERROR" />
-      </span>
-      <span class="cx-error-text" *ngIf="messages.errorMessages.length > 1">
-        {{ 'configurator.header.multipleErrors' | cxTranslate }}</span
-      >
-      <button
-        (click)="toggleErrors()"
-        *ngIf="messages.errorMessages.length > 1"
-        class="cx-error-toggle"
-        [attr.aria-expanded]="showErrors"
-      >
-        {{ 'configurator.header.reviewErrors' | cxTranslate }}
-        <ng-container *ngIf="!showErrors">
-          <cx-icon type="CARET_DOWN" />
-        </ng-container>
-
-        <ng-container *ngIf="showErrors">
-          <cx-icon type="CARET_UP" />
-        </ng-container>
-      </button>
-      <div
-        class="cx-error-messages"
-        [class.inline]="messages.errorMessages.length === 1"
-      >
-        <div
-          class="cx-error-message"
-          [class.open]="showErrors || messages.errorMessages.length === 1"
-          *ngFor="let errorMessage of messages.errorMessages"
+      <div aria-live="assertive" aria-atomic="true" class="alert alert-warning">
+        <span class="alert-icon">
+          <cx-icon type="WARNING" aria-hidden="true" />
+        </span>
+        <span
+          class="cx-warning-text"
+          *ngIf="
+            messages.infoMessages.length + messages.warningMessages.length > 1
+          "
         >
-          {{ errorMessage }}
+          {{ 'configurator.header.multipleWarnings' | cxTranslate }}</span
+        >
+        <button
+          (click)="toggleWarnings()"
+          *ngIf="
+            messages.infoMessages.length + messages.warningMessages.length > 1
+          "
+          class="cx-warning-toggle"
+          [attr.aria-expanded]="showWarnings"
+        >
+          {{ 'configurator.header.reviewWarnings' | cxTranslate }}
+
+          <ng-container *ngIf="!showWarnings">
+            <cx-icon type="CARET_DOWN" />
+          </ng-container>
+
+          <ng-container *ngIf="showWarnings">
+            <cx-icon type="CARET_UP" />
+          </ng-container>
+        </button>
+        <div
+          class="cx-warning-messages"
+          [class.inline]="
+            messages.infoMessages.length + messages.warningMessages.length === 1
+          "
+        >
+          <div
+            class="cx-warning-message"
+            [class.open]="
+              showWarnings ||
+              messages.infoMessages.length + messages.warningMessages.length ===
+                1
+            "
+            *ngFor="let warningMessage of messages.infoMessages"
+          >
+            {{ warningMessage }}
+          </div>
+          <div
+            class="cx-warning-message"
+            [class.open]="
+              showWarnings ||
+              messages.infoMessages.length + messages.warningMessages.length ===
+                1
+            "
+            *ngFor="let warningMessage of messages.warningMessages"
+          >
+            {{ warningMessage }}
+          </div>
         </div>
       </div>
-    </div>
+    </ng-container>
+    <ng-container *ngIf="messages.errorMessages.length > 0">
+      <div
+        aria-live="assertive"
+        aria-atomic="true"
+        role="alert"
+        class="alert alert-danger"
+      >
+        <span class="alert-icon">
+          <cx-icon type="ERROR" aria-hidden="true" />
+        </span>
+        <span class="cx-error-text" *ngIf="messages.errorMessages.length > 1">
+          {{ 'configurator.header.multipleErrors' | cxTranslate }}</span
+        >
+        <button
+          (click)="toggleErrors()"
+          *ngIf="messages.errorMessages.length > 1"
+          class="cx-error-toggle"
+          [attr.aria-expanded]="showErrors"
+        >
+          {{ 'configurator.header.reviewErrors' | cxTranslate }}
+          <ng-container *ngIf="!showErrors">
+            <cx-icon type="CARET_DOWN" />
+          </ng-container>
+
+          <ng-container *ngIf="showErrors">
+            <cx-icon type="CARET_UP" />
+          </ng-container>
+        </button>
+        <div
+          class="cx-error-messages"
+          [class.inline]="messages.errorMessages.length === 1"
+        >
+          <div
+            class="cx-error-message"
+            [class.open]="showErrors || messages.errorMessages.length === 1"
+            *ngFor="let errorMessage of messages.errorMessages"
+          >
+            {{ errorMessage }}
+          </div>
+        </div>
+      </div>
+    </ng-container>
   </ng-container>
 </ng-container>

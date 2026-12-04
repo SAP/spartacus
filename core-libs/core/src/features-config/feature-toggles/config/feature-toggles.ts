@@ -800,6 +800,29 @@ export interface FeatureTogglesInterface {
   productConfiguratorReadOnlyCartEntryConfiguration?: boolean;
 
   /**
+   * When enabled, product-configurator issue, warning, and conflict notices use
+   * the Spartacus global alert pattern (`alert`, `alert-icon`, and
+   * `alert-warning` / `alert-danger` / `alert-info`) instead of legacy custom
+   * banners and message strips. Feature-flagged styles update alert layout,
+   * icon sizing, and high-contrast appearance. The conflict solver dialog
+   * applies added-to-cart modal spacing on small viewports.
+   *
+   * When `productConfiguratorCPQContainer` is also enabled,
+   * `ConfigureCartEntryComponent` renders CPQ cart entry navigation as a
+   * `button` with `routerLink` instead of an anchor inside the restyled alerts.
+   *
+   * Affects:
+   * `ConfigureCartEntryComponent` (with `productConfiguratorCPQContainer`),
+   * `ConfiguratorConflictDescriptionComponent`,
+   * `ConfiguratorConflictSuggestionComponent`,
+   * `ConfiguratorConflictAndErrorMessagesComponent`,
+   * `ConfiguratorConflictSolverDialogComponent`,
+   * `ConfiguratorOverviewNotificationBannerComponent`,
+   * `ConfiguratorIssuesNotificationComponent`
+   */
+  productConfiguratorAlertRestyling?: boolean;
+
+  /**
    * When enabled, the form-error icon glyph (`cx-form-errors`) uses the
    * `--cx-color-danger-accent` color instead of `--cx-color-inverse`, so it
    * stays legible on the danger background in the high-contrast dark theme
@@ -1112,6 +1135,7 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   productConfiguratorConsolidatedButtonDisabling: false,
   productConfiguratorCPQContainer: false,
   productConfiguratorReadOnlyCartEntryConfiguration: false,
+  productConfiguratorAlertRestyling: false,
   mergeGuestCartOnCodeFlowLogin: false,
   a11yFormErrorIconContrast: false,
   a11yFocusIndicatorContrast: false,

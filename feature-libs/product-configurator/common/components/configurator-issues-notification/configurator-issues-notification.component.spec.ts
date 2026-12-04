@@ -8,6 +8,10 @@ import {
   PromotionLocation,
 } from '@spartacus/cart/base/root';
 import { I18nTestingModule, TranslatePipe } from '@spartacus/core';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { IconComponent, IconTestingModule } from '@spartacus/storefront';
 import { BehaviorSubject, EMPTY, ReplaySubject } from 'rxjs';
 import { take, toArray } from 'rxjs/operators';
@@ -63,11 +67,16 @@ describe('ConfigureIssuesNotificationComponent', () => {
     mockCartItemContext.quantityControl$.next(new UntypedFormControl());
   }
   describe('with cart item context', () => {
+    let featureToggles: MockFeatureTogglesController;
+
     beforeEach(async () => {
       await TestBed.configureTestingModule({
         imports: [ConfiguratorIssuesNotificationComponent],
         providers: [
           { provide: CartItemContext, useClass: MockCartItemContext },
+          ...provideMockFeatureToggles({
+            productConfiguratorAlertRestyling: true,
+          }),
         ],
       })
         .overrideComponent(ConfiguratorIssuesNotificationComponent, {
@@ -90,6 +99,8 @@ describe('ConfigureIssuesNotificationComponent', () => {
     });
 
     beforeEach(() => {
+      featureToggles = TestBed.inject(MockFeatureTogglesController);
+      featureToggles.set('productConfiguratorAlertRestyling', true);
       fixture = TestBed.createComponent(
         ConfiguratorIssuesNotificationComponent
       );
@@ -150,6 +161,42 @@ describe('ConfigureIssuesNotificationComponent', () => {
       expect(
         htmlElem.querySelectorAll('cx-configure-cart-entry').length
       ).toBeGreaterThan(0);
+    });
+
+    describe('productConfiguratorAlertRestyling', () => {
+      const issueContext = {
+        statusSummary: [{ numberOfIssues: 2, status: OrderEntryStatus.Error }],
+        configurationInfos: [] as ConfigurationInfo[],
+        readOnly: false,
+        productConfigurable: true,
+      };
+
+      it('should render Spartacus alert markup when enabled', () => {
+        emitNewContextValue(issueContext);
+        featureToggles.set('productConfiguratorAlertRestyling', true);
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          htmlElem,
+          '.alert.alert-danger'
+        );
+      });
+
+      it('should render legacy markup when disabled', () => {
+        emitNewContextValue(issueContext);
+        featureToggles.set('productConfiguratorAlertRestyling', false);
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementNotPresent(
+          expect,
+          htmlElem,
+          '.alert'
+        );
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          htmlElem,
+          'cx-icon'
+        );
+      });
     });
 
     it('should not display configure from cart in case issues are present but product not configurable', () => {

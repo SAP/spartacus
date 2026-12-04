@@ -11,7 +11,11 @@ import {
   OnDestroy,
   OnInit,
 } from '@angular/core';
-import { TranslatePipe } from '@spartacus/core';
+import {
+  FeatureDirective,
+  TranslatePipe,
+  useFeatureStyles,
+} from '@spartacus/core';
 import { ConfiguratorRouter } from '@spartacus/product-configurator/common';
 import {
   FocusConfig,
@@ -39,6 +43,7 @@ import { ConfiguratorStorefrontUtilsService } from '../service/configurator-stor
     ConfiguratorGroupComponent,
     AsyncPipe,
     TranslatePipe,
+    FeatureDirective,
   ],
 })
 export class ConfiguratorConflictSolverDialogComponent
@@ -64,7 +69,9 @@ export class ConfiguratorConflictSolverDialogComponent
     protected configuratorCommonsService: ConfiguratorCommonsService,
     protected launchDialogService: LaunchDialogService,
     protected focusService: KeyboardFocusService
-  ) {}
+  ) {
+    useFeatureStyles('productConfiguratorAlertRestyling');
+  }
 
   init(
     conflictGroup: Observable<Configurator.Group>,

@@ -5,6 +5,7 @@
  */
 
 import { NgIf } from '@angular/common';
+import { FeatureDirective, useFeatureStyles } from '@spartacus/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +19,7 @@ import { Configurator } from '../../core/model/configurator.model';
   selector: 'cx-configurator-conflict-description',
   templateUrl: './configurator-conflict-description.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, IconComponent],
+  imports: [NgIf, IconComponent, FeatureDirective],
 })
 export class ConfiguratorConflictDescriptionComponent {
   @Input() currentGroup: Configurator.Group;
@@ -30,7 +31,7 @@ export class ConfiguratorConflictDescriptionComponent {
   @HostBinding('attr.role') role = 'note';
 
   constructor() {
-    // Intentional empty constructor
+    useFeatureStyles('productConfiguratorAlertRestyling');
   }
 
   /**
