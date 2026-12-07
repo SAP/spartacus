@@ -639,10 +639,6 @@ export class OpfGooglePayService {
         [activeConfiguration]
       );
 
-    // TODO: remove before merge
-    // eslint-disable-next-line no-console
-    console.log('[UCP debug] googlePayConfig:', googlePayConfig);
-
     if (googlePayConfig?.ucpEnabled) {
       this.applyUcpSettings(googlePayConfig);
     }
