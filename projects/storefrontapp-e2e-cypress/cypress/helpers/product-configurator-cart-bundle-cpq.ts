@@ -287,7 +287,7 @@ export function clickBundleLineItemEditProductConfiguration(
 ): void {
   findBundleItem(cartItemIndex).within(() => {
     cy.contains('.cx-item-info', productName)
-      .find('.cx-item-link cx-configure-cart-entry a.link')
+      .find('.cx-item-link cx-configure-cart-entry button.link')
       .click();
   });
 }
@@ -320,7 +320,7 @@ export function clickOnEditBundleConfigurationLink(
   cy.get('cx-cart-item-list .cx-item-list-row')
     .eq(cartItemIndex)
     .find('cx-configure-cart-entry')
-    .find('a.link')
+    .find('button.link')
     .contains('Edit Bundle Configuration')
     .click({ force: true })
     .then(() => {

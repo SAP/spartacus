@@ -27,7 +27,7 @@ export const GET_CART_ALIAS = '@getCart';
 export function clickOnEditConfigurationLink(cartItemIndex: number): void {
   locateCartConfiguratorElement(cartItemIndex);
   cy.get('@aElement')
-    .find('a:contains("Edit")')
+    .find('button:contains("Edit")')
     .click({
       force: true,
     })
@@ -44,7 +44,7 @@ export function clickOnEditConfigurationLink(cartItemIndex: number): void {
 export function clickOnDisplayConfigurationLink(cartItemIndex: number): void {
   locateCartConfiguratorElement(cartItemIndex);
   cy.get('@aElement')
-    .find('a:contains("Display")')
+    .find('button:contains("Display")')
     .click({
       force: true,
     })
@@ -90,7 +90,7 @@ export function checkCartEmpty() {
 export function navigateToOrderDetails(): void {
   cy.log('Navigate to order detail page');
   // Verify whether the ordered product is displayed in the order list
-  cy.get('cx-cart-item-list cx-configure-cart-entry a')
+  cy.get('cx-cart-item-list cx-configure-cart-entry button')
     .first()
     .click()
     .then(() => {

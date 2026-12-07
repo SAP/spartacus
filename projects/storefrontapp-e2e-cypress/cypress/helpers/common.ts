@@ -72,7 +72,7 @@ export function clickOnConfigurationLink(isReadOnly = false): void {
   cy.get(addToCartDialog).within(() => {
     cy.get('cx-configurator-cart-entry-info').within(() => {
       cy.get('cx-configure-cart-entry')
-        .find(`a:contains(${linkText})`)
+        .find(`button:contains(${linkText})`)
         .click()
         .then(() => {
           cy.location('pathname').should('contain', '/cartEntry/entityKey/');
@@ -88,7 +88,7 @@ export function clickOnResolveIssuesLink(): void {
   cy.get(addToCartDialog).within(() => {
     cy.get('cx-configurator-issues-notification').within(() => {
       cy.get('cx-configure-cart-entry')
-        .find('a:contains("Resolve")')
+        .find('button:contains("Resolve")')
         .click()
         .then(() => {
           cy.location('pathname').should('contain', '/cartEntry/entityKey/');

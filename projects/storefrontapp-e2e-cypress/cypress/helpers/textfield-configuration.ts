@@ -69,7 +69,7 @@ export function clickOnEditConfigurationLink(cartItemIndex: number): void {
     .eq(cartItemIndex)
     .find('cx-configure-cart-entry')
     .within(() => {
-      cy.get('a:contains("Edit")')
+      cy.get('button:contains("Edit")')
         .click()
         .then(() => {
           cy.log("Path name should contain: '/cartEntry/entityKey/'");
