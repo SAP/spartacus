@@ -20,4 +20,32 @@
     padding-block-start: 5px;
     padding-block-end: 15px;
   }
+
+  @include forFeature('productConfiguratorAlertRestyling') {
+    display: block;
+    padding: 0;
+    background-color: transparent;
+
+    @include cx-configurator-alert-restyling-icon(0);
+
+    .alert {
+      @include cx-configurator-alert-restyling-layout(
+        $width: null,
+        $padding-inline-start: 15px,
+        $padding-inline-end: 15px,
+        $margin-block-start: 10px,
+        $margin-block-end: 0
+      );
+
+      .alert-icon {
+        margin-inline-end: var(--cx-margin-right, 1rem);
+      }
+    }
+
+    @include cx-highContrastTheme-dark {
+      .alert {
+        color: var(--cx-color-light);
+      }
+    }
+  }
 }

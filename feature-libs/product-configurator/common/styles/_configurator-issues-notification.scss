@@ -51,5 +51,65 @@
     @include cx-highContrastTheme {
       background-color: var(--cx-color-background);
     }
+
+    @include forFeature('productConfiguratorAlertRestyling') {
+      display: block;
+      background-color: transparent;
+      padding: 0;
+
+      cx-icon {
+        font-size: 20px;
+        padding: 0;
+      }
+
+      .alert {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: var(--cx-text-align, start);
+        align-items: center;
+        min-height: auto;
+        font-weight: var(--cx-font-weight-semi);
+        margin-block-end: 0;
+        padding-inline-start: 20px;
+        padding-inline-end: 25px;
+        padding-block-start: 5px;
+        padding-block-end: 5px;
+
+        .alert-icon {
+          margin-inline-end: var(--cx-margin-right, 1rem);
+        }
+
+        &.alert-danger {
+          .alert-icon cx-icon {
+            padding: 0;
+          }
+        }
+      }
+
+      .cx-error-msg {
+        word-break: break-word;
+        padding-inline-end: 0;
+        padding-block-start: 15px;
+        padding-block-end: 15px;
+
+        .cx-error-msg-action {
+          button.link {
+            color: var(--cx-color-primary);
+            text-decoration: underline;
+
+            &:hover {
+              color: var(--cx-color-primary);
+              text-decoration: none;
+            }
+          }
+        }
+      }
+
+      @include cx-highContrastTheme {
+        .alert {
+          background-color: var(--cx-color-background);
+        }
+      }
+    }
   }
 }

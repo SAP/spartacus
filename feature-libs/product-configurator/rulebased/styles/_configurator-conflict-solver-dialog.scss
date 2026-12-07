@@ -21,6 +21,12 @@
         max-width: $modal-min-width-sm;
       }
 
+      @include forFeature('productConfiguratorAlertRestyling') {
+        @include media-breakpoint-down(md) {
+          margin-block-start: 0;
+        }
+      }
+
       @include media-breakpoint-up(lg) {
         max-width: $modal-max-width-md;
         min-width: $modal-min-width-md;
@@ -37,6 +43,12 @@
           min-height: 100%;
         }
 
+        @include forFeature('productConfiguratorAlertRestyling') {
+          @include media-breakpoint-down(md) {
+            height: 100%;
+          }
+        }
+
         .cx-dialog-header {
           outline: 0;
           padding-inline-start: 16px;
@@ -47,6 +59,16 @@
           @include media-breakpoint-down(md) {
             padding-inline-end: 0px;
             padding-block-end: 5px;
+          }
+
+          @include forFeature('productConfiguratorAlertRestyling') {
+            @include media-breakpoint-down(md) {
+              padding-top: 2rem;
+              padding-inline-end: 1.75rem;
+              padding-bottom: 0.85rem;
+              padding-inline-start: 1.75rem;
+              border-width: 0;
+            }
           }
 
           .cx-dialog-title {
@@ -97,6 +119,63 @@
             padding-block-start: 5px;
             padding-block-end: 5px;
           }
+
+          @include forFeature('productConfiguratorAlertRestyling') {
+            @include media-breakpoint-down(sm) {
+              background-color: var(--cx-color-inverse);
+            }
+
+            @include media-breakpoint-down(md) {
+              padding-block-end: 0;
+            }
+
+            @include cx-configurator-alert-restyling-icon();
+
+            .alert {
+              @include cx-configurator-alert-restyling-layout();
+              @include cx-configurator-alert-restyling-icon-slot(
+                $danger-margin-block-end: 0,
+                $reset-icon-padding: true
+              );
+            }
+
+            cx-configurator-conflict-description {
+              display: block;
+              width: 100%;
+              padding-inline-start: 0px;
+              padding-block-start: 5px;
+              padding-block-end: 5px;
+
+              .alert {
+                @include cx-configurator-alert-restyling-full-width();
+                padding-inline-start: 20px;
+                padding-inline-end: 25px;
+              }
+            }
+
+            .cx-group-attribute {
+              cx-configurator-conflict-suggestion {
+                display: block;
+                margin-inline-start: -16px;
+                margin-inline-end: -16px;
+                width: calc(100% + 32px);
+
+                @include media-breakpoint-down(sm) {
+                  margin-inline-start: 0;
+                  margin-inline-end: 0;
+                  width: 100%;
+                }
+
+                .alert {
+                  @include cx-configurator-alert-restyling-full-width();
+                  padding-inline-start: 20px;
+                  padding-inline-end: 25px;
+                  @include cx-configurator-alert-restyling-inline-padding-sm();
+                }
+              }
+            }
+          }
+
           @include cx-highContrastTheme {
             background-color: var(--cx-color-background);
           }

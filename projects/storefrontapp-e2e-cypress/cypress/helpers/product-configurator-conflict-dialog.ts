@@ -61,10 +61,10 @@ export function checkCloseButtonDisplayed() {
 }
 
 /**
- * Verifies that the conflict solver dialog displays the resole issues message.
+ * Verifies that the conflict solver dialog displays the resolve issues message.
  */
 export function checkResolveMessageDisplayed() {
-  cy.get('.cx-dialog-body .cx-msg-warning').should('be.visible');
+  cy.get('.cx-dialog-body .alert.alert-danger').should('be.visible');
 }
 
 /**

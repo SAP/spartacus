@@ -1,71 +1,146 @@
 <ng-container *ngIf="routerData$ | async as routerData">
   <ng-container *ngIf="configurationOverview$ | async">
-    <div
-      class="cx-error-notification-banner"
-      *ngIf="numberOfIssues$ | async as numberOfIssues"
-    >
-      <cx-icon [type]="iconTypes.ERROR" />
-      <div class="cx-error-msg" id="cx-configurator-overview-error-msg">
-        {{
-          'configurator.notificationBanner.numberOfIssues'
-            | cxTranslate: { count: numberOfIssues }
-        }}
-        <button
-          *ngIf="!isResolveLinkHidden(routerData)"
-          class="link cx-action-link"
-          aria-describedby="cx-configurator-overview-error-msg"
-          [routerLink]="
-            {
-              cxRoute: 'configure' + routerData.owner.configuratorType,
-              params: {
-                entityKey: routerData.owner.id,
-                ownerType: routerData.owner.type,
-              },
-            } | cxUrl
-          "
-          [queryParams]="{
-            resolveIssues: true,
-            skipConflicts: skipConflictsOnIssueNavigation$ | async,
-            productCode: routerData.productCode,
-          }"
-          cxAutoFocus
-        >
-          {{ 'configurator.header.resolveIssues' | cxTranslate }}
-        </button>
+    <ng-container *cxFeature="'!productConfiguratorAlertRestyling'">
+      <div
+        class="cx-error-notification-banner"
+        *ngIf="numberOfIssues$ | async as numberOfIssues"
+      >
+        <cx-icon [type]="iconTypes.ERROR" />
+        <div class="cx-error-msg" id="cx-configurator-overview-error-msg">
+          {{
+            'configurator.notificationBanner.numberOfIssues'
+              | cxTranslate: { count: numberOfIssues }
+          }}
+          <button
+            *ngIf="!isResolveLinkHidden(routerData)"
+            class="link cx-action-link"
+            aria-describedby="cx-configurator-overview-error-msg"
+            [routerLink]="
+              {
+                cxRoute: 'configure' + routerData.owner.configuratorType,
+                params: {
+                  entityKey: routerData.owner.id,
+                  ownerType: routerData.owner.type,
+                },
+              } | cxUrl
+            "
+            [queryParams]="{
+              resolveIssues: true,
+              skipConflicts: skipConflictsOnIssueNavigation$ | async,
+              productCode: routerData.productCode,
+            }"
+            cxAutoFocus
+          >
+            {{ 'configurator.header.resolveIssues' | cxTranslate }}
+          </button>
+        </div>
       </div>
-    </div>
-    <div
-      class="cx-conflict-notification-banner"
-      *ngIf="numberOfConflicts$ | async as numberOfConflicts"
-    >
-      <cx-icon [type]="iconTypes.WARNING" />
-      <div class="cx-conflict-msg" id="cx-configurator-overview-conflict-msg">
-        {{
-          'configurator.notificationBanner.numberOfConflicts'
-            | cxTranslate: { count: numberOfConflicts }
-        }}
-        <button
-          *ngIf="!isResolveLinkHidden(routerData)"
-          class="link cx-action-link"
-          aria-describedby="cx-configurator-overview-conflict-msg"
-          [routerLink]="
-            {
-              cxRoute: 'configure' + routerData.owner.configuratorType,
-              params: {
-                entityKey: routerData.owner.id,
-                ownerType: routerData.owner.type,
-              },
-            } | cxUrl
-          "
-          [queryParams]="{
-            resolveIssues: true,
-            productCode: routerData.productCode,
-          }"
-          cxAutoFocus
-        >
-          {{ 'configurator.header.resolveConflicts' | cxTranslate }}
-        </button>
+      <div
+        class="cx-conflict-notification-banner"
+        *ngIf="numberOfConflicts$ | async as numberOfConflicts"
+      >
+        <cx-icon [type]="iconTypes.WARNING" />
+        <div class="cx-conflict-msg" id="cx-configurator-overview-conflict-msg">
+          {{
+            'configurator.notificationBanner.numberOfConflicts'
+              | cxTranslate: { count: numberOfConflicts }
+          }}
+          <button
+            *ngIf="!isResolveLinkHidden(routerData)"
+            class="link cx-action-link"
+            aria-describedby="cx-configurator-overview-conflict-msg"
+            [routerLink]="
+              {
+                cxRoute: 'configure' + routerData.owner.configuratorType,
+                params: {
+                  entityKey: routerData.owner.id,
+                  ownerType: routerData.owner.type,
+                },
+              } | cxUrl
+            "
+            [queryParams]="{
+              resolveIssues: true,
+              productCode: routerData.productCode,
+            }"
+            cxAutoFocus
+          >
+            {{ 'configurator.header.resolveConflicts' | cxTranslate }}
+          </button>
+        </div>
       </div>
-    </div>
+    </ng-container>
+    <ng-container *cxFeature="'productConfiguratorAlertRestyling'">
+      <div
+        class="alert alert-danger"
+        *ngIf="numberOfIssues$ | async as numberOfIssues"
+      >
+        <span class="alert-icon">
+          <cx-icon [type]="iconTypes.ERROR" aria-hidden="true" />
+        </span>
+        <div class="cx-error-msg" id="cx-configurator-overview-error-msg">
+          {{
+            'configurator.notificationBanner.numberOfIssues'
+              | cxTranslate: { count: numberOfIssues }
+          }}
+          <button
+            *ngIf="!isResolveLinkHidden(routerData)"
+            class="link cx-action-link"
+            aria-describedby="cx-configurator-overview-error-msg"
+            [routerLink]="
+              {
+                cxRoute: 'configure' + routerData.owner.configuratorType,
+                params: {
+                  entityKey: routerData.owner.id,
+                  ownerType: routerData.owner.type,
+                },
+              } | cxUrl
+            "
+            [queryParams]="{
+              resolveIssues: true,
+              skipConflicts: skipConflictsOnIssueNavigation$ | async,
+              productCode: routerData.productCode,
+            }"
+            cxAutoFocus
+          >
+            {{ 'configurator.header.resolveIssues' | cxTranslate }}
+          </button>
+        </div>
+      </div>
+      <div
+        class="alert alert-warning"
+        *ngIf="numberOfConflicts$ | async as numberOfConflicts"
+      >
+        <span class="alert-icon">
+          <cx-icon [type]="iconTypes.WARNING" aria-hidden="true" />
+        </span>
+        <div class="cx-conflict-msg" id="cx-configurator-overview-conflict-msg">
+          {{
+            'configurator.notificationBanner.numberOfConflicts'
+              | cxTranslate: { count: numberOfConflicts }
+          }}
+          <button
+            *ngIf="!isResolveLinkHidden(routerData)"
+            class="link cx-action-link"
+            aria-describedby="cx-configurator-overview-conflict-msg"
+            [routerLink]="
+              {
+                cxRoute: 'configure' + routerData.owner.configuratorType,
+                params: {
+                  entityKey: routerData.owner.id,
+                  ownerType: routerData.owner.type,
+                },
+              } | cxUrl
+            "
+            [queryParams]="{
+              resolveIssues: true,
+              productCode: routerData.productCode,
+            }"
+            cxAutoFocus
+          >
+            {{ 'configurator.header.resolveConflicts' | cxTranslate }}
+          </button>
+        </div>
+      </div>
+    </ng-container>
   </ng-container>
 </ng-container>

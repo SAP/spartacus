@@ -13,7 +13,12 @@ import {
 } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { CartItemContext, OrderEntry } from '@spartacus/cart/base/root';
-import { FeatureToggles, TranslatePipe } from '@spartacus/core';
+import {
+  FeatureDirective,
+  FeatureToggles,
+  TranslatePipe,
+  useFeatureStyles,
+} from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
 import { EMPTY, Observable } from 'rxjs';
 import { CommonConfiguratorUtilsService } from '../../shared/utils/common-configurator-utils.service';
@@ -33,6 +38,7 @@ import { ConfigureCartEntryComponent } from '../configure-cart-entry/configure-c
     ConfigureCartEntryComponent,
     AsyncPipe,
     TranslatePipe,
+    FeatureDirective,
   ],
 })
 export class ConfiguratorIssuesNotificationComponent {
@@ -42,7 +48,9 @@ export class ConfiguratorIssuesNotificationComponent {
   constructor(
     protected commonConfigUtilsService: CommonConfiguratorUtilsService,
     @Optional() protected cartItemContext: CartItemContext
-  ) {}
+  ) {
+    useFeatureStyles('productConfiguratorAlertRestyling');
+  }
 
   readonly orderEntry$: Observable<OrderEntry> =
     this.cartItemContext?.item$ ?? EMPTY;
