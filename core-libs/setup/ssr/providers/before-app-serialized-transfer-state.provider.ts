@@ -13,16 +13,22 @@ import {
   serializeNgrxStateToTransferState,
 } from '@spartacus/core';
 
+/**
+ * Registers the `BEFORE_APP_SERIALIZED` callback that delegates to
+ * `serializeNgrxStateToTransferState` from `@spartacus/core`.
+ * Included in `provideServer()`; register this provider only in server configuration.
+ */
 export function getBeforeAppSerializedTransferStateProvider(): Provider {
   return {
     provide: BEFORE_APP_SERIALIZED,
-    useFactory: (
-      store: Store,
-      transferState: TransferState,
-      config: StateConfig | null,
-      platformId: Object,
-      featureToggles: FeatureToggles | null
-    ) =>
+    useFactory:
+      (
+        store: Store,
+        transferState: TransferState,
+        config: StateConfig | null,
+        platformId: Object,
+        featureToggles: FeatureToggles | null
+      ) =>
       (): Promise<void> =>
         serializeNgrxStateToTransferState(
           store,

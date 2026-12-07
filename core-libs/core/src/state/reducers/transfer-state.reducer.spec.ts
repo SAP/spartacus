@@ -1,7 +1,7 @@
 import { INIT } from '@ngrx/store';
 import { of } from 'rxjs';
 import { StateConfig, StateTransferType } from '../config/state-config';
-import { serializeNgrxStateToTransferState } from './before-app-serialized-transfer-state.provider';
+import { serializeNgrxStateToTransferState } from './serialize-ngrx-state-to-transfer-state';
 import {
   CX_KEY,
   getBrowserTransferStateReducer,

@@ -181,7 +181,17 @@ export interface FeatureTogglesInterface {
    * This eliminates O(N) redundant `transferState.set()` calls and
    * significantly reduces SSR render times on pages with many store dispatches.
    *
-   * Affects: `stateMetaReducers` (transfer-state meta-reducer)
+   * Defaults to false, preserving the automatic writes in `StateModule`.
+   * Before enabling, register `provideServer()` or
+   * `getBeforeAppSerializedTransferStateProvider()` from `@spartacus/setup/ssr`
+   * in the server configuration. Without that provider, enabling this toggle
+   * disables the original writes without registering a replacement, leaving
+   * the browser without the `CX_KEY` state slice.
+   *
+   * Affects: `stateMetaReducers`, `serializeNgrxStateToTransferState` in
+   * `core-libs/core/src/state/reducers/serialize-ngrx-state-to-transfer-state.ts`,
+   * and `getBeforeAppSerializedTransferStateProvider` in
+   * `core-libs/setup/ssr/providers/before-app-serialized-transfer-state.provider.ts`.
    */
   ssrTransferStateBeforeAppSerialized?: boolean;
 
