@@ -18,9 +18,11 @@ import { OpfQuickBuyTransactionService } from '@spartacus/opf/quick-buy/core';
 import {
   OPF_GOOGLE_PAY_PROVIDER_NAME,
   OPF_QUICK_BUY_ADDRESS_FIELD_PLACEHOLDER,
+  OpfGooglePayCardParametersConfig,
   OpfQuickBuyConfig,
   OpfQuickBuyDeliveryInfo,
   OpfQuickBuyDeliveryType,
+  OpfQuickBuyDigitalWallet,
   OpfQuickBuyGooglePayProvider,
   OpfQuickBuyLocation,
   OpfQuickBuyProviderType,
@@ -66,7 +68,7 @@ export class OpfGooglePayService {
   private initialGooglePaymentRequest = this.googlePayProviderConfig
     .paymentRequest as google.payments.api.PaymentDataRequest;
 
-  protected readonly defaultGooglePayCardParameters: any =
+  protected defaultGooglePayCardParameters: any =
     this.googlePayProviderConfig.cardParameters;
 
   private initialTransactionInfo: google.payments.api.TransactionInfo = {
@@ -636,20 +638,125 @@ export class OpfGooglePayService {
         OpfQuickBuyProviderType.GOOGLE_PAY,
         [activeConfiguration]
       );
+
+    // TODO: remove before merge
+    // eslint-disable-next-line no-console
+    console.log('[UCP debug] googlePayConfig:', googlePayConfig);
+
+    if (googlePayConfig?.ucpEnabled) {
+      this.applyUcpSettings(googlePayConfig);
+    }
+
+    const gatewayMerchantId =
+      googlePayConfig?.ucpEnabled && googlePayConfig.gatewayMerchantId
+        ? googlePayConfig.gatewayMerchantId
+        : String(activeConfiguration.merchantId);
+
     this.googlePaymentRequest.allowedPaymentMethods = [
       {
-        parameters: {
-          ...this.defaultGooglePayCardParameters,
-        },
+        parameters: googlePayConfig?.ucpEnabled
+          ? this.buildUcpCardParameters(googlePayConfig)
+          : { ...this.defaultGooglePayCardParameters },
         tokenizationSpecification: {
           parameters: {
             gateway: String(googlePayConfig?.googlePayGateway),
-            gatewayMerchantId: String(activeConfiguration.merchantId),
+            gatewayMerchantId,
           },
           type: activeConfiguration.providerType as any,
         },
         type: 'CARD',
       },
     ];
+  }
+
+  protected applyUcpSettings(googlePayConfig: OpfQuickBuyDigitalWallet): void {
+    if (googlePayConfig.environment) {
+      this.googlePaymentClientOptions = {
+        ...this.googlePaymentClientOptions,
+        environment: googlePayConfig.environment,
+      };
+    }
+
+    const ucpRequestOverrides: Partial<google.payments.api.PaymentDataRequest> =
+      {};
+
+    if (googlePayConfig.apiVersion != null) {
+      ucpRequestOverrides.apiVersion = googlePayConfig.apiVersion;
+    }
+    if (googlePayConfig.apiVersionMinor != null) {
+      ucpRequestOverrides.apiVersionMinor = googlePayConfig.apiVersionMinor;
+    }
+    if (googlePayConfig.merchantId != null) {
+      ucpRequestOverrides.merchantInfo = {
+        ...this.initialGooglePaymentRequest.merchantInfo,
+        merchantId: googlePayConfig.merchantId,
+      };
+    }
+    if (googlePayConfig.emailRequired != null) {
+      ucpRequestOverrides.emailRequired = googlePayConfig.emailRequired;
+    }
+    if (googlePayConfig.shippingAddressRequired != null) {
+      ucpRequestOverrides.shippingAddressRequired =
+        googlePayConfig.shippingAddressRequired;
+    }
+    if (googlePayConfig.shippingOptionRequired != null) {
+      ucpRequestOverrides.shippingOptionRequired =
+        googlePayConfig.shippingOptionRequired;
+    }
+    if (googlePayConfig.shippingAddressPhoneNumberRequired != null) {
+      ucpRequestOverrides.shippingAddressParameters = {
+        ...this.initialGooglePaymentRequest.shippingAddressParameters,
+        phoneNumberRequired: googlePayConfig.shippingAddressPhoneNumberRequired,
+      };
+    }
+
+    if (Object.keys(ucpRequestOverrides).length) {
+      this.initialGooglePaymentRequest = {
+        ...this.initialGooglePaymentRequest,
+        ...ucpRequestOverrides,
+      } as google.payments.api.PaymentDataRequest;
+      this.googlePaymentRequest = {
+        ...this.googlePaymentRequest,
+        ...ucpRequestOverrides,
+      } as google.payments.api.PaymentDataRequest;
+    }
+  }
+
+  protected buildUcpCardParameters(
+    googlePayConfig: OpfQuickBuyDigitalWallet
+  ): OpfGooglePayCardParametersConfig {
+    const cardParams: OpfGooglePayCardParametersConfig = {
+      allowedAuthMethods:
+        googlePayConfig.allowedAuthMethods ??
+        this.defaultGooglePayCardParameters?.allowedAuthMethods ??
+        [],
+      allowedCardNetworks:
+        (googlePayConfig.allowedCardNetworks?.length
+          ? googlePayConfig.allowedCardNetworks
+          : undefined) ??
+        this.defaultGooglePayCardParameters?.allowedCardNetworks ??
+        [],
+      billingAddressRequired: googlePayConfig.billingAddressRequired,
+    };
+
+    const billingFormat =
+      googlePayConfig.billingAddressFormat ??
+      this.defaultGooglePayCardParameters?.billingAddressParameters?.format;
+
+    if (billingFormat) {
+      const billingPhoneRequired =
+        googlePayConfig.billingAddressPhoneNumberRequired ??
+        this.defaultGooglePayCardParameters?.billingAddressParameters
+          ?.phoneNumberRequired;
+
+      cardParams.billingAddressParameters = {
+        format: billingFormat,
+        ...(billingPhoneRequired != null
+          ? { phoneNumberRequired: billingPhoneRequired }
+          : {}),
+      };
+    }
+
+    return cardParams;
   }
 }
