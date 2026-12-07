@@ -98,7 +98,9 @@
           {{ getAriaLabel(attribute) }}
         </span>
         <div class="cx-read-only-attribute-label" aria-hidden="true">
-          <span aria-hidden="true">{{ attribute.selectedSingleValue }}</span>
+          <span aria-hidden="true">{{
+            getSelectedSingleValue(attribute)
+          }}</span>
         </div>
       </ng-container>
       <ng-container *ngIf="attribute.userInput">
@@ -113,9 +115,7 @@
           {{ getAriaLabel(attribute) }}
         </span>
         <div class="cx-read-only-attribute-label" aria-hidden="true">
-          <span aria-hidden="true">{{
-            getUserInputDisplayWithUnit(attribute)
-          }}</span>
+          <span aria-hidden="true">{{ getUserInputValue(attribute) }}</span>
         </div>
       </ng-container>
     </ng-template>

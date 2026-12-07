@@ -94,8 +94,6 @@ export namespace Configurator {
     productSystemId?: string;
     isCommerceProduct?: boolean;
     images?: Image[];
-    /** Localized unit of measurement when provided for the value. */
-    unitOfMeasurement?: string;
   }
 
   export interface Group {

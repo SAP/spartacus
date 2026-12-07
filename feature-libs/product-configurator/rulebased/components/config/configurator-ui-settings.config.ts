@@ -49,7 +49,7 @@ export interface ProductConfiguratorUISettingsConfig {
   /**
    * Variant configurator (VCP) only. When `true`, characteristic values and input
    * fields render the localized unit of measurement from OCC (`sapUnitOfMeasure`)
-   * next to the value. Requires a Commerce backend that exposes that field (SPA 2703).
+   * next to the value. Requires a Commerce backend (2211-jdk21.27) that exposes that field.
    * Defaults to `false` when omitted.
    */
   displayUnitOfMeasurement?: boolean;

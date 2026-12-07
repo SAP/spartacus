@@ -443,10 +443,7 @@ describe('ConfiguratorAttributeBaseComponent', () => {
     it('should append localized unit name after the value', () => {
       const result = classUnderTest.formatValueWithUnitOfMeasurement(
         '100',
-        {
-          valueCode: 'x',
-          valueDisplay: '100',
-        },
+        'x',
         'Kilogram'
       );
       expect(result).toEqual('100 Kilogram');
@@ -464,13 +461,44 @@ describe('ConfiguratorAttributeBaseComponent', () => {
     it('should not format retract values', () => {
       const result = classUnderTest.formatValueWithUnitOfMeasurement(
         'No selection',
-        {
-          valueCode: Configurator.RetractValueCode,
-          valueDisplay: 'No selection',
-        },
+        Configurator.RetractValueCode,
         'L'
       );
       expect(result).toEqual('No selection');
+    });
+  });
+
+  describe('getSelectedSingleValue', () => {
+    it('should append unit of measurement when setting is enabled', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...configuratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: true,
+      };
+      const attribute: Configurator.Attribute = {
+        name: 'attr',
+        selectedSingleValue: '10',
+        unitOfMeasurement: 'kg',
+      };
+      expect(classUnderTest.getSelectedSingleValue(attribute)).toEqual('10 kg');
+    });
+
+    it('should leave value unchanged when setting is disabled', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...configuratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: false,
+      };
+      const attribute: Configurator.Attribute = {
+        name: 'attr',
+        selectedSingleValue: '10',
+        unitOfMeasurement: 'kg',
+      };
+      expect(classUnderTest.getSelectedSingleValue(attribute)).toEqual('10');
+    });
+
+    it('should return empty string when no selected single value is present', () => {
+      expect(classUnderTest.getSelectedSingleValue({ name: 'attr' })).toEqual(
+        ''
+      );
     });
   });
 

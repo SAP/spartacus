@@ -233,7 +233,7 @@ export class ConfiguratorAttributeBaseComponent {
     let title = label ? label : '';
     title = this.appendUnitOfMeasurementToLabel(
       title,
-      value,
+      value?.valueCode,
       unitOfMeasurement
     );
     if (expMode && techName) {
@@ -548,7 +548,7 @@ export class ConfiguratorAttributeBaseComponent {
     let ariaLabel = '';
     if (value) {
       const params: { value?: string; attribute?: string; price?: string } = {
-        value: this.getCharacteristicValueDisplay(attribute, value),
+        value: this.getValue(attribute, value),
         attribute: attribute.label,
       };
 
@@ -668,14 +668,14 @@ export class ConfiguratorAttributeBaseComponent {
    * @param attribute - Parent attribute carrying unit metadata
    * @param value - Characteristic value
    */
-  getCharacteristicValueDisplay(
+  getValue(
     attribute: Configurator.Attribute,
     value: Configurator.Value | undefined
   ): string {
     const valueDisplay = value?.valueDisplay ?? '';
     return this.formatValueWithUnitOfMeasurement(
       valueDisplay,
-      value,
+      value?.valueCode,
       attribute.unitOfMeasurement
     );
   }
@@ -685,7 +685,7 @@ export class ConfiguratorAttributeBaseComponent {
    *
    * @param attribute - Configurator attribute
    */
-  getUserInputDisplayWithUnit(attribute?: Configurator.Attribute): string {
+  getUserInputValue(attribute?: Configurator.Attribute): string {
     if (!attribute?.userInput) {
       return '';
     }
@@ -696,9 +696,25 @@ export class ConfiguratorAttributeBaseComponent {
     );
   }
 
+  /**
+   * Selected single value combined with attribute-level UoM when applicable.
+   *
+   * @param attribute - Configurator attribute
+   */
+  getSelectedSingleValue(attribute?: Configurator.Attribute): string {
+    if (!attribute?.selectedSingleValue) {
+      return '';
+    }
+    return this.formatValueWithUnitOfMeasurement(
+      attribute.selectedSingleValue,
+      undefined,
+      attribute.unitOfMeasurement
+    );
+  }
+
   protected appendUnitOfMeasurementToLabel(
     label: string,
-    value?: Configurator.Value,
+    valueCode?: string,
     unitOfMeasurement?: string
   ): string {
     if (!label) {
@@ -706,33 +722,33 @@ export class ConfiguratorAttributeBaseComponent {
     }
     return this.formatValueWithUnitOfMeasurement(
       label,
-      value,
+      valueCode,
       unitOfMeasurement
     );
   }
 
   protected shouldFormatValueWithUnitOfMeasurement(
-    value?: Configurator.Value
+    valueCode?: string
   ): boolean {
     if (!this.isDisplayUnitOfMeasurementEnabled()) {
       return false;
     }
-    return value?.valueCode !== Configurator.RetractValueCode;
+    return valueCode !== Configurator.RetractValueCode;
   }
 
   /**
    * Formats a characteristic value with the localized unit of measurement after the value.
    *
    * @param valueText - Raw value text without unit
-   * @param value - Optional value (used to detect retract entries)
+   * @param valueCode - Optional value code (used to detect retract entries)
    * @param unitOfMeasurement - Attribute-level unit metadata
    */
   formatValueWithUnitOfMeasurement(
     valueText: string,
-    value?: Configurator.Value,
+    valueCode?: string,
     unitOfMeasurement?: string
   ): string {
-    if (!valueText || !this.shouldFormatValueWithUnitOfMeasurement(value)) {
+    if (!valueText || !this.shouldFormatValueWithUnitOfMeasurement(valueCode)) {
       return valueText;
     }
 

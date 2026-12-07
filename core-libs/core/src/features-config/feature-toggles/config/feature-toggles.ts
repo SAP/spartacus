@@ -808,7 +808,7 @@ export interface FeatureTogglesInterface {
    *
    * Affects: `ConfiguratorAttributeNumericInputFieldComponent`
    */
-  productConfiguratorUnitOfMeasurement?: boolean;
+  productConfiguratorNumericInputFieldUnitOfMeasurement?: boolean;
 
   /**
    * When enabled, the form-error icon glyph (`cx-form-errors`) uses the
@@ -1123,7 +1123,7 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   productConfiguratorConsolidatedButtonDisabling: false,
   productConfiguratorCPQContainer: false,
   productConfiguratorReadOnlyCartEntryConfiguration: false,
-  productConfiguratorUnitOfMeasurement: false,
+  productConfiguratorNumericInputFieldUnitOfMeasurement: false,
   mergeGuestCartOnCodeFlowLogin: false,
   a11yFormErrorIconContrast: false,
   a11yFocusIndicatorContrast: false,

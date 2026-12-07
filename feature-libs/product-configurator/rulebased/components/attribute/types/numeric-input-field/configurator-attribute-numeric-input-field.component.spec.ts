@@ -143,7 +143,7 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
           useClass: MockConfigUtilsService,
         },
         ...provideMockFeatureToggles({
-          productConfiguratorUnitOfMeasurement: false,
+          productConfiguratorNumericInputFieldUnitOfMeasurement: false,
         }),
       ],
     })
@@ -772,7 +772,7 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
   describe('in-field unit of measurement', () => {
     beforeEach(() => {
       TestBed.inject(MockFeatureTogglesController).set(
-        'productConfiguratorUnitOfMeasurement',
+        'productConfiguratorNumericInputFieldUnitOfMeasurement',
         true
       );
       fixture = TestBed.createComponent(
@@ -814,6 +814,13 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
       expect(
         htmlElem.querySelector('.cx-unit-of-measurement')?.textContent?.trim()
       ).toBe('kg');
+    });
+
+    it('should include the unit of measurement in the complete aria label', () => {
+      component.attribute.label = 'Weight';
+      component.attribute.userInput = '10';
+      fixture.detectChanges();
+      expect(component.getAriaLabelComplete()).toContain('value:10 kg');
     });
   });
 });

@@ -4,7 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, getLocaleId, NgClass, NgIf } from '@angular/common';
+import {
+  AsyncPipe,
+  getLocaleId,
+  NgClass,
+  NgIf,
+  NgTemplateOutlet,
+} from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -55,6 +61,7 @@ class DefaultSettings {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     NgIf,
+    NgTemplateOutlet,
     FormsModule,
     ReactiveFormsModule,
     NgClass,
@@ -92,7 +99,7 @@ export class ConfiguratorAttributeNumericInputFieldComponent
       configuratorStorefrontUtilsService
     );
     this.language = attributeComponentContext.language;
-    useFeatureStyles('productConfiguratorUnitOfMeasurement');
+    useFeatureStyles('productConfiguratorNumericInputFieldUnitOfMeasurement');
   }
 
   /**
@@ -254,7 +261,7 @@ export class ConfiguratorAttributeNumericInputFieldComponent
     } else {
       this.translation
         .translate('configurator.a11y.valueOfAttributeFull', {
-          value: this.attribute.userInput,
+          value: this.getUserInputValue(this.attribute),
           attribute: this.attribute.label,
         })
         .pipe(take(1))

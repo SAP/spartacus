@@ -4,7 +4,7 @@
   @include cx-configurator-form-group();
   @include cx-configurator-validation-msg();
 
-  @include forFeature('productConfiguratorUnitOfMeasurement') {
+  @include forFeature('productConfiguratorNumericInputFieldUnitOfMeasurement') {
     .cx-unit-of-measurement-input {
       width: 100%;
       display: block;
@@ -20,6 +20,15 @@
         gap: 0.75rem;
         width: 100%;
         padding-inline-end: 0.75rem;
+
+        &:focus-within {
+          @include visible-focus();
+        }
+
+        &:has(input.ng-invalid.ng-dirty),
+        &:has(input.ng-invalid.ng-touched) {
+          border-color: var(--cx-color-danger);
+        }
       }
 
       &__control {
