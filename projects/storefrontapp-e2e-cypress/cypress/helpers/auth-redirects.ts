@@ -91,18 +91,9 @@ export function testRedirectBackAfterLogin(kyma = false) {
     cy.getLoginRegisterLink().click();
 
     if (!kyma) {
-      cy.whenJDK21(() => {
-        authForms.fillAuthServerLoginForm({
-          username: user.registrationData.email,
-          password: user.registrationData.password,
-        });
-      });
-      cy.whenJDK17(() => {
-        cy.location('pathname').should('contain', '/login');
-        authForms.login(
-          user.registrationData.email,
-          user.registrationData.password
-        );
+      authForms.fillAuthServerLoginForm({
+        username: user.registrationData.email,
+        password: user.registrationData.password,
       });
     } else {
       authForms.fillKymaLoginForm({

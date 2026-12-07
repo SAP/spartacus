@@ -21,15 +21,13 @@ import {
   createCart,
   createInactiveCart,
 } from '../support/utils/cart';
-import { login as fetchingToken, visitLoginPage } from '../support/utils/login';
-
 import { clearAllStorage } from '../support/utils/clear-all-storage';
 import {
   interceptGet,
   interceptPatch,
   interceptPost,
 } from '../support/utils/intercept';
-import { agentLoginForJDK21, login } from './auth-forms';
+import { login } from './auth-forms';
 import * as loginHelper from './login';
 import {
   navigateToAMyAccountPage,
@@ -56,54 +54,33 @@ export function placeOrderForB2CCustomer(
   pwd: string,
   productCode: string
 ): void {
-  cy.whenJDK17(() => {
-    cy.login(customer, pwd).then(() => {
-      const auth = JSON.parse(localStorage.getItem('spartacus⚿⚿auth'));
-      console.info(auth);
-      cy.addToCart(productCode, 1, auth.token.access_token).then((cartId) => {
-        cy.requireDeliveryAddressAdded(
-          getSampleUser().address,
-          auth.token,
-          cartId
-        );
-        cy.requireDeliveryMethodSelected(auth.token, cartId);
-        cy.requirePaymentMethodAdded(cartId);
-        cy.requirePlacedOrder(auth.token, cartId);
-      });
-    });
-  });
+  cy.visit('/');
 
-  cy.whenJDK21(() => {
-    cy.visit('/');
+  cy.contains('a[role="link"]', 'Sign In / Register').should('be.visible');
 
-    cy.contains('a[role="link"]', 'Sign In / Register').should('be.visible');
+  cy.contains('a[role="link"]', 'Sign In / Register').click();
 
-    cy.contains('a[role="link"]', 'Sign In / Register').click();
+  cy.log('Waiting for SSR timeout to pass (8s)');
+  cy.wait(8000);
 
-    cy.log('Waiting for SSR timeout to pass (8s)');
-    cy.wait(8000);
+  cy.get('input[name="username"]').clear().type(customer);
+  cy.get('input[name="password"]').clear().type(pwd);
+  cy.contains('button.btn-primary', 'Sign In').should('be.visible');
+  cy.intercept('POST', '/authorizationserver/oauth/token').as('tokenResponse');
+  cy.contains('button.btn-primary', 'Sign In').click();
 
-    cy.get('input[name="username"]').clear().type(customer);
-    cy.get('input[name="password"]').clear().type(pwd);
-    cy.contains('button.btn-primary', 'Sign In').should('be.visible');
-    cy.intercept('POST', '/authorizationserver/oauth/token').as(
-      'tokenResponse'
-    );
-    cy.contains('button.btn-primary', 'Sign In').click();
-
-    cy.wait('@tokenResponse').then((interception) => {
-      const response = interception.response.body;
-      cy.wrap(response.access_token).as('token');
-      cy.addToCart(productCode, 1, response.access_token).then((cartId) => {
-        cy.requireDeliveryAddressAddedForJDK21(
-          getSampleUser().address,
-          response.access_token,
-          cartId
-        );
-        cy.requireDeliveryMethodSelectedForJDK21(response.access_token, cartId);
-        cy.requirePaymentMethodAdded(cartId);
-        cy.requirePlacedOrderForJDK21(response.access_token, cartId);
-      });
+  cy.wait('@tokenResponse').then((interception) => {
+    const response = interception.response.body;
+    cy.wrap(response.access_token).as('token');
+    cy.addToCart(productCode, 1, response.access_token).then((cartId) => {
+      cy.requireDeliveryAddressAdded(
+        getSampleUser().address,
+        response.access_token,
+        cartId
+      );
+      cy.requireDeliveryMethodSelected(response.access_token, cartId);
+      cy.requirePaymentMethodAdded(cartId);
+      cy.requirePlacedOrder(response.access_token, cartId);
     });
   });
 }
@@ -113,94 +90,39 @@ export function doPlaceOrderForB2CCustomer(
   pwd: string,
   productCode: string
 ): Cypress.Chainable<any> {
-  // Start the Cypress chain inside the condition
-  return cy.whenJDK17(() => {
-    return cy.login(customer, pwd).then(() => {
-      const auth = JSON.parse(localStorage.getItem('spartacus⚿⚿auth'));
-      console.info(auth);
-      return cy
-        .addToCart(productCode, 1, auth.token.access_token)
-        .then((cartId) => {
-          cy.requireDeliveryAddressAdded(
-            getSampleUser().address,
-            auth.token,
-            cartId
-          );
-          cy.requireDeliveryMethodSelected(auth.token, cartId);
-          cy.requirePaymentMethodAdded(cartId);
-          return cy.requirePlacedOrder(auth.token, cartId); // Return promise
-        });
-    });
-  });
-}
+  cy.visit('/');
+  cy.contains('a[role="link"]', 'Sign In / Register').should(
+    'have.attr',
+    'href',
+    '/electronics-spa/en/USD/sign-in'
+  );
 
-export function doPlaceOrderForB2CCustomerForJDK21(
-  customer: string,
-  pwd: string,
-  productCode: string
-): Cypress.Chainable<any> {
-  return cy.whenJDK21(() => {
-    cy.visit('/');
-    cy.contains('a[role="link"]', 'Sign In / Register').should(
-      'have.attr',
-      'href',
-      '/electronics-spa/en/USD/sign-in'
-    );
+  cy.contains('a[role="link"]', 'Sign In / Register').click();
 
-    cy.contains('a[role="link"]', 'Sign In / Register').click();
+  cy.log('Waiting for SSR timeout to pass (8s)');
+  cy.wait(8000);
 
-    cy.log('Waiting for SSR timeout to pass (8s)');
-    cy.wait(8000);
+  cy.get('input[name="username"]').clear().type(customer);
+  cy.get('input[name="password"]').clear().type(pwd);
+  cy.contains('button.btn-primary', 'Sign In').should('be.visible');
+  cy.intercept('POST', '/authorizationserver/oauth/token').as('tokenResponse');
+  cy.contains('button.btn-primary', 'Sign In').click();
 
-    cy.get('input[name="username"]').clear().type(customer);
-    cy.get('input[name="password"]').clear().type(pwd);
-    cy.contains('button.btn-primary', 'Sign In').should('be.visible');
-    cy.intercept('POST', '/authorizationserver/oauth/token').as(
-      'tokenResponse'
-    );
-    cy.contains('button.btn-primary', 'Sign In').click();
-
-    return cy.wait('@tokenResponse').then((interception) => {
-      const response = interception.response.body;
-      cy.wrap(response.access_token).as('token');
-      return cy
-        .addToCart(productCode, 1, response.access_token)
-        .then((cartId) => {
-          cy.requireDeliveryAddressAddedForJDK21(
-            getSampleUser().address,
-            response.access_token,
-            cartId
-          );
-          cy.requireDeliveryMethodSelectedForJDK21(
-            response.access_token,
-            cartId
-          );
-          cy.requirePaymentMethodAdded(cartId);
-          return cy.requirePlacedOrderForJDK21(response.access_token, cartId); // Return promise for JDK21
-        });
-    });
-  });
-}
-
-export function addProductToB2CCart(
-  customer: string,
-  pwd: string,
-  productCode: string
-): void {
-  cy.login(customer, pwd).then(() => {
-    const auth = JSON.parse(localStorage.getItem('spartacus⚿⚿auth'));
-    cy.addToCart(productCode, 1, auth.token.access_token);
-  });
-}
-
-export function addProductToB2BCart(
-  customer: string,
-  pwd: string,
-  productCode: string
-): void {
-  cy.login(customer, pwd).then(() => {
-    const auth = JSON.parse(localStorage.getItem('spartacus⚿⚿auth'));
-    cy.addProductToB2BCart(productCode, 1, auth.token.access_token);
+  return cy.wait('@tokenResponse').then((interception) => {
+    const response = interception.response.body;
+    cy.wrap(response.access_token).as('token');
+    return cy
+      .addToCart(productCode, 1, response.access_token)
+      .then((cartId) => {
+        cy.requireDeliveryAddressAdded(
+          getSampleUser().address,
+          response.access_token,
+          cartId
+        );
+        cy.requireDeliveryMethodSelected(response.access_token, cartId);
+        cy.requirePaymentMethodAdded(cartId);
+        return cy.requirePlacedOrder(response.access_token, cartId);
+      });
   });
 }
 
@@ -261,7 +183,7 @@ export function listenForCustomerCreateRequest(): string {
   );
 }
 
-export function removeCustomerCouponFoJDK21(
+export function removeCustomerCoupon(
   customer: string,
   pwd: string,
   couponCode: string
@@ -297,27 +219,6 @@ export function removeCustomerCouponFoJDK21(
       )}/users/current/customercoupons/${couponCode}/claim`,
       headers: {
         Authorization: `bearer ${token}`,
-      },
-      failOnStatusCode: false,
-    });
-  });
-}
-
-export function removeCustomerCoupon(
-  customer: string,
-  pwd: string,
-  couponCode: string
-): void {
-  cy.login(customer, pwd).then(() => {
-    const auth = JSON.parse(localStorage.getItem('spartacus⚿⚿auth'));
-    // remove customer coupon
-    cy.request({
-      method: 'DELETE',
-      url: `${Cypress.env('API_URL')}${Cypress.env('OCC_PREFIX')}/${Cypress.env(
-        'BASE_SITE'
-      )}/users/current/customercoupons/${couponCode}/claim`,
-      headers: {
-        Authorization: `bearer ${auth.token.access_token}`,
       },
       failOnStatusCode: false,
     });
@@ -650,25 +551,18 @@ export function startCustomerEmulation(customer, b2b = false): void {
   cy.get('cx-csagent-login-form').should('not.exist');
   cy.get('cx-customer-selection').should('exist');
   cy.get('cx-customer-selection form').within(() => {
-    cy.whenJDK17(() => {
-      cy.get('[formcontrolname="searchTerm"]')
-        .should('not.be.disabled')
-        .type(customer.email);
-    });
-    cy.whenJDK21(() => {
-      cy.get('[formcontrolname="searchTerm"]')
-        .should('exist')
-        .and('be.visible')
-        .and('not.be.disabled')
-        .then(($input) => {
-          cy.wrap($input).clear({ force: true });
-          cy.wrap($input).type(customer.email, { delay: 100 });
-        });
-      cy.get('[formcontrolname="searchTerm"]').should(
-        'have.value',
-        `${customer.email}`
-      );
-    });
+    cy.get('[formcontrolname="searchTerm"]')
+      .should('exist')
+      .and('be.visible')
+      .and('not.be.disabled')
+      .then(($input) => {
+        cy.wrap($input).clear({ force: true });
+        cy.wrap($input).type(customer.email, { delay: 100 });
+      });
+    cy.get('[formcontrolname="searchTerm"]').should(
+      'have.value',
+      `${customer.email}`
+    );
   });
   cy.wait(customerSearchRequestAlias)
     .its('response.statusCode')
@@ -677,11 +571,6 @@ export function startCustomerEmulation(customer, b2b = false): void {
   cy.get('cx-customer-selection div.asm-results button').click();
   cy.get('cx-customer-selection button[type="submit"]').click();
 
-  cy.whenJDK17(() => {
-    cy.wait(userDetailsRequestAlias)
-      .its('response.statusCode')
-      .should('eq', 200);
-  });
   cy.get('cx-customer-emulation .cx-asm-customerInfo label.cx-asm-name').should(
     'contain',
     customer.fullName
@@ -742,9 +631,6 @@ export function agentSignOut() {
   cy.get('button[title="Sign Out"]').click();
   // When the agent signs out, there are two revocations made simultaneously - the second one occasionally fails, though it is not necessary. We therefore are not interested in the status code of the second one.
   cy.wait(tokenRevocationAlias);
-  cy.whenJDK17(() => {
-    cy.get('cx-csagent-login-form').should('exist');
-  });
   cy.get('cx-customer-selection').should('not.exist');
 }
 
@@ -770,14 +656,8 @@ export function testCustomerEmulation() {
     cy.get('cx-asm-main-ui').should('exist');
     cy.get('cx-asm-main-ui').should('be.visible');
 
-    cy.whenJDK17(() => {
-      asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-    });
-
-    cy.whenJDK21(() => {
-      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-      agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-    });
+    cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+    agentLogin(b2cAgent.userName, b2cAgent.password);
 
     cy.log('--> Starting customer emulation');
     asm.startCustomerEmulation(customer);
@@ -870,16 +750,9 @@ export function testCustomerEmulation() {
   it('should verify data changed by the agent as a customer', () => {
     cy.log('--> customer sign in');
 
-    const loginPage = waitForPage('/login', 'getLoginPage');
-    cy.whenJDK21(() => {
-      checkout.visitHomePage('asm=true');
-      cy.get('button.close[title="Close ASM"]').click();
-      cy.get('a[role="link"]').contains('Sign In / Register').click();
-    });
-    cy.whenJDK17(() => {
-      visitLoginPage();
-      cy.wait(`@${loginPage}`).its('response.statusCode').should('eq', 200);
-    });
+    checkout.visitHomePage('asm=true');
+    cy.get('button.close[title="Close ASM"]').click();
+    cy.get('a[role="link"]').contains('Sign In / Register').click();
 
     asm.loginCustomerInStorefront(customer);
     asm.assertCustomerIsSignedIn();
@@ -1049,30 +922,8 @@ export function emulateCustomerPrepare(agentToken, agentPwd) {
   cy.log('--> Register new user');
   cy.visit('/?asm=true');
   checkout.registerUser(false, customer);
-  cy.whenJDK17(() => {
-    asm.agentLogin(agentToken, agentPwd);
-  });
-
-  cy.whenJDK21(() => {
-    cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-    agentLoginForJDK21(agentToken, agentPwd);
-  });
-  return customer;
-}
-
-export function emulateExistedCustomerPrepare(agentToken, agentPwd) {
-  const customer = getASMB2CCustomer();
-  cy.log('--> login in user');
-  cy.visit('/?asm=true');
-
-  cy.whenJDK17(() => {
-    asm.agentLogin(agentToken, agentPwd);
-  });
-
-  cy.whenJDK21(() => {
-    cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-    agentLoginForJDK21(agentToken, agentPwd);
-  });
+  cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+  agentLogin(agentToken, agentPwd);
   return customer;
 }
 
@@ -1081,23 +932,9 @@ export function getCustomerId(
   agentPwd,
   customerUid
 ): Promise<string> {
-  return new Promise((resolve) => {
-    fetchingToken(agentUserName, agentPwd, false).then((res) => {
-      getCustomerIdWithAgentToken(res.body.access_token, customerUid).then(
-        resolve
-      );
-    });
-  });
-}
-
-export function getCustomerIdForJDK21(
-  agentUserName,
-  agentPwd,
-  customerUid
-): Promise<string> {
   cy.visit('/?asm=true');
   cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-  agentLoginForJDK21(agentUserName, agentPwd);
+  agentLogin(agentUserName, agentPwd);
   cy.get('button.logout')
     .should('exist')
     .and('be.visible')
@@ -1154,40 +991,6 @@ export function getInactiveCartIdAndAddProducts(
   productCode?,
   quantity?
 ) {
-  let token = null;
-  return new Promise((resolve, reject) => {
-    fetchingToken(customerEmail, customerPwd, false).then((res) => {
-      token = res.body.access_token;
-      createInactiveCart(token)
-        .then((inactiveCartId) => {
-          if (productCode && quantity) {
-            addToCartWithProducts(
-              inactiveCartId,
-              productCode,
-              quantity,
-              token
-            ).then((response) => {
-              if (response.status === 200) {
-                resolve(inactiveCartId);
-              } else {
-                reject(response.status);
-              }
-            });
-          } else {
-            resolve(inactiveCartId);
-          }
-        })
-        .catch((status) => reject(status));
-    });
-  });
-}
-
-export function getInactiveCartIdAndAddProductsForJDK21(
-  customerEmail,
-  customerPwd,
-  productCode?,
-  quantity?
-) {
   return new Promise((resolve, reject) => {
     checkout.visitHomePage();
     cy.getLoginRegisterLink({ clickAndWait: true });
@@ -1218,42 +1021,6 @@ export function getInactiveCartIdAndAddProductsForJDK21(
 }
 
 export function getCurrentCartIdAndAddProducts(
-  customerName,
-  customerPwd,
-  productCode?,
-  quantity?
-) {
-  return new Promise((resolve, reject) => {
-    fetchingToken(customerName, customerPwd, false).then((res) => {
-      const token = res.body.access_token;
-      createCart(token).then((response) => {
-        if (response.status === 201) {
-          const activeCartId = response.body.code;
-          if (productCode && quantity) {
-            addToCartWithProducts(
-              activeCartId,
-              productCode,
-              quantity,
-              token
-            ).then((response) => {
-              if (response.status === 200) {
-                resolve(activeCartId);
-              } else {
-                reject(response.status);
-              }
-            });
-          } else {
-            resolve(activeCartId);
-          }
-        } else {
-          reject(response.status);
-        }
-      });
-    });
-  });
-}
-
-export function getCurrentCartIdAndAddProductsForJdk21(
   customerName,
   customerPwd,
   productCode?,

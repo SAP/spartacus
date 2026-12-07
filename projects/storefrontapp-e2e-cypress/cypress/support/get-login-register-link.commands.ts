@@ -5,8 +5,6 @@
  */
 
 import { isMobile } from '../helpers/viewport-context';
-import { whenJDK17, whenJDK21 } from './utils/jdk-versions';
-import { cmsEndpoints } from '../helpers/cms-endpoints';
 
 declare global {
   namespace Cypress {
@@ -46,24 +44,8 @@ Cypress.Commands.add(
     const link = cy.get(selector);
 
     if (options?.clickAndWait) {
-      whenJDK17(() => {
-        cy.intercept({
-          method: 'GET',
-          pathname: `${Cypress.env('OCC_PREFIX')}/${Cypress.env(
-            'BASE_SITE'
-          )}/${cmsEndpoints.pages}`,
-          query: {
-            pageLabelOrId: '/login',
-          },
-        }).as('loginQuery');
-
-        link.click({ force: true });
-        cy.wait('@loginQuery').its('response.statusCode').should('eq', 200);
-      });
-      whenJDK21(() => {
-        link.click({ force: true });
-        cy.url().should('contain', '/login');
-      });
+      link.click({ force: true });
+      cy.url().should('contain', '/sign-in');
     }
 
     return link;

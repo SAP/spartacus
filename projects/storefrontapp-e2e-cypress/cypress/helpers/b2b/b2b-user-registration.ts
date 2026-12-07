@@ -8,8 +8,6 @@ import { tabbingOrderConfig as config } from '../../helpers/accessibility/b2b/ta
 import { verifyTabbingOrder as tabbingOrder } from '../../helpers/accessibility/tabbing-order';
 import { SampleUser } from '../../sample-data/checkout-flow';
 import { interceptPost } from '../../support/utils/intercept';
-import { whenJDK17, whenJDK21 } from '../../support/utils/jdk-versions';
-import * as alerts from '../global-message';
 import { clickHamburger, waitForPage } from '../navigation';
 
 export const ORGANIZATION_USER_REGISTER_BUTTON_SELECTOR =
@@ -27,15 +25,9 @@ const form = ORGANIZATION_USER_REGISTER_FORM_COMPONENT_SELECTOR;
 
 export function navigateToOrganizationUserRegisterPage() {
   clickHamburger();
-  whenJDK17(() => {
-    cy.getLoginRegisterLink().click();
-    cy.get('cx-login-register button.btn-register').click();
-  });
-  whenJDK21(() => {
-    const registerPage = waitForPage('/login/register', 'getRegisterPage');
-    cy.visit('/login/register');
-    cy.wait(`@${registerPage}`).its('response.statusCode').should('eq', 200);
-  });
+  const registerPage = waitForPage('/login/register', 'getRegisterPage');
+  cy.visit('/login/register');
+  cy.wait(`@${registerPage}`).its('response.statusCode').should('eq', 200);
 }
 
 export function fillOrganizationUserRegistrationForm(
@@ -92,19 +84,8 @@ export function submitOrganizationUserRegistrationForm(
   }
 }
 
-export function verifyGlobalMessageAfterRegistration(message: string) {
-  whenJDK17(
-    () => {
-      cy.get('body').within(() => {
-        const alert = alerts.getAlert();
-
-        alert.should('contain', message);
-      });
-    },
-    () => {
-      cy.log('Test not relevant on JDK21');
-    }
-  );
+export function verifyGlobalMessageAfterRegistration(_message: string) {
+  cy.log('Test not relevant on JDK21');
 }
 
 export function verifyRedirectionToLoginPage() {

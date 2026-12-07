@@ -6,9 +6,7 @@
 
 import { defineConfig } from 'cypress';
 
-const JDK_VERSION: string = 'JDK21';
-const CLIENT_ID =
-  JDK_VERSION === 'JDK21' ? 'mobile_android_public' : 'mobile_android';
+const CLIENT_ID = 'mobile_android_public';
 
 const API_URL = 'https://20.83.184.244:9002';
 
@@ -35,7 +33,6 @@ export default defineConfig({
     OCC_PREFIX_ORDER_ENDPOINT: 'orders',
     MAIL_CCV2_URL: 'https://mailhog-poc.westeurope.cloudapp.azure.com',
     MAIL_CCV2_PREFIX: '/api/v1',
-    JDK_VERSION,
   },
   e2e: {
     // We've imported your old cypress plugins here.

@@ -5,7 +5,6 @@
  */
 
 import { registerWithCaptcha } from '../../../helpers/auth-forms';
-import { clickHamburger } from '../../../helpers/navigation';
 import { verifyGlobalMessageAfterRegistration } from '../../../helpers/register';
 import { viewportContext } from '../../../helpers/viewport-context';
 import { user } from '../../../sample-data/checkout-flow';
@@ -28,14 +27,7 @@ describe('Register', () => {
           res.send(res.body);
         });
       });
-      cy.whenJDK17(() => {
-        clickHamburger();
-        cy.getLoginRegisterLink().click();
-        cy.get('cx-login-register').findByText('Register').click();
-      });
-      cy.whenJDK21(() => {
-        cy.visit('/login/register');
-      });
+      cy.visit('/login/register');
       cy.get('cx-captcha').should('exist');
       registerWithCaptcha(user);
       verifyGlobalMessageAfterRegistration();

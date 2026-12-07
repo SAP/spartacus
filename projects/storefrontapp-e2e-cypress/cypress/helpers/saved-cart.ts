@@ -10,7 +10,6 @@ import * as cart from '../helpers/cart';
 import * as alerts from '../helpers/global-message';
 import { SampleProduct } from '../sample-data/checkout-flow';
 import * as sampleData from '../sample-data/saved-cart';
-import { waitForProductPage } from './checkout-flow';
 import { waitForPage } from './navigation';
 
 export const SAVE_CART_ENDPOINT_ALIAS = 'saveCart';
@@ -180,14 +179,9 @@ export function loginUser() {
 }
 
 export function addProductToCart(product: SampleProduct, quantity: number) {
-  const alias = waitForProductPage(product.code, 'getProductPage');
   const alias2 = interceptAddToCartEndpoint();
 
   cy.visit(`/product/${product.code}`);
-
-  cy.whenJDK17(() => {
-    cy.wait(`@${alias}`).its('response.statusCode').should('eq', 200);
-  });
 
   cy.get('cx-item-counter input').type(`{selectall}${quantity.toString()}`);
 

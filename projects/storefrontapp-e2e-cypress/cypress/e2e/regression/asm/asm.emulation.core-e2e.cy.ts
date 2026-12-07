@@ -5,14 +5,12 @@
  */
 
 import * as asm from '../../../helpers/asm';
-import { agentLoginForJDK21, login } from '../../../helpers/auth-forms';
+import { agentLogin, login } from '../../../helpers/auth-forms';
 import * as checkout from '../../../helpers/checkout-flow';
 import { ELECTRONICS_BASESITE } from '../../../helpers/checkout-flow';
-import { getErrorAlert } from '../../../helpers/global-message';
 import { navigateToCategory, waitForPage } from '../../../helpers/navigation';
 import { APPAREL_BASESITE } from '../../../helpers/variants/apparel-checkout-flow';
 import { getB2CAgent } from '../../../sample-data/asm-flow';
-import { visitLoginPage } from '../../../support/utils/login';
 
 const b2cAgent = getB2CAgent();
 context('Assisted Service Module', () => {
@@ -26,19 +24,11 @@ context('Assisted Service Module', () => {
       cy.get('cx-asm-main-ui').should('exist');
       cy.get('cx-asm-main-ui').should('be.visible');
 
-      cy.whenJDK17(() => {
-        asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(b2cAgent.userName, b2cAgent.password);
 
       cy.log('--> Starting customer emulation');
       asm.startCustomerEmulation(customer);
-
-      cy.log('--> Add product to cart and go to checkout');
       checkout.goToCheapProductDetailsPage();
       cy.log('Waiting for SSR timeout to pass (8s)');
       cy.wait(8000);
@@ -80,37 +70,18 @@ context('Assisted Service Module', () => {
   describe('When a customer session and an asm agent session are both active', () => {
     it('Customer should not be able to login when there is an active CS agent session (CXSPA-10932)', () => {
       const customer = asm.registerUser();
-      cy.whenJDK17(() => {
-        const loginPage = waitForPage('/login', 'getLoginPage');
-        cy.visit('/login?asm=true');
-        cy.wait(`@${loginPage}`);
-        asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-        login(customer.email, customer.password);
-        getErrorAlert().should(
-          'contain',
-          'Cannot login as user when there is an active CS agent session. Please either emulate user or logout CS agent.'
-        );
-      });
-
-      cy.whenJDK21(() => {
-        checkout.visitHomePage('asm=true');
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-        cy.get('cx-login').find('a[role="link"]').should('not.exist');
-      });
+      checkout.visitHomePage('asm=true');
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(b2cAgent.userName, b2cAgent.password);
+      cy.get('cx-login').find('a[role="link"]').should('not.exist');
     });
 
     // TODO(#3974): fix the bug to enable e2e test for this scenario
     it('agent login when user is logged in should start this user emulation', () => {
       const customer = asm.registerUser();
-      cy.whenJDK17(() => {
-        visitLoginPage();
-      });
-      cy.whenJDK21(() => {
-        checkout.visitHomePage('asm=true');
-        cy.get('button.close[title="Close ASM"]').click();
-        cy.get('a[role="link"]').contains('Sign In / Register').click();
-      });
+      checkout.visitHomePage('asm=true');
+      cy.get('button.close[title="Close ASM"]').click();
+      cy.get('a[role="link"]').contains('Sign In / Register').click();
       login(customer.email, customer.password, true);
       cy.get('cx-login .cx-login-greet').should('be.visible');
       checkout.visitHomePage('asm=true');
@@ -119,15 +90,8 @@ context('Assisted Service Module', () => {
       cy.get('cx-asm-main-ui').should('be.visible');
 
       cy.log('--> Agent logging in');
-      cy.whenJDK17(() => {
-        asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-        cy.get('cx-customer-emulation').should('be.visible');
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(b2cAgent.userName, b2cAgent.password);
 
       cy.get('cx-csagent-login-form').should('not.exist');
       cy.get('cx-customer-selection').should('not.exist');
@@ -142,14 +106,8 @@ context('Assisted Service Module', () => {
       cy.get('cx-asm-main-ui').should('be.visible');
 
       cy.log('--> Agent logging in');
-      cy.whenJDK17(() => {
-        asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(b2cAgent.userName, b2cAgent.password);
 
       cy.log('--> Starting customer emulation');
       asm.startCustomerEmulation(customer);
@@ -157,14 +115,9 @@ context('Assisted Service Module', () => {
       cy.log('--> Agent sign out');
       asm.agentSignOut();
 
-      cy.whenJDK17(() => {
-        cy.get('cx-csagent-login-form').should('exist');
-      });
-      cy.whenJDK21(() => {
-        cy.contains('a.cx-asm-customer-list-link', 'Sign In as Agent').should(
-          'exist'
-        );
-      });
+      cy.contains('a.cx-asm-customer-list-link', 'Sign In as Agent').should(
+        'exist'
+      );
       cy.get('cx-customer-emulation').should('not.exist');
     });
   });
@@ -190,14 +143,8 @@ context('Assisted Service Module', () => {
 
       cy.visit('/', { qs: { asm: true } });
 
-      cy.whenJDK17(() => {
-        asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(b2cAgent.userName, b2cAgent.password);
       asm.startCustomerEmulation(customer);
 
       navigateToCategory('Brands', 'brands', true);

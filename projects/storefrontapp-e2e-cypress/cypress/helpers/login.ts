@@ -7,7 +7,6 @@
 import { getSampleUser, SampleUser, user } from '../sample-data/checkout-flow';
 import { visitLoginPage } from '../support/utils/login';
 import { login, register } from './auth-forms';
-import * as alerts from './global-message';
 import { waitForPage } from './navigation';
 
 export const userGreetSelector = 'cx-login .cx-login-greet';
@@ -26,19 +25,9 @@ export const defaultUser = {
  * @returns Newly registered user
  */
 export function registerUserFromLoginPage(uniqueUser?: boolean) {
-  cy.whenJDK17(() => {
-    const registerPage = waitForPage('/login/register', 'getRegisterPage');
-    cy.get('cx-page-layout > cx-page-slot > cx-login-register')
-      .findByText('Register')
-      .click();
-    cy.wait(`@${registerPage}`).its('response.statusCode').should('eq', 200);
-  });
-
-  cy.whenJDK21(() => {
-    const registerPage = waitForPage('/login/register', 'getRegisterPage');
-    cy.visit('/login/register');
-    cy.wait(`@${registerPage}`).its('response.statusCode').should('eq', 200);
-  });
+  const registerPage = waitForPage('/login/register', 'getRegisterPage');
+  cy.visit('/login/register');
+  cy.wait(`@${registerPage}`).its('response.statusCode').should('eq', 200);
 
   const loginUser = uniqueUser ? getSampleUser() : user;
   register(loginUser);
@@ -53,13 +42,8 @@ export function registerUserFromLoginPage(uniqueUser?: boolean) {
  * @returns Newly registered user
  */
 export function registerUser(uniqueUser?: boolean) {
-  cy.whenJDK17(() => {
-    cy.getLoginRegisterLink({ clickAndWait: true });
-  });
-  cy.whenJDK21(() => {
-    const loginPage = waitForPage('/login/register', 'getRegisterPage');
-    cy.wait(`@${loginPage}`).its('response.statusCode').should('eq', 200);
-  });
+  const loginPage = waitForPage('/login/register', 'getRegisterPage');
+  cy.wait(`@${loginPage}`).its('response.statusCode').should('eq', 200);
   return registerUserFromLoginPage(uniqueUser);
 }
 
@@ -81,29 +65,13 @@ export function loginUser() {
 }
 
 export function loginWithBadCredentialsFromLoginPage() {
-  let alias: string;
-  cy.whenJDK17(
-    () => {
-      alias = listenForTokenAuthenticationRequest();
-    },
-    () => {
-      alias = listenForAuthServerLoginRequest();
-    }
-  );
+  const alias = listenForAuthServerLoginRequest();
 
   login(user.email, 'Password321');
 
-  cy.whenJDK17(() => {
-    cy.wait(alias).its('response.statusCode').should('eq', 400);
-    alerts
-      .getErrorAlert()
-      .should('contain', 'Bad credentials. Please login again');
-  });
-  cy.whenJDK21(() => {
-    cy.wait(alias).then((interception) => {
-      expect(interception.response?.statusCode).to.eq(302);
-      expect(interception.response?.headers.location).to.include('?error');
-    });
+  cy.wait(alias).then((interception) => {
+    expect(interception.response?.statusCode).to.eq(302);
+    expect(interception.response?.headers.location).to.include('?error');
   });
 
   cy.get(userGreetSelector).should('not.exist');
@@ -120,15 +88,8 @@ export function loginWithBadCredentials() {
  * - For JDK17, it waits for the login page to load.
  */
 export function navigateToLoginPage() {
-  cy.whenJDK17(() => {
-    const alias = waitForPage('/login', 'getLoginPage');
-    visitLoginPage();
-    cy.wait(`@${alias}`).its('response.statusCode').should('eq', 200);
-  });
-  cy.whenJDK21(() => {
-    visitLoginPage();
-    cy.url().should('contain', '/login');
-  });
+  visitLoginPage();
+  cy.url().should('contain', '/login');
 }
 
 export function loginAsDefaultUser() {

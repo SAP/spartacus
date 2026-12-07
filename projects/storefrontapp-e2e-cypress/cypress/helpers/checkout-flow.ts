@@ -117,18 +117,9 @@ export function registerUser(
   sampleUser: SampleUser = user,
   waitForCsrFallback = false
 ) {
-  cy.whenJDK17(() => {
-    cy.getLoginRegisterLink({ clickAndWait: true });
-
-    const registerPage = waitForPage('/login/register', 'getRegisterPage');
-    cy.findByText('Register').click();
-    cy.wait(`@${registerPage}`);
-  });
-  cy.whenJDK21(() => {
-    const registerPage = waitForPage('/login/register', 'getRegisterPage');
-    cy.visit('/login/register');
-    cy.wait(`@${registerPage}`);
-  });
+  const registerPage = waitForPage('/login/register', 'getRegisterPage');
+  cy.visit('/login/register');
+  cy.wait(`@${registerPage}`);
 
   register(sampleUser, giveRegistrationConsent, undefined, waitForCsrFallback);
 
@@ -231,16 +222,9 @@ export function verifyDeliveryOptions() {
 
   cy.get('cx-delivery-mode input').first().should('be.checked');
 
-  const paymentPage = waitForPage(
-    '/checkout/payment-details',
-    'getPaymentPage'
-  );
   cy.get('.cx-checkout-btns button.btn-primary')
     .should('be.enabled')
     .click({ force: true });
-  cy.whenJDK17(() => {
-    cy.wait(`@${paymentPage}`).its('response.statusCode').should('eq', 200);
-  });
 }
 
 export function fillPaymentForm(
@@ -334,11 +318,8 @@ export function goToCheapProductDetailsPage(
 export function clickCheapProductDetailsFromHomePage(
   sampleProduct: SampleProduct = cheapProduct
 ) {
-  const productPage = waitForProductPage(sampleProduct.code, 'getProductPage');
+  waitForProductPage(sampleProduct.code, 'getProductPage');
   cy.get('.Section4 cx-banner').first().find('a').click({ force: true });
-  cy.whenJDK17(() => {
-    cy.wait(`@${productPage}`).its('response.statusCode').should('eq', 200);
-  });
   cy.get('cx-product-intro').within(() => {
     cy.get('.code').should('contain', sampleProduct.code);
   });
@@ -354,14 +335,7 @@ export function addCheapProductToCartAndLogin(
 ) {
   addCheapProductToCart(sampleProduct);
 
-  cy.whenJDK17(() => {
-    const loginPage = waitForPage('/login', 'getLoginPage');
-    clickCheckoutButton();
-    cy.wait(`@${loginPage}`).its('response.statusCode').should('eq', 200);
-  });
-  cy.whenJDK21(() => {
-    clickCheckoutButton();
-  });
+  clickCheckoutButton();
 
   const deliveryAddressPage = waitForPage(
     '/checkout/delivery-address',
@@ -378,14 +352,7 @@ export function addCheapProductToCartAndProceedToCheckout(
   sampleProduct: SampleProduct = cheapProduct
 ) {
   addCheapProductToCart(sampleProduct);
-  cy.whenJDK17(() => {
-    const loginPage = waitForPage('/login', 'getLoginPage');
-    clickCheckoutButton();
-    cy.wait(`@${loginPage}`);
-  });
-  cy.whenJDK21(() => {
-    clickCheckoutButton();
-  });
+  clickCheckoutButton();
 }
 
 export function addCheapProductToCartAndBeginCheckoutForSignedInCustomer(
@@ -393,16 +360,7 @@ export function addCheapProductToCartAndBeginCheckoutForSignedInCustomer(
 ) {
   addCheapProductToCart(sampleProduct);
 
-  const deliveryAddressPage = waitForPage(
-    '/checkout/delivery-address',
-    'getDeliveryAddressPage'
-  );
   clickCheckoutButton();
-  cy.whenJDK17(() => {
-    cy.wait(`@${deliveryAddressPage}`)
-      .its('response.statusCode')
-      .should('eq', 200);
-  });
 }
 
 export function addCheapProductToCart(
@@ -455,17 +413,7 @@ export function fillAddressFormWithCheapProduct(
     )}/**/deliverymode?deliveryModeId=*`,
   }).as('putDeliveryMode');
 
-  const deliveryModePage = waitForPage(
-    '/checkout/delivery-mode',
-    'getDeliveryModePage'
-  );
   fillShippingAddress(shippingAddressData);
-
-  cy.whenJDK17(() => {
-    cy.wait(`@${deliveryModePage}`)
-      .its('response.statusCode')
-      .should('eq', 200);
-  });
 
   cy.wait('@putDeliveryMode').its('response.statusCode').should('eq', 200);
   cy.wait(`@${getCheckoutDetailsAlias}`);
@@ -608,16 +556,7 @@ export function placeOrderWithCheapProduct(
       `/${Cypress.env('BASE_SITE')}/en/${currency}/terms-and-conditions`
     );
   cy.get('input[formcontrolname="termsAndConditions"]').check();
-  const orderConfirmationPage = waitForPage(
-    '/order-confirmation',
-    'getOrderConfirmationPage'
-  );
   cy.get('cx-place-order button.btn-primary').should('be.enabled').click();
-  cy.whenJDK17(() => {
-    cy.wait(`@${orderConfirmationPage}`)
-      .its('response.statusCode')
-      .should('eq', 200);
-  });
 }
 
 export function verifyOrderConfirmationPageWithCheapProduct(
@@ -690,14 +629,7 @@ export function addFirstResultToCartFromSearchAndLogin(
   waitForCsrFallback = false
 ) {
   addToCart();
-  cy.whenJDK17(() => {
-    const loginPage = waitForPage('/login', 'getLoginPage');
-    clickCheckoutButton();
-    cy.wait(`@${loginPage}`).its('response.statusCode').should('eq', 200);
-  });
-  cy.whenJDK21(() => {
-    clickCheckoutButton();
-  });
+  clickCheckoutButton();
   const deliveryAddressPage = waitForPage(
     '/checkout/delivery-address',
     'getDeliveryAddressPage'

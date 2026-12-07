@@ -102,8 +102,7 @@ export function checkAppliedPromotions() {
       cy.window()
         .then((win) => JSON.parse(win.localStorage.getItem('spartacus⚿⚿auth')))
         .then(({ token }) => {
-          const stateAuth = token;
-          cy.requireDeliveryAddressAdded(defaultAddress, stateAuth, cartId);
+          cy.requireDeliveryAddressAdded(defaultAddress, token.access_token, cartId);
           cy.requirePaymentMethodAdded(cartId);
         });
       selectShippingAddress();

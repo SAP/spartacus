@@ -7,7 +7,7 @@
 import * as asm from '../../../helpers/asm';
 import { getB2CAgent } from '../../../sample-data/asm-flow';
 import { focusableSelectors } from '../../../support/utils/a11y-tab';
-import { agentLoginForJDK21 } from '../../auth-forms';
+import { agentLogin } from '../../auth-forms';
 import { verifyTabElement, verifyTabbingOrder } from '../tabbing-order';
 import { TabElement } from '../tabbing-order.model';
 
@@ -57,14 +57,8 @@ export function asmTabbingOrderWithSelectedUser(config: TabElement[]) {
 
 export function asmTabbingOrderWithCustomerList(config: TabElement[]) {
   cy.visit('/?asm=true');
-  cy.whenJDK17(() => {
-    asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-  });
-
-  cy.whenJDK21(() => {
-    cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-    agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-  });
+  cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+  agentLogin(b2cAgent.userName, b2cAgent.password);
 
   const customerListsRequestAlias = asm.listenForCustomerListsRequest();
   const customerSearchRequestAlias = asm.listenForCustomerSearchRequest();
@@ -153,14 +147,8 @@ export function asmTabbingOrderForCustomer360CustomerCouponList(
 
 function lanuchPromotiontab() {
   cy.visit('/?asm=true');
-  cy.whenJDK17(() => {
-    asm.agentLogin(b2cAgent.userName, b2cAgent.password);
-  });
-
-  cy.whenJDK21(() => {
-    cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-    agentLoginForJDK21(b2cAgent.userName, b2cAgent.password);
-  });
+  cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+  agentLogin(b2cAgent.userName, b2cAgent.password);
 
   const customerSearchRequestAlias = asm.listenForCustomerSearchRequest();
   cy.get('cx-customer-selection form').within(() => {

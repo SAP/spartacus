@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { whenJDK17 } from './jdk-versions';
-
 export const USERID_CURRENT = 'current';
 export const config = {
   authorizeUrl: `${Cypress.env('API_URL')}/authorizationserver/oauth/authorize`,
@@ -45,33 +43,9 @@ type PKCE = {
 };
 
 /**
- * Log in using  ResourceOwnerPasswordCredentials flow
- *
- * Note: Not supported for JDK21
- */
-export function resourceOwnerPasswordCredentialsGrant(
-  uid: string,
-  password: string,
-  failOnStatusCode: boolean = true
-) {
-  return cy.request<TokenResponse>({
-    method: 'POST',
-    url: config.tokenUrl,
-    body: {
-      ...config.client,
-      grant_type: 'password',
-      username: uid,
-      password,
-    },
-    form: true,
-    failOnStatusCode,
-  });
-}
-
-/**
  * Log in using AuthorizationCodeGrant flow
  *
- * Note: only flow JDK21 supports.
+ * This is the only supported login flow.
  */
 export function authorizationCodeGrant(
   uid: string,
@@ -252,26 +226,16 @@ export async function createPKCE(): Promise<PKCE> {
 }
 
 /**
- * Login function to get access token.
- *
- * This function is version-aware and will select between resourceOwnerPasswordCredentialsGrant for JDK17
- * and authorizationCodeGrant for JDK21.
+ * Log in using AuthorizationCodeGrant flow with PKCE.
  */
 export function login(
   uid: string,
   password: string,
   failOnStatusCode: boolean = true
 ) {
-  return whenJDK17(
-    () =>
-      resourceOwnerPasswordCredentialsGrant(uid, password, failOnStatusCode),
-    () => authorizationCodeGrant(uid, password, failOnStatusCode)
-  );
+  return authorizationCodeGrant(uid, password, failOnStatusCode);
 }
 
 export function visitLoginPage() {
-  whenJDK17(
-    () => cy.visit('/login'),
-    () => cy.visit('/sign-in')
-  );
+  cy.visit('/sign-in');
 }

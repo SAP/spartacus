@@ -14,7 +14,7 @@ import {
   s4omB2bProductNotInCatalogUser,
   s4omProductNotInCatalogOrderIds,
 } from '../../../helpers/vendor/s4om/s4om';
-import { agentLoginForJDK21 } from '../../../helpers/auth-forms';
+import { agentLogin } from '../../../helpers/auth-forms';
 
 describe(
   'S4HANA Order management - product not in catalog',
@@ -26,7 +26,6 @@ describe(
       Cypress.env('BASE_SITE', POWERTOOLS_BASESITE);
       Cypress.env('OCC_PREFIX_USER_ENDPOINT', USER_REQUEST_ENDPOINT);
       Cypress.env('OCC_PREFIX_ORDER_ENDPOINT', ORDER_REQUEST_ENDPOINT);
-      Cypress.env('JDK_VERSION', 'JDK21');
     });
 
     beforeEach(() => {
@@ -40,7 +39,7 @@ describe(
     describe('Order Details Page - products not in the catalog (CXIEP-8801/CXSPA-10774)', () => {
       it('should be able to login as a b2b user', () => {
         cy.visit('/login');
-        agentLoginForJDK21(
+        agentLogin(
           s4omB2bProductNotInCatalogUser.registrationData.email,
           s4omB2bProductNotInCatalogUser.registrationData.password
         );

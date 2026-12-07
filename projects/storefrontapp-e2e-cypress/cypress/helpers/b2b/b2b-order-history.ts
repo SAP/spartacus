@@ -35,8 +35,8 @@ export function doPlaceB2BOrder(productData?: any) {
     .then(({ cartId }) => {
       cy.requirePaymentTypeSelected(stateAuth, cartId);
       cy.requireCostCenterAddressSelected(stateAuth, cartId);
-      cy.requireDeliveryMethodSelected(stateAuth, cartId);
+      cy.requireDeliveryMethodSelected(stateAuth.access_token, cartId);
 
-      return cy.requirePlacedOrder(stateAuth, cartId);
+      return cy.requirePlacedOrder(stateAuth.access_token, cartId);
     });
 }

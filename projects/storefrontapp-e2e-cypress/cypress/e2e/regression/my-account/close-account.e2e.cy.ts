@@ -93,13 +93,7 @@ describe('My Account - Close Account', () => {
       });
 
       it('should not login with a closed account credentials', () => {
-        cy.whenJDK17(() => {
-          visitAndWaitForRedirections('/login');
-        });
-
-        cy.whenJDK21(() => {
-          visitLoginPage();
-        });
+        visitLoginPage();
 
         login(
           standardUser.registrationData.email,

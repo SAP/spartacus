@@ -5,7 +5,7 @@
  */
 
 import * as asm from '../../../../helpers/asm';
-import { agentLoginForJDK21 } from '../../../../helpers/auth-forms';
+import { agentLogin } from '../../../../helpers/auth-forms';
 import { addB2bProductToCartAndCheckout } from '../../../../helpers/b2b/b2b-checkout';
 import * as checkout from '../../../../helpers/checkout-flow';
 import { ELECTRONICS_BASESITE } from '../../../../helpers/checkout-flow';
@@ -46,14 +46,8 @@ context('B2B - Assisted Service Module', () => {
       checkout.visitHomePage('asm=true');
       cy.get('cx-asm-main-ui').should('exist');
       cy.get('cx-asm-main-ui').should('be.visible');
-      cy.whenJDK17(() => {
-        asm.agentLogin(b2bAgent.userName, b2bAgent.password);
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(b2bAgent.userName, b2bAgent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(b2bAgent.userName, b2bAgent.password);
       cy.log('--> Agent emulate customer');
       asm.startCustomerEmulation(customer, true);
 

@@ -16,18 +16,11 @@ describe('Wish list V2', () => {
     cy.window().then((win) => {
       win.localStorage.clear();
     });
-    cy.whenJDK17(() => {
-      visitHomePage();
-      cy.getLoginRegisterLink().click();
-      cy.get('cx-login-register .btn-register').click();
-    });
-    cy.whenJDK21(() => {
-      // JDK21 uses Authorization Code Flow: clicking Sign In triggers OAuth redirect.
-      // Navigate directly to the registration page to avoid the OAuth redirect loop.
-      const registerPage = waitForPage('/login/register', 'getRegisterPage');
-      cy.visit('/login/register');
-      cy.wait(`@${registerPage}`).its('response.statusCode').should('eq', 200);
-    });
+    // JDK21 uses Authorization Code Flow: clicking Sign In triggers OAuth redirect.
+    // Navigate directly to the registration page to avoid the OAuth redirect loop.
+    const registerPage = waitForPage('/login/register', 'getRegisterPage');
+    cy.visit('/login/register');
+    cy.wait(`@${registerPage}`).its('response.statusCode').should('eq', 200);
     wishList.registerWishListUser();
   });
 

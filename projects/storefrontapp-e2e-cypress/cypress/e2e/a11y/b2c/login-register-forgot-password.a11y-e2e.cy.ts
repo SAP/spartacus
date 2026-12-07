@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { whenJDK17 } from '../../../support/utils/jdk-versions';
-import { visitLoginPage } from '../../../support/utils/login';
 import { isolateTestsBefore } from '../../../support/utils/test-isolation';
 
 /**
@@ -18,15 +16,6 @@ describe(
     isolateTestsBefore();
     beforeEach(() => {
       cy.a11yContinuumSetup();
-    });
-
-    whenJDK17(() => {
-      it('should pass a11y scan for the Login Page', () => {
-        visitLoginPage();
-        cy.get('input[formControlName="userId"]');
-        cy.get('form').submit();
-        cy.get('main').a11yRunContinuumTest();
-      });
     });
 
     it('should pass a11y scan for the Forgot Password Page', () => {
