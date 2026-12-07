@@ -31,6 +31,7 @@
       
       "Bash(npx vitest *)",
 
+
       "Bash(gh pr *)",
       "Bash(gh issue *)",
       "Bash(GH_TOKEN=* gh pr *)",

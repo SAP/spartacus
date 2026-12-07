@@ -191,10 +191,18 @@
       "executor": "@angular-devkit/architect:concat",
       "configurations": {
         "development": {
-          "targets": [{ "target": "storefrontapp:build:development,noSsr" }]
+          "targets": [
+            {
+              "target": "storefrontapp:build:development,noSsr"
+            }
+          ]
         },
         "production": {
-          "targets": [{ "target": "storefrontapp:build:production,noSsr" }]
+          "targets": [
+            {
+              "target": "storefrontapp:build:production,noSsr"
+            }
+          ]
         }
       },
       "defaultConfiguration": "production"
@@ -204,12 +212,16 @@
       "configurations": {
         "development": {
           "targets": [
-            { "target": "storefrontapp:build:development,withPrerender" }
+            {
+              "target": "storefrontapp:build:development,withPrerender"
+            }
           ]
         },
         "production": {
           "targets": [
-            { "target": "storefrontapp:build:production,withPrerender" }
+            {
+              "target": "storefrontapp:build:production,withPrerender"
+            }
           ]
         }
       },
@@ -227,28 +239,11 @@
       },
       "defaultConfiguration": "development"
     },
-    "test": {
-      "executor": "@angular-devkit/build-angular:karma",
+    "test-vitest": {
+      "executor": "nx:run-commands",
       "options": {
-        "main": "projects/storefrontapp/src/test.ts",
-        "polyfills": ["core-js/es/reflect", "zone.js"],
-        "tsConfig": "projects/storefrontapp/tsconfig.spec.json",
-        "karmaConfig": "projects/storefrontapp/karma.conf.js",
-        "styles": ["projects/storefrontapp/src/styles.scss"],
-        "scripts": [],
-        "assets": [
-          "projects/storefrontapp/src/manifest.json",
-          {
-            "glob": "**/*",
-            "input": "public"
-          },
-          {
-            "glob": "**/*",
-            "input": "feature-libs/smartedit/assets",
-            "output": "assets/"
-          }
-        ],
-        "codeCoverageExclude": ["dist/**/*"]
+        "command": "npx vitest run --config vitest.config.ts",
+        "cwd": "{projectRoot}"
       }
     },
     "lint": {

@@ -13,10 +13,10 @@ import {
   ContentType,
   getEpdVisualizationDefaultConfig,
 } from '@spartacus/epd-visualization/root';
-import { from, Observable, of } from 'rxjs';
-import Core from 'sap/ui/core/Core';
-import ViewStateManager from 'sap/ui/vk/ViewStateManager';
-import VisibilityMode from 'sap/ui/vk/VisibilityMode';
+import { firstValueFrom, from, Observable, of } from 'rxjs';
+import type Core from 'sap/ui/core/Core';
+import type ViewStateManager from 'sap/ui/vk/ViewStateManager';
+import type VisibilityMode from 'sap/ui/vk/VisibilityMode';
 import { getTestConfig } from '../../root/testing/epd-visualization-test-config';
 import { NavigationMode } from './models/navigation-mode';
 import { NodeContentType } from './models/node-content-type';
@@ -73,21 +73,71 @@ describe('VisualViewerService', () => {
 
   let viewportAdded$: Observable<void>;
 
-  let originalTimeout: number;
   let isUi5BootStrapped: () => boolean;
   let getCore: () => Core;
   let containerDiv: HTMLDivElement;
 
-  beforeAll(function () {
-    originalTimeout = jasmine.DEFAULT_TIMEOUT_INTERVAL;
-    jasmine.DEFAULT_TIMEOUT_INTERVAL = 30000;
+  afterEach(() => {
+    containerDiv.remove();
+    document.getElementById('sap-ui-bootstrap')?.remove();
+    delete (document as Document & { onUi5Bootstrapped?: () => void })
+      .onUi5Bootstrapped;
+    vi.unstubAllGlobals();
   });
 
-  afterAll(function () {
-    jasmine.DEFAULT_TIMEOUT_INTERVAL = originalTimeout;
-  });
+  beforeEach(async () => {
+    // jsdom does not load the UI5 CDN script. Mock its browser API while
+    // keeping the service's initialization and viewport setup intact.
+    const loadedLibraries: Record<string, object> = {};
+    const core = {
+      attachInit: (callback: () => void) => callback(),
+      loadLibrary: vi.fn((name: string) => {
+        loadedLibraries[name] = {};
+        return Promise.resolve();
+      }),
+      getLoadedLibraries: () => loadedLibraries,
+      getUIArea: vi.fn(),
+    };
+    class MockViewport {
+      placeAt(element: HTMLElement) {
+        element.setAttribute('data-sap-ui-area', element.id);
+      }
+      setContentConnector = vi.fn();
+      setViewStateManager = vi.fn();
+      addDependent = vi.fn();
+    }
+    class MockContentConnector {
+      attachContentChangesStarted = vi.fn();
+      attachContentChangesFinished = vi.fn();
+      attachContentLoadingFinished = vi.fn();
+    }
+    class MockViewStateManager {
+      setViewManager = vi.fn();
+      attachSelectionChanged = vi.fn();
+      attachOutliningChanged = vi.fn();
+    }
+    class MockAnimationPlayer {
+      setViewStateManager = vi.fn();
+      attachViewActivated = vi.fn();
+      attachTimeChanged = vi.fn();
+    }
+    class MockViewManager {}
+    class MockDrawerToolbar {}
+    const mockSap = {
+      ui: {
+        getCore: () => core,
+        require: (_modules: string[], callback: (...modules: any[]) => void) =>
+          callback(
+            MockViewManager,
+            MockViewport,
+            MockViewStateManager,
+            MockAnimationPlayer,
+            MockContentConnector,
+            MockDrawerToolbar
+          ),
+      },
+    };
 
-  beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
         provideConfigFactory(getTestConfig),
@@ -119,30 +169,30 @@ describe('VisualViewerService', () => {
       visualViewerService['isUi5BootStrapped'].bind(visualViewerService);
     getCore = visualViewerService['getCore'];
     containerDiv = mockElementRef.nativeElement as HTMLDivElement;
+    const viewportAdded = firstValueFrom(viewportAdded$);
+    vi.stubGlobal('sap', mockSap);
+    (
+      document as Document & { onUi5Bootstrapped: () => void }
+    ).onUi5Bootstrapped();
+    await viewportAdded;
   });
 
   describe('constructor', () => {
-    it('should bootstrap UI5, load libraries, add UIArea and add viewport', (done) => {
-      viewportAdded$.subscribe(() => {
-        expect(isUi5BootStrapped()).toEqual(true);
-        expect(getCore()).toBeTruthy();
+    it('should bootstrap UI5, load libraries, add UIArea and add viewport', async () => {
+      await firstValueFrom(viewportAdded$);
 
-        expect(getCore().getLoadedLibraries()).toBeTruthy();
-        [
-          'sap.m',
-          'sap.ui.layout',
-          'sap.ui.vk',
-          'sap.ui.richtexteditor',
-        ].forEach((libraryName) =>
+      expect(isUi5BootStrapped()).toEqual(true);
+      expect(getCore()).toBeTruthy();
+
+      expect(getCore().getLoadedLibraries()).toBeTruthy();
+      ['sap.m', 'sap.ui.layout', 'sap.ui.vk', 'sap.ui.richtexteditor'].forEach(
+        (libraryName) =>
           expect(getCore().getLoadedLibraries()[libraryName]).toBeTruthy()
-        );
+      );
 
-        expect(containerDiv.getAttribute('data-sap-ui-area')).toEqual(
-          visualViewerContainerId
-        );
-
-        done();
-      });
+      expect(containerDiv.getAttribute('data-sap-ui-area')).toEqual(
+        visualViewerContainerId
+      );
     });
   });
 
@@ -150,12 +200,13 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       visualViewerService['_backgroundTopColor'] = 'red';
       expect(visualViewerService.backgroundTopColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.backgroundTopColor = 'blue';
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.backgroundTopColor).toEqual('red');
@@ -165,10 +216,9 @@ describe('VisualViewerService', () => {
     it('should do nothing when value has not changed', () => {
       visualViewerService['_backgroundTopColor'] = 'red';
       expect(visualViewerService.backgroundTopColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.backgroundTopColor = 'red';
       expect(visualViewerService.backgroundTopColor).toEqual('red');
       expect(executeWhenSceneLoadedSpy).toHaveBeenCalledTimes(0);
@@ -181,28 +231,23 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewport = {
         setBackgroundColorTop: (_color: string) => {},
       };
 
-      const getCSSColorSpy = spyOn<any>(
-        visualViewerService,
-        'getCSSColor'
-      ).and.returnValue('#ffffff');
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
-      const viewportSetBackgroundColorTopSpy = spyOn(
-        mockViewport,
-        'setBackgroundColorTop'
-      );
+      const getCSSColorSpy = vi
+        .spyOn(visualViewerService as any, 'getCSSColor')
+        .mockReturnValue('#ffffff');
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
+      const viewportSetBackgroundColorTopSpy = vi
+        .spyOn(mockViewport, 'setBackgroundColorTop')
+        .mockImplementation(vi.fn());
 
       visualViewerService.backgroundTopColor = '--cx-color-inverse';
 
@@ -221,12 +266,13 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       visualViewerService['_backgroundBottomColor'] = 'red';
       expect(visualViewerService.backgroundBottomColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.backgroundBottomColor = 'blue';
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.backgroundBottomColor).toEqual('red');
@@ -236,10 +282,9 @@ describe('VisualViewerService', () => {
     it('should do nothing when value has not changed', () => {
       visualViewerService['_backgroundBottomColor'] = 'red';
       expect(visualViewerService.backgroundBottomColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.backgroundBottomColor = 'red';
       expect(visualViewerService.backgroundBottomColor).toEqual('red');
       expect(executeWhenSceneLoadedSpy).toHaveBeenCalledTimes(0);
@@ -252,28 +297,23 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewport = {
         setBackgroundColorBottom: (_color: string) => {},
       };
 
-      const getCSSColorSpy = spyOn<any>(
-        visualViewerService,
-        'getCSSColor'
-      ).and.returnValue('#ffffff');
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
-      const viewportSetBackgroundColorBottomSpy = spyOn(
-        mockViewport,
-        'setBackgroundColorBottom'
-      );
+      const getCSSColorSpy = vi
+        .spyOn(visualViewerService as any, 'getCSSColor')
+        .mockReturnValue('#ffffff');
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
+      const viewportSetBackgroundColorBottomSpy = vi
+        .spyOn(mockViewport, 'setBackgroundColorBottom')
+        .mockImplementation(vi.fn());
 
       visualViewerService.backgroundBottomColor = '--cx-color-inverse';
 
@@ -295,12 +335,13 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       visualViewerService['_hotspotSelectionColor'] = 'red';
       expect(visualViewerService.hotspotSelectionColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.hotspotSelectionColor = 'blue';
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.hotspotSelectionColor).toEqual('red');
@@ -311,10 +352,9 @@ describe('VisualViewerService', () => {
       visualViewerService['_hotspotSelectionColor'] = 'red';
       expect(visualViewerService.hotspotSelectionColor).toEqual('red');
 
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.hotspotSelectionColor = 'red';
       expect(visualViewerService.hotspotSelectionColor).toEqual('red');
 
@@ -328,25 +368,23 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewStateManager = {
         setHighlightColor: (_color: string) => {},
       };
 
-      const getCSSColorSpy = spyOn<any>(visualViewerService, 'getCSSColor');
-      const getViewStateManagerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewStateManager',
-        'get'
-      ).and.returnValue(mockViewStateManager);
-      const viewStateManagerSetHighlightColorSpy = spyOn(
-        mockViewStateManager,
-        'setHighlightColor'
-      );
+      const getCSSColorSpy = vi
+        .spyOn(visualViewerService as any, 'getCSSColor')
+        .mockImplementation(vi.fn());
+      const getViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(mockViewStateManager);
+      const viewStateManagerSetHighlightColorSpy = vi
+        .spyOn(mockViewStateManager, 'setHighlightColor')
+        .mockImplementation(vi.fn());
 
       visualViewerService.hotspotSelectionColor = '--cx-color-inverse';
 
@@ -364,11 +402,12 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       visualViewerService['_showAllHotspotsEnabled'] = false;
       expect(visualViewerService.showAllHotspotsEnabled).toEqual(false);
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.showAllHotspotsEnabled = true;
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.showAllHotspotsEnabled).toEqual(false);
@@ -378,10 +417,9 @@ describe('VisualViewerService', () => {
     it('should do nothing when value has not changed', () => {
       visualViewerService['_showAllHotspotsEnabled'] = false;
       expect(visualViewerService.showAllHotspotsEnabled).toEqual(false);
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.showAllHotspotsEnabled = false;
       expect(visualViewerService.showAllHotspotsEnabled).toEqual(false);
       expect(executeWhenSceneLoadedSpy).toHaveBeenCalledTimes(0);
@@ -394,15 +432,13 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const applyInclusionStyleSpy = spyOn<any>(
-        visualViewerService,
-        'applyInclusionStyle'
-      );
+      const applyInclusionStyleSpy = vi
+        .spyOn(visualViewerService as any, 'applyInclusionStyle')
+        .mockImplementation(vi.fn());
 
       visualViewerService.showAllHotspotsEnabled = true;
 
@@ -416,11 +452,12 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       visualViewerService['_showAllHotspotsColor'] = 'red';
       expect(visualViewerService.showAllHotspotsColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.showAllHotspotsColor = 'blue';
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.showAllHotspotsColor).toEqual('red');
@@ -430,10 +467,9 @@ describe('VisualViewerService', () => {
     it('should do nothing when value has not changed', () => {
       visualViewerService['_showAllHotspotsColor'] = 'red';
       expect(visualViewerService.showAllHotspotsColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.showAllHotspotsColor = 'red';
       expect(visualViewerService.showAllHotspotsColor).toEqual('red');
       expect(executeWhenSceneLoadedSpy).toHaveBeenCalledTimes(0);
@@ -446,25 +482,23 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewport = {
         setShowAllHotspotsTintColor: (_color: string) => {},
       };
 
-      const getCSSColorSpy = spyOn<any>(visualViewerService, 'getCSSColor');
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
-      const viewportSetShowAllHotspotsTintColorSpy = spyOn(
-        mockViewport,
-        'setShowAllHotspotsTintColor'
-      );
+      const getCSSColorSpy = vi
+        .spyOn(visualViewerService as any, 'getCSSColor')
+        .mockImplementation(vi.fn());
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
+      const viewportSetShowAllHotspotsTintColorSpy = vi
+        .spyOn(mockViewport, 'setShowAllHotspotsTintColor')
+        .mockImplementation(vi.fn());
 
       visualViewerService.showAllHotspotsColor = '--cx-color-inverse';
 
@@ -482,11 +516,12 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       visualViewerService['_outlineColor'] = 'red';
       expect(visualViewerService.outlineColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.outlineColor = 'blue';
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.outlineColor).toEqual('red');
@@ -496,10 +531,9 @@ describe('VisualViewerService', () => {
     it('should do nothing when value has not changed', () => {
       visualViewerService['_outlineColor'] = 'red';
       expect(visualViewerService.outlineColor).toEqual('red');
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.outlineColor = 'red';
       expect(visualViewerService.outlineColor).toEqual('red');
       expect(executeWhenSceneLoadedSpy).toHaveBeenCalledTimes(0);
@@ -512,25 +546,23 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewStateManager = {
         setOutlineColor: (_color: string) => {},
       };
 
-      const getCSSColorSpy = spyOn<any>(visualViewerService, 'getCSSColor');
-      const getViewStateManagerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewStateManager',
-        'get'
-      ).and.returnValue(mockViewStateManager);
-      const viewStateManagerSetOutlineColorSpy = spyOn(
-        mockViewStateManager,
-        'setOutlineColor'
-      );
+      const getCSSColorSpy = vi
+        .spyOn(visualViewerService as any, 'getCSSColor')
+        .mockImplementation(vi.fn());
+      const getViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(mockViewStateManager);
+      const viewStateManagerSetOutlineColorSpy = vi
+        .spyOn(mockViewStateManager, 'setOutlineColor')
+        .mockImplementation(vi.fn());
 
       visualViewerService.outlineColor = '--cx-color-inverse';
 
@@ -546,11 +578,12 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       visualViewerService['_outlineWidth'] = 4;
       expect(visualViewerService.outlineWidth).toEqual(4);
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.outlineWidth = 8;
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.outlineWidth).toEqual(4);
@@ -560,10 +593,9 @@ describe('VisualViewerService', () => {
     it('should do nothing when value has not changed', () => {
       visualViewerService['_outlineWidth'] = 4;
       expect(visualViewerService.outlineWidth).toEqual(4);
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
       visualViewerService.outlineWidth = 4;
 
@@ -578,24 +610,20 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewStateManager = {
         setOutlineWidth: (_outlineWidth: number) => {},
       };
 
-      const getViewStateManagerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewStateManager',
-        'get'
-      ).and.returnValue(mockViewStateManager);
-      const viewStateManagerSetOutlineWidthSpy = spyOn(
-        mockViewStateManager,
-        'setOutlineWidth'
-      );
+      const getViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(mockViewStateManager);
+      const viewStateManagerSetOutlineWidthSpy = vi
+        .spyOn(mockViewStateManager, 'setOutlineWidth')
+        .mockImplementation(vi.fn());
 
       visualViewerService.outlineWidth = 10;
 
@@ -612,11 +640,12 @@ describe('VisualViewerService', () => {
       expect(visualViewerService.selectionMode).toEqual(
         SelectionMode.Exclusive
       );
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.selectionMode = SelectionMode.Sticky;
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.selectionMode).toEqual(
@@ -630,10 +659,9 @@ describe('VisualViewerService', () => {
       expect(visualViewerService.selectionMode).toEqual(
         SelectionMode.Exclusive
       );
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.selectionMode = SelectionMode.Exclusive;
       expect(visualViewerService.selectionMode).toEqual(
         SelectionMode.Exclusive
@@ -650,24 +678,20 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewPort = {
         setSelectionMode: (_selectionMode: SelectionMode) => {},
       };
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewPort);
-      const viewportSetSelectionModeSpy = spyOn(
-        mockViewPort,
-        'setSelectionMode'
-      );
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewPort);
+      const viewportSetSelectionModeSpy = vi
+        .spyOn(mockViewPort, 'setSelectionMode')
+        .mockImplementation(vi.fn());
 
       visualViewerService.selectionMode = SelectionMode.Sticky;
 
@@ -689,19 +713,23 @@ describe('VisualViewerService', () => {
       const mockSceneNodeToProductLookupService = {
         lookupNodeIds: (_productCodes: string[]) => lookupNodeIdsReturnValue,
       };
-      const sceneNodeToProductLookupServicePropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'sceneNodeToProductLookupService',
-        'get'
-      ).and.returnValue(mockSceneNodeToProductLookupService);
+      const sceneNodeToProductLookupServicePropertySpy = vi
+        .spyOn(
+          visualViewerService as any,
+          'sceneNodeToProductLookupService',
+          'get'
+        )
+        .mockReturnValue(mockSceneNodeToProductLookupService);
 
-      const lookupNodeIdsSpy = spyOn(
+      const lookupNodeIdsSpy = vi.spyOn(
         mockSceneNodeToProductLookupService,
         'lookupNodeIds'
-      ).and.callThrough();
+      );
 
       const selectedNodeIds$ = visualViewerService['selectedNodeIds$'];
-      const selectedNodeIdsNextSpy = spyOn(selectedNodeIds$, 'next');
+      const selectedNodeIdsNextSpy = vi
+        .spyOn(selectedNodeIds$, 'next')
+        .mockImplementation(vi.fn());
 
       visualViewerService.selectedProductCodes = [
         'productCode1',
@@ -730,21 +758,27 @@ describe('VisualViewerService', () => {
       const mockSceneNodeToProductLookupService = {
         lookupNodeIds: (_productCodes: string[]) => lookupNodeIdsReturnValue,
       };
-      const sceneNodeToProductLookupServicePropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'sceneNodeToProductLookupService',
-        'get'
-      ).and.returnValue(mockSceneNodeToProductLookupService);
+      const sceneNodeToProductLookupServicePropertySpy = vi
+        .spyOn(
+          visualViewerService as any,
+          'sceneNodeToProductLookupService',
+          'get'
+        )
+        .mockReturnValue(mockSceneNodeToProductLookupService);
 
-      const lookupNodeIdsSpy = spyOn(
+      const lookupNodeIdsSpy = vi.spyOn(
         mockSceneNodeToProductLookupService,
         'lookupNodeIds'
-      ).and.callThrough();
+      );
 
       const selectedNodeIds$ = visualViewerService['selectedNodeIds$'];
-      const selectedNodeIdsNextSpy = spyOn(selectedNodeIds$, 'next');
+      const selectedNodeIdsNextSpy = vi
+        .spyOn(selectedNodeIds$, 'next')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
 
       visualViewerService.selectedProductCodes = [
         'productCode1',
@@ -769,17 +803,17 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const applyInclusionStyleSpy = spyOn<any>(
-        visualViewerService,
-        'applyInclusionStyle'
-      );
+      const applyInclusionStyleSpy = vi
+        .spyOn(visualViewerService as any, 'applyInclusionStyle')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.includedProductCodes = [
         'productCode1',
         'productCode2',
@@ -797,15 +831,13 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const applyInclusionStyleSpy = spyOn<any>(
-        visualViewerService,
-        'applyInclusionStyle'
-      );
+      const applyInclusionStyleSpy = vi
+        .spyOn(visualViewerService as any, 'applyInclusionStyle')
+        .mockImplementation(vi.fn());
 
       visualViewerService.includedProductCodes = [
         'productCode1',
@@ -827,15 +859,13 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const applyInclusionStyleSpy = spyOn<any>(
-        visualViewerService,
-        'applyInclusionStyle'
-      );
+      const applyInclusionStyleSpy = vi
+        .spyOn(visualViewerService as any, 'applyInclusionStyle')
+        .mockImplementation(vi.fn());
 
       visualViewerService.includedProductCodes = [
         'productCode1',
@@ -863,8 +893,13 @@ describe('VisualViewerService', () => {
 
   describe('animationTotalDuration', () => {
     it('should return 0 when animationPlayer not set', () => {
+      vi.spyOn(
+        visualViewerService as any,
+        'animationPlayer',
+        'get'
+      ).mockReturnValue(undefined);
       const animationPlayer = visualViewerService['animationPlayer'];
-      expect(animationPlayer).toEqual(undefined); // does not get populated until a scene is loaded
+      expect(animationPlayer).toBeUndefined();
 
       const animationTotalDuration = visualViewerService.animationTotalDuration;
 
@@ -876,10 +911,9 @@ describe('VisualViewerService', () => {
         getTotalDuration: () => 5,
       };
 
-      const getAnimationPlayerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'animationPlayer'
-      ).and.returnValue(mockAnimationPlayer);
+      const getAnimationPlayerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'animationPlayer', 'get')
+        .mockReturnValue(mockAnimationPlayer);
 
       const animationTotalDuration = visualViewerService.animationTotalDuration;
 
@@ -892,11 +926,12 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       expect(visualViewerService.animationPosition).toEqual(0);
 
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.animationPosition = 1;
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.animationPosition).toEqual(0);
@@ -906,10 +941,9 @@ describe('VisualViewerService', () => {
     it('should not do anything when value has not changed', () => {
       expect(visualViewerService.animationPosition).toEqual(0);
 
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
       visualViewerService.animationPosition = 0;
 
@@ -923,24 +957,20 @@ describe('VisualViewerService', () => {
       const mockAnimationPlayer = {
         getTotalDuration: () => 5,
       };
-      const animationPlayerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'animationPlayer',
-        'get'
-      ).and.returnValue(mockAnimationPlayer);
+      const animationPlayerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'animationPlayer', 'get')
+        .mockReturnValue(mockAnimationPlayer);
 
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const animationPlayerSetTimeSpy = spyOn<any>(
-        visualViewerService,
-        'animationPlayerSetTime'
-      );
+      const animationPlayerSetTimeSpy = vi
+        .spyOn(visualViewerService as any, 'animationPlayerSetTime')
+        .mockImplementation(vi.fn());
 
       visualViewerService.animationPosition = 0.5;
       expect(visualViewerService.animationPosition).toEqual(0.5);
@@ -956,11 +986,12 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       expect(visualViewerService.animationPlaying).toEqual(false);
 
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.animationPlaying = true;
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService.animationPlaying).toEqual(false);
@@ -970,10 +1001,9 @@ describe('VisualViewerService', () => {
     it('should not do anything when the value has not changed', () => {
       expect(visualViewerService.animationPlaying).toEqual(false);
 
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
       visualViewerService.animationPlaying = false;
 
@@ -986,40 +1016,37 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const getAnimationPositionPropertySpy = spyOnProperty(
-        visualViewerService,
-        'animationPosition',
-        'get'
-      ).and.returnValue(1); // at end position
+      const getAnimationPositionPropertySpy = vi
+        .spyOn(visualViewerService, 'animationPosition', 'get')
+        .mockReturnValue(1); // at end position
 
-      const getAnimationPlayerSetTimeSpy = spyOn<any>(
-        visualViewerService,
-        'animationPlayerSetTime'
-      );
+      const getAnimationPlayerSetTimeSpy = vi
+        .spyOn(visualViewerService as any, 'animationPlayerSetTime')
+        .mockImplementation(vi.fn());
 
       const mockAnimationPlayer = {
         play: () => {},
         stop: () => {},
       };
 
-      const getAnimationPlayerProperty = spyOnProperty<any>(
-        visualViewerService,
-        'animationPlayer',
-        'get'
-      ).and.returnValue(mockAnimationPlayer);
+      const getAnimationPlayerProperty = vi
+        .spyOn(visualViewerService as any, 'animationPlayer', 'get')
+        .mockReturnValue(mockAnimationPlayer);
 
-      const playSpy = spyOn(mockAnimationPlayer, 'play');
-      const stopSpy = spyOn(mockAnimationPlayer, 'stop');
+      const playSpy = vi
+        .spyOn(mockAnimationPlayer, 'play')
+        .mockImplementation(vi.fn());
+      const stopSpy = vi
+        .spyOn(mockAnimationPlayer, 'stop')
+        .mockImplementation(vi.fn());
 
-      const animationPlayingChangeEmitSpy = spyOn(
-        visualViewerService.animationPlayingChange,
-        'emit'
-      );
+      const animationPlayingChangeEmitSpy = vi
+        .spyOn(visualViewerService.animationPlayingChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.animationPlaying = true;
 
@@ -1040,40 +1067,37 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const getAnimationPositionPropertySpy = spyOnProperty(
-        visualViewerService,
-        'animationPosition',
-        'get'
-      ).and.returnValue(0.75);
+      const getAnimationPositionPropertySpy = vi
+        .spyOn(visualViewerService, 'animationPosition', 'get')
+        .mockReturnValue(0.75);
 
-      const getAnimationPlayerSetTimeSpy = spyOn<any>(
-        visualViewerService,
-        'animationPlayerSetTime'
-      );
+      const getAnimationPlayerSetTimeSpy = vi
+        .spyOn(visualViewerService as any, 'animationPlayerSetTime')
+        .mockImplementation(vi.fn());
 
       const mockAnimationPlayer = {
         play: () => {},
         stop: () => {},
       };
 
-      const getAnimationPlayerProperty = spyOnProperty<any>(
-        visualViewerService,
-        'animationPlayer',
-        'get'
-      ).and.returnValue(mockAnimationPlayer);
+      const getAnimationPlayerProperty = vi
+        .spyOn(visualViewerService as any, 'animationPlayer', 'get')
+        .mockReturnValue(mockAnimationPlayer);
 
-      const playSpy = spyOn(mockAnimationPlayer, 'play');
-      const stopSpy = spyOn(mockAnimationPlayer, 'stop');
+      const playSpy = vi
+        .spyOn(mockAnimationPlayer, 'play')
+        .mockImplementation(vi.fn());
+      const stopSpy = vi
+        .spyOn(mockAnimationPlayer, 'stop')
+        .mockImplementation(vi.fn());
 
-      const animationPlayingChangeEmitSpy = spyOn(
-        visualViewerService.animationPlayingChange,
-        'emit'
-      );
+      const animationPlayingChangeEmitSpy = vi
+        .spyOn(visualViewerService.animationPlayingChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.animationPlaying = true;
 
@@ -1095,40 +1119,37 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
-      const getAnimationPositionPropertySpy = spyOnProperty(
-        visualViewerService,
-        'animationPosition',
-        'get'
-      ).and.returnValue(0.75);
+      const getAnimationPositionPropertySpy = vi
+        .spyOn(visualViewerService, 'animationPosition', 'get')
+        .mockReturnValue(0.75);
 
-      const getAnimationPlayerSetTimeSpy = spyOn<any>(
-        visualViewerService,
-        'animationPlayerSetTime'
-      );
+      const getAnimationPlayerSetTimeSpy = vi
+        .spyOn(visualViewerService as any, 'animationPlayerSetTime')
+        .mockImplementation(vi.fn());
 
       const mockAnimationPlayer = {
         play: () => {},
         stop: () => {},
       };
 
-      const getAnimationPlayerProperty = spyOnProperty<any>(
-        visualViewerService,
-        'animationPlayer',
-        'get'
-      ).and.returnValue(mockAnimationPlayer);
+      const getAnimationPlayerProperty = vi
+        .spyOn(visualViewerService as any, 'animationPlayer', 'get')
+        .mockReturnValue(mockAnimationPlayer);
 
-      const playSpy = spyOn(mockAnimationPlayer, 'play');
-      const stopSpy = spyOn(mockAnimationPlayer, 'stop');
+      const playSpy = vi
+        .spyOn(mockAnimationPlayer, 'play')
+        .mockImplementation(vi.fn());
+      const stopSpy = vi
+        .spyOn(mockAnimationPlayer, 'stop')
+        .mockImplementation(vi.fn());
 
-      const animationPlayingChangeEmitSpy = spyOn(
-        visualViewerService.animationPlayingChange,
-        'emit'
-      );
+      const animationPlayingChangeEmitSpy = vi
+        .spyOn(visualViewerService.animationPlayingChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.animationPlaying = false;
 
@@ -1149,11 +1170,12 @@ describe('VisualViewerService', () => {
       visualViewerService['_navigationMode'] = NavigationMode.Zoom;
       expect(visualViewerService.navigationMode).toEqual(NavigationMode.Zoom);
 
-      const spyOnExecuteWhenSceneLoaded = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const spyOnExecuteWhenSceneLoaded = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.navigationMode = NavigationMode.Pan;
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(visualViewerService['_navigationMode']).toEqual(
@@ -1166,10 +1188,9 @@ describe('VisualViewerService', () => {
       visualViewerService['_navigationMode'] = NavigationMode.Zoom;
       expect(visualViewerService.navigationMode).toEqual(NavigationMode.Zoom);
 
-      const spyOnExecuteWhenSceneLoaded = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const spyOnExecuteWhenSceneLoaded = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
       visualViewerService.navigationMode = NavigationMode.Zoom;
       expect(visualViewerService.navigationMode).toEqual(NavigationMode.Zoom);
       expect(spyOnExecuteWhenSceneLoaded).toHaveBeenCalledTimes(0);
@@ -1183,10 +1204,9 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockDrawerToolbar = {
         setNavigationMode: (_navigationMode: NavigationMode) => {},
@@ -1199,22 +1219,17 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const getDrawerToolbarPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'drawerToolbar',
-        'get'
-      ).and.returnValue(mockDrawerToolbar);
+      const getDrawerToolbarPropertySpy = vi
+        .spyOn(visualViewerService as any, 'drawerToolbar', 'get')
+        .mockReturnValue(mockDrawerToolbar);
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
-      const mockDrawerToolbar_setNavigationMode = spyOn(
-        mockDrawerToolbar,
-        'setNavigationMode'
-      );
+      const mockDrawerToolbar_setNavigationMode = vi
+        .spyOn(mockDrawerToolbar, 'setNavigationMode')
+        .mockImplementation(vi.fn());
 
       visualViewerService.navigationMode = NavigationMode.Pan;
 
@@ -1233,12 +1248,13 @@ describe('VisualViewerService', () => {
     it('should do nothing when not running in browser', () => {
       expect(visualViewerService.isolateModeEnabled).toEqual(false);
 
-      const visualViewerServiceExecuteWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const visualViewerServiceExecuteWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.isolateModeEnabled = true;
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
 
@@ -1251,10 +1267,9 @@ describe('VisualViewerService', () => {
     it('should do nothing when value has not changed', () => {
       expect(visualViewerService.isolateModeEnabled).toEqual(false);
 
-      const visualViewerServiceExecuteWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      );
+      const visualViewerServiceExecuteWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(vi.fn());
 
       visualViewerService.isolateModeEnabled = false;
 
@@ -1270,10 +1285,9 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewInfo = {};
       const mockViewport = {
@@ -1303,29 +1317,19 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
-      const getViewInfoSpy = spyOn(
-        mockViewport,
-        'getViewInfo'
-      ).and.callThrough();
+      const getViewInfoSpy = vi.spyOn(mockViewport, 'getViewInfo');
 
-      const setVisualViewerServiceViewPriorToIsolateViewInfoSpy =
-        spyOnProperty<any>(
-          visualViewerService,
-          'viewPriorToIsolateViewInfo',
-          'set'
-        );
+      const setVisualViewerServiceViewPriorToIsolateViewInfoSpy = vi
+        .spyOn(visualViewerService as any, 'viewPriorToIsolateViewInfo', 'set')
+        .mockImplementation(vi.fn());
 
-      const is2DPropertySpy = spyOnProperty(
-        visualViewerService,
-        'is2D',
-        'get'
-      ).and.returnValue(true);
+      const is2DPropertySpy = vi
+        .spyOn(visualViewerService, 'is2D', 'get')
+        .mockReturnValue(true);
 
       const mockNodeRef1 = {};
       const mockNodeRef2 = {};
@@ -1337,18 +1341,17 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const isolateNodesSpy = spyOn<any>(visualViewerService, 'isolateNodes');
+      const isolateNodesSpy = vi
+        .spyOn(visualViewerService as any, 'isolateNodes')
+        .mockImplementation(vi.fn());
 
-      const getViewStateManagerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewStateManager',
-        'get'
-      ).and.returnValue(mockViewStateManager);
+      const getViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(mockViewStateManager);
 
-      const isolateModeEnabledChangeEmitSpy = spyOn(
-        visualViewerService['isolateModeEnabledChange'],
-        'emit'
-      );
+      const isolateModeEnabledChangeEmitSpy = vi
+        .spyOn(visualViewerService['isolateModeEnabledChange'], 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.isolateModeEnabled = true;
 
@@ -1375,10 +1378,9 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewInfo = {};
       const mockViewport = {
@@ -1408,29 +1410,19 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
-      const getViewInfoSpy = spyOn(
-        mockViewport,
-        'getViewInfo'
-      ).and.callThrough();
+      const getViewInfoSpy = vi.spyOn(mockViewport, 'getViewInfo');
 
-      const setVisualViewerServiceViewPriorToIsolateViewInfoSpy =
-        spyOnProperty<any>(
-          visualViewerService,
-          'viewPriorToIsolateViewInfo',
-          'set'
-        );
+      const setVisualViewerServiceViewPriorToIsolateViewInfoSpy = vi
+        .spyOn(visualViewerService as any, 'viewPriorToIsolateViewInfo', 'set')
+        .mockImplementation(vi.fn());
 
-      const is2DPropertySpy = spyOnProperty(
-        visualViewerService,
-        'is2D',
-        'get'
-      ).and.returnValue(false);
+      const is2DPropertySpy = vi
+        .spyOn(visualViewerService, 'is2D', 'get')
+        .mockReturnValue(false);
 
       const mockNodeRef1 = {};
       const mockNodeRef2 = {};
@@ -1444,18 +1436,17 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const isolateNodesSpy = spyOn<any>(visualViewerService, 'isolateNodes');
+      const isolateNodesSpy = vi
+        .spyOn(visualViewerService as any, 'isolateNodes')
+        .mockImplementation(vi.fn());
 
-      const getViewStateManagerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewStateManager',
-        'get'
-      ).and.returnValue(mockViewStateManager);
+      const getViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(mockViewStateManager);
 
-      const isolateModeEnabledChangeEmitSpy = spyOn(
-        visualViewerService['isolateModeEnabledChange'],
-        'emit'
-      );
+      const isolateModeEnabledChangeEmitSpy = vi
+        .spyOn(visualViewerService['isolateModeEnabledChange'], 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.isolateModeEnabled = true;
 
@@ -1483,10 +1474,9 @@ describe('VisualViewerService', () => {
       const mockExecuteWhenSceneLoaded = (callback: () => void) => {
         callback();
       };
-      const executeWhenSceneLoadedSpy = spyOn<any>(
-        visualViewerService,
-        'executeWhenSceneLoaded'
-      ).and.callFake(mockExecuteWhenSceneLoaded);
+      const executeWhenSceneLoadedSpy = vi
+        .spyOn(visualViewerService as any, 'executeWhenSceneLoaded')
+        .mockImplementation(mockExecuteWhenSceneLoaded);
 
       const mockViewInfo = {};
 
@@ -1494,24 +1484,21 @@ describe('VisualViewerService', () => {
         setViewInfo: (_viewInfo: any, _flyToDuration: number) => {},
       };
 
-      const setViewInfoSpy = spyOn(mockViewport, 'setViewInfo');
+      const setViewInfoSpy = vi
+        .spyOn(mockViewport, 'setViewInfo')
+        .mockImplementation(vi.fn());
 
-      const getViewPriorToIsolateViewInfoPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewPriorToIsolateViewInfo',
-        'get'
-      ).and.returnValue(mockViewInfo);
+      const getViewPriorToIsolateViewInfoPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewPriorToIsolateViewInfo', 'get')
+        .mockReturnValue(mockViewInfo);
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
-      const isolateModeEnabledChangeEmitSpy = spyOn(
-        visualViewerService['isolateModeEnabledChange'],
-        'emit'
-      );
+      const isolateModeEnabledChangeEmitSpy = vi
+        .spyOn(visualViewerService['isolateModeEnabledChange'], 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.isolateModeEnabled = false;
 
@@ -1562,10 +1549,9 @@ describe('VisualViewerService', () => {
       const setViewportReady =
         visualViewerService['setViewportReady'].bind(visualViewerService);
 
-      const viewportReadyChangeEmitSpy = spyOn(
-        visualViewerService.viewportReadyChange,
-        'emit'
-      );
+      const viewportReadyChangeEmitSpy = vi
+        .spyOn(visualViewerService.viewportReadyChange, 'emit')
+        .mockImplementation(vi.fn());
       setViewportReady(false);
 
       expect(viewportReadyChangeEmitSpy).toHaveBeenCalledTimes(0);
@@ -1577,10 +1563,9 @@ describe('VisualViewerService', () => {
       const setViewportReady =
         visualViewerService['setViewportReady'].bind(visualViewerService);
 
-      const viewportReadyChangeEmitSpy = spyOn(
-        visualViewerService.viewportReadyChange,
-        'emit'
-      );
+      const viewportReadyChangeEmitSpy = vi
+        .spyOn(visualViewerService.viewportReadyChange, 'emit')
+        .mockImplementation(vi.fn());
       setViewportReady(true);
 
       expect(viewportReadyChangeEmitSpy).toHaveBeenCalledTimes(1);
@@ -1590,11 +1575,9 @@ describe('VisualViewerService', () => {
 
   describe('activateHomeView', () => {
     it('should do nothing when not running in browser', () => {
-      const getIs2DPropertySpy = spyOnProperty(
-        visualViewerService,
-        'is2D',
-        'get'
-      ).and.returnValue(true);
+      const getIs2DPropertySpy = vi
+        .spyOn(visualViewerService, 'is2D', 'get')
+        .mockReturnValue(true);
 
       const mockViewport = {
         zoomTo: (
@@ -1612,28 +1595,25 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
-      const zoomToSpy = spyOn(mockViewport, 'zoomTo').and.callThrough();
+      const zoomToSpy = vi.spyOn(mockViewport, 'zoomTo');
 
-      const getIsolateModeEnabledPropertySpy = spyOnProperty(
-        visualViewerService,
-        'isolateModeEnabled',
-        'get'
-      ).and.returnValue(false);
+      const getIsolateModeEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'isolateModeEnabled', 'get')
+        .mockReturnValue(false);
 
       const isolateModeEnabledChange =
         visualViewerService['isolateModeEnabledChange'];
-      const isolateModeEnabledChangeEmitSpy = spyOn(
-        isolateModeEnabledChange,
-        'emit'
-      );
+      const isolateModeEnabledChangeEmitSpy = vi
+        .spyOn(isolateModeEnabledChange, 'emit')
+        .mockImplementation(vi.fn());
 
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.activateHomeView();
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
 
@@ -1645,11 +1625,9 @@ describe('VisualViewerService', () => {
     });
 
     it('should zoom to all if in 2D mode', () => {
-      const getIs2DPropertySpy = spyOnProperty(
-        visualViewerService,
-        'is2D',
-        'get'
-      ).and.returnValue(true);
+      const getIs2DPropertySpy = vi
+        .spyOn(visualViewerService, 'is2D', 'get')
+        .mockReturnValue(true);
 
       const mockViewport = {
         zoomTo: (
@@ -1667,27 +1645,22 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
-      const zoomToSpy = spyOn(mockViewport, 'zoomTo').and.callThrough();
+      const zoomToSpy = vi.spyOn(mockViewport, 'zoomTo');
 
       // We don't support isolate mode in 2D
-      const getIsolateModeEnabledPropertySpy = spyOnProperty(
-        visualViewerService,
-        'isolateModeEnabled',
-        'get'
-      ).and.returnValue(false);
+      const getIsolateModeEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'isolateModeEnabled', 'get')
+        .mockReturnValue(false);
 
       const isolateModeEnabledChange =
         visualViewerService['isolateModeEnabledChange'];
-      const isolateModeEnabledChangeEmitSpy = spyOn(
-        isolateModeEnabledChange,
-        'emit'
-      );
+      const isolateModeEnabledChangeEmitSpy = vi
+        .spyOn(isolateModeEnabledChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.activateHomeView();
 
@@ -1699,47 +1672,41 @@ describe('VisualViewerService', () => {
     });
 
     it('should call setViewInfo using saved initial view info if in 3D mode and not in isolate mode', () => {
-      const getIs2DPropertySpy = spyOnProperty(
-        visualViewerService,
-        'is2D',
-        'get'
-      ).and.returnValue(false);
+      const getIs2DPropertySpy = vi
+        .spyOn(visualViewerService, 'is2D', 'get')
+        .mockReturnValue(false);
 
       const mockViewport = {
         setViewInfo: (_viewInfo: any, _flyToDuration: number) => {},
       };
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
       const mockInitialViewInfo = {};
-      const getInitialViewInfoPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'initialViewInfo'
-      ).and.returnValue(mockInitialViewInfo);
-      const getFlyToDurationInSecondsPropertySpy = spyOnProperty<any>(
-        visualViewerService,
+      const getInitialViewInfoPropertySpy = vi
+        .spyOn(visualViewerService as any, 'initialViewInfo', 'get')
+        .mockReturnValue(mockInitialViewInfo);
+      const getFlyToDurationInSecondsPropertySpy = vi.spyOn(
+        visualViewerService as any,
         'flyToDurationInSeconds',
         'get'
-      ).and.callThrough();
+      );
 
-      const setViewInfoSpy = spyOn(mockViewport, 'setViewInfo');
+      const setViewInfoSpy = vi
+        .spyOn(mockViewport, 'setViewInfo')
+        .mockImplementation(vi.fn());
 
-      const getIsolateModeEnabledPropertySpy = spyOnProperty(
-        visualViewerService,
-        'isolateModeEnabled',
-        'get'
-      ).and.returnValue(false);
+      const getIsolateModeEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'isolateModeEnabled', 'get')
+        .mockReturnValue(false);
 
       const isolateModeEnabledChange =
         visualViewerService['isolateModeEnabledChange'];
-      const isolateModeEnabledChangeEmitSpy = spyOn(
-        isolateModeEnabledChange,
-        'emit'
-      );
+      const isolateModeEnabledChangeEmitSpy = vi
+        .spyOn(isolateModeEnabledChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.activateHomeView();
 
@@ -1753,46 +1720,41 @@ describe('VisualViewerService', () => {
     });
 
     it('should call setViewInfo using saved initial view info if in 3D mode and exit out of isolate mode if in isolate mode', () => {
-      const getIs2DPropertySpy = spyOnProperty(
-        visualViewerService,
-        'is2D',
-        'get'
-      ).and.returnValue(false);
+      const getIs2DPropertySpy = vi
+        .spyOn(visualViewerService, 'is2D', 'get')
+        .mockReturnValue(false);
 
       const mockViewport = {
         setViewInfo: (_viewInfo: any, _flyToDuration: number) => {},
       };
 
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport',
-        'get'
-      ).and.returnValue(mockViewport);
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
 
       const mockInitialViewInfo = {};
-      const getInitialViewInfoPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'initialViewInfo'
-      ).and.returnValue(mockInitialViewInfo);
-      const getFlyToDurationInSecondsPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'flyToDurationInSeconds'
-      ).and.callThrough();
-
-      const setViewInfoSpy = spyOn(mockViewport, 'setViewInfo');
-
-      const getIsolateModeEnabledPropertySpy = spyOnProperty(
-        visualViewerService,
-        'isolateModeEnabled',
+      const getInitialViewInfoPropertySpy = vi
+        .spyOn(visualViewerService as any, 'initialViewInfo', 'get')
+        .mockReturnValue(mockInitialViewInfo);
+      const getFlyToDurationInSecondsPropertySpy = vi.spyOn(
+        visualViewerService as any,
+        'flyToDurationInSeconds',
         'get'
-      ).and.returnValue(true);
+      );
+
+      const setViewInfoSpy = vi
+        .spyOn(mockViewport, 'setViewInfo')
+        .mockImplementation(vi.fn());
+
+      const getIsolateModeEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'isolateModeEnabled', 'get')
+        .mockReturnValue(true);
 
       const isolateModeEnabledChange =
         visualViewerService['isolateModeEnabledChange'];
-      const isolateModeEnabledChangeEmitSpy = spyOn(
-        isolateModeEnabledChange,
-        'emit'
-      );
+      const isolateModeEnabledChangeEmitSpy = vi
+        .spyOn(isolateModeEnabledChange, 'emit')
+        .mockImplementation(vi.fn());
 
       visualViewerService.activateHomeView();
 
@@ -1810,23 +1772,21 @@ describe('VisualViewerService', () => {
 
   describe('playAnimation', () => {
     it('should do nothing when not running in browser', () => {
-      const setAnimationPlayingPropertySpy = spyOnProperty(
-        visualViewerService,
-        'animationPlaying',
-        'set'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const setAnimationPlayingPropertySpy = vi
+        .spyOn(visualViewerService, 'animationPlaying', 'set')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.playAnimation();
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(setAnimationPlayingPropertySpy).toHaveBeenCalledTimes(0);
     });
 
     it('should set animationPlaying property to true', () => {
-      const setAnimationPlayingPropertySpy = spyOnProperty(
-        visualViewerService,
-        'animationPlaying',
-        'set'
-      );
+      const setAnimationPlayingPropertySpy = vi
+        .spyOn(visualViewerService, 'animationPlaying', 'set')
+        .mockImplementation(vi.fn());
 
       visualViewerService.playAnimation();
 
@@ -1837,23 +1797,21 @@ describe('VisualViewerService', () => {
 
   describe('pauseAnimation', () => {
     it('should do nothing when not running in browser', () => {
-      const setAnimationPlayingPropertySpy = spyOnProperty(
-        visualViewerService,
-        'animationPlaying',
-        'set'
-      );
-      const isBrowserSpy = spyOn(windowRef, 'isBrowser').and.returnValue(false);
+      const setAnimationPlayingPropertySpy = vi
+        .spyOn(visualViewerService, 'animationPlaying', 'set')
+        .mockImplementation(vi.fn());
+      const isBrowserSpy = vi
+        .spyOn(windowRef, 'isBrowser')
+        .mockReturnValue(false);
       visualViewerService.pauseAnimation();
       expect(isBrowserSpy).toHaveBeenCalledTimes(1);
       expect(setAnimationPlayingPropertySpy).toHaveBeenCalledTimes(0);
     });
 
     it('should set animationPlaying property to false', () => {
-      const setAnimationPlayingPropertySpy = spyOnProperty(
-        visualViewerService,
-        'animationPlaying',
-        'set'
-      );
+      const setAnimationPlayingPropertySpy = vi
+        .spyOn(visualViewerService, 'animationPlaying', 'set')
+        .mockImplementation(vi.fn());
 
       visualViewerService.pauseAnimation();
 
@@ -1875,43 +1833,38 @@ describe('VisualViewerService', () => {
       expect(visualViewerService.navigationMode).toBeUndefined();
       expect(visualViewerService.selectedProductCodes).toBeUndefined();
 
-      spyOnProperty(visualViewerService, 'is2D', 'get').and.returnValue(false);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(false);
 
-      const setVisualViewerServiceBackgroundTopColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'backgroundTopColor',
-        'set'
-      );
-      const setVisualViewerServiceBackgroundBottomColorPropertySpy =
-        spyOnProperty(visualViewerService, 'backgroundBottomColor', 'set');
-      const setVisualViewerServiceHotspotSelectionColorPropertySpy =
-        spyOnProperty(visualViewerService, 'hotspotSelectionColor', 'set');
-      const setVisualViewerServiceShowAllHotspotsColorPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsColor', 'set');
-      const setVisualViewerServiceOutlineColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineColor',
-        'set'
-      );
-      const setVisualViewerServiceOutlineWidthPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineWidth',
-        'set'
-      );
-      const setVisualViewerServiceSelectionModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'selectionMode',
-        'set'
-      );
-      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsEnabled', 'set');
-      const setVisualViewerServiceNavigationModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'navigationMode',
-        'set'
-      );
-      const setVisualViewerServiceSelectedProductCodesPropertySpy =
-        spyOnProperty(visualViewerService, 'selectedProductCodes', 'set');
+      const setVisualViewerServiceBackgroundTopColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundTopColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceBackgroundBottomColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundBottomColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceHotspotSelectionColorPropertySpy = vi
+        .spyOn(visualViewerService, 'hotspotSelectionColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsColorPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineColorPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineWidthPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineWidth', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectionModePropertySpy = vi
+        .spyOn(visualViewerService, 'selectionMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsEnabled', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceNavigationModePropertySpy = vi
+        .spyOn(visualViewerService, 'navigationMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectedProductCodesPropertySpy = vi
+        .spyOn(visualViewerService, 'selectedProductCodes', 'set')
+        .mockImplementation(vi.fn());
 
       const setInitialPropertyValues =
         visualViewerService['setInitialPropertyValues'].bind(
@@ -1965,43 +1918,38 @@ describe('VisualViewerService', () => {
     it('should default to Pan navigation mode in 2D mode if a navigation mode has not been set', () => {
       visualViewerService.navigationMode = NavigationMode.Turntable; // Not usable in 2D mode
 
-      spyOnProperty(visualViewerService, 'is2D', 'get').and.returnValue(true);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(true);
 
-      const setVisualViewerServiceBackgroundTopColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'backgroundTopColor',
-        'set'
-      );
-      const setVisualViewerServiceBackgroundBottomColorPropertySpy =
-        spyOnProperty(visualViewerService, 'backgroundBottomColor', 'set');
-      const setVisualViewerServiceHotspotSelectionColorPropertySpy =
-        spyOnProperty(visualViewerService, 'hotspotSelectionColor', 'set');
-      const setVisualViewerServiceShowAllHotspotsColorPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsColor', 'set');
-      const setVisualViewerServiceOutlineColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineColor',
-        'set'
-      );
-      const setVisualViewerServiceOutlineWidthPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineWidth',
-        'set'
-      );
-      const setVisualViewerServiceSelectionModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'selectionMode',
-        'set'
-      );
-      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsEnabled', 'set');
-      const setVisualViewerServiceNavigationModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'navigationMode',
-        'set'
-      );
-      const setVisualViewerServiceSelectedProductCodesPropertySpy =
-        spyOnProperty(visualViewerService, 'selectedProductCodes', 'set');
+      const setVisualViewerServiceBackgroundTopColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundTopColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceBackgroundBottomColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundBottomColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceHotspotSelectionColorPropertySpy = vi
+        .spyOn(visualViewerService, 'hotspotSelectionColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsColorPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineColorPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineWidthPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineWidth', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectionModePropertySpy = vi
+        .spyOn(visualViewerService, 'selectionMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsEnabled', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceNavigationModePropertySpy = vi
+        .spyOn(visualViewerService, 'navigationMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectedProductCodesPropertySpy = vi
+        .spyOn(visualViewerService, 'selectedProductCodes', 'set')
+        .mockImplementation(vi.fn());
 
       const setInitialPropertyValues =
         visualViewerService['setInitialPropertyValues'].bind(
@@ -2055,43 +2003,38 @@ describe('VisualViewerService', () => {
     it('should default to Pan navigation mode in 2D mode if a navigation mode that is not supported in 2D mode has been set', () => {
       expect(visualViewerService.navigationMode).toBeUndefined();
 
-      spyOnProperty(visualViewerService, 'is2D', 'get').and.returnValue(true);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(true);
 
-      const setVisualViewerServiceBackgroundTopColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'backgroundTopColor',
-        'set'
-      );
-      const setVisualViewerServiceBackgroundBottomColorPropertySpy =
-        spyOnProperty(visualViewerService, 'backgroundBottomColor', 'set');
-      const setVisualViewerServiceHotspotSelectionColorPropertySpy =
-        spyOnProperty(visualViewerService, 'hotspotSelectionColor', 'set');
-      const setVisualViewerServiceShowAllHotspotsColorPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsColor', 'set');
-      const setVisualViewerServiceOutlineColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineColor',
-        'set'
-      );
-      const setVisualViewerServiceOutlineWidthPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineWidth',
-        'set'
-      );
-      const setVisualViewerServiceSelectionModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'selectionMode',
-        'set'
-      );
-      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsEnabled', 'set');
-      const setVisualViewerServiceNavigationModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'navigationMode',
-        'set'
-      );
-      const setVisualViewerServiceSelectedProductCodesPropertySpy =
-        spyOnProperty(visualViewerService, 'selectedProductCodes', 'set');
+      const setVisualViewerServiceBackgroundTopColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundTopColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceBackgroundBottomColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundBottomColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceHotspotSelectionColorPropertySpy = vi
+        .spyOn(visualViewerService, 'hotspotSelectionColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsColorPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineColorPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineWidthPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineWidth', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectionModePropertySpy = vi
+        .spyOn(visualViewerService, 'selectionMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsEnabled', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceNavigationModePropertySpy = vi
+        .spyOn(visualViewerService, 'navigationMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectedProductCodesPropertySpy = vi
+        .spyOn(visualViewerService, 'selectedProductCodes', 'set')
+        .mockImplementation(vi.fn());
 
       const setInitialPropertyValues =
         visualViewerService['setInitialPropertyValues'].bind(
@@ -2154,43 +2097,38 @@ describe('VisualViewerService', () => {
       visualViewerService.navigationMode = NavigationMode.Turntable;
       visualViewerService['_selectedProductCodes'] = ['p1'];
 
-      spyOnProperty(visualViewerService, 'is2D', 'get').and.returnValue(false);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(false);
 
-      const setVisualViewerServiceBackgroundTopColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'backgroundTopColor',
-        'set'
-      );
-      const setVisualViewerServiceBackgroundBottomColorPropertySpy =
-        spyOnProperty(visualViewerService, 'backgroundBottomColor', 'set');
-      const setVisualViewerServiceHotspotSelectionColorPropertySpy =
-        spyOnProperty(visualViewerService, 'hotspotSelectionColor', 'set');
-      const setVisualViewerServiceShowAllHotspotsColorPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsColor', 'set');
-      const setVisualViewerServiceOutlineColorPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineColor',
-        'set'
-      );
-      const setVisualViewerServiceOutlineWidthPropertySpy = spyOnProperty(
-        visualViewerService,
-        'outlineWidth',
-        'set'
-      );
-      const setVisualViewerServiceSelectionModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'selectionMode',
-        'set'
-      );
-      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy =
-        spyOnProperty(visualViewerService, 'showAllHotspotsEnabled', 'set');
-      const setVisualViewerServiceNavigationModePropertySpy = spyOnProperty(
-        visualViewerService,
-        'navigationMode',
-        'set'
-      );
-      const setVisualViewerServiceSelectedProductCodesPropertySpy =
-        spyOnProperty(visualViewerService, 'selectedProductCodes', 'set');
+      const setVisualViewerServiceBackgroundTopColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundTopColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceBackgroundBottomColorPropertySpy = vi
+        .spyOn(visualViewerService, 'backgroundBottomColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceHotspotSelectionColorPropertySpy = vi
+        .spyOn(visualViewerService, 'hotspotSelectionColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsColorPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineColorPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineColor', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceOutlineWidthPropertySpy = vi
+        .spyOn(visualViewerService, 'outlineWidth', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectionModePropertySpy = vi
+        .spyOn(visualViewerService, 'selectionMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceShowAllHotspotsEnabledPropertySpy = vi
+        .spyOn(visualViewerService, 'showAllHotspotsEnabled', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceNavigationModePropertySpy = vi
+        .spyOn(visualViewerService, 'navigationMode', 'set')
+        .mockImplementation(vi.fn());
+      const setVisualViewerServiceSelectedProductCodesPropertySpy = vi
+        .spyOn(visualViewerService, 'selectedProductCodes', 'set')
+        .mockImplementation(vi.fn());
 
       const setInitialPropertyValues =
         visualViewerService['setInitialPropertyValues'].bind(
@@ -2233,7 +2171,7 @@ describe('VisualViewerService', () => {
   });
 
   describe('executeWhenSceneLoaded', () => {
-    it('should invoke callback when sceneLoadInfo$ produces a SceneLoadInfo with a sceneLoadState of SceneLoadState.Loaded', (done) => {
+    it('should invoke callback when sceneLoadInfo$ produces a SceneLoadInfo with a sceneLoadState of SceneLoadState.Loaded', () => {
       const notStartedSceneLoadInfo = <SceneLoadInfo>{
         sceneLoadState: SceneLoadState.NotStarted,
       };
@@ -2252,17 +2190,14 @@ describe('VisualViewerService', () => {
         loadingSceneLoadInfo,
         loadedSceneLoadInfo,
       ];
-      const getSceneLoadInfoPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'sceneLoadInfo$',
-        'get'
-      ).and.returnValue(from(sceneLoadInfos));
+      const getSceneLoadInfoPropertySpy = vi
+        .spyOn(visualViewerService as any, 'sceneLoadInfo$', 'get')
+        .mockReturnValue(from(sceneLoadInfos));
 
-      visualViewerService['executeWhenSceneLoaded'](
-        (loadedSceneLoadInfo: LoadedSceneInfo) => {
-          expect(loadedSceneLoadInfo).toEqual(loadedSceneLoadInfo);
-          done();
-        }
+      const callback = vi.fn();
+      visualViewerService['executeWhenSceneLoaded'](callback);
+      expect(callback).toHaveBeenCalledExactlyOnceWith(
+        loadedSceneLoadInfo.loadedSceneInfo
       );
 
       expect(getSceneLoadInfoPropertySpy).toHaveBeenCalledTimes(1);
@@ -2284,17 +2219,13 @@ describe('VisualViewerService', () => {
         loadingSceneLoadInfo,
         loadedSceneLoadInfo,
       ];
-      const getSceneLoadInfoPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'sceneLoadInfo$',
-        'get'
-      ).and.returnValue(from(sceneLoadInfos));
+      const getSceneLoadInfoPropertySpy = vi
+        .spyOn(visualViewerService as any, 'sceneLoadInfo$', 'get')
+        .mockReturnValue(from(sceneLoadInfos));
 
-      visualViewerService['executeWhenSceneLoaded'](
-        (_loadedSceneLoadInfo: LoadedSceneInfo) => {
-          fail('not expecting callback to be invoked');
-        }
-      );
+      const callback = vi.fn();
+      visualViewerService['executeWhenSceneLoaded'](callback);
+      expect(callback).not.toHaveBeenCalled();
 
       expect(getSceneLoadInfoPropertySpy).toHaveBeenCalledTimes(1);
     });
@@ -2351,11 +2282,11 @@ describe('VisualViewerService', () => {
         getNodeContentType: (nodeRef: FakeNodeRef) => nodeRef.contentType,
       };
 
-      spyOnProperty<any>(
-        visualViewerService,
+      vi.spyOn(
+        visualViewerService as any,
         'nodeHierarchy',
         'get'
-      ).and.returnValue(mockNodeHierarchy);
+      ).mockReturnValue(mockNodeHierarchy);
 
       const leafNodeRefs: FakeNodeRef[] = [];
       const descendentLeafNodesRefs = visualViewerService['getLeafDescendants'](
@@ -2420,11 +2351,11 @@ describe('VisualViewerService', () => {
         getNodeContentType: (nodeRef: FakeNodeRef) => nodeRef.contentType,
       };
 
-      spyOnProperty<any>(
-        visualViewerService,
+      vi.spyOn(
+        visualViewerService as any,
         'nodeHierarchy',
         'get'
-      ).and.returnValue(mockNodeHierarchy);
+      ).mockReturnValue(mockNodeHierarchy);
 
       const leafNodeRefs: FakeNodeRef[] = [];
       const descendentLeafNodesRefs = visualViewerService['getLeafDescendants'](
@@ -2497,11 +2428,11 @@ describe('VisualViewerService', () => {
         getNodeContentType: (nodeRef: FakeNodeRef) => nodeRef.contentType,
       };
 
-      spyOnProperty<any>(
-        visualViewerService,
+      vi.spyOn(
+        visualViewerService as any,
         'nodeHierarchy',
         'get'
-      ).and.returnValue(mockNodeHierarchy);
+      ).mockReturnValue(mockNodeHierarchy);
 
       const descendentLeafNodesRefs =
         visualViewerService['getAllLeafNodeRefs']();
@@ -2526,15 +2457,12 @@ describe('VisualViewerService', () => {
       const nodeRefs = [{}, {}];
       const sceneIds = ['nodeId1', 'nodeId2'];
 
-      const getScenePropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'scene',
-        'get'
-      ).and.returnValue(mockScene);
-      const persistentIdToNodeRefSpy = spyOn(
-        mockScene,
-        'persistentIdToNodeRef'
-      ).and.returnValue(nodeRefs);
+      const getScenePropertySpy = vi
+        .spyOn(visualViewerService as any, 'scene', 'get')
+        .mockReturnValue(mockScene);
+      const persistentIdToNodeRefSpy = vi
+        .spyOn(mockScene, 'persistentIdToNodeRef')
+        .mockReturnValue(nodeRefs);
 
       const persistentIdToNodeRef = visualViewerService[
         'persistentIdToNodeRef'
@@ -2564,15 +2492,12 @@ describe('VisualViewerService', () => {
       const nodeRefs = [{}, {}];
       const sceneIds = ['nodeId1', 'nodeId2'];
 
-      const getScenePropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'scene',
-        'get'
-      ).and.returnValue(mockScene);
-      const nodeRefToPersistentIdSpy = spyOn(
-        mockScene,
-        'nodeRefToPersistentId'
-      ).and.returnValue(sceneIds);
+      const getScenePropertySpy = vi
+        .spyOn(visualViewerService as any, 'scene', 'get')
+        .mockReturnValue(mockScene);
+      const nodeRefToPersistentIdSpy = vi
+        .spyOn(mockScene, 'nodeRefToPersistentId')
+        .mockReturnValue(sceneIds);
 
       const nodeRefToPersistentId = visualViewerService[
         'nodeRefToPersistentId'
@@ -2597,15 +2522,13 @@ describe('VisualViewerService', () => {
         },
       };
 
-      const getViewStateManagerPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewStateManager'
-      ).and.returnValue(mockViewStateManager);
+      const getViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(mockViewStateManager);
 
-      const viewStateManagerGetImplementationSpy = spyOn(
-        mockViewStateManager,
-        'getImplementation'
-      );
+      const viewStateManagerGetImplementationSpy = vi
+        .spyOn(mockViewStateManager, 'getImplementation')
+        .mockImplementation(vi.fn());
 
       const getViewStateManagerImplementation = visualViewerService[
         'getViewStateManagerImplementation'
@@ -2624,37 +2547,31 @@ describe('VisualViewerService', () => {
 
       const selectedNodeRefs = [nodeRef1, nodeRef2];
 
-      const visualViewerServicePersistentIdToNodeRefSpy = spyOn<any>(
-        visualViewerService,
-        'persistentIdToNodeRef'
-      ).and.returnValue(selectedNodeRefs);
+      const visualViewerServicePersistentIdToNodeRefSpy = vi
+        .spyOn(visualViewerService as any, 'persistentIdToNodeRef')
+        .mockReturnValue(selectedNodeRefs);
 
-      spyOnProperty(visualViewerService, 'is2D').and.returnValue(true);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(true);
 
-      const visualViewerServiceHandleSelectedNodes2D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes2D'
-      );
+      const visualViewerServiceHandleSelectedNodes2D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes2D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceHandleSelectedNodes3D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes3D'
-      );
+      const visualViewerServiceHandleSelectedNodes3D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes3D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceSetShouldRenderFrame = spyOn<any>(
-        visualViewerService,
-        'setShouldRenderFrame'
-      );
+      const visualViewerServiceSetShouldRenderFrame = vi
+        .spyOn(visualViewerService as any, 'setShouldRenderFrame')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceIsolateModeEnabled = spyOnProperty<any>(
-        visualViewerService,
-        'isolateModeEnabled'
-      ).and.returnValue(false);
+      const visualViewerServiceIsolateModeEnabled = vi
+        .spyOn(visualViewerService as any, 'isolateModeEnabled', 'get')
+        .mockReturnValue(false);
 
-      const visualViewerServiceIsolateNodesSpy = spyOn<any>(
-        visualViewerService,
-        'isolateNodes'
-      );
+      const visualViewerServiceIsolateNodesSpy = vi
+        .spyOn(visualViewerService as any, 'isolateNodes')
+        .mockImplementation(vi.fn());
 
       const handleSelectedNodeIds = visualViewerService[
         'handleSelectedNodeIds'
@@ -2682,37 +2599,31 @@ describe('VisualViewerService', () => {
 
       const selectedNodeRefs = [nodeRef1, nodeRef2];
 
-      const visualViewerServicePersistentIdToNodeRefSpy = spyOn<any>(
-        visualViewerService,
-        'persistentIdToNodeRef'
-      ).and.returnValue(selectedNodeRefs);
+      const visualViewerServicePersistentIdToNodeRefSpy = vi
+        .spyOn(visualViewerService as any, 'persistentIdToNodeRef')
+        .mockReturnValue(selectedNodeRefs);
 
-      spyOnProperty(visualViewerService, 'is2D').and.returnValue(false);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(false);
 
-      const visualViewerServiceHandleSelectedNodes2D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes2D'
-      );
+      const visualViewerServiceHandleSelectedNodes2D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes2D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceHandleSelectedNodes3D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes3D'
-      );
+      const visualViewerServiceHandleSelectedNodes3D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes3D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceSetShouldRenderFrame = spyOn<any>(
-        visualViewerService,
-        'setShouldRenderFrame'
-      );
+      const visualViewerServiceSetShouldRenderFrame = vi
+        .spyOn(visualViewerService as any, 'setShouldRenderFrame')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceIsolateModeEnabledSpy = spyOnProperty<any>(
-        visualViewerService,
-        'isolateModeEnabled'
-      ).and.returnValue(false);
+      const visualViewerServiceIsolateModeEnabledSpy = vi
+        .spyOn(visualViewerService as any, 'isolateModeEnabled', 'get')
+        .mockReturnValue(false);
 
-      const visualViewerServiceIsolateNodesSpy = spyOn<any>(
-        visualViewerService,
-        'isolateNodes'
-      );
+      const visualViewerServiceIsolateNodesSpy = vi
+        .spyOn(visualViewerService as any, 'isolateNodes')
+        .mockImplementation(vi.fn());
 
       const handleSelectedNodeIds = visualViewerService[
         'handleSelectedNodeIds'
@@ -2736,37 +2647,31 @@ describe('VisualViewerService', () => {
     it('should call handleSelectedNodes3D and trigger frame render when in 3D mode and in isolate mode but no nodes selected', () => {
       const selectedNodeRefs: NodeRef[] = [];
 
-      const visualViewerServicePersistentIdToNodeRefSpy = spyOn<any>(
-        visualViewerService,
-        'persistentIdToNodeRef'
-      ).and.returnValue(selectedNodeRefs);
+      const visualViewerServicePersistentIdToNodeRefSpy = vi
+        .spyOn(visualViewerService as any, 'persistentIdToNodeRef')
+        .mockReturnValue(selectedNodeRefs);
 
-      spyOnProperty(visualViewerService, 'is2D').and.returnValue(false);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(false);
 
-      const visualViewerServiceHandleSelectedNodes2D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes2D'
-      );
+      const visualViewerServiceHandleSelectedNodes2D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes2D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceHandleSelectedNodes3D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes3D'
-      );
+      const visualViewerServiceHandleSelectedNodes3D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes3D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceSetShouldRenderFrame = spyOn<any>(
-        visualViewerService,
-        'setShouldRenderFrame'
-      );
+      const visualViewerServiceSetShouldRenderFrame = vi
+        .spyOn(visualViewerService as any, 'setShouldRenderFrame')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceIsolateModeEnabled = spyOnProperty<any>(
-        visualViewerService,
-        'isolateModeEnabled'
-      ).and.returnValue(true);
+      const visualViewerServiceIsolateModeEnabled = vi
+        .spyOn(visualViewerService as any, 'isolateModeEnabled', 'get')
+        .mockReturnValue(true);
 
-      const visualViewerServiceIsolateNodesSpy = spyOn<any>(
-        visualViewerService,
-        'isolateNodes'
-      );
+      const visualViewerServiceIsolateNodesSpy = vi
+        .spyOn(visualViewerService as any, 'isolateNodes')
+        .mockImplementation(vi.fn());
 
       const handleSelectedNodeIds = visualViewerService[
         'handleSelectedNodeIds'
@@ -2793,37 +2698,31 @@ describe('VisualViewerService', () => {
 
       const selectedNodeRefs = [nodeRef1, nodeRef2];
 
-      const visualViewerServicePersistentIdToNodeRefSpy = spyOn<any>(
-        visualViewerService,
-        'persistentIdToNodeRef'
-      ).and.returnValue(selectedNodeRefs);
+      const visualViewerServicePersistentIdToNodeRefSpy = vi
+        .spyOn(visualViewerService as any, 'persistentIdToNodeRef')
+        .mockReturnValue(selectedNodeRefs);
 
-      spyOnProperty(visualViewerService, 'is2D').and.returnValue(false);
+      vi.spyOn(visualViewerService, 'is2D', 'get').mockReturnValue(false);
 
-      const visualViewerServiceHandleSelectedNodes2D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes2D'
-      );
+      const visualViewerServiceHandleSelectedNodes2D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes2D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceHandleSelectedNodes3D = spyOn<any>(
-        visualViewerService,
-        'handleSelectedNodes3D'
-      );
+      const visualViewerServiceHandleSelectedNodes3D = vi
+        .spyOn(visualViewerService as any, 'handleSelectedNodes3D')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceSetShouldRenderFrame = spyOn<any>(
-        visualViewerService,
-        'setShouldRenderFrame'
-      );
+      const visualViewerServiceSetShouldRenderFrame = vi
+        .spyOn(visualViewerService as any, 'setShouldRenderFrame')
+        .mockImplementation(vi.fn());
 
-      const visualViewerServiceIsolateModeEnabled = spyOnProperty<any>(
-        visualViewerService,
-        'isolateModeEnabled'
-      ).and.returnValue(true);
+      const visualViewerServiceIsolateModeEnabled = vi
+        .spyOn(visualViewerService as any, 'isolateModeEnabled', 'get')
+        .mockReturnValue(true);
 
-      const visualViewerServiceIsolateNodesSpy = spyOn<any>(
-        visualViewerService,
-        'isolateNodes'
-      );
+      const visualViewerServiceIsolateNodesSpy = vi
+        .spyOn(visualViewerService as any, 'isolateNodes')
+        .mockImplementation(vi.fn());
 
       const handleSelectedNodeIds = visualViewerService[
         'handleSelectedNodeIds'
@@ -2869,16 +2768,13 @@ describe('VisualViewerService', () => {
         ) => {},
       };
 
-      const getVisualViewerServiceViewStateManagerPropertySpy =
-        spyOnProperty<any>(
-          visualViewerService,
-          'viewStateManager'
-        ).and.returnValue(viewStateManager);
+      const getVisualViewerServiceViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(viewStateManager);
 
-      const viewStateManagerSetSelectionStatesSpy = spyOn(
-        viewStateManager,
-        'setSelectionStates'
-      );
+      const viewStateManagerSetSelectionStatesSpy = vi
+        .spyOn(viewStateManager, 'setSelectionStates')
+        .mockImplementation(vi.fn());
 
       const handleSelectedNodes2D = visualViewerService[
         'handleSelectedNodes2D'
@@ -2935,21 +2831,16 @@ describe('VisualViewerService', () => {
         ) => {},
       };
 
-      const getVisualViewerServiceViewStateManagerPropertySpy =
-        spyOnProperty<any>(
-          visualViewerService,
-          'viewStateManager'
-        ).and.returnValue(viewStateManager);
-      const visualViewerServiceGetViewStateManagerImplementationSpy =
-        spyOn<any>(
-          visualViewerService,
-          'getViewStateManagerImplementation'
-        ).and.returnValue(viewStateManager);
+      const getVisualViewerServiceViewStateManagerPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewStateManager', 'get')
+        .mockReturnValue(viewStateManager);
+      const visualViewerServiceGetViewStateManagerImplementationSpy = vi
+        .spyOn(visualViewerService as any, 'getViewStateManagerImplementation')
+        .mockReturnValue(viewStateManager);
 
-      const viewStateManagerSetOutliningStatesSpy = spyOn(
-        viewStateManager,
-        'setOutliningStates'
-      );
+      const viewStateManagerSetOutliningStatesSpy = vi
+        .spyOn(viewStateManager, 'setOutliningStates')
+        .mockImplementation(vi.fn());
 
       const handleSelectedNodes3D = visualViewerService[
         'handleSelectedNodes3D'
@@ -2986,14 +2877,12 @@ describe('VisualViewerService', () => {
       const mockViewport = {
         setShouldRenderFrame: () => {},
       };
-      const getViewportPropertySpy = spyOnProperty<any>(
-        visualViewerService,
-        'viewport'
-      ).and.returnValue(mockViewport);
-      const viewportSetShouldRenderFrameSpy = spyOn<any>(
-        mockViewport,
-        'setShouldRenderFrame'
-      );
+      const getViewportPropertySpy = vi
+        .spyOn(visualViewerService as any, 'viewport', 'get')
+        .mockReturnValue(mockViewport);
+      const viewportSetShouldRenderFrameSpy = vi
+        .spyOn(mockViewport as any, 'setShouldRenderFrame')
+        .mockImplementation(vi.fn());
 
       const setShouldRenderFrame = visualViewerService[
         'setShouldRenderFrame'
@@ -3023,7 +2912,7 @@ describe('VisualViewerService', () => {
   });
 
   describe('onSelectionChanged', () => {
-    it('should lookup product codes for outlined scene nodes and emit selectedProductCodesChange event', (done) => {
+    it('should lookup product codes for outlined scene nodes and emit selectedProductCodesChange event', async () => {
       const fakeNodeRefs = [{}, {}];
       const fakeNodeSids = ['nodeId1', 'nodeId2'];
       const fakeProductCodes = ['productCode1', 'productCode2'];
@@ -3044,31 +2933,24 @@ describe('VisualViewerService', () => {
         'selectedProductCodesChange'
       ] as EventEmitter<string[]>;
 
-      const nodeRefToPersistentIdSpy = spyOn<any>(
-        visualViewerService,
-        'nodeRefToPersistentId'
-      ).and.returnValue(fakeNodeSids);
+      const nodeRefToPersistentIdSpy = vi
+        .spyOn(visualViewerService as any, 'nodeRefToPersistentId')
+        .mockReturnValue(fakeNodeSids);
 
       mockSceneNodeToProductLookupService.lookupProductCodes$ =
         fakeProductCodesObservable;
 
-      const lookupProductCodesSpy = spyOn(
+      const lookupProductCodesSpy = vi.spyOn(
         sceneNodeToProductLookupService,
         'lookupProductCodes'
-      ).and.callThrough();
+      );
 
-      const selectedProductCodesChangeEmitSpy = spyOn(
+      const selectedProductCodesChangeEmitSpy = vi.spyOn(
         selectedProductCodesChange,
         'emit'
-      ).and.callThrough();
+      );
 
-      selectedProductCodesChange.subscribe((productCodes: string[]) => {
-        expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledTimes(1);
-        expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledWith(
-          productCodes
-        );
-        done();
-      });
+      const emission = firstValueFrom(selectedProductCodesChange);
 
       const onSelectionChanged = visualViewerService['onSelectionChanged'].bind(
         visualViewerService
@@ -3078,11 +2960,18 @@ describe('VisualViewerService', () => {
 
       expect(nodeRefToPersistentIdSpy).toHaveBeenCalledTimes(1);
       expect(lookupProductCodesSpy).toHaveBeenCalledTimes(1);
+
+      const productCodes: string[] = await emission;
+
+      expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledTimes(1);
+      expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledWith(
+        productCodes
+      );
     });
   });
 
   describe('onOutliningChanged', () => {
-    it('should lookup product codes for outlined scene nodes and emit selectedProductCodesChange event', (done) => {
+    it('should lookup product codes for outlined scene nodes and emit selectedProductCodesChange event', async () => {
       const fakeNodeRefs = [{}, {}];
       const fakeNodeSids = ['nodeId1', 'nodeId2'];
       const fakeProductCodes = ['productCode1', 'productCode2'];
@@ -3105,31 +2994,24 @@ describe('VisualViewerService', () => {
         'selectedProductCodesChange'
       ] as EventEmitter<string[]>;
 
-      const nodeRefToPersistentIdSpy = spyOn<any>(
-        visualViewerService,
-        'nodeRefToPersistentId'
-      ).and.returnValue(fakeNodeSids);
+      const nodeRefToPersistentIdSpy = vi
+        .spyOn(visualViewerService as any, 'nodeRefToPersistentId')
+        .mockReturnValue(fakeNodeSids);
 
       mockSceneNodeToProductLookupService.lookupProductCodes$ =
         fakeProductCodesObservable;
 
-      const lookupProductCodesSpy = spyOn(
+      const lookupProductCodesSpy = vi.spyOn(
         sceneNodeToProductLookupService,
         'lookupProductCodes'
-      ).and.callThrough();
+      );
 
-      const selectedProductCodesChangeEmitSpy = spyOn(
+      const selectedProductCodesChangeEmitSpy = vi.spyOn(
         selectedProductCodesChange,
         'emit'
-      ).and.callThrough();
+      );
 
-      selectedProductCodesChange.subscribe((productCodes: string[]) => {
-        expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledTimes(1);
-        expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledWith(
-          productCodes
-        );
-        done();
-      });
+      const emission = firstValueFrom(selectedProductCodesChange);
 
       const onOutliningChanged = visualViewerService['onOutliningChanged'].bind(
         visualViewerService
@@ -3139,6 +3021,13 @@ describe('VisualViewerService', () => {
 
       expect(nodeRefToPersistentIdSpy).toHaveBeenCalledTimes(1);
       expect(lookupProductCodesSpy).toHaveBeenCalledTimes(1);
+
+      const productCodes: string[] = await emission;
+
+      expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledTimes(1);
+      expect(selectedProductCodesChangeEmitSpy).toHaveBeenCalledWith(
+        productCodes
+      );
     });
   });
 });

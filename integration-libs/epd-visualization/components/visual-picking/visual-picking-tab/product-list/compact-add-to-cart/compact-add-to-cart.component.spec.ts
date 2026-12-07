@@ -1,5 +1,5 @@
 import { DebugElement, ElementRef, ViewContainerRef } from '@angular/core';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {
@@ -101,8 +101,8 @@ describe('CompactAddToCartComponent', () => {
 
   const mockCartEntry: OrderEntry = { entryNumber: 7 };
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [BrowserAnimationsModule, CompactAddToCartComponent],
       providers: [
         {
@@ -130,7 +130,7 @@ describe('CompactAddToCartComponent', () => {
         add: { imports: [MockTranslatePipe, MockIconComponent] },
       })
       .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CompactAddToCartComponent);
@@ -157,7 +157,7 @@ describe('CompactAddToCartComponent', () => {
     });
 
     it('should load entry by product code from currentProductService', () => {
-      spyOn(currentProductService, 'getProduct').and.returnValue(
+      vi.spyOn(currentProductService, 'getProduct').mockReturnValue(
         of(mockProduct)
       );
       addToCartComponent.ngOnInit();
@@ -169,10 +169,10 @@ describe('CompactAddToCartComponent', () => {
   it('should call addToCart()', () => {
     addToCartComponent.productCode = productCode;
     addToCartComponent.ngOnInit();
-    spyOn(service, 'addEntry').and.callThrough();
-    spyOn(service, 'getEntries').and.returnValue(of([mockCartEntry]));
-    spyOn(service, 'isStable').and.returnValue(of(true));
-    spyOn(eventService, 'dispatch').and.callThrough();
+    vi.spyOn(service, 'addEntry');
+    vi.spyOn(service, 'getEntries').mockReturnValue(of([mockCartEntry]));
+    vi.spyOn(service, 'isStable').mockReturnValue(of(true));
+    vi.spyOn(eventService, 'dispatch');
     addToCartComponent.quantity = 1;
     const uiEvent: CartUiEventAddToCart = new CartUiEventAddToCart();
     uiEvent.productCode = productCode;
@@ -204,7 +204,7 @@ describe('CompactAddToCartComponent', () => {
 
     it('should show the addToCart button for currentProduct', () => {
       // addToCartComponent.productCode not set
-      spyOn(currentProductService, 'getProduct').and.returnValue(
+      vi.spyOn(currentProductService, 'getProduct').mockReturnValue(
         of(mockProduct)
       );
       addToCartComponent.ngOnInit();
@@ -214,7 +214,7 @@ describe('CompactAddToCartComponent', () => {
 
     it('should hide the addToCart button for currentProduct', () => {
       // addToCartComponent.productCode not set
-      spyOn(currentProductService, 'getProduct').and.returnValue(
+      vi.spyOn(currentProductService, 'getProduct').mockReturnValue(
         of(mockNoStockProduct)
       );
       addToCartComponent.ngOnInit();

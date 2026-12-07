@@ -24,8 +24,8 @@ describe('VisualViewerAnimationSliderComponent', () => {
   let visualViewerAnimationSliderComponent: VisualViewerAnimationSliderComponent;
   let fixture: ComponentFixture<VisualViewerAnimationSliderComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [VisualViewerAnimationSliderComponent],
       providers: [
         {
