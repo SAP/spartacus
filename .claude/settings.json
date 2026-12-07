@@ -31,7 +31,6 @@
       
       "Bash(npx vitest *)",
 
-      "mcp__ide__getDiagnostics",
 
       "Bash(gh pr *)",
       "Bash(gh issue *)",
