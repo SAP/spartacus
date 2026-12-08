@@ -17,6 +17,7 @@ import {
   getTicketDetails,
 } from '../../../sample-data/asm-flow';
 import * as sampleData from '../../../sample-data/saved-cart';
+import { clearAllStorage } from '../../../support/utils/clear-all-storage';
 
 import {
   doPlaceOrderForB2CCustomer,
@@ -414,6 +415,9 @@ context('Assisted Service Module', () => {
     it('should emulate customer and navigate to saved cart with deeplink after agent login (CXSPA-3263)', () => {
       const customer = getASMB2CCustomer();
 
+      clearAllStorage();
+      cy.clearCookies();
+      cy.visit('/');
       cy.getLoginRegisterLink({ clickAndWait: true });
       login(customer.email, customer.password, true);
       cy.get('cx-login .cx-login-greet').should('be.visible');

@@ -45,7 +45,7 @@ Cypress.Commands.add(
 
     if (options?.clickAndWait) {
       link.click({ force: true });
-      cy.url().should('contain', '/sign-in');
+      cy.url().should('contain', '/login');
     }
 
     return link;

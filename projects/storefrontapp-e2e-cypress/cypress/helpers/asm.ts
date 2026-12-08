@@ -27,7 +27,7 @@ import {
   interceptPatch,
   interceptPost,
 } from '../support/utils/intercept';
-import { login } from './auth-forms';
+import { agentLogin as agentLoginViaAuthServer, login } from './auth-forms';
 import * as loginHelper from './login';
 import {
   navigateToAMyAccountPage,
@@ -657,7 +657,7 @@ export function testCustomerEmulation() {
     cy.get('cx-asm-main-ui').should('be.visible');
 
     cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-    agentLogin(b2cAgent.userName, b2cAgent.password);
+    agentLoginViaAuthServer(b2cAgent.userName, b2cAgent.password);
 
     cy.log('--> Starting customer emulation');
     asm.startCustomerEmulation(customer);
@@ -923,7 +923,7 @@ export function emulateCustomerPrepare(agentToken, agentPwd) {
   cy.visit('/?asm=true');
   checkout.registerUser(false, customer);
   cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-  agentLogin(agentToken, agentPwd);
+  agentLoginViaAuthServer(agentToken, agentPwd);
   return customer;
 }
 
@@ -934,7 +934,7 @@ export function getCustomerId(
 ): Promise<string> {
   cy.visit('/?asm=true');
   cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-  agentLogin(agentUserName, agentPwd);
+  agentLoginViaAuthServer(agentUserName, agentPwd);
   cy.get('button.logout')
     .should('exist')
     .and('be.visible')
