@@ -1022,16 +1022,22 @@ export interface FeatureTogglesInterface {
   a11yHighContrastFix?: boolean;
 
   /**
-   * Narrows the z-index elevation on searchbox activation so only
-   * `header .header` (the actual page header layout) is lifted above the
+   * Narrows the z-index elevation in `SearchBoxComponent` on searchbox activation
+   * so only `header .header` (the actual page header layout) is lifted above the
    * results overlay, instead of every element carrying a `.header` class
    * (org cards, my-account panels, reviews, custom markup).
    *
-   * Before (disabled): `header, .header { z-index: 100 }` — any `.header`
-   * element is lifted, which can cause stacking issues on non-header pages.
+   * Before (disabled):
+   * - Any `.header` element receives `position: relative; z-index: 100` while
+   *   the searchbox is active, which can cause stacking issues on non-header pages.
    *
-   * After (enabled): `.header` elements outside `header` are reset to their
-   * natural stacking context; only `header .header` is elevated.
+   * After (enabled):
+   * - Only `header .header` receives `position: relative; z-index: 100`.
+   * - `.header` elements outside `<header>` are left unaffected and keep their
+   *   own `position` and `z-index` values.
+   *
+   * Affected SCSS files:
+   * - `core-libs/styles/scss/components/product/search/_searchbox.scss`
    */
   searchBoxNarrowHeaderZIndex?: boolean;
 }
