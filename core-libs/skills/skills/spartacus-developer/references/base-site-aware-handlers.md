@@ -189,7 +189,7 @@ server.get('/robots.txt', (_req, res) => {
 
 Replace these example rules with the requested domain policy; the application owns both the site-specific and the fallback content.
 
-The callback owns the response status, headers, and body. The wrapper accepts all HTTP methods. If the customer specifies allowed methods or the application's existing API contract defines them, implement that policy in the application-owned handler. Calling the supplied `next()` continues through Express.
+The callback owns the response status, headers, and body. The wrapper handles only `GET` (and `HEAD`, which Express routes to `GET` handlers); requests with any other method call `next()` without resolving a base site or invoking the callback. Calling the supplied `next()` continues through Express.
 
 | Situation | Wrapper behavior |
 |---|---|

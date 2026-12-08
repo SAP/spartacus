@@ -121,6 +121,10 @@ export function configureBaseSiteAwareRoutes(
  * full URL through OCC. The resolver selects OCC resolution through
  * `supportsOccResolution`; otherwise it uses supplied IDs and requires a prefix.
  *
+ * Only `GET` requests, and `HEAD` requests which Express routes to `GET`
+ * handlers, are handled. Requests with any other method fall through to the
+ * next Express middleware without resolving a base site or invoking the handler.
+ *
  * When no base site matches, or the resolved uid differs from the path prefix,
  * the request falls through to the next Express middleware without invoking the
  * handler. Recoverable resolver failures are mapped to `503` with
@@ -139,7 +143,7 @@ export function createBaseSiteAwareRouteWithResolver(
     throw new Error('withBaseSiteInPath: false requires OCC resolution');
   }
 
-  const router = Router().all(route, (req, res, next) => {
+  const router = Router().get(route, (req, res, next) => {
     resolveBaseSite(resolver, getRequestUrl(req), withBaseSiteInPath)
       .then(
         (baseSite) =>

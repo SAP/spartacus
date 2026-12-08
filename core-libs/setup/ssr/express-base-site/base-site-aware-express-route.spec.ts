@@ -776,24 +776,76 @@ describe('createBaseSiteAwareRouteWithResolver', () => {
   });
 
   describe('Express route matching', () => {
-    it('matches a simple string route for every HTTP method', async () => {
-      const resolver = createResolver({
-        resolveFromOcc: jest.fn().mockResolvedValue('electronics-spa'),
-      });
+    it.each(['GET', 'HEAD'])(
+      'matches a simple string route for %s',
+      async (method) => {
+        const resolver = createResolver({
+          resolveFromOcc: jest.fn().mockResolvedValue('electronics-spa'),
+        });
+        const handler = jest.fn();
+        const next = createNext();
+        const middleware = createBaseSiteAwareRouteWithResolver(resolver, {
+          route: '/llms.txt',
+          handler,
+        });
+
+        await dispatch(
+          middleware,
+          createRequest({ method }),
+          createResponse(),
+          next
+        );
+
+        expect(handler).toHaveBeenCalledTimes(1);
+        expect(next).not.toHaveBeenCalled();
+      }
+    );
+
+    it.each(['POST', 'PUT', 'PATCH', 'DELETE'])(
+      'falls through without resolving for %s on a matching route',
+      async (method) => {
+        const resolver = createResolver({ supportsOccResolution: false });
+        const handler = jest.fn();
+        const next = createNext();
+        const middleware = createBaseSiteAwareRouteWithResolver(resolver, {
+          route: '/llms.txt',
+          handler,
+        });
+
+        await dispatchToNext(
+          middleware,
+          createRequest({ method }),
+          createResponse(),
+          next
+        );
+
+        expect(next).toHaveBeenCalledTimes(1);
+        expect(handler).not.toHaveBeenCalled();
+        expect(resolver.resolveFromPath).not.toHaveBeenCalled();
+        expect(resolver.resolveFromOcc).not.toHaveBeenCalled();
+      }
+    );
+
+    it('falls through for a non-GET request when withBaseSiteInPath is false', async () => {
+      const resolver = createResolver();
       const handler = jest.fn();
+      const next = createNext();
       const middleware = createBaseSiteAwareRouteWithResolver(resolver, {
         route: '/llms.txt',
+        withBaseSiteInPath: false,
         handler,
       });
 
-      await dispatch(
+      await dispatchToNext(
         middleware,
-        createRequest({ method: 'POST' }),
+        createRequest({ method: 'POST', originalUrl: '/llms.txt' }),
         createResponse(),
-        createNext()
+        next
       );
 
-      expect(handler).toHaveBeenCalledTimes(1);
+      expect(next).toHaveBeenCalledTimes(1);
+      expect(handler).not.toHaveBeenCalled();
+      expect(resolver.resolveFromOcc).not.toHaveBeenCalled();
     });
 
     it.each([false, true])(
