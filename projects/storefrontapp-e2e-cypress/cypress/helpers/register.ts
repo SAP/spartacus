@@ -5,7 +5,6 @@
  */
 
 import { cmsEndpoints } from './cms-endpoints';
-import * as alerts from './global-message';
 
 export function signOut() {
   cy.intercept({
@@ -25,13 +24,6 @@ export function signOut() {
 }
 
 export function verifyGlobalMessageAfterRegistration() {
-  cy.whenJDK17(() => {
-    const alert = alerts.getSuccessAlert();
-    alert.should(
-      'contain',
-      'Your account has been successfully created! Please log in with provided credentials'
-    );
-  });
   cy.location().should((location) => {
     expect(location.pathname).to.match(/\/login$/);
   });

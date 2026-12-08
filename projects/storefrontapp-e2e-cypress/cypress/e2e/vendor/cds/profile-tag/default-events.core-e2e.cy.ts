@@ -540,9 +540,7 @@ describe('Cart merging on login', () => {
 
   it('should send a CartSnapshot event when a cart gets merged after a successful login', () => {
     anonymousConsents.clickAllowAllFromBanner();
-    cy.whenJDK21(() => {
-      visitPage('/login/register');
-    });
+    visitPage('/login/register');
     registerUserFromLoginPage();
 
     visitLoginPage();

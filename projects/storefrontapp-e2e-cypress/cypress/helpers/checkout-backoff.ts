@@ -11,7 +11,7 @@ export function waitForDeliveryAddressdata() {
   cy.window().then((win) => {
     const { token } = JSON.parse(win.localStorage.getItem('spartacus⚿⚿auth'));
 
-    cy.requireDeliveryAddressAdded(sampleData.user.address, token);
+    cy.requireDeliveryAddressAdded(sampleData.user.address, token.access_token);
   });
 }
 

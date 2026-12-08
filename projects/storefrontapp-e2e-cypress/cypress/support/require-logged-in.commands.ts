@@ -53,18 +53,6 @@ export interface RequireLoggedInDebugOptions {
 Cypress.Commands.add(
   'requireLoggedIn',
   (accountData?: AccountData, options: RequireLoggedInDebugOptions = {}) => {
-    /** Not supported in JDK21 */
-    function clientCredentialGuestLogin() {
-      return cy.request({
-        method: 'POST',
-        url: config.tokenUrl,
-        body: {
-          ...config.client,
-          grant_type: 'client_credentials',
-        },
-        form: true,
-      });
-    }
     function skipRequest() {
       return cy.wrap<Promise<undefined>, undefined>(Promise.resolve(undefined));
     }
@@ -118,16 +106,15 @@ Cypress.Commands.add(
         setSessionData(res.body);
       } else {
         /* User needs to be registered
-           1. Login as guest for access token
-           2. Create new user
-           3. Login as a new user
+           1. Create new user (no guest token needed)
+           2. Login as new user
         */
-        cy.whenJDK17(clientCredentialGuestLogin, skipRequest)
-          .then((response) =>
+        skipRequest()
+          .then(() =>
             registerUser(
               username,
               account.registrationData,
-              response?.body?.access_token
+              undefined
             )
           )
           .then(() => login(username, account.registrationData.password))

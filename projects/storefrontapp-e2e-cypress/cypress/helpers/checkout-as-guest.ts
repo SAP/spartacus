@@ -98,24 +98,15 @@ function fillGuestRegistrationForm(password: string) {
 }
 
 export function createAccountFromGuest(password: string, email?: string) {
-  cy.whenJDK17(() => {
-    const homePage = waitForPage('homepage', 'getHomePage');
-    fillGuestRegistrationForm(password);
-    cy.wait(`@${homePage}`);
-    cy.get('cx-page-slot.Section1 cx-banner');
-  });
-
-  cy.whenJDK21(() => {
-    const loginPage = waitForPage('/login', 'getLoginPage');
-    fillGuestRegistrationForm(password);
-    cy.wait(`@${loginPage}`);
-    cy.location('pathname').should('include', '/login');
-    cy.get('cx-login-form').within(() => {
-      cy.get('input[name="username"]')
-        .clear()
-        .type(guestUser?.email ?? email);
-      cy.get('input[name="password"]').clear().type(password);
-      cy.get('button[type="submit"]').click();
-    });
+  const loginPage = waitForPage('/login', 'getLoginPage');
+  fillGuestRegistrationForm(password);
+  cy.wait(`@${loginPage}`);
+  cy.location('pathname').should('include', '/login');
+  cy.get('cx-login-form').within(() => {
+    cy.get('input[name="username"]')
+      .clear()
+      .type(guestUser?.email ?? email);
+    cy.get('input[name="password"]').clear().type(password);
+    cy.get('button[type="submit"]').click();
   });
 }

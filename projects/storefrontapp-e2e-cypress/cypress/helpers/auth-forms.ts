@@ -121,12 +121,8 @@ export function register(
     hiddenConsent,
     waitForCsrFallback
   );
-  const pageAlias = waitForPage('/login', 'getLoginPageAfterRegister');
   cy.get('cx-register form').within(() => {
     cy.get('button[type="submit"]').click();
-    cy.whenJDK17(() => {
-      cy.wait(`@${pageAlias}`).its('response.statusCode').should('eq', 200);
-    });
   });
 } /**
  * Starting from the registration page
@@ -168,7 +164,7 @@ export function login(
   fillLoginForm({ username, password }, waitForCsrFallback);
 }
 
-export function agentLoginForJDK21(username: string, password: string) {
+export function agentLogin(username: string, password: string) {
   cy.origin(
     `${Cypress.env('API_URL')}`,
     { args: { username, password } },

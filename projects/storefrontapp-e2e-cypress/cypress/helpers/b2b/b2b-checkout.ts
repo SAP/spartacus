@@ -117,13 +117,8 @@ export function setB2bPassword(
 
 export function addB2bProductToCartAndCheckout() {
   const code = products[0].code;
-  const productPage = waitForProductPage(code, 'getProductPage');
-  const getPaymentTypes = interceptPaymentTypesEndpoint();
 
   cy.visit(`${POWERTOOLS_BASESITE}/en/USD/product/${code}`);
-  cy.whenJDK17(() => {
-    cy.wait(`@${productPage}`).its('response.statusCode').should('eq', 200);
-  });
 
   cy.get('cx-product-intro').within(() => {
     cy.get('.code').should('contain', products[0].code);
@@ -135,16 +130,7 @@ export function addB2bProductToCartAndCheckout() {
   cy.wait(8000);
   addCheapProductToCart(products[0]);
 
-  const paymentTypePage = waitForPage(
-    '/checkout/payment-type',
-    'getPaymentType'
-  );
   cy.findByText(/proceed to checkout/i).click();
-
-  cy.whenJDK17(() => {
-    cy.wait(`@${paymentTypePage}`).its('response.statusCode').should('eq', 200);
-    cy.wait(`@${getPaymentTypes}`).its('response.statusCode').should('eq', 200);
-  });
 }
 
 export function addB2bProductToCart() {

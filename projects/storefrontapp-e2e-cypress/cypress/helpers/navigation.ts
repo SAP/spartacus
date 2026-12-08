@@ -83,13 +83,10 @@ export function navigateToCategory(
   categoryCode: string,
   force: boolean = true
 ): void {
-  const categoryPage = waitForCategoryPage(categoryCode, 'getCategory');
+  waitForCategoryPage(categoryCode, 'getCategory');
   cy.get('cx-category-navigation cx-generic-link a')
     .contains(categoryName)
     .click({ force });
-  cy.whenJDK17(() => {
-    cy.wait(`@${categoryPage}`).its('response.statusCode').should('eq', 200);
-  });
 }
 
 export function navigateToAMyAccountPage(
@@ -97,13 +94,10 @@ export function navigateToAMyAccountPage(
   page: string,
   alias: string
 ) {
-  const pageAlias = waitForPage(page, alias);
+  waitForPage(page, alias);
 
   cy.selectUserMenuOption({
     option: myAccountOptionText,
-  });
-  cy.whenJDK17(() => {
-    cy.wait(`@${pageAlias}`).its('response.statusCode').should('eq', 200);
   });
 }
 

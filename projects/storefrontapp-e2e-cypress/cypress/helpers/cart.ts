@@ -155,10 +155,6 @@ export function addProductFromPdp(productCode: string = products[0].code) {
   cy.wait(8000); // wait for SSR timeout to pass (8s)
   clickAddToCart();
 
-  cy.whenJDK17(() => {
-    cy.wait('@refresh_cart').its('response.statusCode').should('eq', 200);
-  });
-
   checkAddedToCartDialog();
 
   closeAddedToCartDialog();
@@ -416,11 +412,8 @@ export function getClearCartDialog() {
 }
 
 export function goToCart() {
-  const cartPage = waitForPage('/cart', 'getCartPage');
+  waitForPage('/cart', 'getCartPage');
   cy.visit('/cart');
-  cy.whenJDK17(() => {
-    cy.wait(`@${cartPage}`).its('response.statusCode').should('eq', 200);
-  });
   cy.get('cx-breadcrumb h1').should('contain', 'Your Shopping Cart');
 }
 
@@ -548,18 +541,9 @@ export function registerCartUser(user = cartUser) {
  * - verifies that the URL does not contain 'login'
  */
 export function loginCartUser(user = cartUser) {
-  cy.whenJDK17(() => {
-    const loginPage = waitForPage('/login', 'getLoginPage');
-    visitLoginPage();
-    cy.wait(`@${loginPage}`).its('response.statusCode').should('eq', 200);
-  });
-  cy.whenJDK21(() => {
-    visitLoginPage();
-  });
+  visitLoginPage();
   login(user.registrationData.email, user.registrationData.password);
-  cy.whenJDK21(() => {
-    cy.get(userGreetSelector).should('exist'); // need to wait for bootstrapping to finish before any possible navigation
-  });
+  cy.get(userGreetSelector).should('exist');
   return cy.url().should('not.contain', 'login');
 }
 

@@ -29,7 +29,6 @@ describe('Order Subsequent Document', { testIsolation: false }, () => {
     Cypress.env('BASE_SITE', POWERTOOLS_BASESITE);
     Cypress.env('OCC_PREFIX_USER_ENDPOINT', USER_REQUEST_ENDPOINT);
     Cypress.env('OCC_PREFIX_ORDER_ENDPOINT', ORDER_REQUEST_ENDPOINT);
-    Cypress.env('JDK_VERSION', 'JDK21');
   });
 
   beforeEach(() => {

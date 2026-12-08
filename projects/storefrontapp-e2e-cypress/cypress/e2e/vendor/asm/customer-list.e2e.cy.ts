@@ -5,7 +5,7 @@
  */
 
 import * as asm from '../../../helpers/asm';
-import { agentLoginForJDK21 } from '../../../helpers/auth-forms';
+import { agentLogin } from '../../../helpers/auth-forms';
 import * as checkout from '../../../helpers/checkout-flow';
 import {
   getASMB2CCustomer,
@@ -13,6 +13,7 @@ import {
   getProductCode,
 } from '../../../sample-data/asm-flow';
 import { clearAllStorage } from '../../../support/utils/clear-all-storage';
+import { login } from '../../../support/utils/login';
 
 const agent = getB2CAgent();
 context('Assisted Service Module', () => {
@@ -30,25 +31,16 @@ context('Assisted Service Module', () => {
         customer.password,
         productCode
       );
-      cy.whenJDK17(() => {
-        asm.addProductToB2CCart(customer.email, customer.password, productCode);
-      });
-      cy.whenJDK21(() => {
-        checkout.signOutUser();
-        cy.addToCartForJDK21(productCode, 1, customer.email, customer.password);
+      checkout.signOutUser();
+      login(customer.email, customer.password).then((res) => {
+        cy.addToCart(productCode, 1, res.body.access_token);
       });
       checkout.visitHomePage('asm=true');
       cy.get('cx-asm-main-ui').should('exist');
       cy.get('cx-asm-main-ui').should('be.visible');
 
-      cy.whenJDK17(() => {
-        asm.agentLogin(agent.userName, agent.password);
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(agent.userName, agent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(agent.userName, agent.password);
       asm.asmCustomerLists();
     });
 
@@ -57,14 +49,8 @@ context('Assisted Service Module', () => {
       cy.get('cx-asm-main-ui').should('exist');
       cy.get('cx-asm-main-ui').should('be.visible');
 
-      cy.whenJDK17(() => {
-        asm.agentLogin(agent.userName, agent.password);
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(agent.userName, agent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(agent.userName, agent.password);
       asm.asmCustomerListPagination();
     });
 
@@ -73,14 +59,8 @@ context('Assisted Service Module', () => {
       cy.get('cx-asm-main-ui').should('exist');
       cy.get('cx-asm-main-ui').should('be.visible');
 
-      cy.whenJDK17(() => {
-        asm.agentLogin(agent.userName, agent.password);
-      });
-
-      cy.whenJDK21(() => {
-        cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
-        agentLoginForJDK21(agent.userName, agent.password);
-      });
+      cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
+      agentLogin(agent.userName, agent.password);
       asm.asmCustomerListC360Link();
     });
   });

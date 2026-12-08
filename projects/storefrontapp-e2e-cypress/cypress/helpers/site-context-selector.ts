@@ -5,7 +5,6 @@
  */
 
 import { user } from '../sample-data/checkout-flow';
-import { waitForOrderToBePlacedRequest } from '../support/utils/order-placed';
 import { switchSiteContext } from '../support/utils/switch-site-context';
 import { waitForPage } from './navigation';
 import { goToB2COrderHistoryPage } from './order-history';
@@ -58,9 +57,6 @@ export const PRODUCT_NAME_DETAILS_DE = 'Stativ mit Fernbedienung';
 export const PRODUCT_NAME_SEARCH_DE =
   'FUN Einwegkamera mit Blitz, 27+12 Bilder';
 export const TITLE_DE = 'Herr';
-export const MONTH_DE = new Date().toLocaleDateString('de-DE', {
-  month: 'long',
-});
 export const JANUARY_MONTH_DE = 'Januar';
 export const EDIT_DE = 'Bearbeiten';
 
@@ -88,10 +84,10 @@ export function doPlaceOrder() {
   cy.window().then((win) => {
     const savedState = JSON.parse(win.localStorage.getItem('spartacus⚿⚿auth'));
     cy.requireProductAddedToCart(savedState.token).then((resp) => {
-      cy.requireDeliveryAddressAdded(user.address, savedState.token);
-      cy.requireDeliveryMethodSelected(savedState.token);
+      cy.requireDeliveryAddressAdded(user.address, savedState.token.access_token);
+      cy.requireDeliveryMethodSelected(savedState.token.access_token);
       cy.requirePaymentDone(savedState.token);
-      cy.requirePlacedOrder(savedState.token, resp.cartId);
+      cy.requirePlacedOrder(savedState.token.access_token, resp.cartId);
     });
   });
 }
@@ -213,16 +209,9 @@ export function verifySiteContextChangeUrl(
 export function testLangSwitchOrderPage() {
   describe('order page', () => {
     const orderPath = ORDER_PATH;
-    const deutschName = MONTH_DE;
 
     before(() => {
-      cy.whenJDK21(() => {
-        goToB2COrderHistoryPage();
-      });
-      cy.whenJDK17(() => {
-        doPlaceOrder();
-        waitForOrderToBePlacedRequest();
-      });
+      goToB2COrderHistoryPage();
     });
 
     it('should change language in the url', () => {
@@ -237,16 +226,9 @@ export function testLangSwitchOrderPage() {
 
     it('should change language in the page', () => {
       siteContextChange(orderPath, LANGUAGES, LANGUAGE_DE, LANGUAGE_LABEL);
-      cy.whenJDK21(() => {
-        cy.get(
-          'cx-order-history .cx-order-history-placed .cx-order-history-value'
-        ).should('contain', JANUARY_MONTH_DE);
-      });
-      cy.whenJDK17(() => {
-        cy.get(
-          'cx-order-history .cx-order-history-placed .cx-order-history-value'
-        ).should('contain', deutschName);
-      });
+      cy.get(
+        'cx-order-history .cx-order-history-placed .cx-order-history-value'
+      ).should('contain', JANUARY_MONTH_DE);
     });
   });
 }

@@ -93,12 +93,6 @@ describe('My Account V2 - Update Password (CXSPA-10780)', () => {
           cy.get('cx-my-account-v2-password button.btn-primary').click();
 
           cy.title().should('eq', PAGE_TITLE_LOGIN);
-          cy.whenJDK17(() => {
-            alerts.getSuccessAlert().should('exist');
-          });
-          cy.whenJDK21(() => {
-            /* Intentionally empty */
-          });
           cy.url().should('contain', '/login');
           cy.wait(5000);
 

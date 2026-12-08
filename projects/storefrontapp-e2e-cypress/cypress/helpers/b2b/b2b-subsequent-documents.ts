@@ -5,12 +5,12 @@
  */
 
 import { POWERTOOLS_BASESITE } from '../../sample-data/b2b-checkout';
-import { agentLoginForJDK21 } from '../auth-forms';
+import { agentLogin } from '../auth-forms';
 import { b2bUserAccount } from '../../sample-data/b2b-subsequent-documents';
 
 export function loginB2bUser() {
   cy.visit('/login');
-  agentLoginForJDK21(
+  agentLogin(
     b2bUserAccount.registrationData.email,
     b2bUserAccount.registrationData.password
   );

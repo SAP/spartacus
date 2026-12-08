@@ -5,7 +5,6 @@
  */
 
 import { register } from '../../../helpers/auth-forms';
-import { clickHamburger } from '../../../helpers/navigation';
 import * as registerHelpers from '../../../helpers/register';
 import { viewportContext } from '../../../helpers/viewport-context';
 import { user } from '../../../sample-data/checkout-flow';
@@ -18,14 +17,7 @@ describe('Register', () => {
     });
 
     it('should register and redirect to login page', () => {
-      cy.whenJDK17(() => {
-        clickHamburger();
-        cy.getLoginRegisterLink().click();
-        cy.get('cx-login-register').findByText('Register').click();
-      });
-      cy.whenJDK21(() => {
-        cy.visit('/login/register');
-      });
+      cy.visit('/login/register');
       register(user);
       registerHelpers.verifyGlobalMessageAfterRegistration();
       const termsLink = `/${Cypress.env(

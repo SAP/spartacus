@@ -11,12 +11,7 @@ import { visitLoginPage } from '../../../support/utils/login';
 describe('Login', () => {
   viewportContext(['mobile'], () => {
     before(() => {
-      cy.whenJDK17(() => {
-        visitLoginPage();
-      });
-      cy.whenJDK21(() => {
-        cy.visit('/login/register');
-      });
+      cy.visit('/login/register');
       login.registerUserFromLoginPage();
     });
 

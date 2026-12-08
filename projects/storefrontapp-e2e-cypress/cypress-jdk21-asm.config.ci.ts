@@ -13,6 +13,5 @@ export default defineConfig({
     ...baseConfig.env,
     CLIENT_ID: 'asm_client',
     API_URL: 'https://20.83.184.244:9002',
-    JDK_VERSION: 'JDK21',
   },
 });

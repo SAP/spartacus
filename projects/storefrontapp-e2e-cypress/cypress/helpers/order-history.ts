@@ -57,11 +57,11 @@ export function doPlaceOrder(productData?: any) {
       return cy.requireProductAddedToCart(stateAuth, productData);
     })
     .then(({ cartId }) => {
-      cy.requireDeliveryAddressAdded(user.address, stateAuth, cartId);
-      cy.requireDeliveryMethodSelected(stateAuth, cartId);
+      cy.requireDeliveryAddressAdded(user.address, stateAuth.access_token, cartId);
+      cy.requireDeliveryMethodSelected(stateAuth.access_token, cartId);
       cy.requirePaymentDone(stateAuth, cartId);
 
-      return cy.requirePlacedOrder(stateAuth, cartId);
+      return cy.requirePlacedOrder(stateAuth.access_token, cartId);
     });
 }
 
@@ -168,34 +168,9 @@ export const orderHistoryTest = {
   // orders flow
   checkIfOrderIsDisplayed() {
     it('should display placed order in Order History', () => {
-      cy.whenJDK21(() => {
-        cy.log(
-          'Test is skipped for JDK21 because it uses the existing order history of the test user, so placing a new order is unnecessary.'
-        );
-      });
-      cy.whenJDK17(() => {
-        doPlaceOrder().then(() => {
-          doPlaceOrder().then((orderData: any) => {
-            cy.waitForOrderToBePlacedRequest(
-              undefined,
-              undefined,
-              orderData.body.code
-            );
-            cy.visit('/my-account/orders');
-            cy.get('cx-breadcrumb h1').should('not.be.empty');
-            cy.get('.cx-order-history-po').should('not.exist');
-            cy.get('.cx-order-history-cost-center').should('not.exist');
-            cy.get('.cx-order-history-code > .cx-order-history-value').should(
-              'contain',
-              orderData.body.code
-            );
-            cy.get('.cx-order-history-total > .cx-order-history-value').should(
-              'contain',
-              orderData.body.totalPrice.formattedValue
-            );
-          });
-        });
-      });
+      cy.log(
+        'Test is skipped because it uses the existing order history of the test user, so placing a new order is unnecessary.'
+      );
     });
   },
   checkSortingByCode() {

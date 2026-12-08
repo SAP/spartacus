@@ -21,7 +21,7 @@ declare global {
         ```
        */
       requireDeliveryMethodSelected: (
-        auth: {},
+        token: string,
         cartId?: string
       ) => Cypress.Chainable<{}>;
     }
@@ -39,36 +39,12 @@ Cypress.Commands.add('requireDeliveryMethodSelected', (token, cartId) => {
       )}/users/current/carts/${cartCode}/deliverymode?deliveryModeId=${deliveryMode}`,
       form: false,
       headers: {
-        Authorization: `bearer ${token.access_token}`,
+        Authorization: `bearer ${token}`,
       },
     });
   }
 
-  getDefaultDeliveryModeCode(token.access_token, cartId).then((code) =>
+  getDefaultDeliveryModeCode(token, cartId).then((code) =>
     setDeliveryMethod(code).then((resp) => cy.wrap(resp))
   );
 });
-
-Cypress.Commands.add(
-  'requireDeliveryMethodSelectedForJDK21',
-  (token, cartId) => {
-    const cartCode = cartId || 'current';
-
-    function setDeliveryMethod(deliveryMode) {
-      return cy.request({
-        method: 'PUT',
-        url: `${Cypress.env('API_URL')}${Cypress.env('OCC_PREFIX')}/${Cypress.env(
-          'BASE_SITE'
-        )}/users/current/carts/${cartCode}/deliverymode?deliveryModeId=${deliveryMode}`,
-        form: false,
-        headers: {
-          Authorization: `bearer ${token}`,
-        },
-      });
-    }
-
-    getDefaultDeliveryModeCode(token, cartId).then((code) =>
-      setDeliveryMethod(code).then((resp) => cy.wrap(resp))
-    );
-  }
-);
