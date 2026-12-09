@@ -124,7 +124,7 @@ export class CsAgentAuthService {
       }
 
       this.authStorageService.switchTokenTargetToCSAgent();
-      await this.oAuthLibWrapperService.initLoginFlow();
+      this.oAuthLibWrapperService.initLoginFlow();
     } catch {
       this.authStorageService.switchTokenTargetToUser();
     }
