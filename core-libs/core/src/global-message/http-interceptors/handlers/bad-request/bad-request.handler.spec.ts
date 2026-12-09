@@ -1,5 +1,9 @@
 import { HttpErrorResponse, HttpRequest } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from '../../../../features-config/feature-toggles/testing/mock-feature-toggles';
 import { GlobalMessageService } from '../../../facade';
 import { GlobalMessageType } from '../../../models/global-message.model';
 import { HttpResponseStatus } from '../../../models/response-status.model';
@@ -118,6 +122,9 @@ describe('BadRequestHandler', () => {
           provide: GlobalMessageService,
           useClass: MockGlobalMessageService,
         },
+        ...provideMockFeatureToggles({
+          useCompliantAccountDisabledMessages: false,
+        }),
       ],
     });
     service = TestBed.inject(BadRequestHandler);
@@ -247,5 +254,47 @@ describe('BadRequestHandler', () => {
     expect(service.getErrorTranslationKey(error_description)).toBe(
       'httpHandlers.badRequest.this_is_test_error'
     );
+  });
+
+  describe('useCompliantAccountDisabledMessages feature toggle', () => {
+    let toggleController: MockFeatureTogglesController;
+
+    beforeEach(() => {
+      toggleController = TestBed.inject(MockFeatureTogglesController);
+    });
+
+    describe('when toggle is disabled (default)', () => {
+      beforeEach(() => {
+        toggleController.set('useCompliantAccountDisabledMessages', false);
+      });
+
+      it('should use user_is_disabled key for "User is disabled" error', () => {
+        service.handleError(MockBadPasswordRequest, MockDisabledUserResponse);
+        expect(globalMessageService.add).toHaveBeenCalledWith(
+          {
+            key: 'httpHandlers.badRequest.user_is_disabled',
+            params: { errorMessage: 'User is disabled' },
+          },
+          GlobalMessageType.MSG_TYPE_ERROR
+        );
+      });
+    });
+
+    describe('when toggle is enabled', () => {
+      beforeEach(() => {
+        toggleController.set('useCompliantAccountDisabledMessages', true);
+      });
+
+      it('should normalize "User is disabled" to user_is_disabled key with empty params', () => {
+        service.handleError(MockBadPasswordRequest, MockDisabledUserResponse);
+        expect(globalMessageService.add).toHaveBeenCalledWith(
+          {
+            key: 'httpHandlers.badRequest.user_is_disabled',
+            params: {},
+          },
+          GlobalMessageType.MSG_TYPE_ERROR
+        );
+      });
+    });
   });
 });
