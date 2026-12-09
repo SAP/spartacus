@@ -5,8 +5,7 @@
  */
 
 import { HttpErrorResponse, HttpRequest } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { FeatureToggles } from '../../../../features-config';
+import { Injectable } from '@angular/core';
 import { Translatable } from '../../../../i18n/translatable';
 import { ErrorModel } from '../../../../model/misc.model';
 import { Priority } from '../../../../util/applicable';
@@ -21,8 +20,6 @@ const OAUTH_ENDPOINT = '/authorizationserver/oauth/token';
 })
 export class BadRequestHandler extends HttpErrorHandler {
   responseStatus = HttpResponseStatus.BAD_REQUEST;
-
-  private featureToggles = inject(FeatureToggles);
 
   handleError(request: HttpRequest<any>, response: HttpErrorResponse): void {
     this.handleBadPassword(request, response);
@@ -53,14 +50,6 @@ export class BadRequestHandler extends HttpErrorHandler {
       );
       if (isPasswordExpiredError) {
         key = `${translationPrefix}.password_expired`;
-      }
-      if (this.featureToggles.logDisabledAccountErrors) {
-        // eslint-disable-next-line no-console
-        console.warn(
-          '[Spartacus] Login error (SEC-236 sanitized):',
-          'error=', response.error?.error,
-          'error_description=', response.error?.error_description
-        );
       }
       this.globalMessageService.add(
         {

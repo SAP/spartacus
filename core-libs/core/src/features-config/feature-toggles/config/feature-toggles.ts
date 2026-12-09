@@ -1024,19 +1024,6 @@ export interface FeatureTogglesInterface {
    * - `core-libs/styles/scss/components/layout/header/_site-context-selector.scss`
    */
   a11yHighContrastFix?: boolean;
-
-  /**
-   * When enabled, logs the raw backend error code and description to the
-   * browser console (`console.warn`) when a login attempt fails with a
-   * disabled-account error. This allows developers and support to diagnose
-   * login issues without exposing account state to end users in the UI
-   * (SEC-236 compliant).
-   *
-   * Opt in with: `provideFeatureToggles({ logDisabledAccountErrors: true })`
-   *
-   * Affects: `BadRequestHandler`
-   */
-  logDisabledAccountErrors?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -1147,5 +1134,4 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   a11yCouponDialogResetButtonKeyboardAccessible: false,
   a11yInStockInfoTextContrast: false,
   a11yHighContrastFix: false,
-  logDisabledAccountErrors: false,
 };
