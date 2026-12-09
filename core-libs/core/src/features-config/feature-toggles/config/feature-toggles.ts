@@ -1024,6 +1024,18 @@ export interface FeatureTogglesInterface {
    * - `core-libs/styles/scss/components/layout/header/_site-context-selector.scss`
    */
   a11yHighContrastFix?: boolean;
+
+  /**
+   * When enabled, routes all disabled-account login errors to the
+   * SEC-236 compliant translation key `httpHandlers.badRequest.user_is_disabled`,
+   * which does not reveal account state to the user.
+   *
+   * When disabled (default), the dynamically-generated key is used as-is,
+   * preserving backwards compatibility for projects with customized translations.
+   *
+   * Affects: `BadRequestHandler`
+   */
+  useCompliantAccountDisabledMessages?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -1134,4 +1146,5 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   a11yCouponDialogResetButtonKeyboardAccessible: false,
   a11yInStockInfoTextContrast: false,
   a11yHighContrastFix: false,
+  useCompliantAccountDisabledMessages: false,
 };

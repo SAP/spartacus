@@ -5,7 +5,8 @@
  */
 
 import { HttpErrorResponse, HttpRequest } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { FeatureToggles } from '../../../../features-config';
 import { Translatable } from '../../../../i18n/translatable';
 import { ErrorModel } from '../../../../model/misc.model';
 import { Priority } from '../../../../util/applicable';
@@ -20,6 +21,8 @@ const OAUTH_ENDPOINT = '/authorizationserver/oauth/token';
 })
 export class BadRequestHandler extends HttpErrorHandler {
   responseStatus = HttpResponseStatus.BAD_REQUEST;
+
+  private featureToggles = inject(FeatureToggles);
 
   handleError(request: HttpRequest<any>, response: HttpErrorResponse): void {
     this.handleBadPassword(request, response);
@@ -41,7 +44,7 @@ export class BadRequestHandler extends HttpErrorHandler {
     ) {
       let key = this.getErrorTranslationKey(response.error?.error_description);
       const translationPrefix = `httpHandlers.badRequest`;
-      const params: Translatable['params'] = {
+      let params: Translatable['params'] = {
         errorMessage:
           response.error.error_description || response.message || '',
       };
@@ -50,6 +53,14 @@ export class BadRequestHandler extends HttpErrorHandler {
       );
       if (isPasswordExpiredError) {
         key = `${translationPrefix}.password_expired`;
+      }
+      const DISABLED_ACCOUNT_KEY = `${translationPrefix}.user_is_disabled`;
+      const isDisabledAccountKey = key === DISABLED_ACCOUNT_KEY;
+      if (
+        isDisabledAccountKey &&
+        this.featureToggles.useCompliantAccountDisabledMessages
+      ) {
+        params = {};
       }
       this.globalMessageService.add(
         {

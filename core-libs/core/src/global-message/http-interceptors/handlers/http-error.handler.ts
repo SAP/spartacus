@@ -47,6 +47,16 @@ export abstract class HttpErrorHandler implements Applicable {
    * Converts error description to translation key format.
    *
    * Example: 'User is disabled' will be transformed to 'user_is_disabled'.
+   *
+   * @important This approach of deriving translation keys by transforming free-text
+   * `error_description` strings from the backend is fragile and hard to maintain:
+   * any change in backend wording silently breaks the mapping, and new error strings
+   * require corresponding translation keys to be added manually. The correct solution
+   * is a contract-driven approach where the backend returns a stable, code-based error
+   * identifier (e.g. `error_code: "user_disabled"`) that Spartacus maps directly to a
+   * translation key — decoupling UI translations from backend message wording.
+   * The SAP Commerce Cloud OCC OAuth endpoint should be updated to include such a
+   * structured error code alongside the human-readable `error_description`.
    */
   getErrorTranslationKey(reason: string): string {
     const translationPrefix = `httpHandlers.badRequest`;
