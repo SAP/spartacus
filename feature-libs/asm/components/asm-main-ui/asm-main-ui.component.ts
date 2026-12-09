@@ -389,6 +389,7 @@ export class AsmMainUiComponent implements OnInit, OnDestroy {
 
   logout(): void {
     this.asmComponentService.logoutCustomerSupportAgentAndCustomer();
+    this.hideUi();
   }
 
   startCustomerEmulationSession(

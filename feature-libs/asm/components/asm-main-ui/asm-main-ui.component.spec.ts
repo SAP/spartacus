@@ -335,18 +335,28 @@ describe('AsmMainUiComponent', () => {
     ).toHaveBeenCalled();
   });
 
-  it('should call logoutCustomerSupportAgentAndCustomer() on agent logout', () => {
+  it('should logout the agent and hide ASM when Sign Out is clicked', () => {
+    vi.spyOn(
+      csAgentAuthService,
+      'isCustomerSupportAgentLoggedIn'
+    ).mockReturnValue(of(true));
     fixture.detectChanges();
     vi.spyOn(
       asmComponentService,
       'logoutCustomerSupportAgentAndCustomer'
     ).mockImplementation(() => {});
+    vi.spyOn(asmComponentService, 'unload');
 
-    component.logout();
+    fixture.debugElement
+      .query(By.css('button.logout'))
+      .triggerEventHandler('click', null);
+    fixture.detectChanges();
 
     expect(
       asmComponentService.logoutCustomerSupportAgentAndCustomer
     ).toHaveBeenCalled();
+    expect(fixture.debugElement.classes['hidden']).toBe(true);
+    expect(asmComponentService.unload).toHaveBeenCalled();
   });
 
   it('should call authService.startCustomerEmulationSession() and asmService.createAsmSessionEvent() when startCustomerEmulationSession() is called', () => {

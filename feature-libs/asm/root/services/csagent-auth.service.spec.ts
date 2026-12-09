@@ -36,9 +36,7 @@ class MockOAuthLibWrapperService implements Partial<OAuthLibWrapperService> {
     return Promise.resolve();
   }
 
-  initLoginFlow() {
-    return Promise.resolve({} as TokenResponse);
-  }
+  initLoginFlow() {}
 }
 
 class MockUserAccountFacade implements Partial<UserAccountFacade> {
@@ -243,7 +241,7 @@ describe('CsAgentAuthService', () => {
       vi.spyOn(store, 'dispatch').mockImplementation(() => null);
       vi.spyOn(oAuthLibWrapperService, 'initLoginFlow').mockImplementation(
         () => {
-          return Promise.reject();
+          throw new Error('Code-flow redirect failed');
         }
       );
       vi.spyOn(userIdService, 'setUserId');
