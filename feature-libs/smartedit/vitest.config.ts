@@ -16,6 +16,7 @@ export default defineConfig({
   resolve: {
     alias: {
       'core-libs/storefront/shared/test/mock-window-ref': `${root}/core-libs/storefront/shared/test/mock-window-ref.ts`,
+      'core-libs/core/src/features-config/feature-toggles/testing': `${root}/core-libs/core/src/features-config/feature-toggles/testing/index.ts`,
     },
   },
   test: {
