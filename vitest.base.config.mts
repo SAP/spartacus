@@ -16,6 +16,22 @@ export function defineVitestConfig(config: ViteUserConfig): ViteUserConfig {
   return mergeConfig(
     {
       plugins: [angular(), nxViteTsPaths()],
+      resolve: {
+        alias: {
+          '@spartacus/core/testing/mock-feature-toggles': `${import.meta.dirname}/core-libs/core/src/features-config/feature-toggles/testing/index.ts`,
+          '@spartacus/core/testing/process-reducers': `${import.meta.dirname}/core-libs/core/src/process/store/reducers/index.ts`,
+          '@spartacus/core/testing/mock-url-pipe': `${import.meta.dirname}/core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe.ts`,
+          '@spartacus/storefront/testing/mock-feature-directive': `${import.meta.dirname}/core-libs/storefront/shared/test/mock-feature-directive.ts`,
+          '@spartacus/storefront/testing/mock-feature-level-directive': `${import.meta.dirname}/core-libs/storefront/shared/test/mock-feature-level-directive.ts`,
+          'core-libs/core/src/features-config/feature-toggles/testing': `${import.meta.dirname}/core-libs/core/src/features-config/feature-toggles/testing/index.ts`,
+          'core-libs/core/src/occ/adapters/user/unit-test.helper': `${import.meta.dirname}/core-libs/core/src/occ/adapters/user/unit-test.helper.ts`,
+          'core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe': `${import.meta.dirname}/core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe.ts`,
+          'core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module': `${import.meta.dirname}/core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module.ts`,
+          'core-libs/storefront/cms-components/misc/icon/testing/icon-testing.module': `${import.meta.dirname}/core-libs/storefront/cms-components/misc/icon/testing/icon-testing.module.ts`,
+          'core-libs/storefront/shared/test/mock-feature-directive': `${import.meta.dirname}/core-libs/storefront/shared/test/mock-feature-directive.ts`,
+          'core-libs/storefront/shared/test/mock-window-ref': `${import.meta.dirname}/core-libs/storefront/shared/test/mock-window-ref.ts`,
+        },
+      },
       test: {
         pool: 'forks',
         watch: false,

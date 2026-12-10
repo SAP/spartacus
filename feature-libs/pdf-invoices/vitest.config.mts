@@ -6,15 +6,8 @@
 
 import { defineVitestConfig } from '../../vitest.base.config.mts';
 
-const root = `${import.meta.dirname}/../..`;
-
 export default defineVitestConfig({
   root: import.meta.dirname,
-  resolve: {
-    alias: {
-      'core-libs/storefront/shared/test/mock-feature-directive': `${root}/core-libs/storefront/shared/test/mock-feature-directive.ts`,
-    },
-  },
   test: {
     typecheck: {
       tsconfig: `${import.meta.dirname}/tsconfig.spec.json`,

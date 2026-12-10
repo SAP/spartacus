@@ -6,15 +6,8 @@
 
 import { defineVitestConfig } from '../../vitest.base.config.mts';
 
-const root = `${import.meta.dirname}/../..`;
-
 export default defineVitestConfig({
   root: import.meta.dirname,
-  resolve: {
-    alias: {
-      'core-libs/core/src/occ/adapters/user/unit-test.helper': `${root}/core-libs/core/src/occ/adapters/user/unit-test.helper.ts`,
-    },
-  },
   test: {
     typecheck: {
       tsconfig: `${import.meta.dirname}/tsconfig.spec.json`,

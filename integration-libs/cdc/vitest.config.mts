@@ -8,11 +8,6 @@ import { defineVitestConfig } from '../../vitest.base.config.mts';
 
 export default defineVitestConfig({
   root: import.meta.dirname,
-  resolve: {
-    alias: {
-      'core-libs/core/src/features-config/feature-toggles/testing': `${import.meta.dirname}/../../core-libs/core/src/features-config/feature-toggles/testing`,
-    },
-  },
   test: {
     restoreMocks: true,
     typecheck: {
