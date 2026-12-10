@@ -19,6 +19,7 @@ import { ConfiguratorCommonsService } from '../../../../core/facade/configurator
 import { ConfiguratorGroupsService } from '../../../../core/facade/configurator-groups.service';
 import { Configurator } from '../../../../core/model/configurator.model';
 import { ConfiguratorTestUtils } from '../../../../testing/configurator-test-utils';
+import { ConfiguratorUISettingsConfig } from '../../../config/configurator-ui-settings.config';
 import {
   ConfiguratorPriceComponent,
   ConfiguratorPriceComponentOptions,
@@ -30,6 +31,10 @@ import { ConfiguratorAttributeSingleSelectionImageComponent } from './configurat
 
 const VALUE_DISPLAY_NAME = 'val2';
 class MockGroupService {}
+
+const uiSettingsConfig: ConfiguratorUISettingsConfig = {
+  productConfigurator: {},
+};
 
 @Component({
   selector: 'cx-configurator-price',
@@ -93,6 +98,10 @@ describe('ConfiguratorAttributeSingleSelectionImageComponent', () => {
         {
           provide: ConfiguratorStorefrontUtilsService,
           useValue: {},
+        },
+        {
+          provide: ConfiguratorUISettingsConfig,
+          useValue: uiSettingsConfig,
         },
       ],
     })
@@ -185,6 +194,10 @@ describe('ConfiguratorAttributeSingleSelectionImageComponent', () => {
     component.ownerKey = ownerKey;
   });
 
+  afterEach(() => {
+    uiSettingsConfig.productConfigurator = {};
+  });
+
   it('should create a component', () => {
     fixture.detectChanges();
     expect(component).toBeTruthy();
@@ -195,6 +208,33 @@ describe('ConfiguratorAttributeSingleSelectionImageComponent', () => {
     fixture.detectChanges();
 
     expect(htmlElem.querySelectorAll('.cx-img').length).toBe(3);
+  });
+
+  describe('unit of measurement rendering', () => {
+    it('should render the unit of measurement in the value label when enabled', () => {
+      uiSettingsConfig.productConfigurator = {
+        displayUnitOfMeasurement: true,
+      };
+      component.attribute.unitOfMeasurement = 'kg';
+      component.ngOnInit();
+      fixture.detectChanges();
+
+      const label = htmlElem.querySelector('label.form-check-label');
+      expect(label?.textContent?.trim()).toContain('val1 kg');
+    });
+
+    it('should not render the unit of measurement when disabled', () => {
+      uiSettingsConfig.productConfigurator = {
+        displayUnitOfMeasurement: false,
+      };
+      component.attribute.unitOfMeasurement = 'kg';
+      component.ngOnInit();
+      fixture.detectChanges();
+
+      const label = htmlElem.querySelector('label.form-check-label');
+      expect(label?.textContent?.trim()).toContain('val1');
+      expect(label?.textContent?.trim()).not.toContain('kg');
+    });
   });
 
   it('should render info icon at value level if value has a description', () => {

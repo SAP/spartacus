@@ -1,14 +1,90 @@
 <label *ngIf="attribute.intervalInDomain" class="cx-intervalHelpText">{{
   this.getHelpTextForInterval()
 }}</label>
-<div id="{{ createAttributeIdForConfigurator(attribute) }}" class="form-group">
+<ng-container
+  *cxFeature="'!productConfiguratorNumericInputFieldUnitOfMeasurement'"
+>
+  <div
+    id="{{ createAttributeIdForConfigurator(attribute) }}"
+    class="form-group"
+  >
+    <ng-container
+      *ngTemplateOutlet="
+        numericInput;
+        context: {
+          controlClass: 'form-control',
+          applyValidationClasses: true,
+        }
+      "
+    />
+  </div>
+</ng-container>
+<ng-container
+  *cxFeature="'productConfiguratorNumericInputFieldUnitOfMeasurement'"
+>
+  <div
+    id="{{ createAttributeIdForConfigurator(attribute) }}"
+    class="form-group cx-unit-of-measurement-input"
+    [class.cx-unit-of-measurement-input--with-uom]="
+      showInputFieldUnitOfMeasurement(attribute.unitOfMeasurement)
+    "
+  >
+    <div
+      *ngIf="
+        showInputFieldUnitOfMeasurement(attribute.unitOfMeasurement);
+        else numericInputWithoutUom
+      "
+      class="cx-unit-of-measurement-input__field form-control"
+      [ngClass]="{
+        'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
+      }"
+      [class.ng-invalid]="isRequired && isUserInputEmpty"
+    >
+      <ng-container
+        *ngTemplateOutlet="
+          numericInput;
+          context: {
+            controlClass: 'cx-unit-of-measurement-input__control',
+            applyValidationClasses: false,
+          }
+        "
+      />
+      <span class="cx-unit-of-measurement" aria-hidden="true">{{
+        getInputFieldUnitOfMeasurementLabel(attribute.unitOfMeasurement)
+      }}</span>
+    </div>
+    <ng-template #numericInputWithoutUom>
+      <ng-container
+        *ngTemplateOutlet="
+          numericInput;
+          context: {
+            controlClass: 'form-control',
+            applyValidationClasses: true,
+          }
+        "
+      />
+    </ng-template>
+  </div>
+</ng-container>
+
+<ng-template
+  #numericInput
+  let-controlClass="controlClass"
+  let-applyValidationClasses="applyValidationClasses"
+>
   <input
     [formControl]="attributeInputForm"
-    class="form-control"
-    [ngClass]="{
-      'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
-    }"
-    [class.ng-invalid]="isRequired && isUserInputEmpty"
+    [ngClass]="
+      applyValidationClasses
+        ? [
+            controlClass,
+            (showRequiredErrorMessage$ | async) ? 'cx-required-error-msg ' : '',
+          ]
+        : [controlClass]
+    "
+    [class.ng-invalid]="
+      applyValidationClasses && isRequired && isUserInputEmpty
+    "
     [attr.aria-describedby]="
       mustDisplayValidationMessage()
         ? createAttributeUiKey('label', attribute.name) +
@@ -25,7 +101,8 @@
       key: createAttributeIdForConfigurator(attribute),
     }"
   />
-</div>
+</ng-template>
+
 <div
   class="cx-validation-msg"
   id="{{ createAttributeUiKey('attribute-msg', attribute.name) }}"

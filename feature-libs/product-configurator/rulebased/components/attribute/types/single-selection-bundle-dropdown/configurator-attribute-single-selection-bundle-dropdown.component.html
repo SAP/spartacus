@@ -25,7 +25,7 @@
   >
     <option
       *ngFor="let item of attribute.values"
-      [label]="getLabel(false, item.valueDisplay, undefined, item)"
+      [label]="getValueLabel(attribute, item)"
       [selected]="item.selected"
       [value]="item.valueCode"
       [attr.aria-label]="
@@ -47,7 +47,7 @@
       "
       [value]="item.valueCode"
     >
-      {{ getLabel(false, item.valueDisplay, undefined, item) }}
+      {{ getValueLabel(attribute, item) }}
     </option>
   </select>
 </div>

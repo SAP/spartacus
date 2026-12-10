@@ -51,6 +51,7 @@ export namespace Configurator {
      * attributes of a nested (row) configuration; needed to build update requests
      * in the row context. */
     containerRowId?: string;
+    unitOfMeasurement?: string;
   }
 
   /**

@@ -31,22 +31,20 @@
           *ngFor="let item of attribute.values"
           [selected]="item.selected"
           [label]="
-            getLabel(
-              expMode,
-              item.valueDisplay,
-              item.valueCode,
-              enrichValueWithPrice(item, changedPrices)
+            getValueLabel(
+              attribute,
+              enrichValueWithPrice(item, changedPrices),
+              expMode
             )
           "
           [attr.aria-label]="getAriaLabel(item, attribute)"
           [value]="item.valueCode"
         >
           {{
-            getLabel(
-              expMode,
-              item.valueDisplay,
-              item.valueCode,
-              enrichValueWithPrice(item, changedPrices)
+            getValueLabel(
+              attribute,
+              enrichValueWithPrice(item, changedPrices),
+              expMode
             )
           }}
         </option>
@@ -55,17 +53,10 @@
         *ngIf="getSelectedValueDescription()"
         [text]="getSelectedValueDescription()"
         [textSize]="getValueDescriptionLength()"
-        [productName]="
-          getLabel(
-            expMode,
-            getSelectedValue()?.valueDisplay,
-            getSelectedValue()?.valueCode,
-            getSelectedValue()
-          )
-        "
+        [productName]="getValueLabel(attribute, getSelectedValue(), expMode)"
         [tabIndex]="0"
         [attributeLabel]="attribute.label"
-        [valueLabel]="getSelectedValue()?.valueDisplay"
+        [valueLabel]="getValueLabel(attribute, getSelectedValue(), expMode)"
       />
     </div>
     <div *ngIf="!withQuantity && getSelectedValue()" class="cx-value-price">

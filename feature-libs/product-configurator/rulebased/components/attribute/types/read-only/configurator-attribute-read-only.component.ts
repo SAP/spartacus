@@ -53,11 +53,11 @@ export class ConfiguratorAttributeReadOnlyComponent extends ConfiguratorAttribut
   ): string {
     let name = '';
     if (attribute.selectedSingleValue && !value) {
-      name = attribute.selectedSingleValue;
+      name = this.getSelectedSingleValue(attribute);
     } else if (attribute.userInput && !value) {
-      name = attribute.userInput;
+      name = this.getUserInputValue(attribute);
     } else if (value && value.valueDisplay) {
-      name = value?.valueDisplay;
+      name = this.getValue(attribute, value);
     }
     return name;
   }

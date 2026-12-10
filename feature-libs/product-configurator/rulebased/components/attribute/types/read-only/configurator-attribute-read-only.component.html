@@ -33,20 +33,16 @@
               }}"
               aria-hidden="true"
               class="cx-read-only-attribute-label"
-              >{{
-                getLabel(expMode, value.valueDisplay, value.valueCode)
-              }}</label
+              >{{ getValueLabel(attribute, value, expMode) }}</label
             >
             <cx-configurator-show-more
               *ngIf="value.description"
               [text]="value.description"
               [textSize]="getValueDescriptionLength()"
-              [productName]="
-                getLabel(expMode, value.valueDisplay, value.valueCode)
-              "
+              [productName]="getValueLabel(attribute, value, expMode)"
               [tabIndex]="0"
               [attributeLabel]="attribute.label"
-              [valueLabel]="value.valueDisplay"
+              [valueLabel]="getValueLabel(attribute, value, expMode)"
             />
           </div>
           <div class="cx-value-price">
@@ -78,7 +74,9 @@
           {{ getAriaLabel(attribute) }}
         </span>
         <div class="cx-read-only-attribute-label" aria-hidden="true">
-          <span aria-hidden="true">{{ attribute.selectedSingleValue }}</span>
+          <span aria-hidden="true">{{
+            getSelectedSingleValue(attribute)
+          }}</span>
         </div>
       </ng-container>
       <ng-container *ngIf="attribute.userInput">
@@ -93,7 +91,7 @@
           {{ getAriaLabel(attribute) }}
         </span>
         <div class="cx-read-only-attribute-label" aria-hidden="true">
-          <span aria-hidden="true">{{ attribute.userInput }}</span>
+          <span aria-hidden="true">{{ getUserInputValue(attribute) }}</span>
         </div>
       </ng-container>
     </ng-template>
