@@ -18,6 +18,23 @@ export interface OpfQuickBuyDigitalWallet {
   merchantName?: string;
   countryCode?: string;
   googlePayGateway?: string;
+  paymentMethodType?: string;
+  ucpEnabled?: boolean;
+  apiVersion?: number;
+  apiVersionMinor?: number;
+  environment?: google.payments.api.Environment;
+  merchantOrigin?: string;
+  allowedAuthMethods?: google.payments.api.CardAuthMethod[];
+  allowedCardNetworks?: google.payments.api.CardNetwork[];
+  billingAddressRequired?: boolean;
+  billingAddressFormat?: google.payments.api.BillingAddressFormat;
+  billingAddressPhoneNumberRequired?: boolean;
+  tokenizationType?: string;
+  gatewayMerchantId?: string;
+  emailRequired?: boolean;
+  shippingAddressRequired?: boolean;
+  shippingAddressPhoneNumberRequired?: boolean;
+  shippingOptionRequired?: boolean;
 }
 
 export interface OpfQuickBuyDeliveryInfo {
