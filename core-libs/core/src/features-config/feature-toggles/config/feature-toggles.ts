@@ -1024,6 +1024,17 @@ export interface FeatureTogglesInterface {
    * - `core-libs/styles/scss/components/layout/header/_site-context-selector.scss`
    */
   a11yHighContrastFix?: boolean;
+
+  /**
+   * Fixes a race condition in SmartEdit where `clearComponentState()` was called
+   * before `refreshPageById()` completed, preventing components from re-appearing
+   * after being toggled from invisible to visible (CXSPA-14622).
+   *
+   * When enabled, component state is cleared only after `LOAD_CMS_PAGE_DATA_SUCCESS`
+   * (or `LOAD_CMS_PAGE_DATA_FAIL`) fires, ensuring the new slot structure is in the
+   * store before cached component observables are invalidated.
+   */
+  smartEditClearComponentStateAfterPageLoad?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -1134,4 +1145,5 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   a11yCouponDialogResetButtonKeyboardAccessible: false,
   a11yInStockInfoTextContrast: false,
   a11yHighContrastFix: false,
+  smartEditClearComponentStateAfterPageLoad: false,
 };

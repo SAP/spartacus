@@ -1,14 +1,18 @@
 import { RendererFactory2 } from '@angular/core';
 import { inject, TestBed } from '@angular/core/testing';
+import { Actions } from '@ngrx/effects';
 import {
   BaseSite,
   BaseSiteService,
+  CmsActions,
   CmsService,
+  FeatureToggles,
   Page,
   RoutingService,
   ScriptLoader,
 } from '@spartacus/core';
-import { EMPTY, Observable, of } from 'rxjs';
+import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
+import { EMPTY, Observable, of, Subject } from 'rxjs';
 import { defaultSmartEditConfig } from '../../root/config/default-smart-edit-config';
 import { SmartEditConfig } from '../../root/config/smart-edit-config';
 import { SmartEditService } from './smart-edit.service';
@@ -43,8 +47,12 @@ describe('SmartEditService', () => {
   let routingService: RoutingService;
   let baseSiteService: BaseSiteService;
   let scriptLoader: ScriptLoader;
+  let featureToggles: FeatureToggles;
+  let mockActions$: Subject<any>;
 
   beforeEach(() => {
+    mockActions$ = new Subject<any>();
+
     TestBed.configureTestingModule({
       providers: [
         SmartEditService,
@@ -53,6 +61,10 @@ describe('SmartEditService', () => {
         { provide: RoutingService, useClass: MockRoutingService },
         { provide: BaseSiteService, useClass: MockBaseSiteService },
         { provide: ScriptLoader, useClass: MockScriptLoader },
+        { provide: Actions, useValue: mockActions$ },
+        provideMockFeatureToggles({
+          smartEditClearComponentStateAfterPageLoad: false,
+        }),
       ],
     });
 
@@ -61,6 +73,7 @@ describe('SmartEditService', () => {
     routingService = TestBed.inject(RoutingService);
     baseSiteService = TestBed.inject(BaseSiteService);
     scriptLoader = TestBed.inject(ScriptLoader);
+    featureToggles = TestBed.inject(FeatureToggles);
 
     vi.spyOn(routingService, 'go').mockImplementation(() => {});
     vi.spyOn(scriptLoader, 'embedScript');
@@ -148,20 +161,72 @@ describe('SmartEditService', () => {
   });
 
   describe('should render cms components', () => {
-    it('should render a slot (refresh page by Id)', () => {
-      vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
-      vi.spyOn(cmsService, 'refreshPageById').mockImplementation(() => {});
-      service['_currentPageId'] = 'testPageId';
-      service['renderComponent']('test-slot');
-      expect(cmsService.clearComponentState).toHaveBeenCalledWith();
-      expect(cmsService.refreshPageById).toHaveBeenCalledWith('testPageId');
+    describe('smartEditClearComponentStateAfterPageLoad: false (legacy behavior)', () => {
+      it('should clear component state then refresh page by Id', () => {
+        vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
+        vi.spyOn(cmsService, 'refreshPageById').mockImplementation(() => {});
+        service['_currentPageId'] = 'testPageId';
+        service['renderComponent']('test-slot');
+        expect(cmsService.clearComponentState).toHaveBeenCalledWith();
+        expect(cmsService.refreshPageById).toHaveBeenCalledWith('testPageId');
+      });
+      it('should clear component state then refresh latest page', () => {
+        vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
+        vi.spyOn(cmsService, 'refreshLatestPage').mockImplementation(() => {});
+        service['renderComponent']('test-slot');
+        expect(cmsService.clearComponentState).toHaveBeenCalledWith();
+        expect(cmsService.refreshLatestPage).toHaveBeenCalled();
+      });
     });
-    it('should render a slot (refresh latest page)', () => {
-      vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
-      vi.spyOn(cmsService, 'refreshLatestPage').mockImplementation(() => {});
-      service['renderComponent']('test-slot');
-      expect(cmsService.clearComponentState).toHaveBeenCalledWith();
-      expect(cmsService.refreshLatestPage).toHaveBeenCalled();
+
+    describe('smartEditClearComponentStateAfterPageLoad: true (fix for CXSPA-14622)', () => {
+      beforeEach(() => {
+        featureToggles.smartEditClearComponentStateAfterPageLoad = true;
+      });
+
+      it('should refresh page by Id then clear component state after success', () => {
+        vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
+        vi.spyOn(cmsService, 'refreshPageById').mockImplementation(() => {});
+        service['_currentPageId'] = 'testPageId';
+        service['renderComponent']('test-slot');
+
+        expect(cmsService.refreshPageById).toHaveBeenCalledWith('testPageId');
+        // clearComponentState must NOT fire before the page load completes
+        expect(cmsService.clearComponentState).not.toHaveBeenCalled();
+
+        mockActions$.next({ type: CmsActions.LOAD_CMS_PAGE_DATA_SUCCESS });
+        expect(cmsService.clearComponentState).toHaveBeenCalledWith();
+      });
+      it('should refresh latest page then clear component state after success', () => {
+        vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
+        vi.spyOn(cmsService, 'refreshLatestPage').mockImplementation(() => {});
+        service['renderComponent']('test-slot');
+
+        expect(cmsService.refreshLatestPage).toHaveBeenCalled();
+        // clearComponentState must NOT fire before the page load completes
+        expect(cmsService.clearComponentState).not.toHaveBeenCalled();
+
+        mockActions$.next({ type: CmsActions.LOAD_CMS_PAGE_DATA_SUCCESS });
+        expect(cmsService.clearComponentState).toHaveBeenCalledWith();
+      });
+      it('should clear component state on page load failure too', () => {
+        vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
+        vi.spyOn(cmsService, 'refreshLatestPage').mockImplementation(() => {});
+        service['renderComponent']('test-slot');
+
+        expect(cmsService.clearComponentState).not.toHaveBeenCalled();
+
+        mockActions$.next({ type: CmsActions.LOAD_CMS_PAGE_DATA_FAIL });
+        expect(cmsService.clearComponentState).toHaveBeenCalledWith();
+      });
+      it('should not clear component state for unrelated action types', () => {
+        vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
+        vi.spyOn(cmsService, 'refreshLatestPage').mockImplementation(() => {});
+        service['renderComponent']('test-slot');
+
+        mockActions$.next({ type: '[Cms] Some Other Action' });
+        expect(cmsService.clearComponentState).not.toHaveBeenCalled();
+      });
     });
     it('should render a component', () => {
       vi.spyOn(cmsService, 'refreshComponent').mockImplementation(() => {});
