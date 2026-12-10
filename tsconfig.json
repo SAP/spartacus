@@ -801,7 +801,8 @@
   "exclude": [
     "./dist",
     "./projects/storefrontapp-e2e-cypress",
-    "**/vitest.config.ts"
+    "**/vitest.config.mts",
+    "vitest.base.config.mts"
   ],
   "angularCompilerOptions": {
     "strictInjectionParameters": true,
