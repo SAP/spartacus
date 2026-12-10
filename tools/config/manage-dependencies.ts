@@ -402,10 +402,10 @@ function filterNativeNodeAPIs(
               if (imp.usageIn.spec || imp.usageIn.lib) {
                 imp.files.forEach((file) => {
                   // Allow to use Node APIs in SSR and in build-time config files
-                  // (e.g. vitest.config.ts), which are never shipped to the browser
+                  // (e.g. vitest.config.mts), which are never shipped to the browser
                   if (
                     !file.includes('ssr') &&
-                    !file.endsWith('vitest.config.ts')
+                    !file.endsWith('vitest.config.mts')
                   ) {
                     errorsFound = true;
                     error(
@@ -531,7 +531,7 @@ function categorizeUsageOfDependencies(
           file === `${lib.directory}/test.ts` ||
           file === `${lib.directory}/src/test.ts` ||
           file === `${lib.directory}/setup-jest.ts` ||
-          file === `${lib.directory}/vitest.config.ts` ||
+          file === `${lib.directory}/vitest.config.mts` ||
           file.includes('/shared/test/')
         ) {
           imp.usageIn.spec = true;

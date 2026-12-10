@@ -23,7 +23,7 @@
     "test-vitest": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx vitest run --config vitest.config.ts",
+        "command": "npx vitest run --config vitest.config.mts",
         "cwd": "{projectRoot}"
       }
     },
