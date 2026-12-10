@@ -268,7 +268,10 @@ export function removeCustomerCouponFoJDK21(
 ): void {
   let token;
   cy.visit('/?am=true');
-  cy.get('button.logout').should('exist').and('be.visible').click();
+  cy.get('cx-asm-main-ui button.logout')
+    .should('exist')
+    .and('be.visible')
+    .click();
   cy.get('button.close[title="Close ASM"]').should('be.visible').click();
   cy.visit('/');
   cy.log('Customer login in');
@@ -740,7 +743,7 @@ export function loginCustomerWithNameAndPassword(
 // It is not recommended to use agentSignOut as it can cause failure in E2E tests related to ASM in the pipeline
 export function agentSignOut() {
   const tokenRevocationAlias = loginHelper.listenForTokenRevocationRequest();
-  cy.get('button[title="Sign Out"]').click();
+  cy.get('cx-asm-main-ui button.logout').click();
   // When the agent signs out, there are two revocations made simultaneously - the second one occasionally fails, though it is not necessary. We therefore are not interested in the status code of the second one.
   cy.wait(tokenRevocationAlias);
   cy.whenJDK17(() => {
@@ -1099,10 +1102,7 @@ export function getCustomerIdForJDK21(
   cy.visit('/?asm=true');
   cy.get('.cx-asm-customer-list .cx-asm-customer-list-link').click();
   agentLoginForJDK21(agentUserName, agentPwd);
-  cy.get('button.logout')
-    .should('exist')
-    .and('be.visible')
-    .and('have.attr', 'title', 'Sign Out');
+  cy.get('cx-asm-main-ui button.logout').should('exist').and('be.visible');
   return getToken().then((token) => {
     return getCustomerIdWithAgentToken(token, customerUid);
   });
