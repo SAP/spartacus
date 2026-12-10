@@ -51,40 +51,16 @@
             }}"
             aria-hidden="true"
             class="form-check-label"
-            >{{
-              getLabel(
-                expMode,
-                attributeValue.valueDisplay,
-                attributeValue.valueCode,
-                attributeValue,
-                attribute.unitOfMeasurement
-              )
-            }}</label
+            >{{ getValueLabel(attribute, attributeValue, expMode) }}</label
           >
           <cx-configurator-show-more
             *ngIf="attributeValue.description"
             [text]="attributeValue.description"
             [textSize]="getValueDescriptionLength()"
-            [productName]="
-              getLabel(
-                expMode,
-                attributeValue.valueDisplay,
-                attributeValue.valueCode,
-                attributeValue,
-                attribute.unitOfMeasurement
-              )
-            "
+            [productName]="getValueLabel(attribute, attributeValue, expMode)"
             [tabIndex]="0"
             [attributeLabel]="attribute.label"
-            [valueLabel]="
-              getLabel(
-                expMode,
-                attributeValue.valueDisplay,
-                attributeValue.valueCode,
-                attributeValue,
-                attribute.unitOfMeasurement
-              )
-            "
+            [valueLabel]="getValueLabel(attribute, attributeValue, expMode)"
           />
         </div>
         <div class="cx-value-price">

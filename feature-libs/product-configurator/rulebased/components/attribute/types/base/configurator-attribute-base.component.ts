@@ -215,6 +215,75 @@ export class ConfiguratorAttributeBaseComponent {
   }
 
   /**
+   * Retrieves the display label for a characteristic value, including unit of measurement,
+   * optional expert-mode technical name, and price suffix when applicable.
+   *
+   * @param attribute - Parent attribute carrying unit metadata
+   * @param value - Characteristic value
+   * @param expMode - Whether expert mode is active
+   */
+  getValueLabel(
+    attribute: Configurator.Attribute,
+    value: Configurator.Value | undefined,
+    expMode = false
+  ): string {
+    if (!value) {
+      return '';
+    }
+    let title = this.getValue(attribute, value);
+    if (expMode && value.valueCode) {
+      title += ` / [${value.valueCode}]`;
+    }
+    title += this.getValuePrice(value);
+    return title;
+  }
+
+  /**
+   * Display label for a characteristic in the attribute header (expert mode, no unit suffix).
+   *
+   * @param attribute - Configurator attribute
+   * @param expMode - Whether expert mode is active
+   */
+  getAttributeLabel(
+    attribute: Configurator.Attribute,
+    expMode = false
+  ): string {
+    return this.getValueLabel(
+      { ...attribute, unitOfMeasurement: undefined },
+      {
+        valueCode: attribute.name,
+        valueDisplay: attribute.label ?? '',
+      },
+      expMode
+    );
+  }
+
+  /**
+   * Retrieves the image caption for a characteristic value (truncated when longer than
+   * {@link ConfiguratorAttributeBaseComponent.MAX_IMAGE_LABEL_CHARACTERS} characters).
+   *
+   * @param attribute - Parent attribute carrying unit metadata
+   * @param value - Characteristic value
+   * @param expMode - Whether expert mode is active
+   */
+  getImageValueLabel(
+    attribute: Configurator.Attribute,
+    value: Configurator.Value,
+    expMode = false
+  ): string {
+    const labelForImage = this.getValueLabel(attribute, value, expMode);
+    return labelForImage?.trim().length >=
+      ConfiguratorAttributeBaseComponent.MAX_IMAGE_LABEL_CHARACTERS
+      ? labelForImage
+          .substring(
+            0,
+            ConfiguratorAttributeBaseComponent.MAX_IMAGE_LABEL_CHARACTERS
+          )
+          .concat('...')
+      : labelForImage;
+  }
+
+  /**
    * Retrieves label with or without technical name depending on whether the expert mode is set or not.
    *
    * @param expMode - Is expert mode set?
@@ -222,6 +291,7 @@ export class ConfiguratorAttributeBaseComponent {
    * @param techName - value technical name
    * @param value - Configurator value
    * @param unitOfMeasurement - Attribute-level unit metadata
+   * @deprecated Use {@link getAttributeLabel} or {@link getValueLabel} instead.
    */
   getLabel(
     expMode: boolean,
@@ -230,17 +300,19 @@ export class ConfiguratorAttributeBaseComponent {
     value?: Configurator.Value,
     unitOfMeasurement?: string
   ): string {
-    let title = label ? label : '';
-    title = this.appendUnitOfMeasurementToLabel(
-      title,
-      value?.valueCode,
-      unitOfMeasurement
-    );
-    if (expMode && techName) {
-      title += ` / [${techName}]`;
+    if (value) {
+      return this.getValueLabel(
+        { name: '', unitOfMeasurement },
+        {
+          ...value,
+          valueDisplay: label ?? value.valueDisplay,
+          valueCode: value.valueCode ?? techName ?? '',
+        },
+        expMode
+      );
     }
-    title += this.getValuePrice(value);
-    return title;
+
+    return this.getAttributeLabel({ name: techName ?? '', label }, expMode);
   }
 
   /**
@@ -252,6 +324,7 @@ export class ConfiguratorAttributeBaseComponent {
    * @param techName - value technical name
    * @param value - Configurator value
    * @param unitOfMeasurement - Attribute-level unit metadata
+   * @deprecated Use {@link getImageValueLabel} for value labels instead.
    */
   getImageLabel(
     expMode: boolean,
@@ -260,12 +333,21 @@ export class ConfiguratorAttributeBaseComponent {
     value?: Configurator.Value,
     unitOfMeasurement?: string
   ): string {
-    const labelForImage = this.getLabel(
-      expMode,
-      label,
-      techName,
-      value,
-      unitOfMeasurement
+    if (value) {
+      return this.getImageValueLabel(
+        { name: '', unitOfMeasurement },
+        {
+          ...value,
+          valueDisplay: label ?? value.valueDisplay,
+          valueCode: value.valueCode ?? techName ?? '',
+        },
+        expMode
+      );
+    }
+
+    const labelForImage = this.getAttributeLabel(
+      { name: techName ?? '', label },
+      expMode
     );
     return labelForImage?.trim().length >=
       ConfiguratorAttributeBaseComponent.MAX_IMAGE_LABEL_CHARACTERS
@@ -632,7 +714,7 @@ export class ConfiguratorAttributeBaseComponent {
   /**
    * Verifies whether unit of measurement display is enabled via product configurator settings.
    */
-  isDisplayUnitOfMeasurementEnabled(): boolean {
+  protected isDisplayUnitOfMeasurementEnabled(): boolean {
     return (
       this.configuratorUISettingsConfig.productConfigurator
         ?.displayUnitOfMeasurement ?? false
@@ -668,7 +750,7 @@ export class ConfiguratorAttributeBaseComponent {
    * @param attribute - Parent attribute carrying unit metadata
    * @param value - Characteristic value
    */
-  getValue(
+  protected getValue(
     attribute: Configurator.Attribute,
     value: Configurator.Value | undefined
   ): string {
@@ -743,7 +825,7 @@ export class ConfiguratorAttributeBaseComponent {
    * @param valueCode - Optional value code (used to detect retract entries)
    * @param unitOfMeasurement - Attribute-level unit metadata
    */
-  formatValueWithUnitOfMeasurement(
+  protected formatValueWithUnitOfMeasurement(
     valueText: string,
     valueCode?: string,
     unitOfMeasurement?: string

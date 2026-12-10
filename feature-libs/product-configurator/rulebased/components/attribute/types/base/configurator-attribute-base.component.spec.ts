@@ -360,30 +360,50 @@ describe('ConfiguratorAttributeBaseComponent', () => {
       expect(classUnderTest.getLabel(true, label, techName)).toEqual(techLabel);
     });
 
-    it('should return label with positive price', () => {
-      const label = 'label';
-      const techName = undefined;
-      const value = ConfiguratorTestUtils.createValue('valueCode', 3.2);
-      expect(classUnderTest.getLabel(false, label, techName, value)).toEqual(
-        label + ' [+' + value.valuePrice?.formattedValue + ']'
+    it('should delegate to getValueLabel when value is provided', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        ...ConfiguratorTestUtils.createValue('valueCode', 3.2),
+        valueDisplay: 'label',
+      };
+      expect(classUnderTest.getLabel(false, 'label', undefined, value)).toEqual(
+        classUnderTest.getValueLabel(attribute, value)
+      );
+    });
+  });
+
+  describe('getAttributeLabel', () => {
+    it('should return empty string when label is missing', () => {
+      expect(
+        classUnderTest.getAttributeLabel({ name: 'techName' }, false)
+      ).toEqual('');
+    });
+
+    it('should return label without technical name', () => {
+      const attribute: Configurator.Attribute = {
+        name: 'techName',
+        label: 'label',
+      };
+      expect(classUnderTest.getAttributeLabel(attribute, false)).toEqual(
+        'label'
       );
     });
 
-    it('should return label with zero price', () => {
-      const label = 'label';
-      const techName = undefined;
-      const value = ConfiguratorTestUtils.createValue('valueCode', 0);
-      expect(classUnderTest.getLabel(false, label, techName, value)).toEqual(
-        label
+    it('should return label with technical name in expert mode', () => {
+      const attribute: Configurator.Attribute = {
+        name: 'techName',
+        label: 'label',
+      };
+      expect(classUnderTest.getAttributeLabel(attribute, true)).toEqual(
+        'label / [techName]'
       );
     });
+  });
 
-    it('should return label with negative price', () => {
-      const label = 'label';
-      const techName = undefined;
-      const value = ConfiguratorTestUtils.createValue('valueCode', -3.2);
-      expect(classUnderTest.getLabel(false, label, techName, value)).toEqual(
-        label + ' [' + value.valuePrice?.formattedValue + ']'
+  describe('getValueLabel', () => {
+    it('should return empty string when value is undefined', () => {
+      expect(classUnderTest.getValueLabel({ name: 'attr' }, undefined)).toEqual(
+        ''
       );
     });
 
@@ -400,15 +420,7 @@ describe('ConfiguratorAttributeBaseComponent', () => {
         valueCode: '1',
         valueDisplay: '1',
       };
-      expect(
-        classUnderTest.getLabel(
-          false,
-          '1',
-          undefined,
-          value,
-          attribute.unitOfMeasurement
-        )
-      ).toEqual('1 Liter');
+      expect(classUnderTest.getValueLabel(attribute, value)).toEqual('1 Liter');
     });
 
     it('should leave label unchanged when setting is disabled', () => {
@@ -420,15 +432,49 @@ describe('ConfiguratorAttributeBaseComponent', () => {
         valueCode: '1',
         valueDisplay: '1',
       };
-      expect(
-        classUnderTest.getLabel(
-          false,
-          '1',
-          undefined,
-          value,
-          attribute.unitOfMeasurement
-        )
-      ).toEqual('1');
+      expect(classUnderTest.getValueLabel(attribute, value)).toEqual('1');
+    });
+
+    it('should return label with technical name in case expert mode is set to true', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        valueCode: 'techName',
+        valueDisplay: 'label',
+      };
+      expect(classUnderTest.getValueLabel(attribute, value, true)).toEqual(
+        'label / [techName]'
+      );
+    });
+
+    it('should return label with positive price', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        ...ConfiguratorTestUtils.createValue('valueCode', 3.2),
+        valueDisplay: 'label',
+      };
+      expect(classUnderTest.getValueLabel(attribute, value)).toEqual(
+        'label [+' + value.valuePrice?.formattedValue + ']'
+      );
+    });
+
+    it('should return label with zero price', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        ...ConfiguratorTestUtils.createValue('valueCode', 0),
+        valueDisplay: 'label',
+      };
+      expect(classUnderTest.getValueLabel(attribute, value)).toEqual('label');
+    });
+
+    it('should return label with negative price', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        ...ConfiguratorTestUtils.createValue('valueCode', -3.2),
+        valueDisplay: 'label',
+      };
+      expect(classUnderTest.getValueLabel(attribute, value)).toEqual(
+        'label [' + value.valuePrice?.formattedValue + ']'
+      );
     });
   });
 
@@ -441,7 +487,7 @@ describe('ConfiguratorAttributeBaseComponent', () => {
     });
 
     it('should append localized unit name after the value', () => {
-      const result = classUnderTest.formatValueWithUnitOfMeasurement(
+      const result = classUnderTest['formatValueWithUnitOfMeasurement'](
         '100',
         'x',
         'Kilogram'
@@ -450,7 +496,7 @@ describe('ConfiguratorAttributeBaseComponent', () => {
     });
 
     it('should append attribute unit of measurement', () => {
-      const result = classUnderTest.formatValueWithUnitOfMeasurement(
+      const result = classUnderTest['formatValueWithUnitOfMeasurement'](
         '2.5',
         undefined,
         'Gigahertz'
@@ -459,7 +505,7 @@ describe('ConfiguratorAttributeBaseComponent', () => {
     });
 
     it('should not format retract values', () => {
-      const result = classUnderTest.formatValueWithUnitOfMeasurement(
+      const result = classUnderTest['formatValueWithUnitOfMeasurement'](
         'No selection',
         Configurator.RetractValueCode,
         'L'
@@ -517,6 +563,47 @@ describe('ConfiguratorAttributeBaseComponent', () => {
       const techName = 'techName';
       const techLabel = label.substring(0, 16).concat('...');
       expect(classUnderTest.getImageLabel(true, label, techName)).toEqual(
+        techLabel
+      );
+    });
+
+    it('should delegate to getImageValueLabel when value is provided', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        valueCode: 'BLK',
+        valueDisplay: 'BLACK',
+      };
+      expect(
+        classUnderTest.getImageLabel(
+          true,
+          value.valueDisplay,
+          value.valueCode,
+          value
+        )
+      ).toEqual(classUnderTest.getImageValueLabel(attribute, value, true));
+    });
+  });
+
+  describe('getImageValueLabel', () => {
+    it('should return image label without ellipsis', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        valueCode: 'BLK',
+        valueDisplay: 'BLACK',
+      };
+      expect(classUnderTest.getImageValueLabel(attribute, value, true)).toEqual(
+        'BLACK / [BLK]'
+      );
+    });
+
+    it('should return image label with ellipsis', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        valueCode: 'techName',
+        valueDisplay: 'String value 0 make text long make text long',
+      };
+      const techLabel = value.valueDisplay?.substring(0, 16).concat('...');
+      expect(classUnderTest.getImageValueLabel(attribute, value, true)).toEqual(
         techLabel
       );
     });
