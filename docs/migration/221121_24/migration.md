@@ -208,6 +208,19 @@ The migration deliberately **skips** (leaves untouched, never edits) subclasses 
 
 > After running the migration, build your app (`ng build`). Any remaining `TS2554: Expected 0 arguments` errors point to a subclass that needs one of the manual fixes above.
 
+## App initializers
+
+Spartacus registers its application initializers with `provideAppInitializer()` instead of the deprecated `APP_INITIALIZER` provider objects. The exported initializer factories (for example `configInitializerFactory`, `initializeLanguage` and `registerOutletsFactory`) keep their signatures, and initializers still run in provider order.
+
+Each initializer now resolves its dependencies when it runs, not when the `APP_INITIALIZER` token is resolved. A test that calls Spartacus initializers directly must run them in an injection context:
+
+~~~ts
+const initializers = TestBed.inject(APP_INITIALIZER);
+await TestBed.runInInjectionContext(() => initializers[0]());
+~~~
+
+Otherwise Angular throws `NG0203`. Applications bootstrapped normally need no change.
+
 ## Public outputs
 
 See [public output migration](outputs.md) for the EventEmitter to OutputEmitterRef breaking change, RxJS adaptation and retained asynchronous outlet notifications.

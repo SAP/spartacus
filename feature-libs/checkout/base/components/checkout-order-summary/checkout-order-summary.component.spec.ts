@@ -1,11 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActiveCartFacade, Cart } from '@spartacus/cart/base/root';
-import {
-  FeatureLevelDirective,
-  MockTranslatePipe,
-  TranslatePipe,
-} from '@spartacus/core';
-import { MockFeatureLevelDirective } from '@spartacus/storefront/testing/mock-feature-level-directive';
+import { MockTranslatePipe, TranslatePipe } from '@spartacus/core';
 import { of } from 'rxjs';
 import { CheckoutOrderSummaryComponent } from './checkout-order-summary.component';
 
@@ -31,10 +26,10 @@ describe('CheckoutOrderSummaryComponent', () => {
     })
       .overrideComponent(CheckoutOrderSummaryComponent, {
         remove: {
-          imports: [TranslatePipe, FeatureLevelDirective],
+          imports: [TranslatePipe],
         },
         add: {
-          imports: [MockTranslatePipe, MockFeatureLevelDirective],
+          imports: [MockTranslatePipe],
         },
       })
       .compileComponents();

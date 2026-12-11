@@ -94,7 +94,7 @@ export class CxRovingTabindexDirective implements AfterViewInit {
    * Optional hint for the initial focused index. Set this before a data refresh
    * to control which item receives tabindex=0 after re-render.
    *
-   * Must be set before the host's *ngFor re-renders (e.g. in the component's
+   * Must be set before the host's `@for` block re-renders (e.g. in the component's
    * @Input set setter, before calling render()), because the directive's
    * MutationObserver fires as a microtask after the DOM update — focusedIndex
    * must already be correct by then.

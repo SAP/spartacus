@@ -10,7 +10,6 @@ import {
   ConfiguratorModelUtils,
   ConfiguratorType,
 } from '@spartacus/product-configurator/common';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
@@ -97,11 +96,7 @@ describe('ConfigPriceSummaryComponent', () => {
   beforeEach(async () => {
     routerStateObservable = of(mockRouterState);
     await TestBed.configureTestingModule({
-      imports: [
-        I18nTestingModule,
-        ConfiguratorPriceSummaryComponent,
-        MockFeatureLevelDirective,
-      ],
+      imports: [I18nTestingModule, ConfiguratorPriceSummaryComponent],
       providers: [
         {
           provide: ConfiguratorCommonsService,

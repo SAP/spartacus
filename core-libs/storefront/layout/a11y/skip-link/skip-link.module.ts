@@ -5,7 +5,7 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import {
   ConfigModule,
   I18nModule,
@@ -30,12 +30,7 @@ import { SkipLinkDirective } from './directive/skip-link.directive';
   exports: [SkipLinkDirective],
   providers: [
     provideDefaultConfig(defaultSkipLinkConfig),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: skipLinkFactory,
-      deps: [OutletService],
-      multi: true,
-    },
+    provideAppInitializer(() => skipLinkFactory(inject(OutletService))()),
   ],
 })
 export class SkipLinkModule {}

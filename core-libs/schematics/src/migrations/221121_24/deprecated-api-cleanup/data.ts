@@ -390,6 +390,30 @@ export const REMOVED_MEMBERS: MethodPropertyDeprecation[] = [
 
 export const REMOVED_EXPORTS: DeprecatedNode[] = [
   {
+    node: 'FeatureConfigService',
+    importPath: '@spartacus/core',
+    comment:
+      'FeatureConfigService was removed in the major release. Inject FeatureToggles and read the named toggle instead.',
+  },
+  {
+    node: 'FeatureLevelDirective',
+    importPath: '@spartacus/core',
+    comment:
+      'FeatureLevelDirective (*cxFeatureLevel) was removed in the major release together with feature levels. Use *cxFeature with a named feature toggle instead.',
+  },
+  {
+    node: 'isFeatureLevel',
+    importPath: '@spartacus/core',
+    comment:
+      'isFeatureLevel was removed in the major release together with feature levels. Use named feature toggles instead.',
+  },
+  {
+    node: 'USE_AUTHORIZATION_CODE_FLOW_BY_DEFAULT',
+    importPath: '@spartacus/core',
+    comment:
+      'USE_AUTHORIZATION_CODE_FLOW_BY_DEFAULT was removed in the major release. Use the authorizationCodeFlowByDefault feature toggle instead.',
+  },
+  {
     node: 'locationInitializedFactory',
     importPath: '@spartacus/core',
     comment: 'locationInitializedFactory was removed in the major release.',

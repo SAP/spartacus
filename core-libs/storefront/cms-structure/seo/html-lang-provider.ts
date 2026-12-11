@@ -4,15 +4,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, Provider } from '@angular/core';
+import {
+  EnvironmentProviders,
+  inject,
+  provideAppInitializer,
+} from '@angular/core';
 import { LanguageService, WindowRef } from '@spartacus/core';
 
-export const htmlLangProvider: Provider = {
-  provide: APP_INITIALIZER,
-  multi: true,
-  useFactory: setHtmlLangAttribute,
-  deps: [WindowRef, LanguageService],
-};
+export const htmlLangProvider: EnvironmentProviders = provideAppInitializer(
+  () => setHtmlLangAttribute(inject(WindowRef), inject(LanguageService))()
+);
 
 /**
  * Sets active language in <html lang="">

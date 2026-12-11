@@ -4,7 +4,6 @@ import { By } from '@angular/platform-browser';
 import {
   CxDatePipe,
   FeatureDirective,
-  FeaturesConfig,
   GlobalMessageService,
   I18nTestingModule,
   MockDatePipe,
@@ -88,12 +87,6 @@ describe('PaymentMethodsComponent', () => {
       providers: [
         { provide: UserPaymentService, useClass: MockUserPaymentService },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
       ],
     })
       .overrideComponent(PaymentMethodsComponent, {

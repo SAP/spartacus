@@ -1,6 +1,6 @@
 # Removed API lookup for Spartacus 221121.24
 
-Use this lookup for customer imports, subclass hooks, object properties and copied templates. It reflects the 51 removed-member and 9 non-EPD removed-export records in the release migration. The 94 EPD export records share the package retirement described below. It does not enumerate every possible customer usage or the separate constructor signatures.
+Use this lookup for customer imports, subclass hooks, object properties and copied templates. It reflects the 51 removed-member and 13 non-EPD removed-export records in the release migration. The 94 EPD export records share the package retirement described below. It does not enumerate every possible customer usage or the separate constructor signatures.
 
 A recorded replacement identifies the target API; check its type and behavior before editing. Manual adaptation means the migration has no mechanical replacement: review the target feature and preserve the customer requirement. Schematic TODO comments do not implement these changes. [Concrete recipes](code-migrations.md) cover the common transformations.
 
@@ -17,6 +17,10 @@ A recorded replacement identifies the target API; check its type and behavior be
 | newUnitsTableConfig | @spartacus/organization/administration/components | unitsTableConfig instead. |
 | newUserGroupTableConfig | @spartacus/organization/administration/components | userGroupTableConfig instead. |
 | newUserTableConfig | @spartacus/organization/administration/components | userTableConfig instead. |
+| FeatureConfigService | @spartacus/core | Inject FeatureToggles and read the named toggle. |
+| FeatureLevelDirective | @spartacus/core | *cxFeature with a named feature toggle. |
+| isFeatureLevel | @spartacus/core | Named feature toggles; feature levels were removed. |
+| USE_AUTHORIZATION_CODE_FLOW_BY_DEFAULT | @spartacus/core | The authorizationCodeFlowByDefault feature toggle. |
 
 The public permission config is spelled permisionTableConfig in this target. Check the declaration rather than correcting the spelling to an invented export.
 

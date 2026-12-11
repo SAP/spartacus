@@ -4,7 +4,6 @@ import { By } from '@angular/platform-browser';
 import { CartVoucherFacade, Voucher } from '@spartacus/cart/base/root';
 import {
   CxDatePipe,
-  FeaturesConfig,
   I18nTestingModule,
   MockDatePipe,
   MockTranslatePipe,
@@ -55,12 +54,6 @@ describe('AppliedCouponsComponent', () => {
       ],
       providers: [
         { provide: CartVoucherFacade, useValue: mockCartVoucherService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
       ],
     })
       .overrideComponent(AppliedCouponsComponent, {

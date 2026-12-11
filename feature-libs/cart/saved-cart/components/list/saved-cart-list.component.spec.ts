@@ -16,7 +16,6 @@ import {
 import {
   CxDatePipe,
   FeatureDirective,
-  FeaturesConfig,
   MockDatePipe,
   MockTranslatePipe,
   RoutingService,
@@ -123,12 +122,6 @@ describe('SavedCartListComponent', () => {
           useClass: MockSiteContextComponentService,
         },
         { provide: LaunchDialogService, useClass: MockLaunchDialogService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
       ],
     })
       .overrideComponent(SavedCartListComponent, {

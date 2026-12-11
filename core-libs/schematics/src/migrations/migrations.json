@@ -139,6 +139,11 @@
       "version": "221121.24.0",
       "factory": "./221121_24/deprecated-api-cleanup/index#migrate",
       "description": "Report removed deprecated APIs and the retirement of EPD Visualization"
+    },
+    "13-migration-v221121_24-remove-feature-level": {
+      "version": "221121.24.0",
+      "factory": "./221121_24/remove-feature-level/index#migrate",
+      "description": "Remove the obsolete features.level config (feature levels were removed)"
     }
   }
 }

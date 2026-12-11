@@ -10,7 +10,6 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import {
   CxDatePipe,
-  FeatureConfigService,
   FeatureToggles,
   I18nTestingModule,
   Product,
@@ -212,20 +211,6 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         },
       ],
     })
-      .overrideProvider(FeatureConfigService, {
-        useFactory: () => ({
-          isEnabled: (feature: string) => {
-            const ctrl = TestBed.inject(
-              MockFeatureTogglesController
-            ) as unknown as Record<string, unknown>;
-            const negated = feature.startsWith('!');
-            const key = negated ? feature.slice(1) : feature;
-            const val = !!ctrl[key];
-            return negated ? !val : val;
-          },
-          isLevel: () => false,
-        }),
-      })
       .overrideComponent(ConfiguratorAttributeProductCardComponent, {
         remove: {
           imports: [

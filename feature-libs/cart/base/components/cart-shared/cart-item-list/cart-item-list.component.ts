@@ -327,7 +327,7 @@ export class CartItemListComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Tracks cart items by their entry number so the OnPush `*ngFor` reliably
+   * Tracks cart items by their entry number so the OnPush `@for` block reliably
    * creates/destroys rows when items move between the cart and Save For Later,
    * instead of reusing row instances by index (which, with OnPush child rows,
    * can leave stale rows rendered). Falls back to the object reference when no

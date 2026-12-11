@@ -184,11 +184,12 @@ describe('add-spartacus', () => {
       expect(appModule.includes(`prefix: '/occ/v2/'`)).toBe(true);
     });
 
-    it('should set feature level', async () => {
+    it('should not generate the removed feature level config', async () => {
       const appModule = tree.readContent(
         `/projects/schematics-test/src/app/spartacus/${SPARTACUS_CONFIGURATION_MODULE}.module.ts`
       );
-      expect(appModule.includes(`level: '5.5'`)).toBe(true);
+      expect(appModule).not.toContain('FeaturesConfig');
+      expect(appModule).not.toContain('level:');
     });
 
     it('should create the styles config file.', async () => {

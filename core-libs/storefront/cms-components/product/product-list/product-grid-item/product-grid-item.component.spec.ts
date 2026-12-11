@@ -12,7 +12,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import {
-  FeatureLevelDirective,
   I18nTestingModule,
   MockTranslatePipe,
   ProductService,
@@ -32,7 +31,6 @@ import {
   StarRatingComponent,
 } from '@spartacus/storefront';
 import { BehaviorSubject } from 'rxjs';
-import { MockFeatureLevelDirective } from '../../../../shared/test/mock-feature-level-directive';
 import { ProductListItemContextSource } from '../model/product-list-item-context-source.model';
 import { ProductListItemContext } from '../model/product-list-item-context.model';
 import { ProductGridItemComponent } from './product-grid-item.component';
@@ -129,7 +127,6 @@ describe('ProductGridItemComponent in product-list', () => {
             MockStarRatingComponent,
             MockUrlPipe,
             MockCxIconComponent,
-            MockFeatureLevelDirective,
             MockTranslatePipe,
             MockInnerComponentsHostDirective,
           ],
@@ -142,7 +139,6 @@ describe('ProductGridItemComponent in product-list', () => {
             StarRatingComponent,
             UrlPipe,
             IconComponent,
-            FeatureLevelDirective,
             TranslatePipe,
             InnerComponentsHostDirective,
           ],

@@ -34,9 +34,6 @@
       ],
       "@spartacus/storefront/testing/mock-feature-directive": [
         "../../core-libs/storefront/shared/test/mock-feature-directive.ts"
-      ],
-      "@spartacus/storefront/testing/mock-feature-level-directive": [
-        "../../core-libs/storefront/shared/test/mock-feature-level-directive.ts"
       ]
     }
   },

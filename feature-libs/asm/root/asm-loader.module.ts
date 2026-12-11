@@ -5,7 +5,7 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { PageComponentModule } from '@spartacus/storefront';
 import { AsmEnablerService } from './services/asm-enabler.service';
 
@@ -16,12 +16,7 @@ import { AsmEnablerService } from './services/asm-enabler.service';
 @NgModule({
   imports: [CommonModule, PageComponentModule],
   providers: [
-    {
-      provide: APP_INITIALIZER,
-      useFactory: asmFactory,
-      deps: [AsmEnablerService],
-      multi: true,
-    },
+    provideAppInitializer(() => asmFactory(inject(AsmEnablerService))()),
   ],
 })
 export class AsmLoaderModule {}

@@ -129,7 +129,7 @@ export class ConfiguratorGroupComponent {
   }
 
   /**
-   * track-by function for the *ngFor generating the attribute list of the current group,
+   * track function for the `@for` block generating the attribute list of the current group,
    * returning the attribute key.
    *
    * @param _index

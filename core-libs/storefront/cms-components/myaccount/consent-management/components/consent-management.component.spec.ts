@@ -8,7 +8,6 @@ import {
   AuthService,
   Consent,
   ConsentTemplate,
-  FeatureConfigService,
   GlobalMessageService,
   GlobalMessageType,
   MockTranslatePipe,
@@ -18,16 +17,15 @@ import {
   TranslatePipe,
   UserConsentService,
 } from '@spartacus/core';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { EMPTY, Observable, of } from 'rxjs';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import { ConsentManagementFormComponent } from './consent-form/consent-management-form.component';
 import { ConsentManagementComponentService } from '../consent-management-component.service';
 import { ConsentManagementComponent } from './consent-management.component';
-
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn().mockReturnValue(false);
-  isLevel = vi.fn().mockReturnValue(false);
-}
 
 @Component({
   selector: 'cx-spinner',
@@ -156,7 +154,7 @@ describe('ConsentManagementComponent', () => {
           useValue: mockAnonymousConsentsConfig,
         },
         { provide: PageMetaService, useClass: MockPageMetaService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({ a11yFormFieldSectionLegend: true }),
       ],
     })
       .overrideComponent(ConsentManagementComponent, {
@@ -176,10 +174,6 @@ describe('ConsentManagementComponent', () => {
         },
       })
       .compileComponents();
-
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) => f === 'a11yFormFieldSectionLegend');
   });
 
   beforeEach(() => {
@@ -897,18 +891,11 @@ describe('ConsentManagementComponent', () => {
   });
 
   describe('Accessibility', () => {
-    let featureConfigService: FeatureConfigService;
-
-    beforeEach(() => {
-      featureConfigService = TestBed.inject(FeatureConfigService);
-    });
-
-    function setToggle(toggle: string, on: boolean): void {
-      (
-        featureConfigService.isEnabled as ReturnType<typeof vi.fn>
-      ).mockImplementation((f: string) =>
-        on ? f === toggle : f !== toggle && !f.startsWith('!')
-      );
+    function setToggle(
+      toggle: 'a11yFormFieldSectionLegend',
+      on: boolean
+    ): void {
+      TestBed.inject(MockFeatureTogglesController).set(toggle, on);
     }
 
     describe('when a11yFormFieldSectionLegend is enabled', () => {

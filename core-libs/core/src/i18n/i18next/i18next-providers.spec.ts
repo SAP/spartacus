@@ -46,7 +46,7 @@ describe('i18nextProviders', () => {
       vi.spyOn(i18nextInitializer, 'initialize');
 
       const appInitializers = TestBed.inject(APP_INITIALIZER);
-      appInitializers[0]() as Promise<any>;
+      TestBed.runInInjectionContext(() => appInitializers[0]());
 
       expect(configInitializerService.getStable).toHaveBeenCalledWith('i18n');
       expect(i18nextInitializer.initialize).not.toHaveBeenCalled();
@@ -72,7 +72,11 @@ describe('i18nextProviders', () => {
       vi.spyOn(configInitializerService, 'getStable');
 
       let appInitializerResolved = false;
-      (appInitializers[0]() as Promise<any>).then(() => {
+      (
+        TestBed.runInInjectionContext(() =>
+          appInitializers[0]()
+        ) as Promise<any>
+      ).then(() => {
         appInitializerResolved = true;
       });
 

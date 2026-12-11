@@ -371,7 +371,7 @@
     },
     "featureLevel": {
       "type": "string",
-      "description": "Configure feature level for application."
+      "description": "Version used for the $styleVersion variable in styles-config.scss. Defaults to the current Spartacus version."
     },
     "overwriteAppComponent": {
       "type": "boolean",

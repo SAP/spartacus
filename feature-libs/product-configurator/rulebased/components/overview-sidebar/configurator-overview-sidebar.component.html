@@ -38,7 +38,7 @@
   </ng-container>
   <!-- TODO: Remove feature flag next major release. Legacy sidebar (develop behaviour). -->
   <ng-container *cxFeature="'productConfiguratorCPQContainer'">
-    <!-- Object context: plain *ngIf="overviewMenuFilterTabVisible$ | async as …" hides the sidebar when the route flag is false. -->
+    <!-- Object context: plain @if (overviewMenuFilterTabVisible$ | async; as …) hides the sidebar when the route flag is false. -->
     @if (
       {
         overviewMenuFilterTabVisible: (overviewMenuFilterTabVisible$ | async),

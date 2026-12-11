@@ -8,17 +8,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { StoreModule } from '@ngrx/store';
-import {
-  FeatureLevelDirective,
-  I18nTestingModule,
-  LoggerTestingModule,
-} from '@spartacus/core';
+import { I18nTestingModule, LoggerTestingModule } from '@spartacus/core';
 import { ConfiguratorShowMoreComponent } from '@spartacus/product-configurator/rulebased';
 import {
   FocusDirective,
   KeyboardFocusTestingModule,
 } from '@spartacus/storefront';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../../../core/facade/configurator-commons.service';
@@ -203,7 +198,6 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
             FocusDirective,
             ConfiguratorAttributeQuantityComponent,
             ConfiguratorPriceComponent,
-            FeatureLevelDirective,
             ConfiguratorShowMoreComponent,
           ],
         },
@@ -212,7 +206,6 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
             KeyboardFocusTestingModule,
             MockConfiguratorAttributeQuantityComponent,
             MockConfiguratorPriceComponent,
-            MockFeatureLevelDirective,
             MockConfiguratorShowMoreComponent,
           ],
         },

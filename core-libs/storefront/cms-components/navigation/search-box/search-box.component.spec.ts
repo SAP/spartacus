@@ -4,7 +4,6 @@ import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import {
   CmsSearchBoxComponent,
-  FeatureConfigService,
   FeatureStylesService,
   I18nTestingModule,
   MockTranslatePipe,
@@ -15,6 +14,7 @@ import {
   TranslatePipe,
 } from '@spartacus/core';
 import { OutletDirective } from '@spartacus/storefront';
+import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import {
   BehaviorSubject,
   delay,
@@ -170,12 +170,8 @@ describe('SearchBoxComponent', () => {
           provide: RoutingService,
           useClass: MockRoutingService,
         },
-        {
-          provide: FeatureConfigService,
-          useValue: {
-            isEnabled: (feature: string) => feature.startsWith('!'),
-          },
-        },
+        // All feature toggles disabled.
+        ...provideMockFeatureToggles(),
       ],
     })
       .overrideComponent(SearchBoxComponent, {
@@ -836,10 +832,7 @@ describe('SearchBoxComponent feature toggle registration', () => {
           useClass: SearchBoxComponentServiceMock,
         },
         { provide: RoutingService, useClass: MockRoutingService },
-        {
-          provide: FeatureConfigService,
-          useValue: { isEnabled: (f: string) => f.startsWith('!') },
-        },
+        ...provideMockFeatureToggles(),
         { provide: FeatureStylesService, useClass: MockFeatureStylesService },
       ],
     }).compileComponents();

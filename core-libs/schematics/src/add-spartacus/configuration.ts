@@ -12,7 +12,6 @@ import {
 } from '@angular-devkit/schematics';
 import { SourceFile } from 'ts-morph';
 import {
-  FEATURES_CONFIG,
   I18N_CONFIG,
   OCC_CONFIG,
   PROVIDE_CONFIG_FACTORY_FUNCTION,
@@ -26,7 +25,6 @@ import {
   SPARTACUS_STOREFRONTLIB,
 } from '../shared/libs-constants';
 import { addModuleProvider } from '../shared/utils/new-module-utils';
-import { getSpartacusCurrentFeatureLevel } from '../shared/utils/package-utils';
 import { createProgram, saveAndFormat } from '../shared/utils/program';
 import { getProjectTsConfigPaths } from '../shared/utils/project-tsconfig-paths';
 import { parseCSV } from '../shared/utils/transform-utils';
@@ -194,17 +192,6 @@ function addStorefrontConfig(
     ],
     content: i18nConfig,
   });
-
-  const featureLevelConfig = createFeatureLevelConfiguration(options);
-  addModuleProvider(sourceFile, {
-    import: [
-      {
-        moduleSpecifier: SPARTACUS_CORE,
-        namedImports: [PROVIDE_CONFIG_FUNCTION, FEATURES_CONFIG],
-      },
-    ],
-    content: featureLevelConfig,
-  });
 }
 
 function createBackendConfiguration(options: SpartacusOptions): string {
@@ -228,15 +215,4 @@ function createI18NConfiguration(): string {
     fallbackLang: 'en'
   },
 })`;
-}
-
-/**
- * @deprecated - features level is no longer used
- */
-function createFeatureLevelConfiguration(options: SpartacusOptions): string {
-  const featureLevelConfig = `
-  features: {
-    level: '${options.featureLevel || getSpartacusCurrentFeatureLevel()}'
-  }`;
-  return `provideConfig(<${FEATURES_CONFIG}>{${featureLevelConfig}})`;
 }

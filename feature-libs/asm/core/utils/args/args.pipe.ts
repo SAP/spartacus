@@ -25,9 +25,9 @@ import { Pipe, PipeTransform } from '@angular/core';
  *
  * my-component.component.html:
  * ```
- *   <div *ngFor="let targetString of targetStrings">
+ *   @for (targetString of targetStrings; track targetString) {
  *     <app-some-component [filteredArray]="filterArrayByString | cxArgs: unfilteredArray : targetString">
- *  </div>
+ *   }
  * ```
  */
 @Pipe({ name: 'cxArgs' })

@@ -5,7 +5,12 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { APP_INITIALIZER, Injector, NgModule } from '@angular/core';
+import {
+  inject,
+  Injector,
+  NgModule,
+  provideAppInitializer,
+} from '@angular/core';
 import { JsonLdDirective } from './json-ld.directive';
 import { StructuredDataFactory } from './structured-data.factory';
 
@@ -25,12 +30,7 @@ export function getStructuredDataFactory(injector: Injector): () => void {
   imports: [CommonModule, JsonLdDirective],
   exports: [JsonLdDirective],
   providers: [
-    {
-      provide: APP_INITIALIZER,
-      useFactory: getStructuredDataFactory,
-      deps: [Injector],
-      multi: true,
-    },
+    provideAppInitializer(() => getStructuredDataFactory(inject(Injector))()),
   ],
 })
 export class StructuredDataModule {}

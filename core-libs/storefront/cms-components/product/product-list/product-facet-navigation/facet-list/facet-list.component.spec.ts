@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { FeatureConfigService, I18nTestingModule } from '@spartacus/core';
+import { I18nTestingModule } from '@spartacus/core';
 import { KeyboardFocusService } from '@spartacus/storefront';
 import { TabModule } from '../../../../content/tab/tab.module';
 import { MockFeatureDirective } from '@spartacus/storefront/testing/mock-feature-directive';
@@ -66,7 +66,6 @@ describe('FacetListComponent', () => {
   let service: FacetService;
   let renderer: Renderer2;
   let focusService: KeyboardFocusService;
-  let featureConfigService: FeatureConfigService;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
@@ -95,7 +94,6 @@ describe('FacetListComponent', () => {
     renderer = fixture.componentRef.injector.get<Renderer2>(Renderer2 as any);
     service = TestBed.inject(FacetService);
     focusService = TestBed.inject(KeyboardFocusService);
-    featureConfigService = TestBed.inject(FeatureConfigService);
   });
 
   it('should create', () => {
@@ -237,10 +235,6 @@ describe('FacetListComponent', () => {
   });
 
   describe('handleDialogFocus', () => {
-    beforeEach(() => {
-      vi.spyOn(featureConfigService, 'isEnabled').mockReturnValue(true);
-    });
-
     it('should not set focus if not a dialog', () => {
       vi.spyOn(focusService, 'get');
       component.isDialog = false;
@@ -292,7 +286,6 @@ describe('FacetListComponent', () => {
   describe('enableFocusHandlingOnFacetListChanges', () => {
     it('should handle facet list focus when feature is enabled', () => {
       vi.spyOn(<any>component, 'handleDialogFocus');
-      vi.spyOn(featureConfigService, 'isEnabled').mockReturnValue(true);
 
       (component as any).enableFocusHandlingOnFacetListChanges();
 
@@ -300,7 +293,6 @@ describe('FacetListComponent', () => {
     });
 
     it('should add the subscription to the subscriptions collection', () => {
-      vi.spyOn(featureConfigService, 'isEnabled').mockReturnValue(true);
       vi.spyOn((component as any).subscriptions, 'add');
       (component as any).enableFocusHandlingOnFacetListChanges();
 

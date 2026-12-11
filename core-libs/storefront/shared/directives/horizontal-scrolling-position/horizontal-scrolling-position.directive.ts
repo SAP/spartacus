@@ -38,7 +38,9 @@ import {
  *
  *   <div #scrollingArea>
  *     <div #scrollingAreaStart></div>
- *     <div *ngFor="let item of items" class="item">{{ item }}</div>
+ *     @for (item of items; track item) {
+ *       <div class="item">{{ item }}</div>
+ *     }
  *     <div #scrollingAreaEnd></div>
  *   </div>
  *

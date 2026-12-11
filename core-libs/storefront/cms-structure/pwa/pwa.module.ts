@@ -5,7 +5,12 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { APP_INITIALIZER, isDevMode, NgModule } from '@angular/core';
+import {
+  inject,
+  isDevMode,
+  NgModule,
+  provideAppInitializer,
+} from '@angular/core';
 import {
   ServiceWorkerModule,
   SwRegistrationOptions,
@@ -44,12 +49,7 @@ export function pwaFactory(
       useFactory: pwaConfigurationFactory,
       deps: [Config],
     },
-    {
-      provide: APP_INITIALIZER,
-      useFactory: pwaFactory,
-      deps: [AddToHomeScreenService],
-      multi: true,
-    },
+    provideAppInitializer(() => pwaFactory(inject(AddToHomeScreenService))()),
   ],
   exports: [AddToHomeScreenBtnComponent, AddToHomeScreenBannerComponent],
 })

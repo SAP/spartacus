@@ -7,7 +7,6 @@ import {
   QuickOrderFacade,
 } from '@spartacus/cart/quick-order/root';
 import {
-  FeaturesConfig,
   FeatureStylesService,
   GlobalMessageService,
   GlobalMessageType,
@@ -94,12 +93,6 @@ describe('QuickOrderFormComponent', () => {
         QuickOrderConfig,
         { provide: QuickOrderFacade, useClass: MockQuickOrderFacade },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
         provideMockFeatureToggles({ a11yQuickOrderResetFocus: true }),
       ],
     })

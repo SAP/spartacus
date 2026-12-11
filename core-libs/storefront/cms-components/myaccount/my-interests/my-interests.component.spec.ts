@@ -13,7 +13,6 @@ import { RouterModule } from '@angular/router';
 import {
   CxDatePipe,
   FeatureDirective,
-  FeatureLevelDirective,
   GlobalMessageService,
   I18nTestingModule,
   ImageType,
@@ -40,7 +39,6 @@ import { cold, getTestScheduler } from 'jasmine-marbles';
 import { MockFeatureDirective } from '@spartacus/storefront/testing/mock-feature-directive';
 import { Observable, of } from 'rxjs';
 import { LayoutConfig } from '../../../layout/config/layout-config';
-import { MockFeatureLevelDirective } from '../../../shared/test/mock-feature-level-directive';
 import { MyInterestsComponent } from './my-interests.component';
 
 @Component({
@@ -245,7 +243,6 @@ describe('MyInterestsComponent', () => {
             SpinnerComponent,
             PaginationComponent,
             SortingComponent,
-            FeatureLevelDirective,
             AtMessageDirective,
             FeatureDirective,
           ],
@@ -259,7 +256,6 @@ describe('MyInterestsComponent', () => {
             MockSpinnerComponent,
             MockPaginationComponent,
             MockSortingComponent,
-            MockFeatureLevelDirective,
             MockAtMessageDirective,
             MockFeatureDirective,
           ],

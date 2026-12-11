@@ -31,7 +31,7 @@ export interface BlockFocusConfig extends VisibleFocusConfig {
 export interface PersistFocusConfig extends BlockFocusConfig {
   /**
    * A key to maintain the focus of an element in case the component is
-   * recreated (which often is the case when an `*ngIf` or `*ngFor` is used).
+   * recreated (which often is the case when an `@if` or `@for` block is used).
    */
   key?: string;
 

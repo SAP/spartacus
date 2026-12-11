@@ -19,7 +19,6 @@ import { RouterModule } from '@angular/router';
 import { CartItemContext, PromotionLocation } from '@spartacus/cart/base/root';
 import {
   CxDatePipe,
-  FeatureLevelDirective,
   MockDatePipe,
   MockTranslatePipe,
   TranslatePipe,
@@ -32,7 +31,6 @@ import {
   OutletModule,
   PromotionsComponent,
 } from '@spartacus/storefront';
-import { MockFeatureLevelDirective } from '@spartacus/storefront/testing/mock-feature-level-directive';
 import { CartItemValidationWarningComponent } from '../../validation/cart-item-warning/cart-item-validation-warning.component';
 import { CartItemComponent } from './cart-item.component';
 import { CartItemContextSource } from './model/cart-item-context-source.model';
@@ -134,7 +132,6 @@ describe('CartItemComponent', () => {
             MediaComponent,
             ItemCounterComponent,
             PromotionsComponent,
-            FeatureLevelDirective,
             CartItemValidationWarningComponent,
             AtMessageDirective,
           ],
@@ -147,7 +144,6 @@ describe('CartItemComponent', () => {
             MockMediaComponent,
             MockItemCounterComponent,
             MockPromotionsComponent,
-            MockFeatureLevelDirective,
             MockCartItemValidationWarningComponent,
             MockAtMessageDirective,
           ],

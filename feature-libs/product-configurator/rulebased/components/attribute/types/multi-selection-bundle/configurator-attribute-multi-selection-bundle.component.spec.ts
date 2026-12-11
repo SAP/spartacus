@@ -10,7 +10,6 @@ import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import {
   CxDatePipe,
-  FeatureConfigService,
   I18nTestingModule,
   TranslatePipe,
   UrlPipe,
@@ -153,22 +152,6 @@ describe('ConfiguratorAttributeMultiSelectionBundleComponent', () => {
         }),
       ],
     })
-      .overrideProvider(FeatureConfigService, {
-        useFactory: () => {
-          const ctrl = TestBed.inject(
-            MockFeatureTogglesController
-          ) as unknown as Record<string, unknown>;
-          return {
-            isEnabled: (feature: string) => {
-              const negated = feature.startsWith('!');
-              const key = negated ? feature.slice(1) : feature;
-              const val = !!ctrl[key];
-              return negated ? !val : val;
-            },
-            isLevel: () => false,
-          };
-        },
-      })
       .overrideComponent(ConfiguratorAttributeMultiSelectionBundleComponent, {
         remove: {
           imports: [

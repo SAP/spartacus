@@ -34,7 +34,7 @@ import { AutoFocusService } from './auto-focus.service';
  *
  * `<div [cxAutoFocus]="{autofocus: ':host'}">[...]</div>`
  *
- * When your element is added dynamically (ie. by using an *ngIf or after a DOM change), the
+ * When your element is added dynamically (ie. by using an `@if` block or after a DOM change), the
  * focus can be refreshed by using the refreshFocus configuration.
  */
 @Directive() // selector: '[cxAutoFocus]'

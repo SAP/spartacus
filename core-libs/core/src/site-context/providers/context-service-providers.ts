@@ -4,7 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, Provider } from '@angular/core';
+import {
+  EnvironmentProviders,
+  inject,
+  provideAppInitializer,
+  Provider,
+} from '@angular/core';
 import { lastValueFrom } from 'rxjs';
 import { ConfigInitializerService } from '../../config/config-initializer/config-initializer.service';
 import { Config } from '../../config/config-tokens';
@@ -20,14 +25,11 @@ export function initializeContext(
   };
 }
 
-export const contextServiceProviders: Provider[] = [
+export const contextServiceProviders: (Provider | EnvironmentProviders)[] = [
   BaseSiteService,
   LanguageService,
   CurrencyService,
-  {
-    provide: APP_INITIALIZER,
-    useFactory: initializeContext,
-    deps: [ConfigInitializerService],
-    multi: true,
-  },
+  provideAppInitializer(() =>
+    initializeContext(inject(ConfigInitializerService))()
+  ),
 ];

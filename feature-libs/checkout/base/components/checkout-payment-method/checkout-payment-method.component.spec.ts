@@ -10,9 +10,7 @@ import {
 import {
   Address,
   CxDatePipe,
-  FeatureConfigService,
   FeatureDirective,
-  FeaturesConfig,
   GlobalMessageService,
   I18nTestingModule,
   MockDatePipe,
@@ -176,11 +174,6 @@ class MockFocusDirective {
   readonly cxFocus = input<FocusConfig>();
 }
 
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn().mockReturnValue(true);
-  isLevel = vi.fn().mockReturnValue(false);
-}
-
 describe('CheckoutPaymentMethodComponent', () => {
   let component: CheckoutPaymentMethodComponent;
   let fixture: ComponentFixture<CheckoutPaymentMethodComponent>;
@@ -216,12 +209,6 @@ describe('CheckoutPaymentMethodComponent', () => {
         { provide: CheckoutStepService, useClass: MockCheckoutStepService },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '6.3' },
-          },
-        },
       ],
     })
       .overrideComponent(CheckoutPaymentMethodComponent, {
@@ -721,7 +708,9 @@ describe('CheckoutPaymentMethodComponent - a11yImproveCheckoutFocus', () => {
         { provide: CheckoutStepService, useClass: MockCheckoutStepService },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({
+          a11yImproveCheckoutFocus: featureToggle,
+        }),
       ],
     })
       .overrideComponent(CheckoutPaymentMethodComponent, {
@@ -747,12 +736,6 @@ describe('CheckoutPaymentMethodComponent - a11yImproveCheckoutFocus', () => {
         },
       })
       .compileComponents();
-
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) =>
-      f.startsWith('!') ? !featureToggle : featureToggle
-    );
 
     userPaymentService = TestBed.inject(UserPaymentService);
     checkoutPaymentService = TestBed.inject(CheckoutPaymentFacade);

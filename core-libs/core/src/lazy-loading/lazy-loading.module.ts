@@ -5,11 +5,10 @@
  */
 
 import {
-  APP_INITIALIZER,
   inject,
   ModuleWithProviders,
   NgModule,
-  Optional,
+  provideAppInitializer,
 } from '@angular/core';
 import { LoggerService } from '../logger';
 import { LazyModulesService } from './lazy-modules.service';
@@ -41,12 +40,12 @@ export class LazyLoadingModule {
     return {
       ngModule: LazyLoadingModule,
       providers: [
-        {
-          provide: APP_INITIALIZER,
-          useFactory: moduleInitializersFactory,
-          deps: [LazyModulesService, [new Optional(), MODULE_INITIALIZER]],
-          multi: true,
-        },
+        provideAppInitializer(() =>
+          moduleInitializersFactory(
+            inject(LazyModulesService),
+            inject(MODULE_INITIALIZER, { optional: true }) as (() => any)[]
+          )()
+        ),
       ],
     };
   }

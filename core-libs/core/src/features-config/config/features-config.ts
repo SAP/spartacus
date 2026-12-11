@@ -47,29 +47,6 @@ export abstract class FeaturesConfig {
    */
   features?: {
     /**
-     * Configure feature level.
-     * Value corresponds to a specific release version number: '1.0', '1.1', etc.
-     * Each subsequent level contains all of the features from previous one.
-     *
-     * @deprecated Please use named feature flags instead of feature level.
-     *             Moreover, please use a different util to provide values of feature toggles:
-     *             ```ts
-     *             provideFeatureToggles({
-     *               [string]: boolean
-     *             })
-     *             ```
-     *             instead of
-     *             ```ts
-     *             provideConfig({
-     *               features: {
-     *                 [string]: boolean
-     *               }
-     *             })
-     *             ```
-     */
-    level?: string;
-
-    /**
      * @deprecated Please use a different util to provide values of feature toggles:
      *             ```ts
      *             provideFeatureToggles({
@@ -85,7 +62,7 @@ export abstract class FeaturesConfig {
      *             })
      *             ```
      */
-    [_: string]: string | boolean | undefined;
+    [_: string]: boolean | undefined;
 
     // The properties below should be moved in the future
     // to the global config, because they are not temporary feature toggles

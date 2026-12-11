@@ -4,17 +4,12 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { StoreModule } from '@ngrx/store';
-import {
-  FeatureLevelDirective,
-  I18nTestingModule,
-  TranslatePipe,
-} from '@spartacus/core';
+import { I18nTestingModule, TranslatePipe } from '@spartacus/core';
 import {
   FocusDirective,
   KeyboardFocusTestingModule,
 } from '@spartacus/storefront';
 import { UrlTestingModule } from 'core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../../../core/facade/configurator-commons.service';
@@ -252,7 +247,6 @@ describe('ConfiguratorAttributeSingleSelectionBundleDropdownComponent', () => {
               ConfiguratorAttributeQuantityComponent,
               ConfiguratorPriceComponent,
               FocusDirective,
-              FeatureLevelDirective,
               TranslatePipe,
             ],
           },
@@ -262,7 +256,6 @@ describe('ConfiguratorAttributeSingleSelectionBundleDropdownComponent', () => {
               MockConfiguratorAttributeQuantityComponent,
               MockConfiguratorPriceComponent,
               KeyboardFocusTestingModule,
-              MockFeatureLevelDirective,
               I18nTestingModule,
             ],
             providers: [

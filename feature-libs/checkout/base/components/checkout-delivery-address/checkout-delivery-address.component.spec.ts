@@ -10,7 +10,6 @@ import {
 import {
   Address,
   CxDatePipe,
-  FeaturesConfig,
   FeatureToggles,
   GlobalMessageService,
   I18nTestingModule,
@@ -152,12 +151,6 @@ describe('CheckoutDeliveryAddressComponent', () => {
         {
           provide: CheckoutDeliveryModesFacade,
           useClass: MockCheckoutDeliveryModesFacade,
-        },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '6.3' },
-          },
         },
         {
           provide: CheckoutFlowOrchestratorService,

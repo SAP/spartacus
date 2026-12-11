@@ -1,7 +1,12 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { FeaturesConfig, FeaturesConfigModule } from '@spartacus/core';
+import {
+  FeatureToggles,
+  FeaturesConfig,
+  FeaturesConfigModule,
+  provideFeatureToggles,
+} from '@spartacus/core';
 
 @Component({
   selector: 'cx-test-cmp',
@@ -29,17 +34,15 @@ describe('cxFeature directive', () => {
     TestBed.configureTestingModule({
       imports: [FeaturesConfigModule, TestComponent],
       providers: [
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { testFeature: true, disabledFeature: false },
-          },
-        },
+        provideFeatureToggles({
+          testFeature: true,
+          disabledFeature: false,
+        } as FeatureToggles),
       ],
     });
   });
 
-  it('should show components for enabled feature level', () => {
+  it('should show components for enabled feature toggle', () => {
     const template = `<span *cxFeature="'testFeature'">hello</span>`;
     fixture = createTestComponent(template);
     fixture.detectChanges();
@@ -47,11 +50,55 @@ describe('cxFeature directive', () => {
     expect(fixture.nativeElement.textContent).toEqual('hello');
   });
 
-  it('should hide components for not enabled feature level', () => {
+  it('should hide components for not enabled feature toggle', () => {
     const template = `<span *cxFeature="'disabledFeature'">hello</span>`;
     fixture = createTestComponent(template);
     fixture.detectChanges();
     expect(fixture.debugElement.queryAll(By.css('span')).length).toEqual(0);
     expect(fixture.nativeElement.textContent).toEqual('');
+  });
+
+  it('should show components when a negated feature toggle is disabled', () => {
+    const template = `<span *cxFeature="'!disabledFeature'">hello</span>`;
+    fixture = createTestComponent(template);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toEqual('hello');
+  });
+
+  it('should hide components when a negated feature toggle is enabled', () => {
+    const template = `<span *cxFeature="'!testFeature'">hello</span>`;
+    fixture = createTestComponent(template);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toEqual('');
+  });
+});
+
+describe('cxFeature directive for keys outside FeatureToggles', () => {
+  function render(template: string, features?: FeaturesConfig['features']) {
+    TestBed.configureTestingModule({
+      imports: [FeaturesConfigModule, TestComponent],
+      providers: [{ provide: FeaturesConfig, useValue: { features } }],
+    });
+    const fixture = createTestComponent(template);
+    fixture.detectChanges();
+    return fixture.nativeElement.textContent;
+  }
+
+  it('should read the value from FeaturesConfig', () => {
+    expect(
+      render(`<span *cxFeature="'consignmentTracking'">hello</span>`, {
+        consignmentTracking: true,
+      })
+    ).toEqual('hello');
+  });
+
+  it('should treat a missing value as disabled, also without a features object', () => {
+    expect(
+      render(`<span *cxFeature="'consignmentTracking'">hello</span>`)
+    ).toEqual('');
+    TestBed.resetTestingModule();
+    expect(
+      render(`<span *cxFeature="'!consignmentTracking'">hello</span>`)
+    ).toEqual('hello');
   });
 });

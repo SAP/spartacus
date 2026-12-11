@@ -4,7 +4,6 @@ import {
   BaseSiteService,
   CmsService,
   CurrencyService,
-  FeatureConfigService,
   GlobalMessageService,
   LanguageService,
   OccEndpointsService,
@@ -27,7 +26,6 @@ import { CxApiService } from './cx-api.service';
 class MockAuthService {}
 class MockCmsService {}
 class MockPageMetaService {}
-class MockFeatureConfigService {}
 class MockGlobalMessageService {}
 class MockTranslationService {}
 class MockOccEndpointsService {}
@@ -65,7 +63,6 @@ describe('CxApiService', () => {
         { provide: CmsService, useClass: MockCmsService },
 
         { provide: PageMetaService, useClass: MockPageMetaService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
 
         { provide: TranslationService, useClass: MockTranslationService },

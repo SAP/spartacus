@@ -5,11 +5,10 @@
  */
 
 import {
-  APP_INITIALIZER,
   ModuleWithProviders,
   NgModule,
-  Optional,
   inject,
+  provideAppInitializer,
 } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
 import { provideLocationInitializerFactory } from '../../routing/location-initialized-multi/location-initialized-multi';
@@ -38,15 +37,14 @@ export class ConfigInitializerModule {
           provide: CONFIG_INITIALIZER_FORROOT_GUARD,
           useValue: true,
         },
-        {
-          provide: APP_INITIALIZER,
-          multi: true,
-          useFactory: configInitializerFactory,
-          deps: [
-            ConfigInitializerService,
-            [new Optional(), CONFIG_INITIALIZER],
-          ],
-        },
+        provideAppInitializer(() =>
+          configInitializerFactory(
+            inject(ConfigInitializerService),
+            inject(CONFIG_INITIALIZER, {
+              optional: true,
+            }) as unknown as ConfigInitializer[]
+          )()
+        ),
         provideLocationInitializerFactory(() => {
           // Hold on the initial navigation until the Spartacus configuration is stable
           const configInitializer = inject(ConfigInitializerService);

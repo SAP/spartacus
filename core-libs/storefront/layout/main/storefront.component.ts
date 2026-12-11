@@ -118,9 +118,7 @@ export class StorefrontComponent implements OnInit, OnDestroy {
     useFeatureStyles('a11yPreventWindowsHighContrastOverride');
     useFeatureStyles('alignNavigationMenuWithHeader');
     useFeatureStyles('cdsBottomHeaderSlotAdjustPosition');
-    useFeatureStyles('a11yFocusIndicatorContrast');
     useFeatureStyles('a11yDisabledButtonContrast');
-    useFeatureStyles('a11yPrimaryColorContrast');
   }
 
   ngOnInit(): void {

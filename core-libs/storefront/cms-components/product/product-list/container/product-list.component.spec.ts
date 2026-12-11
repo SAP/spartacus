@@ -5,7 +5,6 @@ import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import {
   CxDatePipe,
-  FeatureLevelDirective,
   GlobalMessageService,
   I18nTestingModule,
   MockDatePipe,
@@ -30,7 +29,6 @@ import {
   StarRatingComponent,
 } from '../../../../shared';
 import { ViewConfig } from '../../../../shared/config/view-config';
-import { MockFeatureLevelDirective } from '../../../../shared/test/mock-feature-level-directive';
 import { ProductFacetNavigationComponent } from '../product-facet-navigation/product-facet-navigation.component';
 import {
   ProductViewComponent,
@@ -208,7 +206,6 @@ describe('ProductListComponent', () => {
             ProductListItemComponent,
             ProductGridItemComponent,
             IconComponent,
-            FeatureLevelDirective,
             ProductScrollComponent,
           ],
         },
@@ -221,7 +218,6 @@ describe('ProductListComponent', () => {
             MockProductListItemComponent,
             MockProductGridItemComponent,
             MockCxIconComponent,
-            MockFeatureLevelDirective,
             MockProductScrollComponent,
           ],
         },

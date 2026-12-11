@@ -15,7 +15,6 @@ import {
 } from '@spartacus/checkout/base/root';
 import {
   CxDatePipe,
-  FeatureConfigService,
   I18nTestingModule,
   MockDatePipe,
   MockTranslatePipe,
@@ -23,6 +22,7 @@ import {
   TranslatePipe,
   UrlPipe,
 } from '@spartacus/core';
+import { provideMockFeatureToggles } from '@spartacus/core/testing/mock-feature-toggles';
 import {
   Card,
   CardComponent,
@@ -69,11 +69,6 @@ class MockCheckoutPaymentService implements Partial<CheckoutPaymentFacade> {
     .mockReturnValue(
       of({ loading: false, error: false, data: mockPaymentDetails })
     );
-}
-
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn();
-  isLevel = vi.fn();
 }
 
 class MockCheckoutStepService {
@@ -216,7 +211,9 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
           useClass: MockCheckoutPaymentService,
         },
         { provide: CheckoutStepService, useClass: MockCheckoutStepService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({
+          a11yImproveCheckoutFocus: featureToggle,
+        }),
       ],
     })
       .overrideComponent(CheckoutReviewPaymentComponent, {
@@ -240,12 +237,6 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
         },
       })
       .compileComponents();
-
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) =>
-      f.startsWith('!') ? !featureToggle : featureToggle
-    );
 
     fixture = TestBed.createComponent(CheckoutReviewPaymentComponent);
     fixture.detectChanges();

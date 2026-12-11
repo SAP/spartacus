@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { provideDefaultConfig } from '@spartacus/core';
 import { defaultDirectionConfig } from './config/default-direction.config';
 import { DirectionService } from './direction.service';
@@ -23,12 +23,9 @@ export function initHtmlDirAttribute(
  */
 @NgModule({
   providers: [
-    {
-      provide: APP_INITIALIZER,
-      multi: true,
-      useFactory: initHtmlDirAttribute,
-      deps: [DirectionService],
-    },
+    provideAppInitializer(() =>
+      initHtmlDirAttribute(inject(DirectionService))()
+    ),
     provideDefaultConfig(defaultDirectionConfig),
   ],
 })

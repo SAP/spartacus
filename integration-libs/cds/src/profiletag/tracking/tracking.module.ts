@@ -4,17 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { TrackingService } from './tracking.service';
 
 @NgModule({
   providers: [
-    {
-      multi: true,
-      provide: APP_INITIALIZER,
-      useFactory: TrackingService.factory,
-      deps: [TrackingService],
-    },
+    provideAppInitializer(() =>
+      TrackingService.factory(inject(TrackingService))()
+    ),
   ],
 })
 export class TrackingModule {}

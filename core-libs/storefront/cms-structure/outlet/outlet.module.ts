@@ -6,10 +6,11 @@
 
 import { CommonModule } from '@angular/common';
 import {
-  APP_INITIALIZER,
+  inject,
   ModuleWithProviders,
   NgModule,
   Optional,
+  provideAppInitializer,
   Type,
 } from '@angular/core';
 import { MODULE_INITIALIZER } from '@spartacus/core';
@@ -49,12 +50,14 @@ export class OutletModule {
     return {
       ngModule: OutletModule,
       providers: [
-        {
-          provide: APP_INITIALIZER,
-          useFactory: registerOutletsFactory,
-          deps: [[new Optional(), PROVIDE_OUTLET_OPTIONS], OutletService],
-          multi: true,
-        },
+        provideAppInitializer(() =>
+          registerOutletsFactory(
+            inject(PROVIDE_OUTLET_OPTIONS, {
+              optional: true,
+            }) as unknown as ProvideOutletOptions[],
+            inject(OutletService)
+          )()
+        ),
       ],
     };
   }

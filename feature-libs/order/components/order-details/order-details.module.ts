@@ -167,7 +167,7 @@ const moduleComponents = [
         },
       },
       features: {
-        consignmentTracking: '1.2',
+        consignmentTracking: true,
       },
     }),
     provideDefaultConfig(defaultConsignmentTrackingLayoutConfig),

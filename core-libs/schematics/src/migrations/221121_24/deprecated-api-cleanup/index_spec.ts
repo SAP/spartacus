@@ -56,6 +56,65 @@ provideFeatureToggles({ productConfiguratorCPQContainer: false });
     expect(migrated).toContain('this.setLoading = true');
   });
 
+  it('reports removed feature level APIs and the auth switch', async () => {
+    const tree = Tree.empty();
+    tree.create(
+      '/angular.json',
+      JSON.stringify({
+        version: 1,
+        projects: {
+          app: {
+            root: '',
+            sourceRoot: 'src',
+            projectType: 'application',
+            architect: {},
+          },
+        },
+      })
+    );
+    tree.create(
+      '/src/app.ts',
+      `
+import { NgModule } from '@angular/core';
+import {
+  FeatureConfigService,
+  FeatureLevelDirective,
+  USE_AUTHORIZATION_CODE_FLOW_BY_DEFAULT,
+  isFeatureLevel,
+  provideFeatureToggles,
+} from '@spartacus/core';
+@NgModule({
+  providers: [
+    provideFeatureToggles({
+      productConfiguratorCPQContainer: false,
+    }),
+  ],
+})
+export class SpartacusFeaturesModule {}
+`
+    );
+    const runner = new SchematicTestRunner(
+      'migrations',
+      join(__dirname, '../../migrations.json')
+    );
+    const result = await runner.runSchematic(
+      '12-migration-v221121_24-deprecated-api-cleanup',
+      {},
+      tree
+    );
+    const migrated = result.readText('/src/app.ts');
+    expect(migrated).toContain('FeatureConfigService was removed');
+    expect(migrated).toContain('FeatureLevelDirective (*cxFeatureLevel)');
+    expect(migrated).toContain('isFeatureLevel was removed');
+    expect(migrated).toContain(
+      'USE_AUTHORIZATION_CODE_FLOW_BY_DEFAULT was removed'
+    );
+    expect(migrated).toContain('productConfiguratorCPQContainer: false');
+    expect(migrated).not.toMatch(
+      /productConfiguratorCPQContainer feature toggle was removed/
+    );
+  });
+
   it.each(['\n', '\r\n'])(
     'keeps one review comment per source line when the cleanup is repeated (%j)',
     async (lineEnding) => {

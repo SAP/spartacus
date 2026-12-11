@@ -2,14 +2,14 @@
 
 import { Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideConfig, provideDefaultConfig } from '../config';
+import { Config, provideConfig, provideDefaultConfig } from '../config';
 import {
   FeatureToggles,
   provideDefaultFeatureToggles,
   provideFeatureToggles,
 } from './feature-toggles';
 import { FeaturesConfigModule } from './features-config.module';
-import { FeatureConfigService } from './services/feature-config.service';
+import { isFeatureEnabled } from './utils/feature-config-utils';
 
 // Generic test flag - not declared in FeatureTogglesInterface, used purely
 // to verify the mechanics of FeatureToggles / FeaturesConfig precedence.
@@ -24,14 +24,17 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
     });
   }
 
+  function isEnabled(toggle: any): boolean {
+    return isFeatureEnabled(TestBed.inject(Config), toggle);
+  }
+
   describe('when FeatureToggles and FeaturesConfig use different levels (DEFAULT vs ROOT),', () => {
     it('DEFAULT FeatureToggles should be overridden by ROOT FeaturesConfig', () => {
       setProviders([
         provideDefaultFeatureToggles({ [testToggle]: true } as FeatureToggles),
         provideConfig({ features: { [testToggle]: false } }),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(false);
+      expect(isEnabled(testToggle)).toBe(false);
     });
 
     it('ROOT FeatureToggles should be NOT overridden by DEFAULT FeatureConfig', () => {
@@ -39,8 +42,7 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
         provideFeatureToggles({ [testToggle]: true } as FeatureToggles),
         provideDefaultConfig({ features: { [testToggle]: false } }),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(true);
+      expect(isEnabled(testToggle)).toBe(true);
     });
 
     it('DEFAULT FeatureConfig should be overridden by ROOT FeatureToggles', () => {
@@ -48,8 +50,7 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
         provideDefaultConfig({ features: { [testToggle]: true } }),
         provideFeatureToggles({ [testToggle]: false } as FeatureToggles),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(false);
+      expect(isEnabled(testToggle)).toBe(false);
     });
 
     it('ROOT FeaturesConfig should be NOT overridden by DEFAULT FeatureToggles', () => {
@@ -57,8 +58,7 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
         provideConfig({ features: { [testToggle]: true } }),
         provideDefaultFeatureToggles({ [testToggle]: false } as FeatureToggles),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(true);
+      expect(isEnabled(testToggle)).toBe(true);
     });
   });
 
@@ -68,8 +68,7 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
         provideFeatureToggles({ [testToggle]: true } as FeatureToggles),
         provideConfig({ features: { [testToggle]: false } }),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(false);
+      expect(isEnabled(testToggle)).toBe(false);
     });
 
     it('DEFAULT FeatureToggles should be overridden by DEFAULT FeaturesConfig', () => {
@@ -77,8 +76,7 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
         provideDefaultFeatureToggles({ [testToggle]: true } as FeatureToggles),
         provideDefaultConfig({ features: { [testToggle]: false } }),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(false);
+      expect(isEnabled(testToggle)).toBe(false);
     });
 
     // The following 2 tests confirm a correct behavior, which might not be intuitive.
@@ -97,8 +95,7 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
         provideConfig({ features: { [testToggle]: true } }),
         provideFeatureToggles({ [testToggle]: false } as FeatureToggles),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(true);
+      expect(isEnabled(testToggle)).toBe(true);
     });
 
     it('DEFAULT FeaturesConfig should NOT be overridden by DEFAULT FeatureToggles', () => {
@@ -106,8 +103,7 @@ describe('when FeaturesConfigModule.forRoot() is imported,', () => {
         provideDefaultConfig({ features: { [testToggle]: true } }),
         provideDefaultFeatureToggles({ [testToggle]: false } as FeatureToggles),
       ]);
-      const service = TestBed.inject(FeatureConfigService);
-      expect(service.isEnabled(testToggle)).toBe(true);
+      expect(isEnabled(testToggle)).toBe(true);
     });
   });
 });

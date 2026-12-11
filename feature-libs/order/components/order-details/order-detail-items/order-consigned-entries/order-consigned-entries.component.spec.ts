@@ -96,7 +96,7 @@ describe('OrderConsignedEntriesComponent', () => {
         {
           provide: FeaturesConfig,
           useValue: {
-            features: { level: '1.4', consignmentTracking: true },
+            features: { consignmentTracking: true },
           },
         },
       ],

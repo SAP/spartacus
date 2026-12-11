@@ -14,7 +14,6 @@ import {
 } from '@spartacus/checkout/base/root';
 import {
   Address,
-  FeaturesConfig,
   GlobalMessageService,
   I18nTestingModule,
   MockTranslatePipe,
@@ -165,12 +164,6 @@ describe('OpfB2bCheckoutDeliveryAddressComponent', () => {
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
 
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '6.3' },
-          },
-        },
         {
           provide: CheckoutFlowOrchestratorService,
           useClass: MockCheckoutFlowOrchestratorService,

@@ -9,11 +9,6 @@ import { defineConfig } from 'vitest/config';
 
 const root = `${import.meta.dirname}/../..`;
 
-// Without this, nxViteTsPaths picks tsconfig.lib.json, which maps @spartacus/*
-// to dist/. Once dist/ is built, library code and source-imported test helpers
-// then get separate copies of injection tokens (e.g. FeatureToggles).
-process.env['NX_TSCONFIG_PATH'] = `${import.meta.dirname}/tsconfig.spec.json`;
-
 export default defineConfig({
   root: import.meta.dirname,
   plugins: [angular()],
@@ -21,7 +16,6 @@ export default defineConfig({
     tsconfigPaths: true,
     alias: {
       'core-libs/storefront/shared/test/mock-feature-directive': `${root}/core-libs/storefront/shared/test/mock-feature-directive.ts`,
-      'core-libs/storefront/shared/test/mock-feature-level-directive': `${root}/core-libs/storefront/shared/test/mock-feature-level-directive.ts`,
       'core-libs/storefront/shared/test/mock-media.component': `${root}/core-libs/storefront/shared/test/mock-media.component.ts`,
       'core-libs/core/src/features-config/feature-toggles/testing': `${root}/core-libs/core/src/features-config/feature-toggles/testing/index.ts`,
       'core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe': `${root}/core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe.ts`,

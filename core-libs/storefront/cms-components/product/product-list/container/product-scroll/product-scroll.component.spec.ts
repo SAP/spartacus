@@ -18,7 +18,6 @@ import { MediaComponent } from '../../../../../shared/components/media';
 import { SpinnerComponent } from '../../../../../shared/components/spinner/spinner.component';
 import { SpinnerModule } from '../../../../../shared/components/spinner/spinner.module';
 import { ViewConfig } from '../../../../../shared/config/view-config';
-import { MockFeatureLevelDirective } from '../../../../../shared/test/mock-feature-level-directive';
 import { ProductGridItemComponent } from '../../product-grid-item/product-grid-item.component';
 import { ProductListItemComponent } from '../../product-list-item/product-list-item.component';
 import { ViewModes } from '../../product-view/product-view.component';
@@ -232,7 +231,6 @@ describe('ProductScrollComponent', () => {
             MockStarRatingComponent,
             MockAddToCartComponent,
             MockStyleIconsComponent,
-            MockFeatureLevelDirective,
             I18nTestingModule,
           ],
         },

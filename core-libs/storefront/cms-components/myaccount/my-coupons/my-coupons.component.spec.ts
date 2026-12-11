@@ -14,7 +14,6 @@ import {
   CustomerCouponSearchResult,
   CustomerCouponService,
   CxDatePipe,
-  FeaturesConfig,
   I18nTestingModule,
   TranslatePipe,
 } from '@spartacus/core';
@@ -200,12 +199,6 @@ describe('MyCouponsComponent', () => {
           useValue: myCouponsComponentService,
         },
         { provide: LaunchDialogService, useClass: MockLaunchDialogService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
       ],
     })
       .overrideComponent(MyCouponsComponent, {

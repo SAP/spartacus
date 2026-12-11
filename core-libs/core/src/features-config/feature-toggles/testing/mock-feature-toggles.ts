@@ -8,14 +8,8 @@ import { Provider } from '@angular/core';
 import { Config } from '../../../config/config-tokens';
 import { provideConfigFactory } from '../../../config/config-providers';
 import { FeatureTogglesInterface } from '../config/feature-toggles';
-import { FeatureConfigService } from '../../services/feature-config.service';
-import {
-  isFeatureEnabled,
-  isFeatureLevel,
-} from '../../utils/feature-config-utils';
 import {
   DefaultFeatureToggles,
-  FeatureToggleExpression,
   FeatureToggles,
   FeatureTogglesChunk,
   RootFeatureToggles,
@@ -118,35 +112,6 @@ function createController(
   return holder;
 }
 
-/**
- * Test-only `FeatureConfigService` implementation that always reads
- * directly from the mutable controller (instead of from `FeaturesConfig`,
- * which is built by deep-merging multiple `ConfigChunk` providers and
- * therefore does NOT share a live reference with the controller).
- *
- * This guarantees that `*cxFeature="'someToggle'"` directives and any
- * other consumer of `FeatureConfigService.isEnabled(...)` see runtime
- * changes performed via `MockFeatureTogglesController.set(...)`
- * immediately on the next change-detection cycle.
- */
-class MockFeatureConfigService {
-  constructor(protected toggles: Record<string, unknown>) {}
-
-  isLevel(version: string): boolean {
-    return isFeatureLevel(
-      { features: this.toggles as never } as Config,
-      version
-    );
-  }
-
-  isEnabled(feature: FeatureToggleExpression) {
-    return isFeatureEnabled(
-      { features: this.toggles as never } as Config,
-      feature
-    );
-  }
-}
-
 export function provideMockFeatureToggles(
   initial: Partial<FeatureTogglesInterface> = {}
 ): Provider[] {
@@ -202,17 +167,5 @@ export function provideMockFeatureToggles(
         }) as Partial<Config> as Config,
       [MockFeatureTogglesController]
     ),
-
-    // Override `FeatureConfigService` (used by the `*cxFeature` directive
-    // and any other `isEnabled()` consumer) so it queries our mutable
-    // controller directly. Otherwise the directive would read from the
-    // immutable, deep-merged `Config.features` snapshot built at bootstrap
-    // and would NOT see runtime mutations done via `controller.set(...)`.
-    {
-      provide: FeatureConfigService,
-      useFactory: (c: MockFeatureTogglesController) =>
-        new MockFeatureConfigService(c as unknown as Record<string, unknown>),
-      deps: [MockFeatureTogglesController],
-    },
   ];
 }

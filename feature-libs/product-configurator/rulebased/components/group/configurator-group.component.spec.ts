@@ -24,7 +24,6 @@ import {
   IconTestingModule,
   KeyboardFocusTestingModule,
 } from '@spartacus/storefront';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { cold } from 'jasmine-marbles';
 import { EMPTY, Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
@@ -307,7 +306,6 @@ describe('ConfiguratorGroupComponent', () => {
         ReactiveFormsModule,
         NgSelectModule,
         MockConfiguratorPriceComponent,
-        MockFeatureLevelDirective,
         MockProductCardComponent,
         ConfiguratorAttributeCompositionDirective,
         ConfiguratorGroupComponent,

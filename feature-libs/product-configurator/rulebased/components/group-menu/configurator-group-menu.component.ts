@@ -1031,7 +1031,7 @@ export class ConfiguratorGroupMenuComponent {
   }
 
   /**
-   * track-by function for the *ngFor generating the group menu,
+   * track function for the `@for` block generating the group menu,
    * returning the group id
    *
    * @param _index

@@ -44,7 +44,7 @@ import {
 } from '@spartacus/opf/quick-buy/root';
 import { LAUNCH_CALLER, LaunchDialogService } from '@spartacus/storefront';
 import { Observable, combineLatest, lastValueFrom, throwError } from 'rxjs';
-import { filter, map, skip, switchMap, take } from 'rxjs/operators';
+import { filter, map, switchMap, take } from 'rxjs/operators';
 import { OpfGlobalFunctionsSharedService } from '../../opf-global-functions-shared.service';
 
 @Injectable()
@@ -329,17 +329,5 @@ export class OpfGlobalFunctionsGlobalDomainService {
       config: configWithDefaults,
     };
     return this.opfPaymentFacade.initiatePayment(fullConfig);
-  }
-
-  /**
-   * @deprecated No longer called internally. Will be removed in a future major release.
-   */
-  protected reloadCartAndWaitForStable(): Observable<boolean> {
-    this.activeCartFacade.reloadActiveCart();
-    return this.activeCartFacade.isStable().pipe(
-      skip(1),
-      filter((isStable: boolean) => isStable),
-      take(1)
-    );
   }
 }

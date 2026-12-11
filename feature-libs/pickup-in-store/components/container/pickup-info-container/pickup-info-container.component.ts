@@ -60,7 +60,7 @@ export class PickupInfoContainerComponent implements OnInit {
         tap((storesDetailsData) => {
           this.storesDetailsData = storesDetailsData;
           // OnPush (v22 default): assigned from an async subscribe and read by
-          // the template (*ngFor), so mark for check.
+          // the template (`@for`), so mark for check.
           this.cd.markForCheck();
         }),
         take(1)

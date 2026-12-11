@@ -13,7 +13,6 @@ import {
 import { CsAgentAuthService } from '@spartacus/asm/root';
 import {
   CxDatePipe,
-  FeaturesConfig,
   I18nTestingModule,
   LanguageService,
   MockDatePipe,
@@ -194,12 +193,6 @@ describe('AsmCustomer360Component', () => {
           useClass: MockDirectionService,
         },
         { provide: CsAgentAuthService, useClass: MockCsAgentAuthService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '*' },
-          },
-        },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     })

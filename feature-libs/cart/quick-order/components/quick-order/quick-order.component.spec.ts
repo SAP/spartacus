@@ -8,7 +8,6 @@ import {
 } from '@spartacus/cart/quick-order/root';
 import {
   CxDatePipe,
-  FeaturesConfig,
   FeatureStylesService,
   GlobalMessageService,
   GlobalMessageType,
@@ -184,12 +183,6 @@ describe('QuickOrderComponent', () => {
         {
           provide: CmsComponentData,
           useValue: MockCmsComponentData,
-        },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
         },
       ],
     })

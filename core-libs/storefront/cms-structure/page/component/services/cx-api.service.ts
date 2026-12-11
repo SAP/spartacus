@@ -10,7 +10,6 @@ import {
   BaseSiteService,
   CmsService,
   CurrencyService,
-  FeatureConfigService,
   GlobalMessageService,
   LanguageService,
   OccEndpointsService,
@@ -37,7 +36,6 @@ export class CxApiService {
   auth = inject(AuthService, { optional: true });
   cms = inject(CmsService, { optional: true });
   pageMeta = inject(PageMetaService, { optional: true });
-  private featureConfig = inject(FeatureConfigService, { optional: true });
   globalMessage = inject(GlobalMessageService, { optional: true });
   translation = inject(TranslationService, { optional: true });
   occEndpoints = inject(OccEndpointsService, { optional: true });
