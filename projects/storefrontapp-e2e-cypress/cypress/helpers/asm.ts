@@ -272,7 +272,7 @@ export function removeCustomerCouponFoJDK21(
     .should('exist')
     .and('be.visible')
     .click();
-  cy.get('button.close[title="Close ASM"]').should('be.visible').click();
+  cy.get('cx-asm-main-ui:visible').should('not.exist');
   cy.visit('/');
   cy.log('Customer login in');
   cy.contains('a[role="link"]', 'Sign In / Register')
@@ -746,9 +746,7 @@ export function agentSignOut() {
   cy.get('cx-asm-main-ui button.logout').click();
   // When the agent signs out, there are two revocations made simultaneously - the second one occasionally fails, though it is not necessary. We therefore are not interested in the status code of the second one.
   cy.wait(tokenRevocationAlias);
-  cy.whenJDK17(() => {
-    cy.get('cx-csagent-login-form').should('exist');
-  });
+  cy.get('cx-asm-main-ui:visible').should('not.exist');
   cy.get('cx-customer-selection').should('not.exist');
 }
 

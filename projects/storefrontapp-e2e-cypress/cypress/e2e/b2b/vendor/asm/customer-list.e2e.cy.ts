@@ -71,7 +71,7 @@ context('Assisted Service Module', () => {
         .should('be.visible')
         .click();
       cy.get('cx-asm-main-ui button.logout').should('be.visible').click();
-      cy.get('button.close[title="Close ASM"]').should('be.visible').click();
+      cy.get('cx-asm-main-ui:visible').should('not.exist');
     });
 
     it('checking pagination (CXSPA-2109)', () => {
