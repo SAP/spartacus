@@ -5,6 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
+import { OverlayContainer } from '@angular/cdk/overlay';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -127,6 +128,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
   let component: ConfiguratorAttributeDropDownComponent;
   let htmlElem: HTMLElement;
   let fixture: ComponentFixture<ConfiguratorAttributeDropDownComponent>;
+  let overlayContainer: OverlayContainer;
   const ownerKey = 'theOwnerKey';
   const name = 'group1@attribute_1_1';
   const groupId = 'theGroupId';
@@ -246,6 +248,20 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       })
       .compileComponents();
   });
+
+  afterEach(() => {
+    // Remove the body-level CDK overlay container between tests.
+    overlayContainer?.ngOnDestroy();
+  });
+
+  /**
+   * Returns the body-level CDK overlay container element, into which the custom
+   * drop-down panel is rendered (`cdkConnectedOverlay`).
+   */
+  function getOverlayContainerElement(): HTMLElement {
+    overlayContainer = TestBed.inject(OverlayContainer);
+    return overlayContainer.getContainerElement();
+  }
 
   it('should create', () => {
     createComponentWithData();
@@ -684,7 +700,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          htmlElem,
+          getOverlayContainerElement(),
           '.cx-dropdown-panel[cdklistbox]'
         );
       });
@@ -694,18 +710,21 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          htmlElem,
-          '.cx-dropdown-backdrop'
+          getOverlayContainerElement(),
+          '.cdk-overlay-backdrop'
         );
       });
 
       it('should hide dropdown panel after closing', () => {
         component.toggle();
-        component.close();
+        fixture.detectChanges();
+        getOverlayContainerElement()
+          .querySelector<HTMLElement>('.cdk-overlay-backdrop')
+          ?.click();
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
           expect,
-          htmlElem,
+          getOverlayContainerElement(),
           '.cx-dropdown-panel'
         );
       });
@@ -725,7 +744,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          htmlElem,
+          getOverlayContainerElement(),
           '.cx-dropdown-option-price'
         );
       });
@@ -743,7 +762,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         }
         component.toggle();
         fixture.detectChanges();
-        const priceEls = htmlElem.querySelectorAll(
+        const priceEls = getOverlayContainerElement().querySelectorAll(
           '.cx-dropdown-option[aria-selected="true"] .cx-dropdown-option-price'
         );
         expect(priceEls.length).toBe(0);
@@ -754,7 +773,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          htmlElem,
+          getOverlayContainerElement(),
           'li.cx-dropdown-option.cdk-option'
         );
       });
@@ -822,7 +841,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementContainsA11y(
           expect,
-          htmlElem,
+          getOverlayContainerElement(),
           'li',
           'cx-dropdown-option',
           1,

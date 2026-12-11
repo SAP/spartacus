@@ -10,15 +10,21 @@ import {
   ListboxValueChangeEvent,
 } from '@angular/cdk/listbox';
 import {
+  CdkConnectedOverlay,
+  CdkOverlayOrigin,
+  ConnectedPosition,
+  Overlay,
+  ScrollStrategy,
+} from '@angular/cdk/overlay';
+import {
+  afterNextRender,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   ElementRef,
-  NgZone,
-  OnDestroy,
+  inject,
+  Injector,
   OnInit,
   ViewChild,
-  inject,
 } from '@angular/core';
 
 import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
@@ -28,13 +34,11 @@ import {
   UntypedFormControl,
 } from '@angular/forms';
 import {
-  Config,
   FeatureDirective,
   TranslatePipe,
   TranslationService,
 } from '@spartacus/core';
 import { FocusDirective } from '@spartacus/storefront';
-import { take } from 'rxjs/operators';
 import { ConfiguratorCommonsService } from '../../../../core/facade/configurator-commons.service';
 import { Configurator } from '../../../../core/model/configurator.model';
 import { ConfiguratorPriceComponent } from '../../../price/configurator-price.component';
@@ -63,6 +67,8 @@ import { ConfiguratorAttributeNumericInputFieldComponent } from '../numeric-inpu
     FeatureDirective,
     CdkListbox,
     CdkOption,
+    CdkConnectedOverlay,
+    CdkOverlayOrigin,
     ConfiguratorShowMoreComponent,
     ConfiguratorPriceComponent,
     ConfiguratorAttributeQuantityComponent,
@@ -74,26 +80,40 @@ import { ConfiguratorAttributeNumericInputFieldComponent } from '../numeric-inpu
 })
 export class ConfiguratorAttributeDropDownComponent
   extends ConfiguratorAttributeSingleSelectionBaseComponent
-  implements OnInit, OnDestroy
+  implements OnInit
 {
   attributeDropDownForm = new UntypedFormControl('');
   group: string;
   isOpen = false;
-  dropdownDirection: 'down' | 'up' = 'down';
+
+  /** Width (px) applied to the overlay panel so it matches the trigger. */
+  dropdownWidth = 0;
+
+  /**
+   * Preferred (below) and fallback (above) positions for the CDK overlay panel.
+   * The flexible position strategy flips automatically when there is no room below.
+   */
+  readonly overlayPositions: ConnectedPosition[] = [
+    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
+  ];
 
   @ViewChild('dropdownTrigger')
   protected dropdownTriggerRef?: ElementRef<HTMLButtonElement>;
 
+  protected get dropdownTrigger(): HTMLButtonElement | undefined {
+    return this.dropdownTriggerRef?.nativeElement;
+  }
+
   @ViewChild(CdkListbox)
   protected dropdownPanel?: CdkListbox<string>;
 
-  protected readonly DROPDOWN_PANEL_MAX_HEIGHT = 200;
+  protected readonly injector = inject(Injector);
+  protected readonly overlay = inject(Overlay);
 
-  protected readonly cdr = inject(ChangeDetectorRef);
-  protected readonly ngZone = inject(NgZone);
-  protected scrollHandler?: EventListener;
-
-  protected config = inject(Config);
+  /** Repositions the panel when the page scrolls; keeps it open like a native select. */
+  protected readonly scrollStrategy: ScrollStrategy =
+    this.overlay.scrollStrategies.reposition();
 
   constructor(
     protected quantityService: ConfiguratorAttributeQuantityService,
@@ -129,37 +149,46 @@ export class ConfiguratorAttributeDropDownComponent
   }
 
   /**
-   * Opens or closes the custom drop-down panel and updates focus and scroll handling.
+   * Opens or closes the custom drop-down panel and moves focus into the panel on open.
    */
   toggle(): void {
-    this.isOpen = !this.isOpen;
     if (this.isOpen) {
-      this.updateDirection();
-      this.attachScrollListener();
-      this.focusPanelAfterOpen();
-    } else {
-      this.detachScrollListener();
-      this.dropdownTriggerRef?.nativeElement.focus();
+      this.close();
+      return;
     }
+    this.dropdownWidth = this.dropdownTrigger?.offsetWidth ?? 0;
+    this.isOpen = true;
+    afterNextRender(
+      () => {
+        if (!this.isOpen) {
+          return;
+        }
+        this.dropdownPanel?.focus();
+      },
+      { injector: this.injector }
+    );
   }
 
   /**
    * Closes the custom drop-down panel and returns focus to the trigger button.
    */
   close(): void {
-    const wasOpen = this.isOpen;
-    this.isOpen = false;
-    this.detachScrollListener();
-    if (wasOpen) {
-      this.dropdownTriggerRef?.nativeElement.focus();
+    if (!this.isOpen) {
+      return;
     }
+    this.isOpen = false;
+
+    queueMicrotask(() => this.dropdownTrigger?.focus());
   }
 
   /**
-   * Detaches window listeners when the component is destroyed.
+   * Closes the panel when the user presses `Escape` while it is open.
    */
-  ngOnDestroy(): void {
-    this.detachScrollListener();
+  onOverlayKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.close();
+    }
   }
 
   /**
@@ -258,37 +287,5 @@ export class ConfiguratorAttributeDropDownComponent
    */
   getSelectedValueDescription(): string {
     return this.getSelectedValue()?.description ?? '';
-  }
-
-  protected focusPanelAfterOpen(): void {
-    this.ngZone.onStable.pipe(take(1)).subscribe(() => {
-      this.dropdownPanel?.focus();
-    });
-  }
-
-  protected updateDirection(): void {
-    const rect = this.dropdownTriggerRef?.nativeElement.getBoundingClientRect();
-    if (!rect) {
-      return;
-    }
-    this.dropdownDirection =
-      window.innerHeight - rect.bottom >= this.DROPDOWN_PANEL_MAX_HEIGHT
-        ? 'down'
-        : 'up';
-  }
-
-  protected attachScrollListener(): void {
-    this.scrollHandler = () => {
-      this.close();
-      this.cdr.detectChanges();
-    };
-    window.addEventListener('scroll', this.scrollHandler, true);
-  }
-
-  protected detachScrollListener(): void {
-    if (this.scrollHandler) {
-      window.removeEventListener('scroll', this.scrollHandler, true);
-      this.scrollHandler = undefined;
-    }
   }
 }
