@@ -1,6 +1,9 @@
 // Mixins
 @import './mixins/mixins';
 
+// CDK overlay for the custom attribute drop-down panel
+@import 'configurator-attribute-drop-down-overlay';
+
 // Components
 @import 'configurator-add-to-cart-button';
 @import 'configurator-attribute-not-supported';

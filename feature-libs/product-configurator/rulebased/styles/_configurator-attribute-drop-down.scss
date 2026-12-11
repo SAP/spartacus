@@ -19,6 +19,40 @@
     cx-configurator-show-more {
       padding-block-start: 5px;
     }
+
+    .cx-dropdown {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+
+      .cx-dropdown-trigger {
+        box-sizing: border-box;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        text-align: start;
+        cursor: pointer;
+
+        .cx-dropdown-selected-label {
+          flex: 1;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        &::after {
+          content: '';
+          display: block;
+          inline-size: 0;
+          block-size: 0;
+          border-inline-start: 4px solid transparent;
+          border-inline-end: 4px solid transparent;
+          border-block-start: 5px solid currentColor;
+          flex-shrink: 0;
+          margin-inline-start: 0.5rem;
+        }
+      }
+    }
   }
 
   @include media-breakpoint-down(sm) {

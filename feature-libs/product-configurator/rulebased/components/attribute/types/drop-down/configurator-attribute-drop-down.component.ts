@@ -5,10 +5,26 @@
  */
 
 import {
+  CdkListbox,
+  CdkOption,
+  ListboxValueChangeEvent,
+} from '@angular/cdk/listbox';
+import {
+  CdkConnectedOverlay,
+  CdkOverlayOrigin,
+  ConnectedPosition,
+  Overlay,
+  ScrollStrategy,
+} from '@angular/cdk/overlay';
+import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   inject,
+  Injector,
   OnInit,
+  ViewChild,
 } from '@angular/core';
 
 import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
@@ -17,7 +33,11 @@ import {
   ReactiveFormsModule,
   UntypedFormControl,
 } from '@angular/forms';
-import { Config, TranslatePipe, TranslationService } from '@spartacus/core';
+import {
+  FeatureDirective,
+  TranslatePipe,
+  TranslationService,
+} from '@spartacus/core';
 import { FocusDirective } from '@spartacus/storefront';
 import { ConfiguratorCommonsService } from '../../../../core/facade/configurator-commons.service';
 import { Configurator } from '../../../../core/model/configurator.model';
@@ -39,11 +59,16 @@ import { ConfiguratorAttributeNumericInputFieldComponent } from '../numeric-inpu
   providers: [ConfiguratorAttributePriceChangeService],
   imports: [
     NgIf,
-    FormsModule,
     NgClass,
-    ReactiveFormsModule,
     FocusDirective,
     NgFor,
+    FormsModule,
+    ReactiveFormsModule,
+    FeatureDirective,
+    CdkListbox,
+    CdkOption,
+    CdkConnectedOverlay,
+    CdkOverlayOrigin,
     ConfiguratorShowMoreComponent,
     ConfiguratorPriceComponent,
     ConfiguratorAttributeQuantityComponent,
@@ -59,8 +84,36 @@ export class ConfiguratorAttributeDropDownComponent
 {
   attributeDropDownForm = new UntypedFormControl('');
   group: string;
+  isOpen = false;
 
-  protected config = inject(Config);
+  /** Width (px) applied to the overlay panel so it matches the trigger. */
+  dropdownWidth = 0;
+
+  /**
+   * Preferred (below) and fallback (above) positions for the CDK overlay panel.
+   * The flexible position strategy flips automatically when there is no room below.
+   */
+  readonly overlayPositions: ConnectedPosition[] = [
+    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
+  ];
+
+  @ViewChild('dropdownTrigger')
+  protected dropdownTriggerRef?: ElementRef<HTMLButtonElement>;
+
+  protected get dropdownTrigger(): HTMLButtonElement | undefined {
+    return this.dropdownTriggerRef?.nativeElement;
+  }
+
+  @ViewChild(CdkListbox)
+  protected dropdownPanel?: CdkListbox<string>;
+
+  protected readonly injector = inject(Injector);
+  protected readonly overlay = inject(Overlay);
+
+  /** Repositions the panel when the page scrolls; keeps it open like a native select. */
+  protected readonly scrollStrategy: ScrollStrategy =
+    this.overlay.scrollStrategies.reposition();
 
   constructor(
     protected quantityService: ConfiguratorAttributeQuantityService,
@@ -80,18 +133,157 @@ export class ConfiguratorAttributeDropDownComponent
     this.group = attributeComponentContext.group.id;
   }
 
-  ngOnInit() {
+  /**
+   * Synchronizes the reactive form with the attribute's current single selection.
+   */
+  ngOnInit(): void {
     this.attributeDropDownForm.setValue(this.attribute.selectedSingleValue);
   }
 
+  /**
+   * Values bound to the CDK drop-down panel (single selection is still an array).
+   */
+  get value(): string[] {
+    const selectedCode = this.getSelectedValue()?.valueCode;
+    return selectedCode ? [selectedCode] : [];
+  }
+
+  /**
+   * Opens or closes the custom drop-down panel and moves focus into the panel on open.
+   */
+  toggle(): void {
+    if (this.isOpen) {
+      this.close();
+      return;
+    }
+    this.dropdownWidth = this.dropdownTrigger?.offsetWidth ?? 0;
+    this.isOpen = true;
+    afterNextRender(
+      () => {
+        if (!this.isOpen) {
+          return;
+        }
+        this.dropdownPanel?.focus();
+      },
+      { injector: this.injector }
+    );
+  }
+
+  /**
+   * Closes the custom drop-down panel and returns focus to the trigger button.
+   */
+  close(): void {
+    if (!this.isOpen) {
+      return;
+    }
+    this.isOpen = false;
+
+    queueMicrotask(() => this.dropdownTrigger?.focus());
+  }
+
+  /**
+   * Closes the panel when the user presses `Escape` while it is open.
+   */
+  onOverlayKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.close();
+    }
+  }
+
+  /**
+   * Handles CDK drop-down panel selection changes (keyboard or pointer).
+   */
+  onValueChange(event: ListboxValueChangeEvent<string>): void {
+    const value = event.value[0];
+    if (value !== undefined) {
+      this.selectOption(value);
+    }
+  }
+
+  /**
+   * Selects the value with the given code and persists the configuration update.
+   *
+   * @param valueCode - Code of the value to select
+   */
+  selectOption(valueCode: string): void {
+    this.attributeDropDownForm.setValue(valueCode);
+    this.onSelect(valueCode);
+    this.close();
+  }
+
+  /**
+   * Returns the display label for a drop-down option (without inline price).
+   *
+   * @param value - Configurator value, if defined
+   * @returns Label text for the option
+   */
+  getOptionLabel(value: Configurator.Value | undefined): string {
+    return this.getLabel(this.expMode, value?.valueDisplay, value?.valueCode);
+  }
+
+  /**
+   * Returns the formatted price string for an unselected list option, if applicable.
+   *
+   * @param value - Configurator value
+   * @param prices - Price overrides from the price-change service
+   * @returns Formatted price for display in the option row, or `undefined` if hidden
+   */
+  getOptionPriceDisplay(
+    value: Configurator.Value,
+    prices: Record<string, Configurator.PriceDetails>
+  ): string | undefined {
+    const enriched = this.enrichValueWithPrice(value, prices);
+    if (!enriched?.valuePrice?.value || enriched.selected) {
+      return undefined;
+    }
+    const formatted = enriched.valuePrice.formattedValue ?? '';
+    return enriched.valuePrice.value > 0 ? '+' + formatted : formatted;
+  }
+
+  /**
+   * Builds the accessible name for a drop-down option, including price when present.
+   *
+   * @param value - Configurator value
+   * @param prices - Price overrides from the price-change service
+   * @returns Translated aria-label text
+   */
+  getOptionAriaLabel(
+    value: Configurator.Value,
+    prices: Record<string, Configurator.PriceDetails>
+  ): string {
+    return this.getAriaLabel(
+      this.enrichValueWithPrice(value, prices),
+      this.attribute
+    );
+  }
+
+  /**
+   * Builds the accessible name for the closed trigger from the current selection.
+   *
+   * @param prices - Price overrides from the price-change service
+   * @returns Translated aria-label text, or an empty string when nothing is selected
+   */
+  getSelectedValueAriaLabel(
+    prices: Record<string, Configurator.PriceDetails>
+  ): string {
+    const value = this.getSelectedValue();
+    return value ? this.getOptionAriaLabel(value, prices) : '';
+  }
+
+  /**
+   * Returns the value that is currently marked as selected in the attribute model.
+   *
+   * @returns Selected value, if any
+   */
   getSelectedValue(): Configurator.Value | undefined {
     return this.attribute.values?.find((value) => value?.selected);
   }
 
   /**
-   * Retrieves a selected value description.
+   * Returns the description of the currently selected value.
    *
-   * @returns - if a selected value description is defined then it will be returned, otherwise an empty string
+   * @returns Value description, or an empty string when none is defined
    */
   getSelectedValueDescription(): string {
     return this.getSelectedValue()?.description ?? '';

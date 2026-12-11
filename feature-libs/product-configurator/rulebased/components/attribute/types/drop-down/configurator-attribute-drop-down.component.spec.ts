@@ -5,15 +5,21 @@ import {
   Input,
   Output,
 } from '@angular/core';
+import { OverlayContainer } from '@angular/cdk/overlay';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { StoreModule } from '@ngrx/store';
 import {
+  FeatureConfigService,
   FeatureLevelDirective,
   I18nTestingModule,
   LoggerTestingModule,
 } from '@spartacus/core';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { ConfiguratorShowMoreComponent } from '@spartacus/product-configurator/rulebased';
 import {
   FocusDirective,
@@ -122,6 +128,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
   let component: ConfiguratorAttributeDropDownComponent;
   let htmlElem: HTMLElement;
   let fixture: ComponentFixture<ConfiguratorAttributeDropDownComponent>;
+  let overlayContainer: OverlayContainer;
   const ownerKey = 'theOwnerKey';
   const name = 'group1@attribute_1_1';
   const groupId = 'theGroupId';
@@ -195,8 +202,27 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
           provide: ConfiguratorStorefrontUtilsService,
           useClass: MockConfigUtilsService,
         },
+        ...provideMockFeatureToggles({
+          productConfiguratorDropDownList: false,
+        }),
       ],
     })
+      .overrideProvider(FeatureConfigService, {
+        useFactory: () => {
+          const ctrl = TestBed.inject(
+            MockFeatureTogglesController
+          ) as unknown as Record<string, unknown>;
+          return {
+            isEnabled: (feature: string) => {
+              const negated = feature.startsWith('!');
+              const key = negated ? feature.slice(1) : feature;
+              const val = !!ctrl[key];
+              return negated ? !val : val;
+            },
+            isLevel: () => false,
+          };
+        },
+      })
       .overrideComponent(ConfiguratorAttributeDropDownComponent, {
         remove: {
           imports: [
@@ -222,6 +248,20 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       })
       .compileComponents();
   });
+
+  afterEach(() => {
+    // Remove the body-level CDK overlay container between tests.
+    overlayContainer?.ngOnDestroy();
+  });
+
+  /**
+   * Returns the body-level CDK overlay container element, into which the custom
+   * drop-down panel is rendered (`cdkConnectedOverlay`).
+   */
+  function getOverlayContainerElement(): HTMLElement {
+    overlayContainer = TestBed.inject(OverlayContainer);
+    return overlayContainer.getContainerElement();
+  }
 
   it('should create', () => {
     createComponentWithData();
@@ -588,6 +628,233 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
           value2?.valueDisplay,
         value2?.valueDisplay
       );
+    });
+  });
+
+  describe('feature toggle productConfiguratorDropDownList', () => {
+    beforeEach(() => {
+      createComponentWithData();
+    });
+
+    describe('when toggle is disabled (default)', () => {
+      it('should render native select element', () => {
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          htmlElem,
+          'select'
+        );
+      });
+
+      it('should not render custom dropdown', () => {
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementNotPresent(
+          expect,
+          htmlElem,
+          '.cx-dropdown'
+        );
+      });
+    });
+
+    describe('when toggle is enabled', () => {
+      beforeEach(() => {
+        TestBed.inject(MockFeatureTogglesController).set(
+          'productConfiguratorDropDownList',
+          true
+        );
+      });
+
+      it('should render custom dropdown', () => {
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          htmlElem,
+          '.cx-dropdown'
+        );
+      });
+
+      it('should not render native select element', () => {
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementNotPresent(
+          expect,
+          htmlElem,
+          'select'
+        );
+      });
+
+      it('should render dropdown trigger button with aria-haspopup listbox', () => {
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementContainsA11y(
+          expect,
+          htmlElem,
+          'button',
+          'cx-dropdown-trigger',
+          0,
+          'aria-haspopup',
+          'listbox'
+        );
+      });
+
+      it('should show CDK listbox panel when trigger is clicked', () => {
+        component.toggle();
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          getOverlayContainerElement(),
+          '.cx-dropdown-panel[cdklistbox]'
+        );
+      });
+
+      it('should show backdrop when dropdown is open', () => {
+        component.toggle();
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          getOverlayContainerElement(),
+          '.cdk-overlay-backdrop'
+        );
+      });
+
+      it('should hide dropdown panel after closing', () => {
+        component.toggle();
+        fixture.detectChanges();
+        getOverlayContainerElement()
+          .querySelector<HTMLElement>('.cdk-overlay-backdrop')
+          ?.click();
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementNotPresent(
+          expect,
+          getOverlayContainerElement(),
+          '.cx-dropdown-panel'
+        );
+      });
+
+      it('should render option price span for unselected value with price', () => {
+        if (component.attribute.values) {
+          component.attribute.values[1].valuePrice = {
+            currencyIso: '$',
+            formattedValue: '$10.00',
+            value: 10,
+          };
+          component.attribute.values[1].selected = false;
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        component.toggle();
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          getOverlayContainerElement(),
+          '.cx-dropdown-option-price'
+        );
+      });
+
+      it('should not render option price span for selected value', () => {
+        if (component.attribute.values) {
+          component.attribute.values[0].selected = true;
+          component.attribute.values[0].valuePrice = {
+            currencyIso: '$',
+            formattedValue: '$10.00',
+            value: 10,
+          };
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        component.toggle();
+        fixture.detectChanges();
+        const priceEls = getOverlayContainerElement().querySelectorAll(
+          '.cx-dropdown-option[aria-selected="true"] .cx-dropdown-option-price'
+        );
+        expect(priceEls.length).toBe(0);
+      });
+
+      it('should use CDK option semantics on list items', () => {
+        component.toggle();
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementPresent(
+          expect,
+          getOverlayContainerElement(),
+          'li.cx-dropdown-option.cdk-option'
+        );
+      });
+
+      it('should set aria-label on trigger from selected value enriched with price', () => {
+        if (component.attribute.values) {
+          component.attribute.values[0].selected = true;
+          component.attribute.values[0].valuePrice = {
+            currencyIso: '$',
+            formattedValue: '$5.00',
+            value: 5,
+          };
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementContainsA11y(
+          expect,
+          htmlElem,
+          'button',
+          'cx-dropdown-trigger',
+          0,
+          'aria-label',
+          'configurator.a11y.selectedValueOfAttributeFullWithPrice attribute:' +
+            component.attribute.label +
+            ' price:' +
+            component.attribute.values?.[0]?.valuePrice?.formattedValue +
+            ' value:' +
+            component.attribute.values?.[0]?.valueDisplay,
+          component.attribute.values?.[0]?.valueDisplay
+        );
+      });
+
+      it('should expose selected value code on trigger for automation', () => {
+        if (component.attribute.values) {
+          component.attribute.values[1].selected = true;
+          component.attribute.values[0].selected = false;
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementContainsA11y(
+          expect,
+          htmlElem,
+          'button',
+          'cx-dropdown-trigger',
+          0,
+          'data-selected-value-code',
+          component.attribute.values?.[1]?.valueCode
+        );
+      });
+
+      it('should set aria-label on list option from enriched value price', () => {
+        if (component.attribute.values) {
+          component.attribute.values[1].valuePrice = {
+            currencyIso: '$',
+            formattedValue: '$10.00',
+            value: 10,
+          };
+          component.attribute.values[1].selected = false;
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        component.toggle();
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementContainsA11y(
+          expect,
+          getOverlayContainerElement(),
+          'li',
+          'cx-dropdown-option',
+          1,
+          'aria-label',
+          'configurator.a11y.valueOfAttributeFullWithPrice attribute:' +
+            component.attribute.label +
+            ' price:' +
+            component.attribute.values?.[1]?.valuePrice?.formattedValue +
+            ' value:' +
+            component.attribute.values?.[1]?.valueDisplay,
+          component.attribute.values?.[1]?.valueDisplay
+        );
+      });
     });
   });
 });
