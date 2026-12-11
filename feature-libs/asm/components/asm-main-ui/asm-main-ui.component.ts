@@ -183,7 +183,6 @@ export class AsmMainUiComponent implements OnInit, OnDestroy {
     this.asmService.getAsmUiState().subscribe((state) => {
       if (state.status === this.forbiddenResponseStatus) {
         this.logout();
-        this.hideUi();
         this.asmService.updateAsmUiState({ status: undefined });
       }
     });
@@ -227,7 +226,6 @@ export class AsmMainUiComponent implements OnInit, OnDestroy {
           }
           if (result === CLOSE_DIALOG_REASON.FORBIDDEN) {
             this.logout();
-            this.hideUi();
           }
         })
     );
@@ -389,6 +387,7 @@ export class AsmMainUiComponent implements OnInit, OnDestroy {
 
   logout(): void {
     this.asmComponentService.logoutCustomerSupportAgentAndCustomer();
+    this.disabled = true;
   }
 
   startCustomerEmulationSession(

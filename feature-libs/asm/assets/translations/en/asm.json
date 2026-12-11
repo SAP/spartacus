@@ -2,7 +2,7 @@
   "asm": {
     "mainLogoLabel": "SAP",
     "mainTitle": "Assisted Service Mode",
-    "logout": "Sign Out",
+    "logout": "Exit ASM",
     "hideUi": "Close ASM",
     "helpPortalUrl": "Help",
     "customers": "Customers",
