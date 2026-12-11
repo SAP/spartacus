@@ -28,6 +28,8 @@ const pdpQuantityStepperSelector =
 
 const variantCarouselSelector = '.cx-variant-carousel-container';
 
+const dropdownSelector = 'cx-dropdown-trigger';
+
 /**
  * ui types
  */
@@ -347,6 +349,53 @@ export function getAttributeLabelId(attributeName: string): string {
 }
 
 /**
+ * Selects a value on a custom CDK drop-down list when the feature toggle is on;
+ * falls back to the native `select` otherwise.
+ *
+ * @param attributeId - Configurator attribute id (without `#`)
+ * @param valueName - Value code to select
+ */
+export function selectDropDownAttributeValue(
+  attributeId: string,
+  valueName: string
+): void {
+  cy.document().then((doc) => {
+    if (doc.querySelector(`select#${attributeId}`)) {
+      cy.get(`select#${attributeId}`).select(valueName);
+      return;
+    }
+    cy.get(`#${attributeId}.${dropdownSelector}`).click();
+    cy.get(`#${attributeId}`)
+      .closest('.cx-dropdown')
+      .find(`.cx-dropdown-panel li[data-value-code="${valueName}"]`)
+      .click();
+  });
+}
+
+/**
+ * Asserts the selected value for a drop-down attribute (native or custom list).
+ *
+ * @param attributeId - Configurator attribute id (without `#`)
+ * @param valueName - Expected value code
+ */
+export function checkDropDownValueSelected(
+  attributeId: string,
+  valueName: string
+): void {
+  cy.document().then((doc) => {
+    if (doc.querySelector(`select#${attributeId}`)) {
+      cy.get(`select#${attributeId}`).should('have.value', valueName);
+      return;
+    }
+    cy.get(`#${attributeId}.${dropdownSelector}`).should(
+      'have.attr',
+      'data-selected-value-code',
+      valueName
+    );
+  });
+}
+
+/**
  * Selects a corresponding attribute value.
  *
  * @param {string} attributeName - Attribute name
@@ -404,7 +453,7 @@ export function selectAttribute(
         });
       break;
     case 'dropdown':
-      cy.get(`select#${attributeId}`).select(valueName);
+      selectDropDownAttributeValue(attributeId, valueName);
       break;
     case 'input':
       cy.get(`#${valueId}`).clear().type(valueName);
@@ -461,7 +510,7 @@ export function checkValueSelected(
       'cx-product-card-container-selected'
     );
   } else if (uiType === 'dropdown') {
-    cy.get(`select#${attributeId}`).should('have.value', valueName);
+    checkDropDownValueSelected(attributeId, valueName);
   } else {
     if (uiType === 'dropdownProduct') {
       if (valueName.includes('RETRACT_VALUE_CODE')) {

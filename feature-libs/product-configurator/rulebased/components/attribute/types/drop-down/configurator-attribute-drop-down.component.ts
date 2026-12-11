@@ -4,7 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { CdkListbox, CdkOption, ListboxValueChangeEvent } from '@angular/cdk/listbox';
+import {
+  CdkListbox,
+  CdkOption,
+  ListboxValueChangeEvent,
+} from '@angular/cdk/listbox';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -81,13 +85,13 @@ export class ConfiguratorAttributeDropDownComponent
   protected dropdownTriggerRef?: ElementRef<HTMLButtonElement>;
 
   @ViewChild(CdkListbox)
-  protected listbox?: CdkListbox<string>;
+  protected dropdownPanel?: CdkListbox<string>;
 
   protected readonly DROPDOWN_PANEL_MAX_HEIGHT = 200;
 
-  private readonly cdr = inject(ChangeDetectorRef);
-  private readonly ngZone = inject(NgZone);
-  private scrollHandler?: EventListener;
+  protected readonly cdr = inject(ChangeDetectorRef);
+  protected readonly ngZone = inject(NgZone);
+  protected scrollHandler?: EventListener;
 
   protected config = inject(Config);
 
@@ -109,31 +113,40 @@ export class ConfiguratorAttributeDropDownComponent
     this.group = attributeComponentContext.group.id;
   }
 
-  ngOnInit() {
+  /**
+   * Synchronizes the reactive form with the attribute's current single selection.
+   */
+  ngOnInit(): void {
     this.attributeDropDownForm.setValue(this.attribute.selectedSingleValue);
   }
 
   /**
-   * Values bound to the CDK listbox (single selection is still an array).
+   * Values bound to the CDK drop-down panel (single selection is still an array).
    */
-  get listboxValue(): string[] {
+  get value(): string[] {
     const selectedCode = this.getSelectedValue()?.valueCode;
     return selectedCode ? [selectedCode] : [];
   }
 
-  toggleDropdown(): void {
+  /**
+   * Opens or closes the custom drop-down panel and updates focus and scroll handling.
+   */
+  toggle(): void {
     this.isOpen = !this.isOpen;
     if (this.isOpen) {
-      this.updateDropdownDirection();
+      this.updateDirection();
       this.attachScrollListener();
-      this.focusListboxAfterOpen();
+      this.focusPanelAfterOpen();
     } else {
       this.detachScrollListener();
       this.dropdownTriggerRef?.nativeElement.focus();
     }
   }
 
-  closeDropdown(): void {
+  /**
+   * Closes the custom drop-down panel and returns focus to the trigger button.
+   */
+  close(): void {
     const wasOpen = this.isOpen;
     this.isOpen = false;
     this.detachScrollListener();
@@ -142,35 +155,56 @@ export class ConfiguratorAttributeDropDownComponent
     }
   }
 
+  /**
+   * Detaches window listeners when the component is destroyed.
+   */
   ngOnDestroy(): void {
     this.detachScrollListener();
   }
 
   /**
-   * Handles CDK listbox selection changes (keyboard or pointer).
+   * Handles CDK drop-down panel selection changes (keyboard or pointer).
    */
-  onListboxValueChange(event: ListboxValueChangeEvent<string>): void {
+  onValueChange(event: ListboxValueChangeEvent<string>): void {
     const value = event.value[0];
     if (value !== undefined) {
       this.selectOption(value);
     }
   }
 
+  /**
+   * Selects the value with the given code and persists the configuration update.
+   *
+   * @param valueCode - Code of the value to select
+   */
   selectOption(valueCode: string): void {
     this.attributeDropDownForm.setValue(valueCode);
     this.onSelect(valueCode);
-    this.closeDropdown();
+    this.close();
   }
 
-  getOptionLabel(item: Configurator.Value | undefined): string {
-    return this.getLabel(this.expMode, item?.valueDisplay, item?.valueCode);
+  /**
+   * Returns the display label for a drop-down option (without inline price).
+   *
+   * @param value - Configurator value, if defined
+   * @returns Label text for the option
+   */
+  getOptionLabel(value: Configurator.Value | undefined): string {
+    return this.getLabel(this.expMode, value?.valueDisplay, value?.valueCode);
   }
 
+  /**
+   * Returns the formatted price string for an unselected list option, if applicable.
+   *
+   * @param value - Configurator value
+   * @param prices - Price overrides from the price-change service
+   * @returns Formatted price for display in the option row, or `undefined` if hidden
+   */
   getOptionPriceDisplay(
-    item: Configurator.Value,
-    changedPrices: Record<string, Configurator.PriceDetails>
+    value: Configurator.Value,
+    prices: Record<string, Configurator.PriceDetails>
   ): string | undefined {
-    const enriched = this.enrichValueWithPrice(item, changedPrices);
+    const enriched = this.enrichValueWithPrice(value, prices);
     if (!enriched?.valuePrice?.value || enriched.selected) {
       return undefined;
     }
@@ -178,26 +212,61 @@ export class ConfiguratorAttributeDropDownComponent
     return enriched.valuePrice.value > 0 ? '+' + formatted : formatted;
   }
 
+  /**
+   * Builds the accessible name for a drop-down option, including price when present.
+   *
+   * @param value - Configurator value
+   * @param prices - Price overrides from the price-change service
+   * @returns Translated aria-label text
+   */
+  getOptionAriaLabel(
+    value: Configurator.Value,
+    prices: Record<string, Configurator.PriceDetails>
+  ): string {
+    return this.getAriaLabel(
+      this.enrichValueWithPrice(value, prices),
+      this.attribute
+    );
+  }
+
+  /**
+   * Builds the accessible name for the closed trigger from the current selection.
+   *
+   * @param prices - Price overrides from the price-change service
+   * @returns Translated aria-label text, or an empty string when nothing is selected
+   */
+  getSelectedValueAriaLabel(
+    prices: Record<string, Configurator.PriceDetails>
+  ): string {
+    const value = this.getSelectedValue();
+    return value ? this.getOptionAriaLabel(value, prices) : '';
+  }
+
+  /**
+   * Returns the value that is currently marked as selected in the attribute model.
+   *
+   * @returns Selected value, if any
+   */
   getSelectedValue(): Configurator.Value | undefined {
     return this.attribute.values?.find((value) => value?.selected);
   }
 
   /**
-   * Retrieves a selected value description.
+   * Returns the description of the currently selected value.
    *
-   * @returns - if a selected value description is defined then it will be returned, otherwise an empty string
+   * @returns Value description, or an empty string when none is defined
    */
   getSelectedValueDescription(): string {
     return this.getSelectedValue()?.description ?? '';
   }
 
-  private focusListboxAfterOpen(): void {
+  protected focusPanelAfterOpen(): void {
     this.ngZone.onStable.pipe(take(1)).subscribe(() => {
-      this.listbox?.focus();
+      this.dropdownPanel?.focus();
     });
   }
 
-  private updateDropdownDirection(): void {
+  protected updateDirection(): void {
     const rect = this.dropdownTriggerRef?.nativeElement.getBoundingClientRect();
     if (!rect) {
       return;
@@ -208,15 +277,15 @@ export class ConfiguratorAttributeDropDownComponent
         : 'up';
   }
 
-  private attachScrollListener(): void {
+  protected attachScrollListener(): void {
     this.scrollHandler = () => {
-      this.closeDropdown();
+      this.close();
       this.cdr.detectChanges();
     };
     window.addEventListener('scroll', this.scrollHandler, true);
   }
 
-  private detachScrollListener(): void {
+  protected detachScrollListener(): void {
     if (this.scrollHandler) {
       window.removeEventListener('scroll', this.scrollHandler, true);
       this.scrollHandler = undefined;

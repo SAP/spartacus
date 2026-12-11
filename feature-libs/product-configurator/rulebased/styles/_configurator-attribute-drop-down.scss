@@ -23,6 +23,7 @@
     .cx-dropdown {
       position: relative;
       width: 100%;
+      flex: 1 1 auto;
 
       .cx-dropdown-backdrop {
         position: fixed;

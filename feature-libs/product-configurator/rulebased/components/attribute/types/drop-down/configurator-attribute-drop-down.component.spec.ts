@@ -680,7 +680,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       });
 
       it('should show CDK listbox panel when trigger is clicked', () => {
-        component.toggleDropdown();
+        component.toggle();
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
@@ -690,7 +690,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       });
 
       it('should show backdrop when dropdown is open', () => {
-        component.toggleDropdown();
+        component.toggle();
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
@@ -700,8 +700,8 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       });
 
       it('should hide dropdown panel after closing', () => {
-        component.toggleDropdown();
-        component.closeDropdown();
+        component.toggle();
+        component.close();
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
           expect,
@@ -721,7 +721,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         } else {
           fail(ATTRIBUTE_VALUES_MISSING);
         }
-        component.toggleDropdown();
+        component.toggle();
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
@@ -741,7 +741,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         } else {
           fail(ATTRIBUTE_VALUES_MISSING);
         }
-        component.toggleDropdown();
+        component.toggle();
         fixture.detectChanges();
         const priceEls = htmlElem.querySelectorAll(
           '.cx-dropdown-option[aria-selected="true"] .cx-dropdown-option-price'
@@ -750,12 +750,90 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       });
 
       it('should use CDK option semantics on list items', () => {
-        component.toggleDropdown();
+        component.toggle();
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
           htmlElem,
           'li.cx-dropdown-option.cdk-option'
+        );
+      });
+
+      it('should set aria-label on trigger from selected value enriched with price', () => {
+        if (component.attribute.values) {
+          component.attribute.values[0].selected = true;
+          component.attribute.values[0].valuePrice = {
+            currencyIso: '$',
+            formattedValue: '$5.00',
+            value: 5,
+          };
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementContainsA11y(
+          expect,
+          htmlElem,
+          'button',
+          'cx-dropdown-trigger',
+          0,
+          'aria-label',
+          'configurator.a11y.selectedValueOfAttributeFullWithPrice attribute:' +
+            component.attribute.label +
+            ' price:' +
+            component.attribute.values?.[0]?.valuePrice?.formattedValue +
+            ' value:' +
+            component.attribute.values?.[0]?.valueDisplay,
+          component.attribute.values?.[0]?.valueDisplay
+        );
+      });
+
+      it('should expose selected value code on trigger for automation', () => {
+        if (component.attribute.values) {
+          component.attribute.values[1].selected = true;
+          component.attribute.values[0].selected = false;
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementContainsA11y(
+          expect,
+          htmlElem,
+          'button',
+          'cx-dropdown-trigger',
+          0,
+          'data-selected-value-code',
+          component.attribute.values?.[1]?.valueCode
+        );
+      });
+
+      it('should set aria-label on list option from enriched value price', () => {
+        if (component.attribute.values) {
+          component.attribute.values[1].valuePrice = {
+            currencyIso: '$',
+            formattedValue: '$10.00',
+            value: 10,
+          };
+          component.attribute.values[1].selected = false;
+        } else {
+          fail(ATTRIBUTE_VALUES_MISSING);
+        }
+        component.toggle();
+        fixture.detectChanges();
+        CommonConfiguratorTestUtilsService.expectElementContainsA11y(
+          expect,
+          htmlElem,
+          'li',
+          'cx-dropdown-option',
+          1,
+          'aria-label',
+          'configurator.a11y.valueOfAttributeFullWithPrice attribute:' +
+            component.attribute.label +
+            ' price:' +
+            component.attribute.values?.[1]?.valuePrice?.formattedValue +
+            ' value:' +
+            component.attribute.values?.[1]?.valueDisplay,
+          component.attribute.values?.[1]?.valueDisplay
         );
       });
     });

@@ -21,7 +21,7 @@
           <div
             *ngIf="isOpen"
             class="cx-dropdown-backdrop"
-            (click)="closeDropdown()"
+            (click)="close()"
           ></div>
           <button
             #dropdownTrigger
@@ -32,11 +32,16 @@
               'cx-required-error-msg': (showRequiredErrorMessage$ | async),
             }"
             [attr.aria-expanded]="isOpen"
+            [attr.aria-label]="getSelectedValueAriaLabel(changedPrices)"
+            [attr.aria-live]="listenForPriceChanges ? 'polite' : null"
+            [attr.data-selected-value-code]="
+              getSelectedValue()?.valueCode ?? null
+            "
             [attr.aria-describedby]="
               createAttributeUiKey('label', attribute.name)
             "
             aria-haspopup="listbox"
-            (click)="toggleDropdown()"
+            (click)="toggle()"
             [cxFocus]="{ key: attribute.name }"
           >
             <span class="cx-dropdown-selected-label">{{
@@ -49,14 +54,15 @@
             cdkListboxUseActiveDescendant
             class="cx-dropdown-panel"
             [class.cx-dropdown-panel--up]="dropdownDirection === 'up'"
-            [cdkListboxValue]="listboxValue"
-            (cdkListboxValueChange)="onListboxValueChange($event)"
+            [cdkListboxValue]="value"
+            (cdkListboxValueChange)="onValueChange($event)"
           >
             <li
               *ngFor="let item of attribute.values"
               [cdkOption]="item.valueCode"
               [cdkOptionTypeaheadLabel]="item.valueDisplay ?? null"
-              [attr.aria-label]="getAriaLabel(item, attribute)"
+              [attr.aria-label]="getOptionAriaLabel(item, changedPrices)"
+              [attr.data-value-code]="item.valueCode"
               class="cx-dropdown-option"
             >
               <span class="cx-dropdown-option-label">{{
@@ -108,7 +114,7 @@
                 enrichValueWithPrice(item, changedPrices)
               )
             "
-            [attr.aria-label]="getAriaLabel(item, attribute)"
+            [attr.aria-label]="getOptionAriaLabel(item, changedPrices)"
             [value]="item.valueCode"
           >
             {{
@@ -139,7 +145,11 @@
         />
       </ng-container>
     </div>
-    <div *ngIf="!withQuantity && getSelectedValue()" class="cx-value-price">
+    <div
+      *ngIf="!withQuantity && getSelectedValue()"
+      class="cx-value-price"
+      aria-hidden="true"
+    >
       <cx-configurator-price
         [formula]="
           extractValuePriceFormulaParameters(
