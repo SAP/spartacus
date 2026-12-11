@@ -1036,7 +1036,8 @@ export interface FeatureTogglesInterface {
    * - `.header` elements outside `<header>` are left unaffected and keep their
    *   own `position` and `z-index` values.
    *
-   * Affected SCSS files:
+   * Affects:
+   * - `SearchBoxComponent`
    * - `core-libs/styles/scss/components/product/search/_searchbox.scss`
    */
   searchBoxNarrowHeaderZIndex?: boolean;
