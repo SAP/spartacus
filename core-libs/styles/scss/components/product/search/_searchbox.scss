@@ -25,7 +25,6 @@
       position: relative;
       z-index: 100;
     }
-    // Fallback for browsers that don't support :has(): applies z-index to .header
     // when the feature flag element is absent (using :where to keep specificity low)
     &:where(:not(:has(.#{getFeatureCssClass('searchBoxNarrowHeaderZIndex')}))) {
       .header {
@@ -79,23 +78,6 @@
         }
       }
     }
-
-    // // forFeature cannot be used here because %cx-searchbox__body is applied to
-    // // `body`, but FeatureStylesService adds the flag class to the app root
-    // // (a descendant of body, not an ancestor). The selector is written manually
-    // // using getFeatureCssClass() to avoid hardcoding the prefix or the root tag.
-    // .#{getFeatureCssClass('searchBoxNarrowHeaderZIndex')} {
-    //   // Undo the default broad rule for all .header elements
-    //   .header {
-    //     position: unset;
-    //     z-index: unset;
-    //   }
-    //   // Re-elevate only the actual page-layout header inside <header>
-    //   header .header {
-    //     position: relative;
-    //     z-index: 100;
-    //   }
-    // }
   }
 
   &:not(.searchbox-is-active) {
