@@ -17,6 +17,7 @@ import {
   AsmEnablerService,
   AsmSessionCreationOptions,
   AsmUi,
+  CLOSE_DIALOG_REASON,
   CsAgentAuthService,
   CustomerListColumnActionType,
 } from '@spartacus/asm/root';
@@ -191,6 +192,8 @@ class MockAsmService implements Partial<AsmService> {
   createAsmSessionEvent(_option: AsmSessionCreationOptions): void {}
 
   customerSearch(_searchTerm: unknown): void {}
+
+  updateAsmUiState(_asmUi: AsmUi): void {}
 }
 
 const mockAsmUi: AsmUi = {
@@ -335,7 +338,7 @@ describe('AsmMainUiComponent', () => {
     ).toHaveBeenCalled();
   });
 
-  it('should logout the agent and hide ASM when Sign Out is clicked', () => {
+  it('should hide ASM without changing auth configuration when Exit ASM is clicked', () => {
     vi.spyOn(
       csAgentAuthService,
       'isCustomerSupportAgentLoggedIn'
@@ -346,6 +349,9 @@ describe('AsmMainUiComponent', () => {
       'logoutCustomerSupportAgentAndCustomer'
     ).mockImplementation(() => {});
     vi.spyOn(asmComponentService, 'unload');
+    const oAuthLibWrapperService = TestBed.inject(OAuthLibWrapperService);
+    vi.spyOn(oAuthLibWrapperService, 'refreshAuthConfig');
+    vi.spyOn(authService, 'updateIsUsingASMClient');
 
     fixture.debugElement
       .query(By.css('button.logout'))
@@ -356,7 +362,39 @@ describe('AsmMainUiComponent', () => {
       asmComponentService.logoutCustomerSupportAgentAndCustomer
     ).toHaveBeenCalled();
     expect(fixture.debugElement.classes['hidden']).toBe(true);
-    expect(asmComponentService.unload).toHaveBeenCalled();
+    expect(asmComponentService.unload).not.toHaveBeenCalled();
+    expect(oAuthLibWrapperService.refreshAuthConfig).not.toHaveBeenCalled();
+    expect(authService.updateIsUsingASMClient).not.toHaveBeenCalled();
+  });
+
+  it('should logout and hide ASM without calling hideUi on a forbidden ASM state', () => {
+    vi.spyOn(asmService, 'getAsmUiState').mockReturnValue(
+      of({ status: component.forbiddenResponseStatus })
+    );
+    vi.spyOn(asmService, 'updateAsmUiState');
+    vi.spyOn(component, 'logout');
+    vi.spyOn(component, 'hideUi');
+
+    fixture.detectChanges();
+
+    expect(component.logout).toHaveBeenCalledTimes(1);
+    expect(component.disabled).toBe(true);
+    expect(component.hideUi).not.toHaveBeenCalled();
+    expect(asmService.updateAsmUiState).toHaveBeenCalledWith({
+      status: undefined,
+    });
+  });
+
+  it('should logout and hide ASM without calling hideUi when a dialog returns forbidden', () => {
+    fixture.detectChanges();
+    vi.spyOn(component, 'logout');
+    vi.spyOn(component, 'hideUi');
+
+    dialogClose$.next(CLOSE_DIALOG_REASON.FORBIDDEN);
+
+    expect(component.logout).toHaveBeenCalledTimes(1);
+    expect(component.disabled).toBe(true);
+    expect(component.hideUi).not.toHaveBeenCalled();
   });
 
   it('should call authService.startCustomerEmulationSession() and asmService.createAsmSessionEvent() when startCustomerEmulationSession() is called', () => {
