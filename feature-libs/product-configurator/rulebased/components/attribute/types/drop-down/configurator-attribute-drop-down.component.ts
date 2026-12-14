@@ -91,6 +91,13 @@ export class ConfiguratorAttributeDropDownComponent
   isOpen = false;
 
   /**
+   * Value bound to the CDK listbox (single selection is still an array).
+   * Cached in a stable field so the binding does not emit a new array reference
+   * on every change-detection cycle.
+   */
+  value: string[] = [];
+
+  /**
    * When true, the CDK active list option shows Spartacus visual focus (keyboard use).
    * Enabled when the panel is opened via Enter/Space on the trigger or after ArrowUp/ArrowDown in the list.
    */
@@ -151,14 +158,15 @@ export class ConfiguratorAttributeDropDownComponent
    */
   ngOnInit(): void {
     this.attributeDropDownForm.setValue(this.attribute.selectedSingleValue);
+    this.refreshValue();
   }
 
   /**
-   * Values bound to the CDK drop-down panel (single selection is still an array).
+   * Recomputes the cached listbox {@link value} from the attribute's current selection.
    */
-  get value(): string[] {
+  protected refreshValue(): void {
     const selectedCode = this.getSelectedValue()?.valueCode;
-    return selectedCode ? [selectedCode] : [];
+    this.value = selectedCode ? [selectedCode] : [];
   }
 
   /**
@@ -247,6 +255,7 @@ export class ConfiguratorAttributeDropDownComponent
    */
   selectOption(valueCode: string): void {
     this.attributeDropDownForm.setValue(valueCode);
+    this.value = [valueCode];
     this.onSelect(valueCode);
     this.close();
   }

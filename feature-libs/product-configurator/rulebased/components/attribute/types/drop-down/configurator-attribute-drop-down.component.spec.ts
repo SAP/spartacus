@@ -495,6 +495,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       } else {
         fail(ATTRIBUTE_VALUES_MISSING);
       }
+      component['refreshValue']();
       expect(component.value).toEqual([]);
     });
 
