@@ -25,9 +25,7 @@ describe('ConfiguratorCdkOverlayContainer', () => {
     ) as ConfiguratorCdkOverlayContainer;
 
     expect(() =>
-      (
-        container as unknown as { _loadStyles: () => void }
-      )._loadStyles()
+      (container as unknown as { _loadStyles: () => void })._loadStyles()
     ).not.toThrow();
   });
 });

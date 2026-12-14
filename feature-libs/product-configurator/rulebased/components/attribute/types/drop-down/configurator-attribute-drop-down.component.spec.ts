@@ -590,7 +590,9 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         true
       );
       fixture.detectChanges();
-      component.onTriggerKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+      component.onTriggerKeydown(
+        new KeyboardEvent('keydown', { key: 'Enter' })
+      );
       component.toggle();
       expect(component.panelArrowKeyNavigation).toBe(true);
     });
@@ -606,7 +608,9 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         new KeyboardEvent('keydown', { key: 'ArrowDown' })
       );
       expect(component.panelArrowKeyNavigation).toBe(true);
-      component.onPanelKeydown(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
+      component.onPanelKeydown(
+        new KeyboardEvent('keydown', { key: 'ArrowUp' })
+      );
       expect(component.panelArrowKeyNavigation).toBe(true);
     });
 
