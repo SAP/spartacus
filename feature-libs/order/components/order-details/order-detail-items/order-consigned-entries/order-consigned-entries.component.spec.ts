@@ -122,7 +122,7 @@ describe('OrderConsignedEntriesComponent', () => {
 
     component = fixture.componentInstance;
     component.order = mockOrder;
-    component.consignments = mockOrder.consignments;
+    fixture.componentRef.setInput('consignments', mockOrder.consignments);
     component.promotionLocation = PromotionLocation.Order;
   });
 

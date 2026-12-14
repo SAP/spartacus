@@ -15,6 +15,7 @@ import {
   HostBinding,
   Input,
   inject,
+  input,
 } from '@angular/core';
 import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { TranslatePipe, isObject, useFeatureStyles } from '@spartacus/core';
@@ -59,18 +60,19 @@ export class FormErrorsComponent implements DoCheck {
   /**
    * Prefix prepended to the translation key.
    */
-  @Input() prefix = 'formErrors.labeled';
+  readonly prefix = input('formErrors.labeled');
 
   /**
    * Fallback prefix prepended to the translation key.
    */
-  @Input() fallbackPrefix = 'formErrors';
+  readonly fallbackPrefix = input('formErrors');
 
   /**
    * Translation params to enrich the error details object.
    */
-  @Input()
-  translationParams: { [key: string]: string | null };
+  readonly translationParams = input<{
+    [key: string]: string | null;
+  }>();
 
   @Input()
   set control(control: AbstractControl | UntypedFormControl | null) {
@@ -122,7 +124,7 @@ export class FormErrorsComponent implements DoCheck {
    */
   getTranslationParams(errorDetails?: any): object {
     errorDetails = isObject(errorDetails) ? errorDetails : {};
-    return { ...errorDetails, ...this.translationParams };
+    return { ...errorDetails, ...this.translationParams() };
   }
 
   @HostBinding('class.control-invalid') get invalid() {

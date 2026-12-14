@@ -4,7 +4,7 @@
       'cartItems.caption' | cxTranslate
     }}
   </caption>
-  @if (hasHeader) {
+  @if (hasHeader()) {
     <thead>
       <tr role="row" class="cx-item-list-header">
         <th role="columnheader" scope="col" class="cx-item-list-desc">
@@ -24,7 +24,7 @@
         <th role="columnheader" scope="col" class="cx-item-list-qty">
           {{ 'cartItems.quantityFull' | cxTranslate }}
         </th>
-        @if (options.isSaveForLater) {
+        @if (options().isSaveForLater) {
           <th role="columnheader" scope="col" class="cx-item-list-total">
             {{ 'saveForLaterItems.stock' | cxTranslate }}
           </th>
@@ -33,7 +33,9 @@
             {{ 'cartItems.total' | cxTranslate }}
           </th>
         }
-        @if (!readonly || options.isSaveForLater || options.displayAddToCart) {
+        @if (
+          !readonly() || options().isSaveForLater || options().displayAddToCart
+        ) {
           <th role="columnheader" scope="col" class="cx-item-list-actions">
             {{ 'cartItems.actions' | cxTranslate }}
           </th>
@@ -54,8 +56,8 @@
             [item]="item"
             [quantityControl]="control.get('quantity')"
             [quantityDisabled]="control.get('quantity').disabled"
-            [readonly]="readonly"
-            [promotionLocation]="promotionLocation"
+            [readonly]="readonly()"
+            [promotionLocation]="promotionLocation()"
             [options]="getOptions(item)"
             [attr.aria-rowindex]="i + 1"
           ></tr>

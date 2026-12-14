@@ -10,9 +10,9 @@ import {
   ChangeDetectorRef,
   Component,
   inject,
-  Input,
   OnInit,
   input,
+  model,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { OpfMetadataStoreService } from '@spartacus/opf/base/root';
@@ -42,7 +42,7 @@ export class OpfCheckoutTermsAndConditionsAlertComponent implements OnInit {
    */
   readonly isDismissible = input<boolean>();
 
-  @Input() isVisible: boolean;
+  readonly isVisible = model<boolean>();
   /**
    * Explicit Terms and Conditions (isExplicit true) requires user to accept T&C to see and select payments options.
    * Implicit Terms and Conditions (isExplicit false) only displays the T&C message without checkbox, payment options are always enabled.
@@ -50,7 +50,7 @@ export class OpfCheckoutTermsAndConditionsAlertComponent implements OnInit {
   readonly isExplicit = input<boolean | null>();
 
   close() {
-    this.isVisible = false;
+    this.isVisible.set(false);
     this.opfMetadataStoreService.updateOpfMetadata({
       isTermsAndConditionsAlertClosed: true,
     });
@@ -67,7 +67,7 @@ export class OpfCheckoutTermsAndConditionsAlertComponent implements OnInit {
         )
       )
       .subscribe(() => {
-        this.isVisible = false;
+        this.isVisible.set(false);
         this.cdr.markForCheck();
       });
   }

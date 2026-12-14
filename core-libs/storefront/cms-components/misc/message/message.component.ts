@@ -11,6 +11,7 @@ import {
   Input,
   output,
   input,
+  model,
   viewChild,
 } from '@angular/core';
 import { GlobalMessageType, TranslatePipe } from '@spartacus/core';
@@ -23,8 +24,7 @@ import { IconComponent } from '../icon/icon.component';
   imports: [IconComponent, AtMessageDirective, TranslatePipe],
 })
 export class MessageComponent implements AfterViewInit {
-  @Input()
-  text: string;
+  readonly text = input<string>();
 
   @Input()
   actionButtonText: string;
@@ -34,13 +34,11 @@ export class MessageComponent implements AfterViewInit {
   @Input()
   accordionText: string;
 
-  @Input()
-  showBody = false;
+  readonly showBody = model(false);
 
   readonly isVisibleCloseButton = input(true);
 
-  @Input()
-  type: GlobalMessageType;
+  readonly type = input<GlobalMessageType>();
 
   readonly closeMessage = output<void>();
 
@@ -57,15 +55,15 @@ export class MessageComponent implements AfterViewInit {
   get getCssClassesForMessage(): Record<string, boolean> {
     return {
       'cx-message-success':
-        this.type === GlobalMessageType.MSG_TYPE_CONFIRMATION,
-      'cx-message-info': this.type === GlobalMessageType.MSG_TYPE_INFO,
-      'cx-message-warning': this.type === GlobalMessageType.MSG_TYPE_WARNING,
-      'cx-message-danger': this.type === GlobalMessageType.MSG_TYPE_ERROR,
+        this.type() === GlobalMessageType.MSG_TYPE_CONFIRMATION,
+      'cx-message-info': this.type() === GlobalMessageType.MSG_TYPE_INFO,
+      'cx-message-warning': this.type() === GlobalMessageType.MSG_TYPE_WARNING,
+      'cx-message-danger': this.type() === GlobalMessageType.MSG_TYPE_ERROR,
     };
   }
 
   get getIconType(): ICON_TYPE {
-    switch (this.type) {
+    switch (this.type()) {
       case GlobalMessageType.MSG_TYPE_WARNING:
         return ICON_TYPE.WARNING;
       case GlobalMessageType.MSG_TYPE_ERROR:

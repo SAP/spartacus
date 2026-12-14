@@ -5,7 +5,7 @@
  */
 
 import { AsyncPipe } from '@angular/common';
-import { Component, Input, OnDestroy, inject, input } from '@angular/core';
+import { Component, OnDestroy, inject, input } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { LoadStatus } from '@spartacus/organization/administration/core';
 import { Observable, Subject, Subscription } from 'rxjs';
@@ -36,7 +36,7 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
    *
    * `[i18nRoot].messages.deactivate`
    */
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
 
   /**
    * The key input can be used to add a custom key.
@@ -49,7 +49,7 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
    * The additionalParam input can be used to provide additional data if it's required
    * for API request
    */
-  @Input() additionalParam?: string;
+  readonly additionalParam = input<string>();
 
   /**
    * resolves the current item.
@@ -68,11 +68,11 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
     if (!this.confirmation) {
       this.confirmation = this.messageService.add({
         message: {
-          key: this.i18nRoot + '.messages.delete',
+          key: this.i18nRoot() + '.messages.delete',
           params: { item },
         },
         messageTitle: {
-          key: this.i18nRoot + '.messages.deleteTitle',
+          key: this.i18nRoot() + '.messages.deleteTitle',
           params: { item },
         },
         component: ConfirmationMessageComponent,
@@ -97,7 +97,7 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
     this.itemService
       .delete?.(
         item[this.key() as keyof BaseItem] as string,
-        this.additionalParam
+        this.additionalParam()
       )
       .pipe(
         take(1),
@@ -109,7 +109,7 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
   protected notify(item: T) {
     this.messageService.add({
       message: {
-        key: `${this.i18nRoot}.messages.deleted`,
+        key: `${this.i18nRoot()}.messages.deleted`,
         params: { item },
       },
     });

@@ -249,7 +249,7 @@ describe('Navigation UI Component', () => {
 
   describe('UI tests', () => {
     it('uses sequential heading levels for non-flyout navigation groups', () => {
-      navigationComponent.flyout = false;
+      fixture.componentRef.setInput('flyout', false);
       navigationComponent.node = {
         children: [
           {
@@ -286,7 +286,7 @@ describe('Navigation UI Component', () => {
     });
 
     it('should not render back button for non-flyout navigation', () => {
-      navigationComponent.flyout = false;
+      fixture.componentRef.setInput('flyout', false);
       fixture.detectChanges();
       const backButton: ElementRef = element.query(By.css('.back'));
 
@@ -302,7 +302,7 @@ describe('Navigation UI Component', () => {
     });
 
     it('should not render cx-icon element for a nav node with children not in flyout mode', () => {
-      navigationComponent.flyout = false;
+      fixture.componentRef.setInput('flyout', false);
       fixture.detectChanges();
       const icon: ElementRef = element.query(By.css('a > cx-icon'));
 
@@ -318,7 +318,7 @@ describe('Navigation UI Component', () => {
     });
 
     it('should render ' + childLength + ' nav elements', () => {
-      navigationComponent.flyout = false;
+      fixture.componentRef.setInput('flyout', false);
       fixture.detectChanges();
       const nav: ElementRef[] = element.queryAll(By.css('li'));
       expect(nav.length).toEqual(childLength);
@@ -443,7 +443,7 @@ describe('Navigation UI Component', () => {
     });
 
     it('should remove topmost semantic list roles for non-flyout navigation', () => {
-      navigationComponent.flyout = false;
+      fixture.componentRef.setInput('flyout', false);
       fixture.detectChanges();
       const firstListElement: HTMLElement = element.query(
         By.css('ul')
@@ -486,10 +486,10 @@ describe('Navigation UI Component', () => {
         title: 'Child',
         url: '/child',
       };
-      navigationComponent.flyout = true;
+      fixture.componentRef.setInput('flyout', true);
       expect(navigationComponent.getTabIndex(childNode, 1)).toEqual(-1);
 
-      navigationComponent.flyout = false;
+      fixture.componentRef.setInput('flyout', false);
       expect(navigationComponent.getTabIndex(childNode, 1)).toEqual(0);
     });
 

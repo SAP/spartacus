@@ -10,13 +10,13 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
+  inject,
   Input,
+  input,
   OnDestroy,
   OnInit,
-  TemplateRef,
-  inject,
   output,
-  input,
+  TemplateRef,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -94,16 +94,13 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
 
   readonly isPaymentRenderBelow = input<boolean | undefined>(true);
 
-  @Input()
-  isPaymentInfoMessageEnabled? = true;
+  readonly isPaymentInfoMessageEnabled = input<boolean | undefined>(true);
 
   readonly elementsPerPage = input<number>();
 
-  @Input()
-  disabled = true;
+  readonly disabled = input(true);
 
-  @Input()
-  explicitTermsAndConditions: boolean | null | undefined;
+  readonly explicitTermsAndConditions = input<boolean | null | undefined>();
 
   readonly onlyPaymentWrapperMode = input<boolean | undefined>(false);
 
@@ -116,8 +113,9 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
 
   readonly forceRadioInputsView = input<boolean | undefined>(false);
 
-  @Input()
-  forceDefaultPaymentOptionInputSelection? = false;
+  readonly forceDefaultPaymentOptionInputSelection = input<boolean | undefined>(
+    false
+  );
 
   readonly renderPaymentWrapper = input<boolean | undefined>(true);
 
@@ -169,7 +167,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
     });
 
     if (
-      this.forceDefaultPaymentOptionInputSelection &&
+      this.forceDefaultPaymentOptionInputSelection() &&
       !this.selectedPaymentId
     ) {
       this.selectedPaymentId = firstPaymentOption?.id;
@@ -244,7 +242,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
   get isPaymentInfoMessageVisible(): boolean {
     return Boolean(
       this.opfConfig?.opf?.paymentOption?.enableInfoMessage &&
-      this.isPaymentInfoMessageEnabled
+      this.isPaymentInfoMessageEnabled()
     );
   }
 
@@ -275,7 +273,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
         this.emitOutletContext();
       } else if (
         !state.termsAndConditionsChecked &&
-        this.explicitTermsAndConditions
+        this.explicitTermsAndConditions()
       ) {
         isPreselected = false;
         this.selectedPaymentId = undefined;
@@ -306,7 +304,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
   ): boolean {
     return (
       !isPreselected &&
-      (state.termsAndConditionsChecked || !this.explicitTermsAndConditions)
+      (state.termsAndConditionsChecked || !this.explicitTermsAndConditions())
     );
   }
 
@@ -322,7 +320,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
       selectedPaymentId: this.selectedPaymentId,
       savedCardsId: SAVED_CARDS_ID,
       showSavedCardsList: this.selectedPaymentId === SAVED_CARDS_ID,
-      disabled: this.disabled && this.explicitTermsAndConditions,
+      disabled: this.disabled() && this.explicitTermsAndConditions(),
       savedCardsSelected: this.onSavedCardsSelected.bind(this),
     });
     this.cdr.markForCheck();

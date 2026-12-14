@@ -2,16 +2,16 @@
   <!-- Tab List is the list of buttons to open tabs -->
   <div
     [attr.role]="mode === TAB_MODE.ACCORDIAN ? null : 'tablist'"
-    [attr.aria-label]="config.label | cxTranslate"
+    [attr.aria-label]="config().label | cxTranslate"
     [class]="mode.toLowerCase()"
   >
-    @for (tab of tabs; track tab; let i = $index) {
+    @for (tab of tabs(); track tab; let i = $index) {
       <button
         type="button"
         class="tab-btn"
         [attr.role]="mode === TAB_MODE.ACCORDIAN ? 'button' : 'tab'"
         (click)="select(i, mode)"
-        (keydown)="handleKeydownEvent(i, tabs, mode, $event)"
+        (keydown)="handleKeydownEvent(i, tabs(), mode, $event)"
         [attr.aria-selected]="mode === TAB_MODE.ACCORDIAN ? null : isOpen(i)"
         [attr.aria-expanded]="mode === TAB_MODE.TAB ? null : isOpen(i)"
         [attr.aria-controls]="isOpen(i) ? 'section-' + i : null"
@@ -44,7 +44,7 @@
   </div>
   <!-- Show selected tab panel under all buttons in Tab mode -->
   @if (mode === TAB_MODE.TAB) {
-    @for (tab of tabs; track tab; let i = $index) {
+    @for (tab of tabs(); track tab; let i = $index) {
       <ng-container
         [ngTemplateOutlet]="tabPanel"
         [ngTemplateOutletContext]="{ tabNum: i }"
@@ -54,7 +54,7 @@
   <!-- Tab Panel shows the content of the given tab -->
   <ng-template #tabPanel let-tabNum="tabNum">
     @if (isOpen(tabNum)) {
-      <cx-tab-panel [tab]="tabs[tabNum]" [mode]="mode" />
+      <cx-tab-panel [tab]="tabs()[tabNum]" [mode]="mode" />
     }
   </ng-template>
 }

@@ -12,7 +12,6 @@ import {
   ElementRef,
   forwardRef,
   inject,
-  Input,
   OnDestroy,
   OnInit,
   output,
@@ -137,17 +136,13 @@ export class AddressFormComponent implements OnInit, OnDestroy {
 
   readonly actionBtnLabel = input<string>();
 
-  @Input()
-  cancelBtnLabel: string;
+  readonly cancelBtnLabel = input<string>();
 
-  @Input()
-  setAsDefaultField = true;
+  readonly setAsDefaultField = input(true);
 
-  @Input()
-  showTitleCode: boolean;
+  readonly showTitleCode = input<boolean>();
 
-  @Input()
-  showCancelBtn = true;
+  readonly showCancelBtn = input(true);
 
   readonly countries = input<Observable<Country[]>>();
 

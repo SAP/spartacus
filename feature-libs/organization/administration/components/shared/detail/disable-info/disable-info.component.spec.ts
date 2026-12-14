@@ -200,7 +200,7 @@ describe('ExplainDisableInfoComponent', () => {
 
     fixture = TestBed.createComponent(DisableInfoComponent);
     component = fixture.componentInstance;
-    component.i18nRoot = 'orgUnit';
+    fixture.componentRef.setInput('i18nRoot', 'orgUnit');
   });
 
   function verifyScenario({
@@ -208,7 +208,7 @@ describe('ExplainDisableInfoComponent', () => {
     currentValue,
     expectedValue,
   }) {
-    component.displayInfoConfig = displayMessageConfig;
+    fixture.componentRef.setInput('displayInfoConfig', displayMessageConfig);
     component.ngOnInit();
     current$.next(currentValue);
     fixture.detectChanges();
@@ -252,7 +252,7 @@ describe('ExplainDisableInfoComponent', () => {
 
   describe('verify i18n root', () => {
     it('should use the i18n root provided from the parent component', () => {
-      component.i18nRoot = 'myRoot';
+      fixture.componentRef.setInput('i18nRoot', 'myRoot');
       verifyScenario(i18nRootScenario);
     });
   });

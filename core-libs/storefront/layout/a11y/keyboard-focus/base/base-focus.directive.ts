@@ -7,12 +7,11 @@
 import {
   Directive,
   ElementRef,
-  HostBinding,
-  Input,
   OnChanges,
   OnInit,
   SimpleChanges,
   inject,
+  model,
 } from '@angular/core';
 import { BaseFocusConfig } from '../keyboard-focus.model';
 import { BaseFocusService } from './base-focus.service';
@@ -27,7 +26,9 @@ import { BaseFocusService } from './base-focus.service';
  * - Trap Focus
  * - Lock Focus
  */
-@Directive()
+@Directive({
+  host: { '[attr.tabindex]': 'tabindex()' },
+})
 export abstract class BaseFocusDirective implements OnInit, OnChanges {
   protected elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   protected service = inject(BaseFocusService);
@@ -44,7 +45,7 @@ export abstract class BaseFocusDirective implements OnInit, OnChanges {
    */
   protected defaultConfig: BaseFocusConfig = {};
 
-  @Input() @HostBinding('attr.tabindex') tabindex: number;
+  readonly tabindex = model<number>();
 
   ngOnInit(): void {
     this.setDefaultConfiguration();
@@ -86,7 +87,7 @@ export abstract class BaseFocusDirective implements OnInit, OnChanges {
    */
   protected set requiredTabindex(tabindex: number) {
     if (this.requiresExplicitTabIndex) {
-      this.tabindex = tabindex;
+      this.tabindex.set(tabindex);
     }
   }
 
@@ -97,7 +98,7 @@ export abstract class BaseFocusDirective implements OnInit, OnChanges {
    */
   protected get requiresExplicitTabIndex(): boolean {
     return (
-      this.tabindex === undefined &&
+      this.tabindex() === undefined &&
       ['button', 'input', 'select', 'textarea'].indexOf(
         this.host.tagName.toLowerCase()
       ) === -1 &&

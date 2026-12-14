@@ -107,7 +107,7 @@ describe('Carousel Component', () => {
 
     it('should have a size of 4 items per slide', () => {
       vi.spyOn(service, 'getItemsPerSlide').mockReturnValue(of(4));
-      component.template = template;
+      fixture.componentRef.setInput('template', template);
       component.ngOnInit();
       let results: number;
       component.ngOnChanges();
@@ -118,7 +118,7 @@ describe('Carousel Component', () => {
 
     it('should default to first activeSlide', () => {
       vi.spyOn(service, 'getItemsPerSlide').mockReturnValue(of(4));
-      component.template = template;
+      fixture.componentRef.setInput('template', template);
       component.ngOnInit();
       component.ngOnChanges();
       component.size$.subscribe().unsubscribe();
@@ -148,7 +148,7 @@ describe('Carousel Component', () => {
 
   describe('(UI tests)', () => {
     beforeEach(() => {
-      component.template = template;
+      fixture.componentRef.setInput('template', template);
     });
     describe('carousel title', () => {
       beforeEach(() => {
@@ -554,7 +554,7 @@ describe('Carousel Component', () => {
     let nativeElement: HTMLElement;
     const sizeMock = 4;
     beforeEach(() => {
-      component.template = template;
+      fixture.componentRef.setInput('template', template);
       nativeElement = fixture.nativeElement;
 
       for (let i = 0; i < 10; i++) {
@@ -706,7 +706,7 @@ describe('Carousel Component', () => {
     describe('skipTabForCarouselItems', () => {
       let carouselItems: HTMLElement[] = [];
       beforeEach(() => {
-        component.template = template;
+        fixture.componentRef.setInput('template', template);
         nativeElement = fixture.nativeElement;
 
         for (let i = 0; i < 10; i++) {

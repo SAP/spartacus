@@ -1,10 +1,10 @@
 <nav [attr.aria-label]="navAriaLabel()">
   <ul
     [attr.role]="
-      flyout && (node?.children?.length ?? 0) > 1 ? 'list' : 'presentation'
+      flyout() && (node?.children?.length ?? 0) > 1 ? 'list' : 'presentation'
     "
   >
-    @if (flyout && (node?.children?.length ?? 0) > 1) {
+    @if (flyout() && (node?.children?.length ?? 0) > 1) {
       <li class="back is-open">
         <button (click)="back()">
           <cx-icon [type]="iconType.CARET_LEFT" />
@@ -29,7 +29,7 @@
   let-listLength="listLength"
   let-position="position"
 >
-  <li [attr.role]="!flyout && !depth ? 'presentation' : 'listitem'">
+  <li [attr.role]="!flyout() && !depth ? 'presentation' : 'listitem'">
     @if (node.url && (!node.children || node.children?.length === 0)) {
       <cx-generic-link
         [ariaLabel]="
@@ -55,7 +55,7 @@
         {{ node.title }}
       </cx-generic-link>
     } @else {
-      @if (flyout && node.children?.length > 0) {
+      @if (flyout() && node.children?.length > 0) {
         @if (node.url) {
           <cx-generic-link
             [url]="node.url"

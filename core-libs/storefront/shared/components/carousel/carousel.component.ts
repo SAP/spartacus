@@ -92,7 +92,7 @@ export class CarouselComponent implements OnInit, OnChanges {
    * The template is rendered for each item, so that the actual
    * view can be given by the compoent that uses the `CarouselComponent`.
    */
-  @Input() template: TemplateRef<any>;
+  readonly template = input<TemplateRef<any>>();
 
   /**
    * Specifies the minimum size of the carousel item, either in px or %.
@@ -136,7 +136,7 @@ export class CarouselComponent implements OnInit, OnChanges {
   }
 
   ngOnInit() {
-    if (!this.template && isDevMode()) {
+    if (!this.template() && isDevMode()) {
       this.logger.error(
         'No template reference provided to render the carousel items for the `cx-carousel`'
       );

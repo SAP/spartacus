@@ -56,7 +56,7 @@ describe('OpfCheckoutTermsAndConditionsAlertComponent', () => {
   });
 
   it('should render component if isVisible is set to true', () => {
-    component.isVisible = true;
+    fixture.componentRef.setInput('isVisible', true);
     fixture.detectChanges();
     const alertElement = fixture.nativeElement.querySelector(alertSelector);
 
@@ -64,7 +64,7 @@ describe('OpfCheckoutTermsAndConditionsAlertComponent', () => {
   });
 
   it('should not render component if isVisible is set to false', () => {
-    component.isVisible = false;
+    fixture.componentRef.setInput('isVisible', false);
     fixture.detectChanges();
     const alertElement = fixture.nativeElement.querySelector(alertSelector);
 
@@ -72,13 +72,13 @@ describe('OpfCheckoutTermsAndConditionsAlertComponent', () => {
   });
 
   it('should set isVisible to false, if close method is called', () => {
-    component.isVisible = true;
+    fixture.componentRef.setInput('isVisible', true);
     fixture.detectChanges();
     const alertElement = fixture.nativeElement.querySelector(alertSelector);
 
     expect(alertElement).toBeTruthy();
 
     component.close();
-    expect(component.isVisible).toBeFalsy();
+    expect(component.isVisible()).toBeFalsy();
   });
 });

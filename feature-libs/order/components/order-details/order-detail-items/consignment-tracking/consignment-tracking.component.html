@@ -1,9 +1,9 @@
-@if (consignment && consignment.status) {
-  @if (consignmentStatus.includes(consignment.status)) {
+@if (consignment()?.status) {
+  @if (consignmentStatus.includes(consignment().status)) {
     <div>
       <button
         #element
-        (click)="openTrackingDialog(consignment)"
+        (click)="openTrackingDialog(consignment())"
         class="btn btn-secondary btn-track"
         type="button"
       >

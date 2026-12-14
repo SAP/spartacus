@@ -24,7 +24,7 @@ export class MyAccountV2ConsignmentTrackingComponent
 
   ngOnInit(): void {
     this.outlet?.context$.subscribe((context: ConsignmentOutletContextData) => {
-      this.consignment = context.item;
+      this.consignment.set(context.item);
     });
     this.outlet?.context$.subscribe((context: ConsignmentOutletContextData) => {
       this.orderCode = context?.order?.code ?? '';

@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, Input, output } from '@angular/core';
+import { Component, output, input } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 @Component({
   selector: 'cx-progress-button',
@@ -12,17 +12,13 @@ import { TranslatePipe } from '@spartacus/core';
   imports: [TranslatePipe],
 })
 export class ProgressButtonComponent {
-  @Input()
-  ariaLabel: string = '';
+  readonly ariaLabel = input<string>('');
 
-  @Input()
-  class: string = '';
+  readonly class = input<string>('');
 
-  @Input()
-  disabled: boolean = false;
+  readonly disabled = input<boolean>(false);
 
-  @Input()
-  loading: boolean = false;
+  readonly loading = input<boolean>(false);
 
   readonly clickEvent = output<void>();
 

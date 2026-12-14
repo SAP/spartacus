@@ -336,7 +336,7 @@ describe('CardComponent', () => {
     const mockCard: Card = {
       deleteMsg: 'Delete msg',
     };
-    component.editMode = true;
+    fixture.componentRef.setInput('editMode', true);
     component.content = mockCard;
     fixture.detectChanges();
     expect(getDeleteMsg(el)).toContain(mockCard.deleteMsg);
@@ -355,7 +355,7 @@ describe('CardComponent', () => {
     const mockCard: Card = {
       deleteMsg: 'Delete msg',
     };
-    component.editMode = true;
+    fixture.componentRef.setInput('editMode', true);
     component.content = mockCard;
     fixture.detectChanges();
     const cancelButton = getCancelButton(el);

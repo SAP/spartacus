@@ -24,7 +24,7 @@ describe('FormRequiredLegendComponent', () => {
 
   it('should render correctly', () => {
     fixture.detectChanges();
-    expect(component.formLegendTranslation).toEqual('formLegend.required');
+    expect(component.formLegendTranslation()).toEqual('formLegend.required');
     expect(fixture.debugElement.nativeElement.textContent.trim()).toBe(
       'formLegend.required'
     );
@@ -32,9 +32,9 @@ describe('FormRequiredLegendComponent', () => {
 
   it('should render correctly, when provided formLegendTranslation input value', () => {
     const translation = 'custom.formLegend.required';
-    component.formLegendTranslation = translation;
+    fixture.componentRef.setInput('formLegendTranslation', translation);
     fixture.detectChanges();
-    expect(component.formLegendTranslation).toEqual(translation);
+    expect(component.formLegendTranslation()).toEqual(translation);
     expect(fixture.debugElement.nativeElement.textContent.trim()).toBe(
       translation
     );

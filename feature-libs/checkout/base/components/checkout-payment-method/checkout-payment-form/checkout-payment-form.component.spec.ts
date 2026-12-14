@@ -292,7 +292,7 @@ describe('CheckoutPaymentFormComponent', () => {
     const mockPaymentDetails: PaymentDetails = {
       id: 'test',
     };
-    component.paymentDetails = mockPaymentDetails;
+    fixture.componentRef.setInput('paymentDetails', mockPaymentDetails);
     vi.spyOn(component.paymentForm, 'patchValue');
 
     component.ngOnInit();
@@ -388,7 +388,7 @@ describe('CheckoutPaymentFormComponent', () => {
       mockCheckoutPaymentService.getPaymentCardTypes = vi
         .fn()
         .mockReturnValue(of(mockCardTypes));
-      component.paymentMethodsCount = 0;
+      fixture.componentRef.setInput('paymentMethodsCount', 0);
       fixture.detectChanges();
 
       const focusHost: HTMLElement = getFocusForm().nativeElement;
@@ -554,7 +554,7 @@ describe('CheckoutPaymentFormComponent', () => {
     });
 
     it('should hide setAsDefault checkbox when setAsDefaultField is false', () => {
-      component.setAsDefaultField = false;
+      fixture.componentRef.setInput('setAsDefaultField', false);
       fixture.detectChanges();
       expect(
         fixture.debugElement.queryAll(By.css('.form-check-input')).length
@@ -562,7 +562,7 @@ describe('CheckoutPaymentFormComponent', () => {
     });
 
     it('should show setAsDefault checkbox when setAsDefaultField is true', () => {
-      component.setAsDefaultField = true;
+      fixture.componentRef.setInput('setAsDefaultField', true);
       fixture.detectChanges();
       expect(
         fixture.debugElement.queryAll(By.css('.form-check-input')).length
@@ -581,7 +581,7 @@ describe('CheckoutPaymentFormComponent', () => {
       fixture.debugElement.query(By.css('.btn-secondary'));
 
     it('should call "back" function after being clicked', () => {
-      component.paymentMethodsCount = 0;
+      fixture.componentRef.setInput('paymentMethodsCount', 0);
       fixture.detectChanges();
       vi.spyOn(component, 'back');
       getBackBtn().nativeElement.click();
@@ -597,7 +597,7 @@ describe('CheckoutPaymentFormComponent', () => {
     });
 
     it('should call "close" function after being clicked', () => {
-      component.paymentMethodsCount = 1;
+      fixture.componentRef.setInput('paymentMethodsCount', 1);
       fixture.detectChanges();
       vi.spyOn(component, 'close');
       getBackBtn().nativeElement.click();

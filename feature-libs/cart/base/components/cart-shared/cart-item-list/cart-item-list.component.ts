@@ -13,6 +13,7 @@ import {
   OnDestroy,
   OnInit,
   inject,
+  model,
 } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import {
@@ -84,15 +85,15 @@ export class CartItemListComponent implements OnInit, OnDestroy {
   protected subscription = new Subscription();
   protected userId: string;
 
-  @Input() readonly: boolean = false;
+  readonly readonly = model<boolean>(false);
 
-  @Input() hasHeader: boolean = true;
+  readonly hasHeader = model<boolean>(true);
 
-  @Input() options: CartItemComponentOptions = {
+  readonly options = model<CartItemComponentOptions>({
     isSaveForLater: false,
     optionalBtn: null,
     displayAddToCart: false,
-  };
+  });
 
   @Input() cartId: string;
 
@@ -107,10 +108,12 @@ export class CartItemListComponent implements OnInit, OnDestroy {
     return this._items;
   }
 
-  @Input() promotionLocation: PromotionLocation = PromotionLocation.ActiveCart;
+  readonly promotionLocation = model<PromotionLocation>(
+    PromotionLocation.ActiveCart
+  );
 
   @Input() set cartIsLoading(value: boolean) {
-    if (!this.readonly) {
+    if (!this.readonly()) {
       // Whenever the cart is loading, we disable the complete form
       // to avoid any user interaction with the cart. `emitEvent: false` keeps
       // the quantity `valueChanges` side-effect in `getControl` from firing a
@@ -189,20 +192,20 @@ export class CartItemListComponent implements OnInit, OnDestroy {
     return this.outlet?.context$.subscribe((context) => {
       let contextRequiresRerender = false;
       if (context.readonly !== undefined) {
-        contextRequiresRerender = this.readonly !== context.readonly;
-        this.readonly = context.readonly;
+        contextRequiresRerender = this.readonly() !== context.readonly;
+        this.readonly.set(context.readonly);
       }
       if (context.hasHeader !== undefined) {
-        this.hasHeader = context.hasHeader;
+        this.hasHeader.set(context.hasHeader);
       }
       if (context.options !== undefined) {
-        this.options = context.options;
+        this.options.set(context.options);
       }
       if (context.cartId !== undefined) {
         this.cartId = context.cartId;
       }
       if (context.promotionLocation !== undefined) {
-        this.promotionLocation = context.promotionLocation;
+        this.promotionLocation.set(context.promotionLocation);
       }
       if (context.cartIsLoading !== undefined) {
         this.cartIsLoading = context.cartIsLoading;
@@ -320,7 +323,7 @@ export class CartItemListComponent implements OnInit, OnDestroy {
 
       // If we disable form group before adding, disabled status will reset
       // Which forces us to disable control after including to form object
-      if (!item.updateable || this.readonly) {
+      if (!item.updateable || this.readonly()) {
         this.form.controls[controlName].disable();
       }
     });
@@ -342,7 +345,7 @@ export class CartItemListComponent implements OnInit, OnDestroy {
   }
 
   removeEntry(item: OrderEntry): void {
-    if (this.options.isSaveForLater) {
+    if (this.options().isSaveForLater) {
       this.selectiveCartService.removeEntry(item);
     } else if (this.cartId && this.userId) {
       this.multiCartService.removeEntry(
@@ -379,9 +382,9 @@ export class CartItemListComponent implements OnInit, OnDestroy {
           value !== FORM_ENABLEMENT_CHANGE &&
           item.updateable &&
           value &&
-          !this.readonly
+          !this.readonly()
         ) {
-          if (this.options.isSaveForLater) {
+          if (this.options().isSaveForLater) {
             this.selectiveCartService.updateEntry(
               value.entryNumber,
               value.quantity
@@ -420,10 +423,10 @@ export class CartItemListComponent implements OnInit, OnDestroy {
    */
   protected revalidateCart(): void {
     if (
-      this.readonly ||
-      this.options.isSaveForLater ||
-      (this.options.cartType !== undefined &&
-        this.options.cartType !== CartType.ACTIVE) ||
+      this.readonly() ||
+      this.options().isSaveForLater ||
+      (this.options().cartType !== undefined &&
+        this.options().cartType !== CartType.ACTIVE) ||
       !this.cartItemValidationService.isEnabled()
     ) {
       return;
@@ -433,10 +436,10 @@ export class CartItemListComponent implements OnInit, OnDestroy {
 
   getOptions(item: OrderEntry): CartItemComponentOptions {
     if (!this.productCatalogService.isProductInCatalog(item.product)) {
-      return { ...this.options, disableItemLink: true };
+      return { ...this.options(), disableItemLink: true };
     }
 
-    return this.options;
+    return this.options();
   }
 
   ngOnDestroy(): void {

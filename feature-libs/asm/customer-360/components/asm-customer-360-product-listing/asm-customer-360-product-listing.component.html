@@ -4,16 +4,16 @@
       class="product-listing-header"
       role="heading"
       aria-level="4"
-      [attr.aria-label]="headerText"
+      [attr.aria-label]="headerText()"
     >
       <button
-        [attr.aria-label]="headerText"
+        [attr.aria-label]="headerText()"
         [disabled]="headerInactive()"
         [class.inactive]="headerInactive()"
         class="title-link link"
         (click)="clickHeader.emit()"
       >
-        {{ headerText }}
+        {{ headerText() }}
       </button>
       @if (headerTemplate) {
         <ng-container *ngTemplateOutlet="headerTemplate" />
@@ -57,6 +57,6 @@
   </div>
 } @else {
   <div class="empty-result-description">
-    {{ emptyResultDescription }}
+    {{ emptyResultDescription() }}
   </div>
 }

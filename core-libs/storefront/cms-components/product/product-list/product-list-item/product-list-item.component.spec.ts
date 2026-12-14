@@ -264,7 +264,9 @@ describe('ProductListItemComponent in product-list', () => {
     it('should display product summary with a cx-read-more', () => {
       const readMoreEl = fixture.debugElement.query(By.css('cx-read-more'));
       expect(readMoreEl).not.toBeNull();
-      expect(readMoreEl.componentInstance.text).toBe(component.product.summary);
+      expect(readMoreEl.componentInstance.text()).toBe(
+        component.product.summary
+      );
     });
   });
 
@@ -275,7 +277,7 @@ describe('ProductListItemComponent in product-list', () => {
       });
 
       it('should prioritize downloading the image of the FIRST carousel item', () => {
-        fixture.componentInstance.itemIndex = 0;
+        fixture.componentRef.setInput('itemIndex', 0);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
@@ -286,7 +288,7 @@ describe('ProductListItemComponent in product-list', () => {
       });
 
       it('should NOT prioritize downloading the image of the carousel items other than the first', () => {
-        fixture.componentInstance.itemIndex = 1;
+        fixture.componentRef.setInput('itemIndex', 1);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)

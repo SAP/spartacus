@@ -9,7 +9,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  Input,
+  input,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import {
@@ -25,7 +25,7 @@ import { Observable } from 'rxjs';
   imports: [AsyncPipe, TranslatePipe],
 })
 export class PunchoutButtonsComponent {
-  @Input() removeCancelButton = false;
+  readonly removeCancelButton = input(false);
 
   protected punchoutUiRestrictionService = inject(PunchoutUiRestrictionService);
   protected punchoutFacade = inject(PunchoutFacade);

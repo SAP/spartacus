@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, input } from '@angular/core';
 import {
   PointOfService,
   TranslatePipe,
@@ -17,8 +17,7 @@ import {
   imports: [TranslatePipe],
 })
 export class ScheduleComponent implements OnInit {
-  @Input()
-  location: PointOfService;
+  readonly location = input<PointOfService>(undefined);
 
   weekDays: WeekdayOpeningDay[];
 
@@ -27,8 +26,9 @@ export class ScheduleComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.location) {
-      this.weekDays = this.location.openingHours
+    const location = this.location();
+    if (location) {
+      this.weekDays = location.openingHours
         ?.weekDayOpeningList as WeekdayOpeningDay[];
     }
   }

@@ -15,9 +15,9 @@
       </div>
     }
     <!-- Card Body -->
-    <div class="card-body cx-card-body" [class.cx-card-delete]="editMode">
+    <div class="card-body cx-card-body" [class.cx-card-delete]="editMode()">
       <!-- Edit message -->
-      @if (editMode) {
+      @if (editMode()) {
         <div role="alert" class="cx-card-delete-msg">
           {{ content.deleteMsg }}
         </div>
@@ -93,7 +93,7 @@
         }
       </div>
       <!-- Edit Mode Actions -->
-      @if (editMode) {
+      @if (editMode()) {
         <div class="row cx-card-body-delete">
           <div class="row col-md-12">
             <div class="col-md-6" [cxFocus]="{ autofocus: true }">
@@ -114,7 +114,7 @@
         </div>
       }
       <!-- Actions -->
-      @if (content.actions && !editMode) {
+      @if (content.actions && !editMode()) {
         <div class="cx-card-actions">
           @for (action of content.actions; track action) {
             <div class="cx-card-action-item">
@@ -145,7 +145,7 @@
                         class="btn btn-tertiary"
                         (click)="send()"
                         [attr.aria-describedby]="
-                          index >= 0 && content.header && !editMode
+                          index >= 0 && content.header && !editMode()
                             ? 'content-header-' + index
                             : null
                         "

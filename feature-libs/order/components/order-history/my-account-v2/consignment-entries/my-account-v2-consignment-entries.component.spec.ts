@@ -84,8 +84,8 @@ describe('MyAccountV2ConsignmentEntriesComponent', () => {
     el = fixture.debugElement;
 
     component = fixture.componentInstance;
-    component.orderCode = mockOrderCode;
-    component.consignments = mockConsignments;
+    fixture.componentRef.setInput('orderCode', mockOrderCode);
+    fixture.componentRef.setInput('consignments', mockConsignments);
   });
 
   it('should create', () => {

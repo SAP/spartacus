@@ -49,10 +49,10 @@ export class CardComponent<T extends BaseItem> {
   protected itemService = inject<ItemService<T>>(ItemService);
   protected messageService = inject(MessageService);
 
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
   @Input() previous: boolean | string = true;
   readonly subtitle = input<string>();
-  @Input() showHint? = false;
+  readonly showHint = input<boolean | undefined>(false);
 
   protected itemKey: string | undefined;
 

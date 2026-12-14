@@ -22,7 +22,7 @@ export class BlockFocusDirective
   ngOnInit() {
     super.ngOnInit();
     if (this.config.block) {
-      this.tabindex = -1;
+      this.tabindex.set(-1);
     }
   }
 }

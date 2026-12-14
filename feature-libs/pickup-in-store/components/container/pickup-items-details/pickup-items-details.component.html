@@ -1,5 +1,5 @@
 <div [class.container]="context === 'order'">
-  @if (itemsDetails | async; as deliveryPointsOfService) {
+  @if (itemsDetails() | async; as deliveryPointsOfService) {
     @if (deliveryPointsOfService.length) {
       <p class="cx-pickup-items-details-heading d-lg-block d-xl-block">
         {{ 'checkoutPickupInStore.heading' | cxTranslate }}
@@ -27,7 +27,7 @@
                 [storeDetails]="deliveryPointOfService?.storeDetails"
               />
             </div>
-            @if (showEdit) {
+            @if (showEdit()) {
               <div class="cx-pickup-items-details-edit-icon">
                 <a
                   [attr.title]="'common.edit' | cxTranslate"

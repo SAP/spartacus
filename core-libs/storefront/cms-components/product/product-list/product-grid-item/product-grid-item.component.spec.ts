@@ -192,7 +192,7 @@ describe('ProductGridItemComponent in product-list', () => {
       });
 
       it('should prioritize downloading the image of the FIRST carousel item', () => {
-        fixture.componentInstance.itemIndex = 0;
+        fixture.componentRef.setInput('itemIndex', 0);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
@@ -203,7 +203,7 @@ describe('ProductGridItemComponent in product-list', () => {
       });
 
       it('should NOT prioritize downloading the image of the carousel items other than the first', () => {
-        fixture.componentInstance.itemIndex = 1;
+        fixture.componentRef.setInput('itemIndex', 1);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)

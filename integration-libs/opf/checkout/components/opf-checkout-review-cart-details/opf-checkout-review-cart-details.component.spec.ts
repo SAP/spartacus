@@ -193,24 +193,24 @@ describe('OpfCheckoutReviewCartDetailsComponent', () => {
   });
 
   it('should handle null cart input', () => {
-    component.cart = null;
+    fixture.componentRef.setInput('cart', null);
     fixture.detectChanges();
-    expect(component.cart).toBeNull();
+    expect(component.cart()).toBeNull();
   });
 
   it('should handle null entries input', () => {
-    component.entries = null;
+    fixture.componentRef.setInput('entries', null);
     fixture.detectChanges();
-    expect(component.entries).toBeNull();
+    expect(component.entries()).toBeNull();
   });
 
   it('should display cart details when cart is provided', () => {
-    component.cart = mockCart;
-    component.entries = mockEntries;
+    fixture.componentRef.setInput('cart', mockCart);
+    fixture.componentRef.setInput('entries', mockEntries);
     fixture.detectChanges();
-    expect(component.cart).toEqual(mockCart);
-    expect(component.entries).toEqual(mockEntries);
-    expect(component.cart.totalPrice?.formattedValue).toBe('$100.00');
-    expect(component.entries.length).toBe(2);
+    expect(component.cart()).toEqual(mockCart);
+    expect(component.entries()).toEqual(mockEntries);
+    expect(component.cart()?.totalPrice?.formattedValue).toBe('$100.00');
+    expect(component.entries()?.length).toBe(2);
   });
 });

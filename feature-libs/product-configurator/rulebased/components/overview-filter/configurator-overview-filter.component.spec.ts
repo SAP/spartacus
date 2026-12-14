@@ -232,7 +232,7 @@ describe('ConfiguratorOverviewFilterComponent', () => {
     });
 
     it('should hide filter bar if requested', () => {
-      component.showFilterBar = false;
+      fixture.componentRef.setInput('showFilterBar', false);
       fixture.detectChanges();
       CommonConfiguratorTestUtilsService.expectElementNotPresent(
         expect,

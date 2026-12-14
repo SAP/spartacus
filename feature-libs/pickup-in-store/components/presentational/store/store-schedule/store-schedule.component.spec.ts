@@ -26,14 +26,14 @@ describe('StoreScheduleComponent', () => {
 
   it('should fail gracefully when storeDetails input is undefined', () => {
     const storeDetails: PointOfService = undefined as unknown as PointOfService;
-    component.storeDetails = storeDetails;
+    fixture.componentRef.setInput('storeDetails', storeDetails);
     component.ngOnChanges();
     expect(component.openingTimes).toEqual([]);
   });
 
   it('should fail gracefully when storeDetails input is an empty Object', () => {
     const storeDetails: PointOfService = {};
-    component.storeDetails = storeDetails;
+    fixture.componentRef.setInput('storeDetails', storeDetails);
     component.ngOnChanges();
     expect(component.openingTimes).toEqual([]);
   });
@@ -42,7 +42,7 @@ describe('StoreScheduleComponent', () => {
     const storeDetails: PointOfService = {
       openingHours: {},
     };
-    component.storeDetails = storeDetails;
+    fixture.componentRef.setInput('storeDetails', storeDetails);
     component.ngOnChanges();
     expect(component.openingTimes).toEqual([]);
   });
@@ -63,7 +63,7 @@ describe('StoreScheduleComponent', () => {
         ],
       },
     };
-    component.storeDetails = storeDetails;
+    fixture.componentRef.setInput('storeDetails', storeDetails);
     component.ngOnChanges();
     expect(component.openingTimes).toEqual([
       { weekDay: 'Mon', closed: false, openingHours: '09:00 - 18:30' },

@@ -1,17 +1,17 @@
 <cx-view
-  [viewTitle]="i18nRoot + '.title' | cxTranslate: { item: item$ | async }"
+  [viewTitle]="i18nRoot() + '.title' | cxTranslate: { item: item$ | async }"
   class="card"
   role="tabpanel"
-  [attr.aria-labelledby]="i18nRoot + '_title'"
+  [attr.aria-labelledby]="i18nRoot() + '_title'"
 >
   <div class="header">
     <div class="title-bar">
       <div class="title">
         <h3>
-          <span id="{{ i18nRoot + '_title' }}">
-            {{ i18nRoot + '.title' | cxTranslate: { item: item$ | async } }}
+          <span id="{{ i18nRoot() + '_title' }}">
+            {{ i18nRoot() + '.title' | cxTranslate: { item: item$ | async } }}
           </span>
-          @if (showHint) {
+          @if (showHint()) {
             <button
               [cxPopover]="detailHint"
               [cxPopoverOptions]="{
@@ -30,7 +30,7 @@
         <h4>
           {{
             subtitle() ||
-              (i18nRoot + '.subtitle' | cxTranslate: { item: item$ | async })
+              (i18nRoot() + '.subtitle' | cxTranslate: { item: item$ | async })
           }}
         </h4>
       </div>
@@ -68,6 +68,6 @@
 
 <ng-template #detailHint>
   <p>
-    {{ i18nRoot + '.hint' | cxTranslate }}
+    {{ i18nRoot() + '.hint' | cxTranslate }}
   </p>
 </ng-template>

@@ -26,8 +26,10 @@ describe('ConfiguratorShowMoreComponent', () => {
     component = fixture.componentInstance;
     htmlElem = fixture.nativeElement;
 
-    component.text =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+    fixture.componentRef.setInput(
+      'text',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+    );
   });
 
   it('should create', () => {
@@ -52,11 +54,11 @@ describe('ConfiguratorShowMoreComponent', () => {
     component.ngAfterViewInit();
     fixture.detectChanges();
     expect(component.showMore).toBe(true);
-    expect(component.textToShow).toBe(component.text.substring(0, 60));
+    expect(component.textToShow).toBe(component.text().substring(0, 60));
   });
 
   it('should not set showMore after view init', () => {
-    component.text = 'short text';
+    fixture.componentRef.setInput('text', 'short text');
 
     component.ngAfterViewInit();
     fixture.detectChanges();
@@ -66,7 +68,7 @@ describe('ConfiguratorShowMoreComponent', () => {
       'button'
     );
     expect(component.showMore).toBe(false);
-    expect(component.textToShow).toBe(component.text);
+    expect(component.textToShow).toBe(component.text());
   });
 
   it('should set showHiddenText after toggleShowMore action', () => {
@@ -75,7 +77,7 @@ describe('ConfiguratorShowMoreComponent', () => {
     component.toggleShowMore();
     fixture.detectChanges();
     expect(component.showHiddenText).toBe(true);
-    expect(component.textToShow).toBe(component.text);
+    expect(component.textToShow).toBe(component.text());
   });
 
   describe('Sanitization of suspicious input', () => {
@@ -86,7 +88,7 @@ describe('ConfiguratorShowMoreComponent', () => {
     const sanitizedText = 'Digital camera is a great product';
 
     it('does not happen through method normalize because that is meant for removing HTML tags for better readibility', () => {
-      component.text = suspiciousTextWithFormatting;
+      fixture.componentRef.setInput('text', suspiciousTextWithFormatting);
       component.ngAfterViewInit();
       fixture.detectChanges();
       expect(component.textNormalized).toBe(suspiciousTextWithoutFormatting);
@@ -96,7 +98,7 @@ describe('ConfiguratorShowMoreComponent', () => {
     });
 
     it('should happen on view', () => {
-      component.text = suspiciousTextWithFormatting;
+      fixture.componentRef.setInput('text', suspiciousTextWithFormatting);
       component.ngAfterViewInit();
       fixture.detectChanges();
 
@@ -191,8 +193,8 @@ describe('ConfiguratorShowMoreComponent', () => {
     });
 
     it('should switch the aria-label to show less after toggling', () => {
-      component.attributeLabel = 'Color';
-      component.valueLabel = 'Red';
+      fixture.componentRef.setInput('attributeLabel', 'Color');
+      fixture.componentRef.setInput('valueLabel', 'Red');
       component.toggleShowMore();
       fixture.detectChanges();
 
@@ -206,13 +208,13 @@ describe('ConfiguratorShowMoreComponent', () => {
     });
 
     it('should resolve the show less keys for attribute and item descriptions', () => {
-      component.attributeLabel = 'Color';
+      fixture.componentRef.setInput('attributeLabel', 'Color');
       component.showHiddenText = true;
       expect(component.ariaLabelKey).toBe(
         'configurator.a11y.showLessAttributeDescription'
       );
 
-      component.itemLabel = 'NIKON_D7500';
+      fixture.componentRef.setInput('itemLabel', 'NIKON_D7500');
       expect(component.ariaLabelKey).toBe(
         'configurator.a11y.showLessItemDescription'
       );

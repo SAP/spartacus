@@ -7,7 +7,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   output,
   input,
 } from '@angular/core';
@@ -24,8 +23,8 @@ import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
 export class OrderSubsequentDocumentNodeComponent {
   iconTypes = ICON_TYPE;
 
-  @Input() documents: OrderSubsequentDocument[];
-  @Input() selectedDocument?: OrderSubsequentDocument;
+  readonly documents = input<OrderSubsequentDocument[]>();
+  readonly selectedDocument = input<OrderSubsequentDocument>();
   readonly depth = input<number>(0);
   readonly documentSelected = output<OrderSubsequentDocument>();
 

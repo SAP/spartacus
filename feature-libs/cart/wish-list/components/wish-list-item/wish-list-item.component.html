@@ -71,7 +71,7 @@
     <button
       (click)="removeEntry(cartEntry)"
       [cxAtMessage]="'wishlist.itemRemoved' | cxTranslate"
-      [disabled]="isLoading"
+      [disabled]="isLoading()"
       class="link cx-action-link cx-remove-btn"
     >
       {{ 'common.remove' | cxTranslate }}

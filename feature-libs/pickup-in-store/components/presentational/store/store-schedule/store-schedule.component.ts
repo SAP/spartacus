@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, OnChanges, input } from '@angular/core';
 import { PointOfService, TranslatePipe } from '@spartacus/core';
 
 type OpeningTime = {
@@ -23,13 +23,13 @@ type OpeningTime = {
 })
 export class StoreScheduleComponent implements OnChanges {
   /** The details of the store */
-  @Input() storeDetails: PointOfService = {};
+  readonly storeDetails = input<PointOfService>({});
 
   openingTimes: OpeningTime[] = [];
 
   ngOnChanges() {
     this.openingTimes =
-      this.storeDetails?.openingHours?.weekDayOpeningList?.map(
+      this.storeDetails()?.openingHours?.weekDayOpeningList?.map(
         ({ weekDay, closed, openingTime, closingTime }) => {
           return {
             openingHours: `${openingTime?.formattedHour ?? ''} - ${

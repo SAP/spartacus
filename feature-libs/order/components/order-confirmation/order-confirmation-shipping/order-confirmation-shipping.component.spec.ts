@@ -233,7 +233,7 @@ describe('OrderConfirmationShippingComponent', () => {
     it('should be able to get data from outlet context', () => {
       component.ngOnInit();
 
-      expect(component.showItemList).toEqual(false);
+      expect(component.showItemList()).toEqual(false);
 
       component.order$.subscribe((value) =>
         expect(value).toEqual({ code: 'test' })

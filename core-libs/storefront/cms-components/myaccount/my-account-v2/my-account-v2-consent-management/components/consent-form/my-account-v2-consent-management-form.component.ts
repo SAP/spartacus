@@ -20,9 +20,10 @@ export class MyAccountV2ConsentManagementFormComponent
   consentApprovedTime: string;
 
   ngOnInit(): void {
-    if (this.consent) {
+    const consent = this.consent();
+    if (consent) {
       this.consentGiven = Boolean(
-        this.consent.consentState === ANONYMOUS_CONSENT_STATUS.GIVEN
+        consent.consentState === ANONYMOUS_CONSENT_STATUS.GIVEN
       );
     } else {
       if (this.consentTemplate && this.consentTemplate.currentConsent) {

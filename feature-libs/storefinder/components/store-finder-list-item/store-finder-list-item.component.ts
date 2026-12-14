@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, Input, output, input } from '@angular/core';
+import { Component, output, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, useFeatureStyles } from '@spartacus/core';
 import { StoreFinderOutlets } from '@spartacus/storefinder/root';
@@ -17,8 +17,7 @@ import { AbstractStoreItemComponent } from '../abstract-store-item/abstract-stor
   imports: [RouterLink, OutletDirective, TranslatePipe],
 })
 export class StoreFinderListItemComponent extends AbstractStoreItemComponent {
-  @Input()
-  locationIndex: number | null = null;
+  readonly locationIndex = input<number | null>(null);
   readonly listOrderLabel = input<any>();
   readonly displayDistance = input<boolean>();
   readonly useClickEvent = input<boolean>();
@@ -33,8 +32,9 @@ export class StoreFinderListItemComponent extends AbstractStoreItemComponent {
   }
 
   handleStoreItemClick() {
-    if (this.locationIndex !== null) {
-      this.storeItemClick.emit(this.locationIndex);
+    const locationIndex = this.locationIndex();
+    if (locationIndex !== null) {
+      this.storeItemClick.emit(locationIndex);
     }
   }
 

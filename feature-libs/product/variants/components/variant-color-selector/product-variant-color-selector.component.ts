@@ -7,7 +7,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   inject,
   input,
 } from '@angular/core';
@@ -31,8 +30,7 @@ export class ProductVariantColorSelectorComponent {
 
   readonly product = input<Product>();
 
-  @Input()
-  variants: BaseOption;
+  readonly variants = input<BaseOption>();
 
   changeColor(code: string, name: string): null {
     if (code) {

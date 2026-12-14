@@ -223,7 +223,7 @@ describe('CartItemListComponent', () => {
 
     component = fixture.componentInstance;
     fixture.componentRef.setInput('items', [mockItem0, mockItem1]);
-    component.options = { isSaveForLater: false };
+    fixture.componentRef.setInput('options', { isSaveForLater: false });
 
     vi.spyOn(activeCartService, 'updateEntry');
     vi.spyOn(multiCartService, 'updateEntry');
@@ -329,7 +329,7 @@ describe('CartItemListComponent', () => {
         const readonlyList = TestBed.createComponent(
           CartItemListComponent
         ).componentInstance;
-        readonlyList.readonly = true;
+        readonlyList.readonly.set(true);
         const facade = TestBed.inject(CartValidationFacade);
         vi.spyOn(facade, 'validateCart').mockReturnValue(
           of({ cartModifications: [] })
@@ -341,7 +341,7 @@ describe('CartItemListComponent', () => {
       });
 
       it('should NOT validate for a save-for-later list', () => {
-        component.options = { isSaveForLater: true };
+        fixture.componentRef.setInput('options', { isSaveForLater: true });
         const facade = TestBed.inject(CartValidationFacade);
         vi.spyOn(facade, 'validateCart');
 
@@ -352,7 +352,9 @@ describe('CartItemListComponent', () => {
 
       it('should NOT validate for a non-active (selective) cart list', () => {
         itemValidationService.enabled = true;
-        component.options = { cartType: CartType.SELECTIVE };
+        fixture.componentRef.setInput('options', {
+          cartType: CartType.SELECTIVE,
+        });
         vi.spyOn(validationFacade, 'validateCart');
 
         component['revalidateCart']();
@@ -362,7 +364,7 @@ describe('CartItemListComponent', () => {
 
       it('should validate for an explicitly active cart list', () => {
         itemValidationService.enabled = true;
-        component.options = { cartType: CartType.ACTIVE };
+        fixture.componentRef.setInput('options', { cartType: CartType.ACTIVE });
         vi.spyOn(validationFacade, 'validateCart').mockReturnValue(
           of({ cartModifications: [] })
         );
@@ -415,7 +417,7 @@ describe('CartItemListComponent', () => {
     });
 
     it('should return disabled form group when readonly is true', () => {
-      component.readonly = true;
+      fixture.componentRef.setInput('readonly', true);
       fixture.componentRef.setInput('items', [mockItem0, mockItem1]);
       fixture.detectChanges();
       const item = mockItems[0];
@@ -517,7 +519,7 @@ describe('CartItemListComponent', () => {
     });
 
     it('remove entry from save for later list', () => {
-      component.options = { isSaveForLater: true };
+      fixture.componentRef.setInput('options', { isSaveForLater: true });
       fixture.detectChanges();
       const item = mockItems[0];
       expect(component.form.controls[item.entryNumber]).toBeDefined();
@@ -591,7 +593,10 @@ describe('CartItemListComponent', () => {
     });
 
     it('should call cartService with an updated entry', () => {
-      component.options.isSaveForLater = true;
+      fixture.componentRef.setInput('options', {
+        ...component.options(),
+        isSaveForLater: true,
+      });
       const item = mockItems[0];
       component
         .getControl(item)
@@ -606,12 +611,12 @@ describe('CartItemListComponent', () => {
     });
 
     it('should disable item link only if product is not in catalog', () => {
-      component.options = mockContext.options;
-      expect(component.getOptions(mockItem0)).toBe(component.options);
+      fixture.componentRef.setInput('options', mockContext.options);
+      expect(component.getOptions(mockItem0)).toBe(component.options());
       mockProductCatalogService.isProductInCatalog = (_product?: Product) =>
         false;
       expect(component.getOptions(mockItem0)).toEqual({
-        ...component.options,
+        ...component.options(),
         disableItemLink: true,
       });
     });
@@ -637,13 +642,15 @@ describe('CartItemListComponent', () => {
       component.ngOnInit();
       context$.next(newContext);
       expect(component.cartId).toEqual(newContext.cartId);
-      expect(component.hasHeader).toEqual(newContext.hasHeader);
+      expect(component.hasHeader()).toEqual(newContext.hasHeader);
       expect(component['_setItems']).toHaveBeenCalledWith(newContext.items, {
         forceRerender: true,
       });
-      expect(component.options).toEqual(newContext.options);
-      expect(component.promotionLocation).toEqual(newContext.promotionLocation);
-      expect(component.readonly).toEqual(newContext.readonly);
+      expect(component.options()).toEqual(newContext.options);
+      expect(component.promotionLocation()).toEqual(
+        newContext.promotionLocation
+      );
+      expect(component.readonly()).toEqual(newContext.readonly);
       expect(cartIsLoading).toHaveBeenCalledWith(newContext.cartIsLoading);
     });
 
@@ -685,7 +692,7 @@ describe('CartItemListComponent', () => {
       // Pre-conditions: readonly matches context (contextRequiresRerender=false),
       // items match context.items (isItemsChanged=false),
       // and feature toggle is explicitly enabled (dual-token issue under Vite)
-      component.readonly = mockContext.readonly;
+      fixture.componentRef.setInput('readonly', mockContext.readonly);
       fixture.componentRef.setInput('items', mockContext.items);
 
       const spySetItems = vi.spyOn(<any>component, '_setItems');

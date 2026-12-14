@@ -5,7 +5,7 @@
  */
 
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, input } from '@angular/core';
 import { FocusDirective } from '../../../../layout/a11y/keyboard-focus/focus.directive';
 import { Tab, TAB_MODE } from '../tab.model';
 
@@ -26,5 +26,5 @@ export class TabPanelComponent {
    * In which layout to set the component (ie. Tab or Accordian).
    * Defaults to "Tab" mode.
    */
-  @Input() mode: TAB_MODE = TAB_MODE.TAB;
+  readonly mode = input<TAB_MODE>(TAB_MODE.TAB);
 }

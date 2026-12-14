@@ -7,8 +7,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   output,
+  input,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { IconComponent } from '../../../misc/icon/icon.component';
@@ -27,8 +27,7 @@ export enum ViewModes {
 })
 export class ProductViewComponent {
   iconTypes = ICON_TYPE;
-  @Input()
-  mode: ViewModes;
+  readonly mode = input<ViewModes>();
   readonly modeChange = output<ViewModes>();
 
   get buttonClass() {
@@ -41,7 +40,7 @@ export class ProductViewComponent {
    *   to see the view they will navigate to
    */
   get viewMode() {
-    if (this.mode === 'list') {
+    if (this.mode() === 'list') {
       return this.iconTypes.GRID;
     }
     return this.iconTypes.LIST;
@@ -49,7 +48,7 @@ export class ProductViewComponent {
 
   changeMode() {
     const newMode =
-      this.mode === ViewModes.Grid ? ViewModes.List : ViewModes.Grid;
+      this.mode() === ViewModes.Grid ? ViewModes.List : ViewModes.Grid;
     this.modeChange.emit(newMode);
   }
 }

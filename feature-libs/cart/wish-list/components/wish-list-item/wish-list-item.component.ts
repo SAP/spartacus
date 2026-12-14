@@ -12,6 +12,7 @@ import {
   SimpleChanges,
   inject,
   output,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OrderEntry } from '@spartacus/cart/base/root';
@@ -47,8 +48,7 @@ import {
 export class WishListItemComponent implements OnChanges {
   protected productListItemContextSource = inject(ProductListItemContextSource);
 
-  @Input()
-  isLoading = false;
+  readonly isLoading = input(false);
   @Input() cartEntry: OrderEntry;
 
   readonly remove = output<OrderEntry>();

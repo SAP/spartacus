@@ -7,7 +7,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input,
   OnInit,
 } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -30,12 +30,11 @@ export class OpfB2bCheckoutPlaceOrderComponent
   extends CheckoutPlaceOrderComponent
   implements OnInit
 {
-  @Input()
-  isDisabled?: boolean = false;
+  readonly isDisabled = input<boolean | undefined>(false);
 
   ngOnInit(): void {
     this.checkoutSubmitForm
       .get('termsAndConditions')
-      ?.setValue(!this.isDisabled);
+      ?.setValue(!this.isDisabled());
   }
 }

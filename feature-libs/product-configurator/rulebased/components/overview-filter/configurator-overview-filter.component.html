@@ -1,4 +1,4 @@
-@if (showFilterBar) {
+@if (showFilterBar()) {
   <cx-configurator-overview-filter-bar [config]="config" />
 }
 @if (!(isDisplayOnlyVariant() | async)) {

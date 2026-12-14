@@ -119,7 +119,7 @@ describe('AsmCustomer360ProductListingComponent', () => {
         quantity: 2,
       },
     ];
-    component.headerText = 'Header text';
+    fixture.componentRef.setInput('headerText', 'Header text');
 
     el = fixture.debugElement;
   }
@@ -215,7 +215,10 @@ describe('AsmCustomer360ProductListingComponent', () => {
   it('should show a text explaining that there are no items to render', () => {
     createComponent();
 
-    component.emptyResultDescription = 'There are no items';
+    fixture.componentRef.setInput(
+      'emptyResultDescription',
+      'There are no items'
+    );
     component.products = [];
 
     fixture.detectChanges();

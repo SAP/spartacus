@@ -61,7 +61,7 @@
         }
       }
     </div>
-    @if (showTitleCode) {
+    @if (showTitleCode()) {
       <div class="form-group">
         @if (titles$ | async; as titles) {
           @if (titles.length !== 0) {
@@ -554,7 +554,7 @@
       </ng-container>
     </div>
 
-    @if ((addresses$ | async)?.length && setAsDefaultField) {
+    @if ((addresses$ | async)?.length && setAsDefaultField()) {
       <div class="form-group">
         <div class="form-check">
           <label>
@@ -576,11 +576,11 @@
   <ng-template #formButtons>
     <div class="cx-address-form-btns">
       <div class="row">
-        @if (showCancelBtn) {
+        @if (showCancelBtn()) {
           <div class="col-md-13 col-lg-6">
             <button class="btn btn-block btn-secondary" (click)="back()">
               {{
-                cancelBtnLabel || ('addressForm.chooseAddress' | cxTranslate)
+                cancelBtnLabel() || ('addressForm.chooseAddress' | cxTranslate)
               }}
             </button>
           </div>

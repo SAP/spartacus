@@ -7,7 +7,6 @@
 import {
   Component,
   ElementRef,
-  HostBinding,
   Input,
   OnDestroy,
   OnInit,
@@ -39,6 +38,7 @@ import { FocusDirective } from '../../../layout/a11y/keyboard-focus/focus.direct
     ReactiveFormsModule,
     TranslatePipe,
   ],
+  host: { '[class.readonly]': 'readonly()' },
 })
 export class ItemCounterComponent implements OnInit, OnDestroy {
   /**
@@ -84,7 +84,7 @@ export class ItemCounterComponent implements OnInit, OnDestroy {
    * Please not that readonly is different from the `disabled` form state.
    * @default false
    */
-  @HostBinding('class.readonly') @Input() readonly = false;
+  readonly readonly = input(false);
 
   private readonly input =
     viewChild.required<ElementRef<HTMLInputElement>>('qty');

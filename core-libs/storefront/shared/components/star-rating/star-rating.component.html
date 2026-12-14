@@ -1,11 +1,11 @@
-@if (disabled) {
+@if (disabled()) {
   <div
     role="img"
     [title]="
-      'productReview.ratedOutOf' | cxTranslate: { rating: rating.toFixed(1) }
+      'productReview.ratedOutOf' | cxTranslate: { rating: rating().toFixed(1) }
     "
     [attr.aria-label]="
-      'productReview.ratedOutOf' | cxTranslate: { rating: rating.toFixed(1) }
+      'productReview.ratedOutOf' | cxTranslate: { rating: rating().toFixed(1) }
     "
   >
     <ng-container *ngTemplateOutlet="starRating" />
@@ -18,13 +18,15 @@
       (mouseover)="setRate(i)"
       (click)="saveRate(i)"
       (keydown.space)="saveRate(i)"
-      [attr.aria-current]="!disabled && i === rating"
-      [attr.tabindex]="disabled ? null : 0"
-      [attr.role]="disabled ? null : 'button'"
+      [attr.aria-current]="!disabled() && i === rating()"
+      [attr.tabindex]="disabled() ? null : 0"
+      [attr.role]="disabled() ? null : 'button'"
       [attr.aria-label]="
-        !disabled ? ('productReview.addRate' | cxTranslate: { count: i }) : null
+        !disabled()
+          ? ('productReview.addRate' | cxTranslate: { count: i })
+          : null
       "
-      [attr.aria-hidden]="disabled"
+      [attr.aria-hidden]="disabled()"
     />
   }
 }
@@ -37,13 +39,15 @@
       (mouseover)="setRate(i)"
       (click)="saveRate(i)"
       (keydown.space)="saveRate(i)"
-      [attr.aria-current]="!disabled && i === rating"
-      [attr.tabindex]="disabled ? null : 0"
-      [attr.role]="disabled ? null : 'button'"
+      [attr.aria-current]="!disabled() && i === rating()"
+      [attr.tabindex]="disabled() ? null : 0"
+      [attr.role]="disabled() ? null : 'button'"
       [attr.aria-label]="
-        !disabled ? ('productReview.addRate' | cxTranslate: { count: i }) : null
+        !disabled()
+          ? ('productReview.addRate' | cxTranslate: { count: i })
+          : null
       "
-      [attr.aria-hidden]="disabled"
+      [attr.aria-hidden]="disabled()"
     />
   }
 </ng-template>

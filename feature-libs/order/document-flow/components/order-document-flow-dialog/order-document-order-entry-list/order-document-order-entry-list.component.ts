@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CxDatePipe, TranslatePipe } from '@spartacus/core';
 import { OrderSubsequentDocumentEntry } from '@spartacus/order/document-flow/root';
 
@@ -15,5 +15,5 @@ import { OrderSubsequentDocumentEntry } from '@spartacus/order/document-flow/roo
   imports: [TranslatePipe, CxDatePipe],
 })
 export class OrderDocumentOrderEntryListComponent {
-  @Input() entries?: OrderSubsequentDocumentEntry[];
+  readonly entries = input<OrderSubsequentDocumentEntry[]>();
 }

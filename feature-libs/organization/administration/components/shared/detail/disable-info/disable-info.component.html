@@ -11,22 +11,22 @@
       <ul>
         @if (displayDisabledEnable(item)) {
           <li>
-            {{ i18nRoot + '.info.disabledEnable' | cxTranslate }}
+            {{ i18nRoot() + '.info.disabledEnable' | cxTranslate }}
           </li>
         }
         @if (displayDisabledCreate(item)) {
           <li>
-            {{ i18nRoot + '.info.disabledCreate' | cxTranslate }}
+            {{ i18nRoot() + '.info.disabledCreate' | cxTranslate }}
           </li>
         }
         @if (displayDisabledEdit(item)) {
           <li>
-            {{ i18nRoot + '.info.disabledEdit' | cxTranslate }}
+            {{ i18nRoot() + '.info.disabledEdit' | cxTranslate }}
           </li>
         }
         @if (displayDisabledDisable(item)) {
           <li>
-            {{ i18nRoot + '.info.disabledDisable' | cxTranslate }}
+            {{ i18nRoot() + '.info.disabledDisable' | cxTranslate }}
           </li>
         }
         <ng-content />

@@ -5,7 +5,7 @@
  */
 
 import { AsyncPipe } from '@angular/common';
-import { Component, Input, OnInit, inject, input } from '@angular/core';
+import { Component, OnInit, inject, input, model } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
 import { Observable } from 'rxjs';
@@ -30,17 +30,17 @@ export class DisableInfoComponent<T extends BaseItem> implements OnInit {
    *
    * `[i18nRoot].info.disabledEdit`
    */
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
 
   /**
    * To configure the messages to display and override defaultMessageConfig
    */
-  @Input() displayInfoConfig: {
+  readonly displayInfoConfig = model<{
     disabledCreate?: boolean;
     disabledEdit?: boolean;
     disabledEnable?: boolean;
     disabledDisable?: boolean;
-  };
+  }>();
 
   /**
    * Flag to enable display custom message(s) even if no condition has been met
@@ -64,36 +64,36 @@ export class DisableInfoComponent<T extends BaseItem> implements OnInit {
   }
 
   ngOnInit() {
-    this.displayInfoConfig = {
+    this.displayInfoConfig.set({
       ...this.defaultInfoConfig,
-      ...this.displayInfoConfig,
-    };
+      ...this.displayInfoConfig(),
+    });
   }
 
   displayDisabledCreate(item: T) {
     return (
-      this.displayInfoConfig?.disabledCreate &&
+      this.displayInfoConfig()?.disabledCreate &&
       this.disableInfoService.isItemDisabled(item)
     );
   }
 
   displayDisabledEdit(item: T) {
     return (
-      this.displayInfoConfig?.disabledEdit &&
+      this.displayInfoConfig()?.disabledEdit &&
       this.disableInfoService.isItemDisabled(item)
     );
   }
 
   displayDisabledEnable(item: T) {
     return (
-      this.displayInfoConfig?.disabledEnable &&
+      this.displayInfoConfig()?.disabledEnable &&
       this.disableInfoService.isParentDisabled(item)
     );
   }
 
   displayDisabledDisable(item: T) {
     return (
-      this.displayInfoConfig?.disabledDisable &&
+      this.displayInfoConfig()?.disabledDisable &&
       this.disableInfoService.isRootUnit(item)
     );
   }

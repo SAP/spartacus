@@ -11,6 +11,7 @@ import {
   inject,
   Input,
   OnChanges,
+  input,
 } from '@angular/core';
 import {
   FormsModule,
@@ -44,7 +45,7 @@ export class ConfiguratorOverviewFilterComponent implements OnChanges {
     ConfiguratorStorefrontUtilsService
   );
 
-  @Input() showFilterBar: boolean = true;
+  readonly showFilterBar = input<boolean>(true);
   @Input() config: Configurator.ConfigurationWithOverview;
 
   priceFilter = new UntypedFormControl('');

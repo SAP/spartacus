@@ -5,7 +5,7 @@
  */
 
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, Input, OnInit, output, input } from '@angular/core';
+import { Component, Input, OnInit, output, input, model } from '@angular/core';
 import { TranslatePipe, useFeatureStyles } from '@spartacus/core';
 import { IconComponent } from '../../../cms-components/misc/icon/icon.component';
 import { ICON_TYPE } from '../../../cms-components/misc/icon/icon.model';
@@ -66,11 +66,9 @@ export class CardComponent implements OnInit {
   @Input()
   border = false;
 
-  @Input()
-  editMode = false;
+  readonly editMode = model(false);
 
-  @Input()
-  isDefault = false;
+  readonly isDefault = model(false);
 
   @Input()
   content: Card | null;
@@ -95,11 +93,11 @@ export class CardComponent implements OnInit {
   // ACTIONS
 
   setEditMode(): void {
-    this.editMode = true;
+    this.editMode.set(true);
   }
 
   cancelEdit(): void {
-    this.editMode = false;
+    this.editMode.set(false);
     this.cancelCard.emit(5);
   }
 
@@ -108,7 +106,7 @@ export class CardComponent implements OnInit {
   }
 
   setDefault(): void {
-    this.isDefault = true;
+    this.isDefault.set(true);
     this.setDefaultCard.emit(2);
   }
 
@@ -144,7 +142,7 @@ export class CardComponent implements OnInit {
   }
 
   protected get isHeaderVisible(): boolean {
-    return !!this.content?.header && !this.editMode;
+    return !!this.content?.header && !this.editMode();
   }
 
   /**

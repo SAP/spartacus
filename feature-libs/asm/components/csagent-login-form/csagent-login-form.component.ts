@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, Input, OnInit, inject, output } from '@angular/core';
+import { Component, OnInit, inject, output, input } from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -37,8 +37,7 @@ export class CSAgentLoginFormComponent implements OnInit {
 
   csAgentLoginForm: UntypedFormGroup;
 
-  @Input()
-  csAgentTokenLoading = false;
+  readonly csAgentTokenLoading = input(false);
 
   readonly submitEvent = output<{
     userId: string;

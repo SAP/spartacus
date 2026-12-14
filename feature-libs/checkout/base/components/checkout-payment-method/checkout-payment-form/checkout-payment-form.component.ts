@@ -10,7 +10,6 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
-  Input,
   OnDestroy,
   OnInit,
   forwardRef,
@@ -119,14 +118,11 @@ export class CheckoutPaymentFormComponent implements OnInit, OnDestroy {
 
   readonly loading = input<boolean>();
 
-  @Input()
-  setAsDefaultField: boolean;
+  readonly setAsDefaultField = input<boolean>();
 
-  @Input()
-  paymentMethodsCount: number;
+  readonly paymentMethodsCount = input<number>();
 
-  @Input()
-  paymentDetails?: PaymentDetails;
+  readonly paymentDetails = input<PaymentDetails>();
 
   readonly goBack = output<any>();
 
@@ -190,8 +186,9 @@ export class CheckoutPaymentFormComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    if (this.paymentDetails) {
-      this.paymentForm.patchValue(this.paymentDetails);
+    const paymentDetails = this.paymentDetails();
+    if (paymentDetails) {
+      this.paymentForm.patchValue(paymentDetails);
     }
 
     this.expMonthAndYear();

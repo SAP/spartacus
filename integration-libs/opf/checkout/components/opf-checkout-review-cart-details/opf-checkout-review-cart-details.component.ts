@@ -5,12 +5,7 @@
  */
 
 import { AsyncPipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Input,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import {
   Cart,
   CartOutlets,
@@ -34,9 +29,9 @@ import { OpfCheckoutReviewCardComponent } from '../opf-checkout-review-card';
   ],
 })
 export class OpfCheckoutReviewCartDetailsComponent extends CheckoutReviewSubmitComponent {
-  @Input() cart: Cart | null;
+  readonly cart = input<Cart | null>();
 
-  @Input() entries: any[] | null;
+  readonly entries = input<any[] | null>();
   readonly isAddressCardVisible = input(false);
   readonly promotionLocation: PromotionLocation = PromotionLocation.Checkout;
   cartOutlets = CartOutlets;

@@ -62,7 +62,7 @@ describe('StoreComponent', () => {
   it('selectStore emits the storeDetails and returns false', () => {
     vi.spyOn(component.storeSelected, 'emit');
 
-    component.storeDetails = { name: 'storeName' };
+    fixture.componentRef.setInput('storeDetails', { name: 'storeName' });
     fixture.detectChanges();
 
     expect(component.selectStore()).toEqual(false);
@@ -72,12 +72,12 @@ describe('StoreComponent', () => {
   });
 
   it('should disable the select button if the store is out of stock', () => {
-    component.storeDetails = {
+    fixture.componentRef.setInput('storeDetails', {
       name: 'storeName',
       stockInfo: {
         stockLevelStatus: 'outOfStock',
       },
-    };
+    });
     fixture.detectChanges();
 
     const button = fixture.debugElement.nativeElement.querySelector(
@@ -87,12 +87,12 @@ describe('StoreComponent', () => {
   });
 
   it('should disable the select button if the store is low on stock', () => {
-    component.storeDetails = {
+    fixture.componentRef.setInput('storeDetails', {
       name: 'storeName',
       stockInfo: {
         stockLevelStatus: 'lowStock',
       },
-    };
+    });
     fixture.detectChanges();
 
     const button = fixture.debugElement.nativeElement.querySelector(

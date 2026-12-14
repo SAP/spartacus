@@ -8,9 +8,9 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnInit,
   inject,
+  model,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CmsPickupItemDetails, TranslatePipe, UrlPipe } from '@spartacus/core';
@@ -47,8 +47,8 @@ export class PickUpItemsDetailsComponent implements OnInit {
     inject<CmsComponentData<CmsPickupItemDetails>>(CmsComponentData);
   protected deliveryPointsService = inject(DeliveryPointsService);
 
-  @Input() showEdit: boolean;
-  @Input() itemsDetails: Observable<Array<DeliveryPointOfService>>;
+  readonly showEdit = model<boolean>();
+  readonly itemsDetails = model<Observable<Array<DeliveryPointOfService>>>();
   readonly ICON_TYPE = ICON_TYPE;
 
   protected context: string;
@@ -56,12 +56,13 @@ export class PickUpItemsDetailsComponent implements OnInit {
     this.component.data$
       .pipe(
         tap((data: CmsPickupItemDetails) => {
-          this.showEdit = data.showEdit;
+          this.showEdit.set(data.showEdit);
           this.context = data.context;
-          this.itemsDetails =
+          this.itemsDetails.set(
             data.context === 'order'
               ? this.deliveryPointsService.getDeliveryPointsOfServiceFromOrder()
-              : this.deliveryPointsService.getDeliveryPointsOfServiceFromCart();
+              : this.deliveryPointsService.getDeliveryPointsOfServiceFromCart()
+          );
         }),
         take(1)
       )

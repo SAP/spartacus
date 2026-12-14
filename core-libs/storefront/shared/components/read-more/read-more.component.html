@@ -1,8 +1,8 @@
 @if (isCollapsed) {
-  {{ text?.slice(0, maxLength) }}
+  {{ text()?.slice(0, maxLength()) }}
 }
 @if (!isCollapsed) {
-  {{ text }}
+  {{ text() }}
 }
 
 @if (showReadMore) {

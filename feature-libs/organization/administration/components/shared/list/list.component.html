@@ -127,7 +127,7 @@
             }
             <ng-content select="[actions]" />
             @if (createButtonType === createButtonAllTypes.LINK) {
-              @if (!hideAddButton) {
+              @if (!hideAddButton()) {
                 <a
                   class="button btn btn-sm primary btn-primary create"
                   [class.disabled]="hasGhostData"
@@ -142,7 +142,7 @@
                 </a>
               }
             } @else {
-              @if (!hideAddButton) {
+              @if (!hideAddButton()) {
                 <button
                   class="button btn btn-sm primary btn-primary create"
                   [disabled]="hasGhostData"

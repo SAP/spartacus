@@ -8,7 +8,6 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnDestroy,
   OnInit,
   inject,
@@ -55,7 +54,7 @@ export class FormComponent<T> implements OnInit, OnDestroy {
    * i18n root for all localizations. The i18n root key is suffixed with
    * either `.edit` or `.create`, depending on the usage of the component.
    */
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
 
   readonly animateBack = input(true);
   readonly subtitle = input<string>();
@@ -112,7 +111,7 @@ export class FormComponent<T> implements OnInit, OnDestroy {
   protected notify(item: T | undefined, action: string) {
     this.messageService?.add({
       message: {
-        key: `${this.i18nRoot}.messages.${action}`,
+        key: `${this.i18nRoot()}.messages.${action}`,
         params: {
           item,
         },
@@ -122,7 +121,7 @@ export class FormComponent<T> implements OnInit, OnDestroy {
 
   protected setI18nRoot(item?: T): void {
     // concatenate the i18n root with .edit or .create suffix
-    this.i18n = this.i18nRoot + (item ? '.edit' : '.create');
+    this.i18n = this.i18nRoot() + (item ? '.edit' : '.create');
   }
 
   back(event: MouseEvent, card: CardComponent<any>) {

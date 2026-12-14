@@ -5,7 +5,11 @@
     </div>
 
     @if (tabs) {
-      <cx-tab [disabled]="disableControls" [tabs]="tabs" [config]="tabConfig" />
+      <cx-tab
+        [disabled]="disableControls()"
+        [tabs]="tabs"
+        [config]="tabConfig"
+      />
     }
   </div>
   <div aria-live="assertive" aria-atomic="true">

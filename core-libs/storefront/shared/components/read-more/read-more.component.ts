@@ -7,7 +7,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnChanges,
   SimpleChanges,
   input,
@@ -40,15 +39,15 @@ export class ReadMoreComponent implements OnChanges {
     'common.readLess'
   );
   // Text length that, when exceeded, triggers truncation and adds a Read More link.
-  @Input() maxLength = 300;
+  readonly maxLength = input(300);
   // Text to be rendered (decorated with Read More/Read Less links)
-  @Input() text: string | undefined = '';
+  readonly text = input<string | undefined>('');
 
   showReadMore: boolean = false;
   isCollapsed: boolean = true;
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['text']?.currentValue?.length > this.maxLength) {
+    if (changes['text']?.currentValue?.length > this.maxLength()) {
       this.showReadMore = true;
     }
   }

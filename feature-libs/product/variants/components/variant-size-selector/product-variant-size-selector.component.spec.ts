@@ -149,7 +149,10 @@ describe('ProductVariantSizeSelectorComponent', () => {
   it('should append an aria-label to options', () => {
     fixture = TestBed.createComponent(ProductVariantSizeSelectorComponent);
     component = fixture.componentInstance;
-    component.variants = mockVariants as unknown as BaseOption;
+    fixture.componentRef.setInput(
+      'variants',
+      mockVariants as unknown as BaseOption
+    );
     fixture.detectChanges();
     const options = fixture.debugElement.queryAll(By.css('option'));
     expect(options.length).toEqual(2);

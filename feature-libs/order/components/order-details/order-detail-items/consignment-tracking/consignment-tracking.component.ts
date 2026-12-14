@@ -14,6 +14,7 @@ import {
   ViewContainerRef,
   inject,
   viewChild,
+  model,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import {
@@ -45,8 +46,7 @@ export class ConsignmentTrackingComponent implements OnInit, OnDestroy {
   ];
   readonly element = viewChild<ElementRef>('element');
 
-  @Input()
-  consignment: Consignment;
+  readonly consignment = model<Consignment>();
   @Input()
   orderCode: string;
   consignmentTracking$: Observable<ConsignmentTracking>;

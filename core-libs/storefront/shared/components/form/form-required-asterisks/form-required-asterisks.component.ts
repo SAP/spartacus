@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { I18nModule } from '@spartacus/core';
 
 /**
@@ -21,5 +21,5 @@ export class FormRequiredAsterisksComponent {
   /**
    * Component Title translation (defaulted to common.required)
    */
-  @Input() titleTranslation?: string = 'common.required';
+  readonly titleTranslation = input<string | undefined>('common.required');
 }

@@ -18,6 +18,13 @@ describe('ReadMoreComponent', () => {
     component = fixture.componentInstance;
   });
 
+  function getDisplayedText(): string {
+    return Array.from<Node>(fixture.nativeElement.childNodes)
+      .filter((node) => node.nodeType === Node.TEXT_NODE)
+      .map((node) => node.textContent)
+      .join('');
+  }
+
   it('should create the component', () => {
     expect(component).toBeTruthy();
   });
@@ -25,26 +32,28 @@ describe('ReadMoreComponent', () => {
   it('should display text truncated when collapsed by default', () => {
     const longText =
       'This is a long text that should be truncated by the ReadMoreComponent when collapsed.';
-    component.text = longText;
-    component.maxLength = 10;
+    fixture.componentRef.setInput('text', longText);
+    fixture.componentRef.setInput('maxLength', 10);
     fixture.detectChanges();
 
-    const displayedText = fixture.nativeElement.textContent;
+    // exclude the Read More button label, rendered because the text exceeds maxLength
+    const displayedText = getDisplayedText();
 
     expect(displayedText.trim()).toBe(
-      longText.slice(0, component.maxLength).trim()
+      longText.slice(0, component.maxLength()).trim()
     );
   });
 
   it('should display full text when expanded', () => {
     const longText =
       'This is a long text that should be truncated by the ReadMoreComponent when collapsed.';
-    component.text = longText;
-    component.maxLength = 10;
+    fixture.componentRef.setInput('text', longText);
+    fixture.componentRef.setInput('maxLength', 10);
     component.isCollapsed = false; // Manually setting to test expanded state
     fixture.detectChanges();
 
-    const displayedText = fixture.nativeElement.textContent;
+    // exclude the Read More button label, rendered because the text exceeds maxLength
+    const displayedText = getDisplayedText();
 
     expect(displayedText.trim()).toBe(longText.trim());
   });
@@ -52,8 +61,8 @@ describe('ReadMoreComponent', () => {
   it('should toggle isCollapsed when button is clicked', () => {
     const longText =
       'This is a long text that exceeds the maximum length threshold.';
-    component.text = longText;
-    component.maxLength = 10;
+    fixture.componentRef.setInput('text', longText);
+    fixture.componentRef.setInput('maxLength', 10);
     component.showReadMore = true;
     fixture.detectChanges();
 
@@ -73,8 +82,8 @@ describe('ReadMoreComponent', () => {
 
   it('should not show read more button if text is less than max length', () => {
     const shortText = 'Short text';
-    component.text = shortText;
-    component.maxLength = 10;
+    fixture.componentRef.setInput('text', shortText);
+    fixture.componentRef.setInput('maxLength', 10);
     fixture.detectChanges();
 
     const button = fixture.debugElement.query(By.css('button.btn-link'));
@@ -84,8 +93,8 @@ describe('ReadMoreComponent', () => {
   it('should show read more button if text is greater than max length', () => {
     const longText =
       'This is a long text that exceeds the maximum length threshold.';
-    component.text = longText;
-    component.maxLength = 10;
+    fixture.componentRef.setInput('text', longText);
+    fixture.componentRef.setInput('maxLength', 10);
     component.showReadMore = true;
     fixture.detectChanges();
 

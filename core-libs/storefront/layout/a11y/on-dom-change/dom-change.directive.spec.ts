@@ -7,13 +7,19 @@ import { DomChangeDirective } from './dom-change.directive';
 
 @Component({
   template: `
-    <div id="testElement" cxDomChange>
+    <div
+      id="testElement"
+      cxDomChange
+      [cxDomChangeTargetSelector]="targetSelector"
+    >
       <div class="targetElement"></div>
     </div>
   `,
   imports: [DomChangeDirective],
 })
-class TestHostComponent {}
+class TestHostComponent {
+  targetSelector?: string;
+}
 
 describe('DomChangeDirective', () => {
   // let component: TestHostComponent;
@@ -71,7 +77,8 @@ describe('DomChangeDirective', () => {
     const directive = fixture.debugElement
       .query(By.directive(DomChangeDirective))
       .injector.get(DomChangeDirective);
-    directive.cxDomChangeTargetSelector = '.targetElement';
+    fixture.componentInstance.targetSelector = '.targetElement';
+    fixture.detectChanges();
 
     const mutationPromise = firstValueFrom(
       outputToObservable(directive.cxDomChange)
@@ -94,7 +101,8 @@ describe('DomChangeDirective', () => {
     const directive = fixture.debugElement
       .query(By.directive(DomChangeDirective))
       .injector.get(DomChangeDirective);
-    directive.cxDomChangeTargetSelector = '.non-matching-selector';
+    fixture.componentInstance.targetSelector = '.non-matching-selector';
+    fixture.detectChanges();
 
     directive.cxDomChange.subscribe(() => {
       called = true;

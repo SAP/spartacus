@@ -1,6 +1,6 @@
 @if (order$ | async; as order) {
   <div class="cx-order-items">
-    @if (!showItemList || entries?.length > 0) {
+    @if (!showItemList() || entries?.length > 0) {
       <h2 class="cx-review-header">
         {{ 'checkoutMode.deliveryEntries' | cxTranslate }}
       </h2>
@@ -23,7 +23,7 @@
         </div>
       </div>
       <!-- CART ITEM SECTION -->
-      @if (showItemList) {
+      @if (showItemList()) {
         <div class="cx-review-cart-item">
           <ng-template
             [cxAbstractOrderContext]="{

@@ -1,5 +1,5 @@
-@for (document of documents; track document) {
-  <tr [class.selected]="document === selectedDocument">
+@for (document of documents(); track document) {
+  <tr [class.selected]="document === selectedDocument()">
     <td [style.padding-left.rem]="depth() + 1">
       <div>
         <span>{{
@@ -55,7 +55,7 @@
   @if (haveSubNodes(document)) {
     <cx-order-subsequent-document-node
       [documents]="document.sapSubsequentDocuments"
-      [selectedDocument]="selectedDocument"
+      [selectedDocument]="selectedDocument()"
       [depth]="depth() + 1"
       (documentSelected)="onDocumentSelection($event)"
     />

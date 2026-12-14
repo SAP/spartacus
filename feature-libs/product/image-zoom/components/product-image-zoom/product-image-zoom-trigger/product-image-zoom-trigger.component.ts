@@ -75,7 +75,7 @@ export class ProductImageZoomTriggerComponent implements OnDestroy {
               if (galleryIndex) {
                 (
                   comp as ComponentRef<ProductImageZoomDialogComponent>
-                ).instance.galleryIndex = galleryIndex;
+                ).instance.galleryIndex.set(galleryIndex);
               }
             }),
             filter(([, close]) => Boolean(close)),

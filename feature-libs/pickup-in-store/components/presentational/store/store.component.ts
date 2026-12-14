@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, Input, OnInit, output } from '@angular/core';
+import { Component, OnInit, output, input } from '@angular/core';
 import {
   PointOfServiceStock,
   TranslatePipe,
@@ -33,7 +33,7 @@ import { StoreScheduleComponent } from './store-schedule/store-schedule.componen
 })
 export class StoreComponent implements OnInit {
   /** The details of the store to be displayed */
-  @Input() storeDetails: PointOfServiceStock = {};
+  readonly storeDetails = input<PointOfServiceStock>({});
   /** An event emitter triggered when this store is selected for pickup */
   readonly storeSelected = output<PointOfServiceStock>();
 
@@ -46,14 +46,14 @@ export class StoreComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.isInStock = storeHasStock(this.storeDetails);
+    this.isInStock = storeHasStock(this.storeDetails());
   }
 
   /**
    * Select the current store for pickup.
    */
   selectStore(): boolean {
-    this.storeSelected.emit(this.storeDetails);
+    this.storeSelected.emit(this.storeDetails());
     // return false to prevent this button adding to cart
     return false;
   }

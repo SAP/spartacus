@@ -3,23 +3,23 @@
     'cartItems.cartTotal'
       | cxTranslate
         : {
-            count: cart?.totalItems ?? 0,
+            count: cart()?.totalItems ?? 0,
           }
   }}:
-  {{ cart?.totalPrice?.formattedValue }}
+  {{ cart()?.totalPrice?.formattedValue }}
 </div>
 <div class="cx-review-cart-item col-md-12">
   <cx-promotions
     [promotions]="
-      (cart?.appliedOrderPromotions || []).concat(
-        cart?.potentialOrderPromotions || []
+      (cart()?.appliedOrderPromotions || []).concat(
+        cart()?.potentialOrderPromotions || []
       )
     "
   />
 
   <ng-template [cxOutlet]="cartOutlets.OPF_CHECKOUT_PICKUP_ITEMS" />
 
-  @if (cart?.deliveryItemsQuantity) {
+  @if (cart()?.deliveryItemsQuantity) {
     <div class="cx-items-to-ship-label">
       {{ 'opfCheckout.itemsToBeShipped' | cxTranslate }}
     </div>

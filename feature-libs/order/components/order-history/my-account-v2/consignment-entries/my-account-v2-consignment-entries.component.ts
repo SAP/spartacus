@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CxDatePipe, TranslatePipe } from '@spartacus/core';
 import { ConsignmentView } from '@spartacus/order/root';
 
@@ -15,10 +15,8 @@ import { ConsignmentView } from '@spartacus/order/root';
   imports: [TranslatePipe, CxDatePipe],
 })
 export class MyAccountV2ConsignmentEntriesComponent {
-  @Input()
-  consignments?: ConsignmentView[];
-  @Input()
-  orderCode?: string;
+  readonly consignments = input<ConsignmentView[]>();
+  readonly orderCode = input<string>();
 
   getConsignmentNumber(code?: string): string | undefined {
     if (code) {

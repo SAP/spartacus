@@ -3,7 +3,7 @@
     @for (error of errorDetails; track error) {
       <p>
         {{
-          [prefix + '.' + error[0], fallbackPrefix + '.' + error[0]]
+          [prefix() + '.' + error[0], fallbackPrefix() + '.' + error[0]]
             | cxTranslate: getTranslationParams(error[1])
         }}
       </p>

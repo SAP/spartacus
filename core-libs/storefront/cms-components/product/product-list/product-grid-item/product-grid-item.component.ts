@@ -12,6 +12,7 @@ import {
   OnChanges,
   SimpleChanges,
   inject,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, UrlPipe, useFeatureStyles } from '@spartacus/core';
@@ -64,7 +65,7 @@ export class ProductGridItemComponent implements OnChanges {
   /**
    * The index of the item in the product grid.
    */
-  @Input() itemIndex?: number;
+  readonly itemIndex = input<number>();
 
   constructor() {
     useFeatureStyles('a11yProductListItemNameMargin');

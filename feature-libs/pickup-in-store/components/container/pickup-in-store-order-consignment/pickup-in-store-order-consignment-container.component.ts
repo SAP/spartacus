@@ -5,7 +5,7 @@
  */
 
 import { AsyncPipe } from '@angular/common';
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, model } from '@angular/core';
 import { PointOfService, TranslatePipe } from '@spartacus/core';
 import { Consignment } from '@spartacus/order/root';
 import { OutletContextData } from '@spartacus/storefront';
@@ -28,13 +28,15 @@ export class PickupInStoreOrderConsignmentContainerComponent implements OnInit {
     { optional: true }
   );
 
-  @Input() pointOfService$: Observable<PointOfService> | undefined;
+  readonly pointOfService$ = model<Observable<PointOfService>>();
 
   ngOnInit(): void {
-    this.pointOfService$ = this.outlet?.context$?.pipe(
-      map((context) => context.item?.deliveryPointOfService),
-      filter(
-        (pointOfService): pointOfService is PointOfService => !!pointOfService
+    this.pointOfService$.set(
+      this.outlet?.context$?.pipe(
+        map((context) => context.item?.deliveryPointOfService),
+        filter(
+          (pointOfService): pointOfService is PointOfService => !!pointOfService
+        )
       )
     );
   }

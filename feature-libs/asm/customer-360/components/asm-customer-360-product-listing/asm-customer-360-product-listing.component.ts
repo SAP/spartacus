@@ -36,13 +36,11 @@ import { ProductItem } from './product-item.model';
 export class AsmCustomer360ProductListingComponent implements OnInit {
   protected breakpointService = inject(BreakpointService);
 
-  @Input()
-  emptyResultDescription: string;
+  readonly emptyResultDescription = input<string>();
 
   readonly headerInactive = input<boolean>();
 
-  @Input()
-  headerText: string;
+  readonly headerText = input<string>();
 
   @Input()
   products: Array<ProductItem | Product>;

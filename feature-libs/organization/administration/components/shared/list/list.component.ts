@@ -9,7 +9,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   HostBinding,
-  Input,
   OnDestroy,
   OnInit,
   inject,
@@ -188,7 +187,7 @@ export class ListComponent<T = any, P = PaginationModel>
 
   readonly key = input(this.service.key());
 
-  @Input() hideAddButton = false;
+  readonly hideAddButton = input(false);
 
   /**
    * Returns the total number of items.

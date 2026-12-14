@@ -7,10 +7,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnDestroy,
   OnInit,
   inject,
+  model,
 } from '@angular/core';
 import {
   OccConfig,
@@ -43,8 +43,7 @@ export class ProductVariantStyleIconsComponent implements OnInit, OnDestroy {
   readonly product$: Observable<Product> =
     this.productListItemContext?.product$ ?? EMPTY;
 
-  @Input()
-  variants: VariantOption[];
+  readonly variants = model<VariantOption[]>();
 
   variantNames: { [key: string]: string } = {};
 
@@ -54,7 +53,7 @@ export class ProductVariantStyleIconsComponent implements OnInit, OnDestroy {
     this.subscriptions.add(
       this.product$.subscribe((product: Product) => {
         if (product.variantOptions && product.variantOptions.length) {
-          this.variants = product.variantOptions;
+          this.variants.set(product.variantOptions);
           this.setVariantsNames();
         }
       })
@@ -62,7 +61,7 @@ export class ProductVariantStyleIconsComponent implements OnInit, OnDestroy {
   }
 
   private setVariantsNames() {
-    this.variants?.forEach((variant) => {
+    this.variants()?.forEach((variant) => {
       if (variant.code && variant.variantOptionQualifiers) {
         this.variantNames[variant.code] =
           this.getVariantName(variant.variantOptionQualifiers) || '';

@@ -111,7 +111,7 @@ describe('ItemCounterComponent', () => {
 
   describe('readonly', () => {
     it('should add readonly class', async () => {
-      component.readonly = true;
+      fixture.componentRef.setInput('readonly', true);
       fixture.detectChanges();
       expect(
         (<HTMLElement>fixture.debugElement.nativeElement).classList
@@ -119,7 +119,7 @@ describe('ItemCounterComponent', () => {
     });
 
     it('should not add readonly class', async () => {
-      component.readonly = false;
+      fixture.componentRef.setInput('readonly', false);
       fixture.detectChanges();
       expect(
         (<HTMLElement>fixture.debugElement.nativeElement).classList

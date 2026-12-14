@@ -1,5 +1,5 @@
 @if (!!media) {
-  @if (!!media?.sources?.length && elementType !== 'img') {
+  @if (!!media?.sources?.length && elementType() !== 'img') {
     <picture>
       @for (source of media.sources; track source) {
         <source
@@ -11,7 +11,7 @@
       }
       <img
         [loading]="effectiveLoadingStrategy"
-        [attr.fetchpriority]="fetchPriority"
+        [attr.fetchpriority]="fetchPriority()"
         [alt]="media.alt"
         [title]="media.alt"
         [src]="media.src"
@@ -26,7 +26,7 @@
     @if (media.src) {
       <img
         [loading]="effectiveLoadingStrategy"
-        [attr.fetchpriority]="fetchPriority"
+        [attr.fetchpriority]="fetchPriority()"
         [alt]="media.alt"
         [title]="media.alt"
         [src]="media.src"

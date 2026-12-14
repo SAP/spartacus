@@ -83,7 +83,7 @@ describe('MessagingComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(MessagingComponent);
     component = fixture.componentInstance;
-    component.messageEvents$ = of(mockMessageEvents);
+    fixture.componentRef.setInput('messageEvents$', of(mockMessageEvents));
     component.messagingConfigs = messagingConfig = {
       displayAddMessageSection: of(true),
     };
@@ -269,7 +269,7 @@ describe('MessagingComponent', () => {
 
     function createFixture(): { el: Element } {
       const f = TestBed.createComponent(MessagingComponent);
-      f.componentInstance.messageEvents$ = of(mockMessageEvents);
+      f.componentRef.setInput('messageEvents$', of(mockMessageEvents));
       f.componentInstance.messagingConfigs = {
         displayAddMessageSection: of(true),
       };

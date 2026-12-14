@@ -39,11 +39,9 @@ export class ConsentManagementFormComponent
   @Input()
   consentTemplate: ConsentTemplate;
 
-  @Input()
-  requiredConsents: string[] = [];
+  readonly requiredConsents = input<string[]>([]);
 
-  @Input()
-  consent: AnonymousConsent | null;
+  readonly consent = input<AnonymousConsent | null>();
 
   readonly disabled = input<boolean>(false);
 
@@ -105,13 +103,14 @@ export class ConsentManagementFormComponent
   }
 
   isRequired(templateId: string | undefined): boolean {
-    return templateId ? this.requiredConsents.includes(templateId) : false;
+    return templateId ? this.requiredConsents().includes(templateId) : false;
   }
 
   protected updateConsentGiven(): void {
-    if (this.consent) {
+    const consent = this.consent();
+    if (consent) {
       this.consentGiven = Boolean(
-        this.consent.consentState === ANONYMOUS_CONSENT_STATUS.GIVEN
+        consent.consentState === ANONYMOUS_CONSENT_STATUS.GIVEN
       );
     } else {
       if (this.consentTemplate && this.consentTemplate.currentConsent) {

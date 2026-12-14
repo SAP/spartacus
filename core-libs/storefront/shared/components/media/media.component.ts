@@ -8,7 +8,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   HostBinding,
-  Input,
   OnChanges,
   TrackByFunction,
   inject,
@@ -65,7 +64,7 @@ export class MediaComponent implements OnChanges {
    * can be provided in a `srcset` so the browser will figure out
    * the best media for the device.
    */
-  @Input() container: MediaInput | undefined;
+  readonly container = input<MediaInput>();
 
   /**
    * if a media format is given, a media for the given format will be rendered
@@ -87,7 +86,7 @@ export class MediaComponent implements OnChanges {
    * Set the loading strategy of the media. Defaults to global loading strategy.
    * Use 'lazy' or 'eager' strategies.
    */
-  @Input() loading: ImageLoadingStrategy | null = this.loadingStrategy;
+  readonly loading = input<ImageLoadingStrategy | null>(this.loadingStrategy);
 
   /**
    * Provides a hint to the browser about the fetch priority of the image.
@@ -95,12 +94,12 @@ export class MediaComponent implements OnChanges {
    * and it will automatically use `loading="eager"` for optimal performance.
    * Valid values are: 'low', 'auto', or 'high'.
    */
-  @Input() fetchPriority?: ImageFetchPriority | null;
+  readonly fetchPriority = input<ImageFetchPriority | null>();
 
   /**
    * @default 'img'
    */
-  @Input() elementType: 'img' | 'picture' = 'img';
+  readonly elementType = input<'img' | 'picture'>('img');
 
   /**
    * Specifies the `sizes` attribute for responsive images.
@@ -159,9 +158,10 @@ export class MediaComponent implements OnChanges {
    * Creates the `Media` object
    */
   protected create(): void {
+    const container = this.container();
     this.media = this.mediaService.getMediaBasedOnHTMLElementType(
-      this.elementType,
-      this.container instanceof Array ? this.container[0] : this.container,
+      this.elementType(),
+      container instanceof Array ? container[0] : container,
       this.format(),
       this.alt(),
       this.role()
@@ -214,9 +214,9 @@ export class MediaComponent implements OnChanges {
    * when we already know that the image has a high fetch priority.
    */
   protected get effectiveLoadingStrategy(): ImageLoadingStrategy | null {
-    if (this.fetchPriority === ImageFetchPriority.HIGH) {
+    if (this.fetchPriority() === ImageFetchPriority.HIGH) {
       return ImageLoadingStrategy.EAGER;
     }
-    return this.loading ?? this.loadingStrategy;
+    return this.loading() ?? this.loadingStrategy;
   }
 }

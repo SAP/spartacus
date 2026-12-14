@@ -68,7 +68,7 @@ describe('PunchoutButtonsComponent', () => {
   });
 
   it('should display the "Cancel" button when removeCancelButton is false', () => {
-    component.removeCancelButton = false;
+    fixture.componentRef.setInput('removeCancelButton', false);
     fixture.detectChanges();
 
     const cancelButton = fixture.debugElement.query(
@@ -81,7 +81,7 @@ describe('PunchoutButtonsComponent', () => {
   });
 
   it('should not display the "Cancel" button when removeCancelButton is true', () => {
-    component.removeCancelButton = true;
+    fixture.componentRef.setInput('removeCancelButton', true);
     fixture.detectChanges();
 
     const cancelButton = fixture.debugElement.query(

@@ -1,16 +1,16 @@
-@if (consignment) {
+@if (consignment()) {
   <div class="cx-list-status">
     <span>
-      @if (consignment.status) {
+      @if (consignment().status) {
         <span>
           {{
-            'orderDetails.deliveryStatus_' + consignment.status | cxTranslate
+            'orderDetails.deliveryStatus_' + consignment().status | cxTranslate
           }}
         </span>
       }
-      @if (consignmentStatus.includes(consignment.status ?? '')) {
+      @if (consignmentStatus.includes(consignment().status ?? '')) {
         <span class="cx-item-list-tracking-id">
-          @if (consignment.trackingID) {
+          @if (consignment().trackingID) {
             <span>
               {{
                 'orderDetails.consignmentTracking.dialog.trackingId'
@@ -18,15 +18,15 @@
               }}:
               <a
                 class="cx-tracking-id-link"
-                (click)="openTrackingDialog(consignment)"
+                (click)="openTrackingDialog(consignment())"
               >
-                {{ consignment.trackingID }}
+                {{ consignment().trackingID }}
               </a>
             </span>
           } @else {
             <a
               class="cx-tracking-id-link"
-              (click)="openTrackingDialog(consignment)"
+              (click)="openTrackingDialog(consignment())"
             >
               {{ 'orderDetails.consignmentTracking.action' | cxTranslate }}
             </a>
@@ -34,9 +34,9 @@
         </span>
       }
     </span>
-    @if (consignment?.statusDate) {
+    @if (consignment()?.statusDate) {
       <span class="cx-consignment-status-date">
-        {{ consignment.statusDate | cxDate }}
+        {{ consignment().statusDate | cxDate }}
       </span>
     }
   </div>

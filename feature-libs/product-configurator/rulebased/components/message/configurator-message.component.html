@@ -1,13 +1,13 @@
-@for (message of messages; track $index; let i = $index) {
+@for (message of messages(); track $index; let i = $index) {
   <div
-    [class]="messageClass"
-    [attr.aria-live]="role ? null : 'assertive'"
-    [attr.aria-atomic]="role ? null : true"
-    [attr.role]="role"
+    [class]="messageClass()"
+    [attr.aria-live]="role() ? null : 'assertive'"
+    [attr.aria-atomic]="role() ? null : true"
+    [attr.role]="role()"
     [attr.id]="getMessageId(i)"
   >
-    @if (showIcon) {
-      <cx-icon [type]="iconType!" />
+    @if (showIcon()) {
+      <cx-icon [type]="iconType()!" />
     }
     {{ isString(message) ? message : (message | cxTranslate) }}
   </div>

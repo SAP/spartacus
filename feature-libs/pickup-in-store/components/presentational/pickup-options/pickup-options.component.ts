@@ -18,6 +18,7 @@ import {
   TemplateRef,
   output,
   viewChild,
+  input,
 } from '@angular/core';
 import {
   FormControl,
@@ -45,12 +46,12 @@ export class PickupOptionsComponent
 {
   protected subscription = new Subscription();
   /** The selected option, either `'pickup'` or `'delivery'`. */
-  @Input() selectedOption: PickupOption;
+  readonly selectedOption = input<PickupOption>();
   /** The location to display in the pickup option. */
   @Input() displayPickupLocation: string | undefined;
 
   // /** Disable Radio Buttons */
-  @Input() disableControls = false;
+  readonly disableControls = input(false);
 
   /** Emitted when the selected option is changed. */
   readonly pickupOptionChange = output<{
@@ -81,7 +82,7 @@ export class PickupOptionsComponent
   readonly tabComponent = viewChild(TabComponent);
 
   get validationError() {
-    if (this.selectedOption === 'pickup' && !this.displayPickupLocation) {
+    if (this.selectedOption() === 'pickup' && !this.displayPickupLocation) {
       return 'pickupOptions.storeIsNotSelected';
     }
 
@@ -104,7 +105,7 @@ export class PickupOptionsComponent
         const openedTab = openTabs[0];
         const selectedOption =
           openedTab === PickupOptionsTabs.DELIVERY ? 'delivery' : 'pickup';
-        if (this.selectedOption !== selectedOption) {
+        if (this.selectedOption() !== selectedOption) {
           this.onPickupOptionChange(selectedOption);
         }
       })
@@ -144,7 +145,7 @@ export class PickupOptionsComponent
     this.tabConfig = {
       label: 'pickupOptions.legend',
       openTabs: [
-        this.selectedOption === 'delivery'
+        this.selectedOption() === 'delivery'
           ? PickupOptionsTabs.DELIVERY
           : PickupOptionsTabs.PICKUP,
       ],
@@ -160,7 +161,7 @@ export class PickupOptionsComponent
     tabComponent.openTabs$.pipe(take(1)).subscribe((openTabs) => {
       const openedTab = openTabs[0];
       const shouldBeOpened =
-        this.selectedOption === 'delivery'
+        this.selectedOption() === 'delivery'
           ? PickupOptionsTabs.DELIVERY
           : PickupOptionsTabs.PICKUP;
       if (openedTab !== shouldBeOpened) {

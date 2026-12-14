@@ -116,13 +116,13 @@ describe('OpfB2bCheckoutPlaceOrderComponent', () => {
   });
 
   it('should set terms and conditions to true when not disabled', () => {
-    component.isDisabled = false;
+    fixture.componentRef.setInput('isDisabled', false);
     component.ngOnInit();
     expect(controls.termsAndConditions.value).toBe(true);
   });
 
   it('should set terms and conditions to false when disabled', () => {
-    component.isDisabled = true;
+    fixture.componentRef.setInput('isDisabled', true);
     component.ngOnInit();
     expect(controls.termsAndConditions.value).toBe(false);
   });

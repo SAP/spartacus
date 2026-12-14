@@ -1,4 +1,4 @@
-@if (isVisible) {
+@if (isVisible()) {
   <div class="cx-opf-checkout-terms-and-conditions-alert">
     @if (paymentDisabled$ | async) {
       <div class="alert alert-danger">

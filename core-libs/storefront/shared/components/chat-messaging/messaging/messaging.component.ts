@@ -67,7 +67,7 @@ export class MessagingComponent implements OnInit, AfterViewChecked {
   // can be undefined if you press add message button very fast on slow network
   @ViewChild(FileUploadComponent) fileUploadComponent?: FileUploadComponent;
 
-  @Input() messageEvents$: Observable<Array<MessageEvent>>;
+  readonly messageEvents$ = input<Observable<Array<MessageEvent>>>();
   readonly scrollToInput = input<boolean | undefined>(true);
   @Input() messagingConfigs?: MessagingConfigs;
 

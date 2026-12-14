@@ -7,12 +7,12 @@
 import {
   Component,
   ElementRef,
-  Input,
   OnChanges,
   SimpleChanges,
   ViewChild,
   inject,
   output,
+  input,
 } from '@angular/core';
 import { GoogleMapRendererService } from '@spartacus/storefinder/core';
 
@@ -25,12 +25,11 @@ export class StoreFinderMapComponent implements OnChanges {
 
   @ViewChild('mapElement', { static: true })
   mapElement: ElementRef;
-  @Input()
-  locations: any[];
+  readonly locations = input<any[]>(undefined);
   readonly selectedStoreItem = output<number>();
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.locations && this.locations) {
+    if (changes.locations && this.locations()) {
       this.renderMap();
     }
   }
@@ -47,7 +46,7 @@ export class StoreFinderMapComponent implements OnChanges {
   renderMap(): void {
     this.googleMapRendererService.renderMap(
       this.mapElement.nativeElement,
-      this.locations,
+      this.locations(),
       (markerIndex) => {
         this.selectStoreItemClickHandle(markerIndex);
       }

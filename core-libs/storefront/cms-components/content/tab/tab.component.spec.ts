@@ -40,16 +40,16 @@ describe('TabComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TabComponent);
     component = fixture.componentInstance;
-    component.tabs = mockTabs;
+    fixture.componentRef.setInput('tabs', mockTabs);
   });
 
   describe('Tab Mode', () => {
     beforeEach(() => {
-      component.config = {
+      fixture.componentRef.setInput('config', {
         label: 'test',
         mode: TAB_MODE.TAB,
         openTabs: [0],
-      };
+      });
       fixture.detectChanges();
     });
 
@@ -77,8 +77,9 @@ describe('TabComponent', () => {
     });
 
     it('should display menu buttons for tabs$', () => {
-      component.tabs = [];
-      component.tabs$ = mockTabs$;
+      fixture.componentRef.setInput('tabs', []);
+      fixture.componentRef.setInput('tabs$', mockTabs$);
+      component.ngAfterViewInit();
       fixture.detectChanges();
 
       const tabEl = document.querySelector('div[class="tab"]');
@@ -108,32 +109,32 @@ describe('TabComponent', () => {
 
       component.handleKeydownEvent(
         0,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowRight' })
       );
       expect(focusSpy).toHaveBeenCalledWith(1);
 
       component.handleKeydownEvent(
         1,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowDown' })
       );
       expect(focusSpy).toHaveBeenCalledWith(2);
 
       component.handleKeydownEvent(
         2,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowLeft' })
       );
       expect(focusSpy).toHaveBeenCalledWith(1);
 
       component.handleKeydownEvent(
         1,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowUp' })
       );
       expect(focusSpy).toHaveBeenCalledWith(0);
@@ -144,76 +145,76 @@ describe('TabComponent', () => {
 
       component.handleKeydownEvent(
         0,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowUp' })
       );
       expect(focusSpy).toHaveBeenCalledWith(3);
 
       component.handleKeydownEvent(
         3,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowDown' })
       );
       expect(focusSpy).toHaveBeenCalledWith(0);
 
       component.handleKeydownEvent(
         0,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowLeft' })
       );
       expect(focusSpy).toHaveBeenCalledWith(3);
 
       component.handleKeydownEvent(
         3,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowRight' })
       );
       expect(focusSpy).toHaveBeenCalledWith(0);
     });
 
     it('should NOT navigate menu buttons with restricted arrow keys', () => {
-      component.config = {
+      fixture.componentRef.setInput('config', {
         label: 'test',
         mode: TAB_MODE.TAB,
         openTabs: [0],
         restrictDirectionKeys: true,
-      };
+      });
       fixture.detectChanges();
 
       const focusSpy = vi.spyOn(component, 'focus');
 
       component.handleKeydownEvent(
         0,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowRight' })
       );
       expect(focusSpy).toHaveBeenCalledWith(1);
 
       component.handleKeydownEvent(
         1,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowDown' })
       );
       expect(focusSpy).toHaveBeenCalledTimes(1);
 
       component.handleKeydownEvent(
         1,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowLeft' })
       );
       expect(focusSpy).toHaveBeenCalledWith(0);
 
       component.handleKeydownEvent(
         0,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowUp' })
       );
       expect(focusSpy).toHaveBeenCalledTimes(2);
@@ -224,8 +225,8 @@ describe('TabComponent', () => {
 
       component.handleKeydownEvent(
         1,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'End' })
       );
 
@@ -237,8 +238,8 @@ describe('TabComponent', () => {
 
       component.handleKeydownEvent(
         2,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'Home' })
       );
 
@@ -246,11 +247,11 @@ describe('TabComponent', () => {
     });
 
     it('should not set aria-controls when the tab is closed', () => {
-      component.config = {
+      fixture.componentRef.setInput('config', {
         label: 'test',
         mode: TAB_MODE.TAB,
         openTabs: [0],
-      };
+      });
       fixture.detectChanges();
 
       expect(component.isOpen(0)).toEqual(true);
@@ -267,11 +268,11 @@ describe('TabComponent', () => {
 
   describe('Accordian Mode', () => {
     beforeEach(() => {
-      component.config = {
+      fixture.componentRef.setInput('config', {
         label: 'test',
         mode: TAB_MODE.ACCORDIAN,
         openTabs: [0],
-      };
+      });
       fixture.detectChanges();
     });
 
@@ -327,18 +328,18 @@ describe('TabComponent', () => {
 
     it('should NOT navigate menu buttons with restricted arrow keys', () => {
       const spy = vi.spyOn(component, 'selectOrFocus');
-      component.config = {
+      fixture.componentRef.setInput('config', {
         label: 'test',
         mode: TAB_MODE.ACCORDIAN,
         openTabs: [0],
         restrictDirectionKeys: true,
-      };
+      });
       fixture.detectChanges();
 
       component.handleKeydownEvent(
         0,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowRight' })
       );
 
@@ -346,8 +347,8 @@ describe('TabComponent', () => {
 
       component.handleKeydownEvent(
         0,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowDown' })
       );
 
@@ -355,8 +356,8 @@ describe('TabComponent', () => {
 
       component.handleKeydownEvent(
         1,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowLeft' })
       );
 
@@ -364,8 +365,8 @@ describe('TabComponent', () => {
 
       component.handleKeydownEvent(
         1,
-        component.tabs,
-        component.config.mode,
+        component.tabs(),
+        component.config().mode,
         new KeyboardEvent('keydown', { key: 'ArrowUp' })
       );
 

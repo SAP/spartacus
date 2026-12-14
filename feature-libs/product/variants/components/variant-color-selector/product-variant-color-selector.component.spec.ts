@@ -59,7 +59,7 @@ describe('ProductVariantColorSelectorComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ProductVariantColorSelectorComponent);
     component = fixture.componentInstance;
-    component.variants = mockVariant;
+    fixture.componentRef.setInput('variants', mockVariant);
     fixture.detectChanges();
   });
 

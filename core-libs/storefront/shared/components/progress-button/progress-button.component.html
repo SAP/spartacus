@@ -1,12 +1,12 @@
 <button
   (click)="clickEvent.emit()"
-  [attr.aria-label]="ariaLabel"
-  [disabled]="disabled || loading"
-  [class]="class"
+  [attr.aria-label]="ariaLabel()"
+  [disabled]="disabled() || loading()"
+  [class]="class()"
   class="btn btn-primary"
 >
   <div class="cx-progress-button-container">
-    @if (loading) {
+    @if (loading()) {
       <div class="loader-container">
         <div class="loader">{{ 'spinner.loading' | cxTranslate }}</div>
       </div>

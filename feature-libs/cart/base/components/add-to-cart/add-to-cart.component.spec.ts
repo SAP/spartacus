@@ -278,7 +278,7 @@ describe('AddToCartComponent', () => {
           code: productCode,
           stock: { stockLevelStatus: 'inStock', stockLevel: 5 },
         };
-        addToCartComponent.options = { displayAddToCart: true };
+        fixture.componentRef.setInput('options', { displayAddToCart: true });
         vi.spyOn(addToCartComponent, 'addToCart').mockImplementation(() => {});
 
         addToCartComponent.ngOnInit();
@@ -296,7 +296,7 @@ describe('AddToCartComponent', () => {
           stock: { stockLevelStatus: 'inStock', stockLevel: 5 },
           purchasable: false,
         };
-        addToCartComponent.options = { displayAddToCart: true };
+        fixture.componentRef.setInput('options', { displayAddToCart: true });
 
         addToCartComponent.ngOnInit();
         fixture.detectChanges();
@@ -386,7 +386,7 @@ describe('AddToCartComponent', () => {
       it('should add pickup item to cart', () => {
         addToCartComponent.addToCartForm.get('quantity')?.setValue(1);
         addToCartComponent.productCode = mockProductCode;
-        addToCartComponent.pickupStore = 'testStore';
+        fixture.componentRef.setInput('pickupStore', 'testStore');
         vi.spyOn(activeCartFacade, 'addEntry').mockImplementation(() => {});
         addToCartComponent.addToCart();
         expect(activeCartFacade.addEntry).toHaveBeenCalledWith(
@@ -421,8 +421,8 @@ describe('AddToCartComponent', () => {
     describe('Saved cart', () => {
       it('should add to cart with correct quantity', () => {
         addToCartComponent.productCode = productCode;
-        addToCartComponent.savedCart = mockSavedCart;
-        addToCartComponent.showQuantity = false;
+        fixture.componentRef.setInput('savedCart', mockSavedCart);
+        fixture.componentRef.setInput('showQuantity', false);
         addToCartComponent.ngOnInit();
         vi.spyOn(activeCartFacade, 'addEntry');
         vi.spyOn(activeCartFacade, 'getEntries').mockReturnValue(
@@ -473,7 +473,9 @@ describe('AddToCartComponent', () => {
 
       it('should use the provided string for add to cart button', () => {
         addToCartComponent.productCode = productCode;
-        addToCartComponent.options = { addToCartString: 'add to active cart' };
+        fixture.componentRef.setInput('options', {
+          addToCartString: 'add to active cart',
+        });
         addToCartComponent.ngOnInit();
         fixture.detectChanges();
 
@@ -482,7 +484,9 @@ describe('AddToCartComponent', () => {
 
       it('should display add to cart if the string is not provided', () => {
         addToCartComponent.productCode = productCode;
-        addToCartComponent.options = { addToCartString: undefined };
+        fixture.componentRef.setInput('options', {
+          addToCartString: undefined,
+        });
         addToCartComponent.ngOnInit();
         fixture.detectChanges();
 
@@ -491,7 +495,9 @@ describe('AddToCartComponent', () => {
 
       it('should display unavailable string if unavailable property is set to true', () => {
         addToCartComponent.productCode = productCode;
-        addToCartComponent.options = { addToCartString: 'add to active cart' };
+        fixture.componentRef.setInput('options', {
+          addToCartString: 'add to active cart',
+        });
         addToCartComponent.unavailable = true;
         addToCartComponent.ngOnInit();
         fixture.detectChanges();
@@ -621,7 +627,7 @@ describe('AddToCartComponent', () => {
     });
 
     it('should hide quantity if showQuantity is set to false', () => {
-      addToCartComponent.showQuantity = false;
+      fixture.componentRef.setInput('showQuantity', false);
       fixture.detectChanges();
       const quantityEl = el.query(By.css('.quantity'));
       expect(quantityEl).toBeNull();

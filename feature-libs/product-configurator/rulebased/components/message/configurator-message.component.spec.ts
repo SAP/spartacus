@@ -37,12 +37,18 @@ describe('ConfiguratorMessageComponent', () => {
     fixture = TestBed.createComponent(ConfiguratorMessageComponent);
     component = fixture.componentInstance;
     htmlElem = fixture.nativeElement;
-    component.messages = ['First message', 'Second message'];
-    component.messageClass = 'cx-error-message';
-    component.iconType = ICON_TYPE.ERROR;
-    component.showIcon = true;
-    component.idPrefix = 'cx-configurator--row-error-msg--888';
-    component.role = 'alert';
+    fixture.componentRef.setInput('messages', [
+      'First message',
+      'Second message',
+    ]);
+    fixture.componentRef.setInput('messageClass', 'cx-error-message');
+    fixture.componentRef.setInput('iconType', ICON_TYPE.ERROR);
+    fixture.componentRef.setInput('showIcon', true);
+    fixture.componentRef.setInput(
+      'idPrefix',
+      'cx-configurator--row-error-msg--888'
+    );
+    fixture.componentRef.setInput('role', 'alert');
   });
 
   it('should create', () => {
@@ -52,7 +58,7 @@ describe('ConfiguratorMessageComponent', () => {
   describe('template rendering', () => {
     describe('when messages are missing', () => {
       it('renders no rows when messages are undefined', () => {
-        component.messages = undefined;
+        fixture.componentRef.setInput('messages', undefined);
         fixture.detectChanges();
 
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
@@ -63,7 +69,7 @@ describe('ConfiguratorMessageComponent', () => {
       });
 
       it('renders no rows when messages are empty', () => {
-        component.messages = [];
+        fixture.componentRef.setInput('messages', []);
         fixture.detectChanges();
 
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
@@ -77,7 +83,10 @@ describe('ConfiguratorMessageComponent', () => {
     describe('when messages are provided', () => {
       it('renders repeated messages with distinct accessible IDs', () => {
         const warn = vi.spyOn(console, 'warn');
-        component.messages = ['Repeated message', 'Repeated message'];
+        fixture.componentRef.setInput('messages', [
+          'Repeated message',
+          'Repeated message',
+        ]);
         fixture.detectChanges();
 
         const rows = htmlElem.querySelectorAll('.cx-error-message');
@@ -123,7 +132,7 @@ describe('ConfiguratorMessageComponent', () => {
       });
 
       it('omits cx-icon when showIcon is false', () => {
-        component.showIcon = false;
+        fixture.componentRef.setInput('showIcon', false);
         fixture.detectChanges();
 
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
@@ -134,10 +143,10 @@ describe('ConfiguratorMessageComponent', () => {
       });
 
       it('resolves translatable messages via the translation pipe', () => {
-        component.messages = [
+        fixture.componentRef.setInput('messages', [
           { key: 'configurator.attribute.containerMinRows' },
-        ];
-        component.messageClass = 'container-info-message';
+        ]);
+        fixture.componentRef.setInput('messageClass', 'container-info-message');
         fixture.detectChanges();
 
         CommonConfiguratorTestUtilsService.expectElementPresent(
@@ -160,7 +169,7 @@ describe('ConfiguratorMessageComponent', () => {
     });
 
     it('returns undefined without idPrefix', () => {
-      component.idPrefix = undefined;
+      fixture.componentRef.setInput('idPrefix', undefined);
       expect(component.getMessageId(0)).toBeUndefined();
     });
   });

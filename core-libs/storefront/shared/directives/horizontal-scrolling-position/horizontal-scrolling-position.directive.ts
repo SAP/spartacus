@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Directive, inject, Input, OnChanges, OnDestroy } from '@angular/core';
+import { Directive, inject, OnChanges, OnDestroy, input } from '@angular/core';
 import { LoggerService, WindowRef } from '@spartacus/core';
 import {
   BehaviorSubject,
@@ -81,17 +81,17 @@ export class HorizontalScrollingPositionDirective
    * It is used to scroll the carousel items horizontally and to detect when the user
    * scrolls to the start or end of the carousel.
    */
-  @Input() scrollingArea: HTMLElement | undefined;
+  readonly scrollingArea = input<HTMLElement>();
 
   /**
    * Dummy element to detect when the user scrolls to the start of the carousel.
    */
-  @Input() scrollingAreaStart: HTMLElement | undefined;
+  readonly scrollingAreaStart = input<HTMLElement>();
 
   /**
    * Dummy element to detect when the user scrolls to the end of the carousel.
    */
-  @Input() scrollingAreaEnd: HTMLElement | undefined;
+  readonly scrollingAreaEnd = input<HTMLElement>();
 
   protected readonly _isScrollStart$ = new BehaviorSubject(true);
   /**
@@ -129,9 +129,9 @@ export class HorizontalScrollingPositionDirective
     this.unsubscribeScrollingArea();
 
     if (
-      this.scrollingArea &&
-      this.scrollingAreaStart &&
-      this.scrollingAreaEnd
+      this.scrollingArea() &&
+      this.scrollingAreaStart() &&
+      this.scrollingAreaEnd()
     ) {
       this.subscribeScrollingArea();
     }
@@ -159,7 +159,7 @@ export class HorizontalScrollingPositionDirective
     const distance = options?.distance ?? this._scrollingAreaWidth$.value;
     const behavior = options?.behavior ?? 'smooth';
 
-    this.scrollingArea?.scrollBy({
+    this.scrollingArea()?.scrollBy({
       left: distance,
       behavior,
     });
@@ -179,7 +179,7 @@ export class HorizontalScrollingPositionDirective
     const distance = options?.distance ?? this._scrollingAreaWidth$.value;
     const behavior = options?.behavior ?? 'smooth';
 
-    this.scrollingArea?.scrollBy({
+    this.scrollingArea()?.scrollBy({
       left: -distance,
       behavior,
     });
@@ -203,14 +203,16 @@ export class HorizontalScrollingPositionDirective
    * whether the user has scrolled to the start or end of the carousel.
    */
   protected subscribeScrollingArea() {
-    if (this.scrollingArea) {
+    const scrollingArea = this.scrollingArea();
+    if (scrollingArea) {
       this.scrollingAreaResizeObserver = new ResizeObserver(() => {
-        if (this.scrollingArea) {
-          this._scrollingAreaWidth$.next(this.scrollingArea.clientWidth);
+        const scrollingAreaValue = this.scrollingArea();
+        if (scrollingAreaValue) {
+          this._scrollingAreaWidth$.next(scrollingAreaValue.clientWidth);
         }
       });
-      this.scrollingAreaResizeObserver.observe(this.scrollingArea);
-      this._scrollingAreaWidth$.next(this.scrollingArea.clientWidth);
+      this.scrollingAreaResizeObserver.observe(scrollingArea);
+      this._scrollingAreaWidth$.next(scrollingArea.clientWidth);
     }
 
     // Observe when user scrolls to the start or end of the carousel
@@ -218,15 +220,15 @@ export class HorizontalScrollingPositionDirective
     this.scrollingAreaIntersectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.target === this.scrollingAreaStart) {
+          if (entry.target === this.scrollingAreaStart()) {
             this._isScrollStart$.next(entry.isIntersecting);
-          } else if (entry.target === this.scrollingAreaEnd) {
+          } else if (entry.target === this.scrollingAreaEnd()) {
             this._isScrollEnd$.next(entry.isIntersecting);
           }
         });
       },
       {
-        root: this.scrollingArea,
+        root: scrollingArea,
         threshold: 0,
         // In highly zoomed-out viewports (e.g., 25% zoom), the `scrollingAreaStart`
         // and `scrollingAreaEnd` elements that have 0px width might not be detected
@@ -236,14 +238,16 @@ export class HorizontalScrollingPositionDirective
       }
     );
 
-    if (!this.scrollingAreaStart || !this.scrollingAreaEnd) {
+    const scrollingAreaStart = this.scrollingAreaStart();
+    const scrollingAreaEnd = this.scrollingAreaEnd();
+    if (!scrollingAreaStart || !scrollingAreaEnd) {
       this.logger.error(
         'scrollingAreaStart/End element is not available in the <cx-scrolling-carousel>.'
       );
       return;
     }
-    this.scrollingAreaIntersectionObserver.observe(this.scrollingAreaStart);
-    this.scrollingAreaIntersectionObserver.observe(this.scrollingAreaEnd);
+    this.scrollingAreaIntersectionObserver.observe(scrollingAreaStart);
+    this.scrollingAreaIntersectionObserver.observe(scrollingAreaEnd);
   }
 
   /**

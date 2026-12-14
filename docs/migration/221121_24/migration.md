@@ -100,6 +100,8 @@ NG_ALLOWED_HOSTS=localhost,store.example.com node dist/my-app/server/server.mjs
 
 Set trusted hostnames for your deployment, without schemes or ports. Inspect the actual built server entry path. Configure the environment through your container/process manager for custom script names or deployment commands. POSIX inline environment assignment does not work in Windows cmd; use PowerShell (`$env:NG_ALLOWED_HOSTS='localhost'`) or a suitable environment-setting tool. Configure proxy forwarding and test both an allowed host and a rejected host. Do not disable validation to make local requests pass.
 
+An inline assignment inside an npm script overrides the same variable set by the caller: `NG_ALLOWED_HOSTS=store.example.com npm run serve:ssr` keeps `localhost` when the script sets `NG_ALLOWED_HOSTS=localhost`. Edit the script or start the server directly. `localhost` and `127.0.0.1` are different hostnames; `*.example.com` allows subdomains. A rejected host logs `ERROR: URL with hostname "<host>" is not allowed.` and the default Spartacus server responds with `500`.
+
 ### Prerender configuration
 
 Set `SERVER_REQUEST_ORIGIN` to the application's public origin when prerendering. There is no incoming HTTP request from which Spartacus can infer it. This is separate from Angular's host allowlist. For the repository demo, run:

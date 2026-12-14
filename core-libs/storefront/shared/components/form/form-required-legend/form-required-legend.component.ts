@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { I18nModule } from '@spartacus/core';
 
 /**
@@ -21,5 +21,7 @@ export class FormRequiredLegendComponent {
   /**
    * Form Legend translation (defaulted to 'formLegend.required')
    */
-  @Input() formLegendTranslation?: string = 'formLegend.required';
+  readonly formLegendTranslation = input<string | undefined>(
+    'formLegend.required'
+  );
 }

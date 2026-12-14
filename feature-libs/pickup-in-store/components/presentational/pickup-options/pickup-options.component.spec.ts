@@ -44,7 +44,7 @@ describe('PickupOptionsComponent', () => {
   });
 
   it('should select tab to the selected option whenever it changes', () => {
-    component.selectedOption = 'delivery';
+    fixture.componentRef.setInput('selectedOption', 'delivery');
     component.ngOnChanges();
     fixture.detectChanges();
     let activeTab = fixture.debugElement.queryAll(
@@ -54,7 +54,7 @@ describe('PickupOptionsComponent', () => {
 
     const tabComponent = component.tabComponent();
     vi.spyOn(<any>tabComponent, 'select');
-    component.selectedOption = 'pickup';
+    fixture.componentRef.setInput('selectedOption', 'pickup');
     component.ngOnChanges();
     fixture.detectChanges();
     expect(tabComponent?.select).toHaveBeenCalledWith(
@@ -81,7 +81,7 @@ describe('PickupOptionsComponent', () => {
   });
 
   it('should disable tabs if disabledControls is true', () => {
-    component.disableControls = true;
+    fixture.componentRef.setInput('disableControls', true);
     fixture.detectChanges();
     component.ngOnChanges();
     const tabs = fixture.debugElement.queryAll(
@@ -92,7 +92,7 @@ describe('PickupOptionsComponent', () => {
 
   describe('template', () => {
     it('should show delivery option', () => {
-      component.selectedOption = 'delivery';
+      fixture.componentRef.setInput('selectedOption', 'delivery');
       fixture.detectChanges();
 
       const panel = fixture.debugElement.query(
@@ -102,7 +102,7 @@ describe('PickupOptionsComponent', () => {
     });
 
     it('should show pickup option and select store when no display location is set', () => {
-      component.selectedOption = 'pickup';
+      fixture.componentRef.setInput('selectedOption', 'pickup');
       fixture.detectChanges();
 
       const panel = fixture.debugElement.query(
@@ -112,7 +112,7 @@ describe('PickupOptionsComponent', () => {
     });
 
     it('should show pickup option and change store when display location is set', () => {
-      component.selectedOption = 'pickup';
+      fixture.componentRef.setInput('selectedOption', 'pickup');
       component.displayPickupLocation = 'Test location';
       fixture.detectChanges();
 
@@ -159,7 +159,7 @@ describe('PickupOptionsComponent', () => {
     it('should call onPickupLocationChange when the change store button is clicked', () => {
       fixture.detectChanges();
       vi.spyOn(component, 'onPickupLocationChange');
-      component.selectedOption = 'pickup';
+      fixture.componentRef.setInput('selectedOption', 'pickup');
       component.displayPickupLocation = 'Test location';
       component.ngOnChanges();
       fixture.detectChanges();

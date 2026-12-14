@@ -12,6 +12,7 @@ import {
   OnChanges,
   SimpleChanges,
   inject,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -73,7 +74,7 @@ export class ProductListItemComponent implements OnChanges {
   /**
    * The index of the item in the product list.
    */
-  @Input() itemIndex?: number;
+  readonly itemIndex = input<number>();
 
   constructor() {
     useFeatureStyles('productListItemSummaryReadMore');

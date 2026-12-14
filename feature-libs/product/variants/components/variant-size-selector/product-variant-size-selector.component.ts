@@ -9,7 +9,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  Input,
   input,
 } from '@angular/core';
 import {
@@ -41,8 +40,7 @@ export class ProductVariantSizeSelectorComponent {
 
   readonly product = input<Product>();
 
-  @Input()
-  variants: BaseOption;
+  readonly variants = input<BaseOption>();
 
   changeSize(code: string): null {
     if (code) {

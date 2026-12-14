@@ -337,7 +337,7 @@ describe('ListComponent', () => {
           key: 'organization.add',
         });
         component.createButtonType = service.getCreateButtonType();
-        component.hideAddButton = false;
+        fixture.componentRef.setInput('hideAddButton', false);
         fixture.detectChanges();
 
         let hlink = el.query(By.css('a.button.primary.create'));
@@ -355,7 +355,7 @@ describe('ListComponent', () => {
           key: 'organization.manageUsers',
         });
         component.createButtonType = service.getCreateButtonType();
-        component.hideAddButton = false;
+        fixture.componentRef.setInput('hideAddButton', false);
         fixture.detectChanges();
 
         let hlink = el.query(By.css('a.button.primary.create'));
@@ -371,7 +371,7 @@ describe('ListComponent', () => {
     describe('it should not show create functionality', () => {
       it('it should not show Hyperlink', () => {
         service.getCreateButtonType = vi.fn().mockReturnValue('LINK');
-        component.hideAddButton = true;
+        fixture.componentRef.setInput('hideAddButton', true);
         component.createButtonType = service.getCreateButtonType();
         fixture.detectChanges();
 
@@ -384,7 +384,7 @@ describe('ListComponent', () => {
       it('it should not show Button', () => {
         service.getCreateButtonType = vi.fn().mockReturnValue('BUTTON');
         component.createButtonType = service.getCreateButtonType();
-        component.hideAddButton = true;
+        fixture.componentRef.setInput('hideAddButton', true);
         fixture.detectChanges();
 
         let hlink = el.query(By.css('a.button.primary.create'));

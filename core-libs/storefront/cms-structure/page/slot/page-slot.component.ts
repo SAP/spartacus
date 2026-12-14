@@ -15,6 +15,8 @@ import {
   OnInit,
   Renderer2,
   inject,
+  input,
+  model,
 } from '@angular/core';
 import {
   CmsService,
@@ -50,6 +52,10 @@ import { PageSlotService } from './page-slot.service';
   templateUrl: './page-slot.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [OutletDirective, ComponentWrapperDirective],
+  host: {
+    '[class.page-fold]': 'isPageFold()',
+    '[class.has-components]': 'hasComponents()',
+  },
 })
 export class PageSlotComponent implements OnInit, OnDestroy {
   protected cmsService = inject(CmsService);
@@ -83,7 +89,7 @@ export class PageSlotComponent implements OnInit, OnDestroy {
   /**
    * Indicates that the page slot is the last page slot above the fold.
    */
-  @HostBinding('class.page-fold') @Input() isPageFold = false;
+  readonly isPageFold = input(false);
 
   /**
    * Indicates that the components of the page slot haven't been loaded as long
@@ -95,7 +101,7 @@ export class PageSlotComponent implements OnInit, OnDestroy {
    * Indicates that the page slot doesn't contain any components. This is no
    * longer used in spartacus, but kept for backwards compatibility.
    */
-  @HostBinding('class.has-components') @Input() hasComponents = false;
+  readonly hasComponents = model(false);
 
   protected position$ = new BehaviorSubject<string | undefined>(undefined);
 
@@ -142,7 +148,9 @@ export class PageSlotComponent implements OnInit, OnDestroy {
 
     // host bindings
     this.pending = slot?.components?.length || 0;
-    this.hasComponents = slot?.components ? slot.components.length > 0 : false;
+    this.hasComponents.set(
+      slot?.components ? slot.components.length > 0 : false
+    );
     if (cls && cls !== this.class) {
       this.class = cls;
       // manually set classes for when change detection will not update host binding

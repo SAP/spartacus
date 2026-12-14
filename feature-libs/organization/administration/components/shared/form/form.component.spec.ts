@@ -59,7 +59,7 @@ describe('FormComponent', () => {
     organizationItemService = TestBed.inject(ItemService);
     messageService = TestBed.inject(MessageService);
     component = fixture.componentInstance;
-    component.i18nRoot = 'i18nRoot';
+    fixture.componentRef.setInput('i18nRoot', 'i18nRoot');
   });
 
   afterEach(() => {

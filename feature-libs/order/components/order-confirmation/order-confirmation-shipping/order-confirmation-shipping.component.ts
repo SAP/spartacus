@@ -9,10 +9,10 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  Input,
   OnDestroy,
   OnInit,
   inject,
+  model,
 } from '@angular/core';
 import { AbstractOrderContextDirective } from '@spartacus/cart/base/components';
 import {
@@ -65,7 +65,7 @@ export class OrderConfirmationShippingComponent implements OnInit, OnDestroy {
     }>
   >(OutletContextData, { optional: true });
 
-  @Input() showItemList: boolean = true;
+  readonly showItemList = model<boolean>(true);
 
   readonly cartOutlets = CartOutlets;
   readonly abstractOrderType = AbstractOrderType;
@@ -89,7 +89,7 @@ export class OrderConfirmationShippingComponent implements OnInit, OnDestroy {
     this.subscription.add(
       this.outlet?.context$.subscribe((context) => {
         if (context.showItemList !== undefined) {
-          this.showItemList = context.showItemList;
+          this.showItemList.set(context.showItemList);
         }
         if (context.order) {
           this.order$ = of(context.order);

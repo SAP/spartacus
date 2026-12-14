@@ -106,7 +106,7 @@ export class LockFocusDirective
     this.shouldLock = this.config?.lock;
 
     if (this.shouldLock) {
-      this.tabindex = 0;
+      this.tabindex.set(0);
 
       // Locked elements will be set to `autofocus` by default if it's not
       // been configured. This will ensure that autofocus kicks in upon unlock.

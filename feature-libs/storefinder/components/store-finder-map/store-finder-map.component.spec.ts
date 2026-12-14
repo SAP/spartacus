@@ -27,7 +27,7 @@ describe('StoreFinderMapComponent', () => {
 
     fixture = TestBed.createComponent(StoreFinderMapComponent);
     component = fixture.componentInstance;
-    component.locations = [];
+    fixture.componentRef.setInput('locations', []);
     component.mapElement = new ElementRef<HTMLElement>(mapDomElement);
     debugElement = fixture.debugElement;
     mapRendererService = debugElement.injector.get(GoogleMapRendererService);
@@ -43,7 +43,7 @@ describe('StoreFinderMapComponent', () => {
     vi.spyOn(mapRendererService, 'renderMap');
 
     // when locations are changed
-    component.locations = [location];
+    fixture.componentRef.setInput('locations', [location]);
     component.ngOnChanges({
       locations: new SimpleChange(null, location, false),
     });
@@ -61,7 +61,7 @@ describe('StoreFinderMapComponent', () => {
     vi.spyOn(mapRendererService, 'renderMap');
 
     // when locations are changed
-    component.locations = [location];
+    fixture.componentRef.setInput('locations', [location]);
     component.ngOnChanges({
       notLocation: new SimpleChange(undefined, null, false),
     });

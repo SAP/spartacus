@@ -1,4 +1,4 @@
-@for (consignment of consignments; track consignment) {
+@for (consignment of consignments(); track consignment) {
   <div class="cx-list row">
     <ng-template
       [cxOutlet]="OrderOutlets.ORDER_CONSIGNMENT"

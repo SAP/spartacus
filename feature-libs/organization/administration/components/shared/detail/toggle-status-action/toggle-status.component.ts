@@ -5,7 +5,7 @@
  */
 
 import { AsyncPipe } from '@angular/common';
-import { Component, Input, OnDestroy, inject, input } from '@angular/core';
+import { Component, OnDestroy, inject, input } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { LoadStatus } from '@spartacus/organization/administration/core';
 import { Observable, Subject, Subscription } from 'rxjs';
@@ -40,7 +40,7 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
    *
    * `[i18nRoot].messages.deactivate`
    */
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
 
   /**
    * The key input can be used to add a custom key.
@@ -52,7 +52,7 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
   /**
    * The disabled state is calculated but can be provided as well.
    */
-  @Input() disabled: boolean;
+  readonly disabled = input<boolean>();
 
   /**
    * resolves the current item.
@@ -75,11 +75,11 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
       if (!this.confirmation) {
         this.confirmation = this.messageService.add({
           message: {
-            key: this.i18nRoot + '.messages.deactivate',
+            key: this.i18nRoot() + '.messages.deactivate',
             params: { item },
           },
           messageTitle: {
-            key: this.i18nRoot + '.messages.deactivateTitle',
+            key: this.i18nRoot() + '.messages.deactivateTitle',
             params: { item },
           },
           confirm: {
@@ -109,7 +109,7 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
    */
   isDisabled(item: T): boolean {
     return (
-      this.disabled ??
+      this.disabled() ??
       (this.disableInfoService.isParentDisabled(item) ||
         this.disableInfoService.isRootUnit(item))
     );
@@ -140,7 +140,7 @@ export class ToggleStatusComponent<T extends BaseItem> implements OnDestroy {
   protected notify(item: T) {
     this.messageService.add({
       message: {
-        key: `${this.i18nRoot}.messages.${
+        key: `${this.i18nRoot()}.messages.${
           item.active ? 'confirmEnabled' : 'confirmDisabled'
         }`,
         params: { item },

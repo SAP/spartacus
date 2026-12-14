@@ -17,6 +17,8 @@ import {
   OnInit,
   inject,
   viewChild,
+  input,
+  model,
 } from '@angular/core';
 import {
   FormsModule,
@@ -83,10 +85,10 @@ export class AddToCartComponent implements OnInit, OnDestroy {
   });
 
   @Input() productCode: string;
-  @Input() showQuantity = true;
-  @Input() options: CartItemComponentOptions;
-  @Input() pickupStore: string | undefined;
-  @Input() savedCart: Cart | undefined;
+  readonly showQuantity = model(true);
+  readonly options = input<CartItemComponentOptions>();
+  readonly pickupStore = model<string>();
+  readonly savedCart = input<Cart>();
 
   /**
    * As long as we do not support #5026, we require product input, as we need
@@ -216,7 +218,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
     // Cart and order entry actions receive partial products whose price is
     // stored on the entry, rather than on product.price.
     return (
-      (Boolean(product.price) || this.options?.displayAddToCart === true) &&
+      (Boolean(product.price) || this.options()?.displayAddToCart === true) &&
       product.purchasable !== false
     );
   }
@@ -227,7 +229,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
     this.addToCartForm.controls['quantity'].setValue(1);
     this.inventoryThreshold = product.stock?.isValueRounded ?? false;
     if (this.productListItemContext) {
-      this.showQuantity = false;
+      this.showQuantity.set(false);
     }
 
     if (this.realTimeStockEnabled && product.sapUnit?.sapCode) {
@@ -275,7 +277,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
   addToCart() {
     let quantity = 0;
 
-    if (this.savedCart) {
+    if (this.savedCart()) {
       quantity = this.getQuantityFromSavedCart(this.productCode);
     } else {
       quantity = this.addToCartForm.get('quantity')?.value;
@@ -289,10 +291,11 @@ export class AddToCartComponent implements OnInit, OnDestroy {
       this.pickupOptionCompRef.instance.intendedPickupLocation$
         .pipe(take(1))
         .subscribe((intendedPickupLocation: any) => {
-          this.pickupStore =
+          this.pickupStore.set(
             intendedPickupLocation?.pickupOption === 'pickup'
               ? intendedPickupLocation.name
-              : undefined;
+              : undefined
+          );
         });
     }
 
@@ -303,7 +306,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
         this.activeCartService.addEntry(
           this.productCode,
           quantity,
-          this.pickupStore
+          this.pickupStore()
         );
 
         // A CartUiEventAddToCart is dispatched.  This event is intended for the UI
@@ -317,7 +320,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
             this.productCode,
             quantity,
             cartEntries.length,
-            this.pickupStore
+            this.pickupStore()
           )
         );
       });
@@ -358,7 +361,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
 
   protected getQuantityFromSavedCart(productCode: string): number {
     return (
-      this.savedCart?.entries?.find((e) => e?.product?.code === productCode)
+      this.savedCart()?.entries?.find((e) => e?.product?.code === productCode)
         ?.quantity ?? 0
     );
   }

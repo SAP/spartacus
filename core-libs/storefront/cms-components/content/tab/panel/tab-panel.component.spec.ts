@@ -59,7 +59,7 @@ describe('TabPanelComponent', () => {
   });
 
   it('should have correct attribues when is open in ACCORDIAN mode', () => {
-    component.mode = TAB_MODE.ACCORDIAN;
+    fixture.componentRef.setInput('mode', TAB_MODE.ACCORDIAN);
     fixture.detectChanges();
 
     const tabPanel = document.querySelector('div[role="region"]');

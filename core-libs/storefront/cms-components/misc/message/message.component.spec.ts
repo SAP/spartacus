@@ -86,7 +86,10 @@ describe('MessageComponent', () => {
   });
 
   it('should return proper css class base on type from input', () => {
-    component.type = GlobalMessageType.MSG_TYPE_CONFIRMATION;
+    fixture.componentRef.setInput(
+      'type',
+      GlobalMessageType.MSG_TYPE_CONFIRMATION
+    );
     fixture.detectChanges();
 
     expect(component.getCssClassesForMessage).toEqual(mockCssClassForMessage);
@@ -111,7 +114,10 @@ describe('MessageComponent', () => {
   });
 
   it('should return proper icon type base on type from input', () => {
-    component.type = GlobalMessageType.MSG_TYPE_CONFIRMATION;
+    fixture.componentRef.setInput(
+      'type',
+      GlobalMessageType.MSG_TYPE_CONFIRMATION
+    );
     fixture.detectChanges();
 
     expect(component.getIconType).toEqual(ICON_TYPE.SUCCESS);
@@ -138,7 +144,7 @@ describe('MessageComponent', () => {
   });
 
   it('should show message component with text in header', () => {
-    component.text = 'Test';
+    fixture.componentRef.setInput('text', 'Test');
     fixture.detectChanges();
 
     const text = el.query(

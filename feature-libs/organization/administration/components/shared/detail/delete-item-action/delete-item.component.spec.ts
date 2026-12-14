@@ -50,7 +50,7 @@ describe('DeleteItemComponent', () => {
 
     fixture = TestBed.createComponent(DeleteItemComponent);
     component = fixture.componentInstance;
-    component.i18nRoot = 'testRoot';
+    fixture.componentRef.setInput('i18nRoot', 'testRoot');
     fixture.detectChanges();
   });
 
@@ -110,7 +110,7 @@ describe('DeleteItemComponent', () => {
       const eventData: Subject<ConfirmationMessageData> = new Subject();
       vi.spyOn(messageService, 'add').mockReturnValue(eventData);
       const mockItem = { code: 'b2', active: true };
-      component.additionalParam = 'unitId';
+      fixture.componentRef.setInput('additionalParam', 'unitId');
       component.delete(mockItem);
       eventData.next({ confirm: true });
       expect(organizationItemService.delete).toHaveBeenCalledWith(

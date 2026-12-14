@@ -8,7 +8,6 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnInit,
   inject,
   input,
@@ -79,14 +78,14 @@ export class UnitFormComponent implements OnInit {
 
   readonly i18nRoot = input('orgUnit');
 
-  @Input() createChildUnit = false;
+  readonly createChildUnit = input(false);
 
   form: UntypedFormGroup | null = this.itemService.getForm();
 
   units$: Observable<B2BUnitNode[] | undefined> = this.itemService.unit$.pipe(
     tap((unit) => {
       this.form?.get('parentOrgUnit.uid')?.setValue(unit);
-      if (this.createChildUnit) {
+      if (this.createChildUnit()) {
         this.form?.get('parentOrgUnit')?.disable();
       }
     }),

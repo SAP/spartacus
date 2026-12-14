@@ -103,7 +103,7 @@ describe('CSAgentLoginFormComponent', () => {
   });
 
   it('should display spinner when login is running', () => {
-    component.csAgentTokenLoading = true;
+    fixture.componentRef.setInput('csAgentTokenLoading', true);
     fixture.detectChanges();
 
     expect(el.query(By.css('cx-dot-spinner'))).toBeTruthy();
@@ -111,7 +111,7 @@ describe('CSAgentLoginFormComponent', () => {
   });
 
   it('should not display spinner when login is not running', () => {
-    component.csAgentTokenLoading = false;
+    fixture.componentRef.setInput('csAgentTokenLoading', false);
     fixture.detectChanges();
 
     expect(el.query(By.css('div.spinner'))).toBeFalsy();

@@ -1,4 +1,4 @@
-@if (!csAgentTokenLoading) {
+@if (!csAgentTokenLoading()) {
   <form (ngSubmit)="onSubmit()" [formGroup]="csAgentLoginForm">
     <span class="label-content">
       {{ 'asm.loginForm.userId.label' | cxTranslate }}
@@ -53,7 +53,7 @@
   </form>
 }
 
-@if (csAgentTokenLoading) {
+@if (csAgentTokenLoading()) {
   <cx-dot-spinner
     aria-hidden="false"
     [attr.aria-label]="'common.loading' | cxTranslate"

@@ -206,7 +206,7 @@ describe('WishListItemComponent', () => {
   });
 
   it('should disable remove link when loading', () => {
-    component.isLoading = true;
+    fixture.componentRef.setInput('isLoading', true);
     fixture.detectChanges();
 
     expect(

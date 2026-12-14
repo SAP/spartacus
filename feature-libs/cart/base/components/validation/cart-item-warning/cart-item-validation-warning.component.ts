@@ -9,7 +9,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  Input,
+  input,
 } from '@angular/core';
 import { FeatureToggles, TranslatePipe } from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
@@ -33,8 +33,7 @@ export class CartItemValidationWarningComponent {
   private featureToggles = inject(FeatureToggles);
   protected cartConfigService = inject(CartConfigService);
 
-  @Input()
-  code: string;
+  readonly code = input<string>();
 
   iconTypes = ICON_TYPE;
   isVisible = true;
@@ -54,7 +53,7 @@ export class CartItemValidationWarningComponent {
         modificationList.find((modification) =>
           cartModificationMatchesCode(
             modification,
-            this.code,
+            this.code(),
             this.displayBackendMessages
           )
         )

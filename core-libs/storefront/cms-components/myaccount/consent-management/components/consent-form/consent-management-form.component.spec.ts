@@ -36,8 +36,8 @@ describe('ConsentManagementFormComponent', () => {
     fixture = TestBed.createComponent(ConsentManagementFormComponent);
     component = fixture.componentInstance;
     component.consentTemplate = {};
-    component.requiredConsents = [];
-    component.consent = null;
+    fixture.componentRef.setInput('requiredConsents', []);
+    fixture.componentRef.setInput('consent', null);
     el = fixture.debugElement;
   });
 
@@ -79,7 +79,9 @@ describe('ConsentManagementFormComponent', () => {
     describe('ngOnInit', () => {
       describe('when anonymous consents feature is enabled and consent is provided', () => {
         it('should set consentGiven according to the state of the provided consent', () => {
-          component.consent = { consentState: ANONYMOUS_CONSENT_STATUS.GIVEN };
+          fixture.componentRef.setInput('consent', {
+            consentState: ANONYMOUS_CONSENT_STATUS.GIVEN,
+          });
           component.ngOnInit();
           expect(component.consentGiven).toEqual(true);
         });
@@ -133,17 +135,21 @@ describe('ConsentManagementFormComponent', () => {
     describe('isRequired', () => {
       it('should return TRUE if the id is included in the required array', () => {
         const templateId = 'TEMPLATE_ID';
-        component.requiredConsents = [templateId, 'OTHER1', 'OTHER2'];
+        fixture.componentRef.setInput('requiredConsents', [
+          templateId,
+          'OTHER1',
+          'OTHER2',
+        ]);
 
         expect(component.isRequired(templateId)).toBeTruthy();
       });
       it('should return FALSE if the id is NOT included in the required array', () => {
         const templateId = 'TEMPLATE_ID';
-        component.requiredConsents = ['OTHER1', 'OTHER2'];
+        fixture.componentRef.setInput('requiredConsents', ['OTHER1', 'OTHER2']);
 
         expect(component.isRequired(templateId)).toBeFalsy();
 
-        component.requiredConsents = [];
+        fixture.componentRef.setInput('requiredConsents', []);
         expect(component.isRequired(templateId)).toBeFalsy();
       });
     });
@@ -168,7 +174,9 @@ describe('ConsentManagementFormComponent', () => {
       });
       it('should disable required consents', () => {
         component.consentTemplate = mockConsentTemplate;
-        component.requiredConsents = [mockConsentTemplate.id];
+        fixture.componentRef.setInput('requiredConsents', [
+          mockConsentTemplate.id,
+        ]);
 
         fixture.detectChanges();
 

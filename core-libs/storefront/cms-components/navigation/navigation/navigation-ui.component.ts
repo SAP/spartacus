@@ -10,7 +10,6 @@ import {
   Component,
   ElementRef,
   EventEmitter,
-  HostBinding,
   HostListener,
   inject,
   Input,
@@ -18,6 +17,7 @@ import {
   OnInit,
   Renderer2,
   input,
+  model,
 } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { FeatureToggles, TranslatePipe, WindowRef } from '@spartacus/core';
@@ -48,6 +48,10 @@ const ARIA_EXPANDED_ATTR = 'aria-expanded';
     AsyncPipe,
     TranslatePipe,
   ],
+  host: {
+    '[class.flyout]': 'flyout()',
+    '[class.is-open]': 'isOpen()',
+  },
 })
 export class NavigationUIComponent implements OnInit, OnDestroy {
   private router = inject(Router);
@@ -88,9 +92,9 @@ export class NavigationUIComponent implements OnInit, OnDestroy {
    * If flyout is set to true, the
    * nested child navigation nodes will only appear on hover or focus.
    */
-  @Input() @HostBinding('class.flyout') flyout = true;
+  readonly flyout = input(true);
 
-  @Input() @HostBinding('class.is-open') isOpen = false;
+  readonly isOpen = model(false);
 
   private openNodes: HTMLElement[] = [];
   private subscriptions = new Subscription();
@@ -388,14 +392,14 @@ export class NavigationUIComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.isOpen = this.openNodes.length > 0;
+    this.isOpen.set(this.openNodes.length > 0);
   }
 
   /**
    * Restores default tabbing order for non flyout navigation.
    */
   getTabIndex(node: NavigationNode, depth: number): 0 | -1 {
-    if (!this.flyout) {
+    if (!this.flyout()) {
       return 0;
     }
     return depth > 0 && !node?.children ? -1 : 0;

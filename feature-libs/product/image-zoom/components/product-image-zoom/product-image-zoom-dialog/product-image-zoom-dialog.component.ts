@@ -9,8 +9,8 @@ import {
   Component,
   ElementRef,
   HostListener,
-  Input,
   inject,
+  model,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import {
@@ -46,7 +46,7 @@ export class ProductImageZoomDialogComponent {
     focusOnEscape: true,
   };
 
-  @Input() galleryIndex: number;
+  readonly galleryIndex = model<number>();
 
   @HostListener('click', ['$event'])
   handleClick(event: UIEvent): void {

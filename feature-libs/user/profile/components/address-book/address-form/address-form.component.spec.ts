@@ -216,7 +216,7 @@ describe('AddressFormComponent', () => {
     fixture = TestBed.createComponent(AddressFormComponent);
     component = fixture.componentInstance;
     controls = component.addressForm.controls;
-    component.showTitleCode = true;
+    fixture.componentRef.setInput('showTitleCode', true);
 
     vi.spyOn(component.submitAddress, 'emit');
     vi.spyOn(component.backToAddress, 'emit');
@@ -399,7 +399,7 @@ describe('AddressFormComponent', () => {
   });
 
   it('should toggleDefaultAddress() adapt control value', () => {
-    component.setAsDefaultField = true;
+    fixture.componentRef.setInput('setAsDefaultField', true);
     vi.spyOn(userAddressService, 'getAddresses').mockReturnValue(
       of([mockAddress])
     );
@@ -579,7 +579,7 @@ describe('AddressFormComponent', () => {
 
   describe('UI cancel button', () => {
     it('should show the "Back to cart", if it is provided as an input', () => {
-      component.cancelBtnLabel = 'Back to cart';
+      fixture.componentRef.setInput('cancelBtnLabel', 'Back to cart');
       fixture.detectChanges();
       expect(
         // eslint-disable-next-line no-restricted-syntax
@@ -590,7 +590,10 @@ describe('AddressFormComponent', () => {
     });
 
     it('should show the "Choose Address", if there is no "cancelBtnLabel" input provided', () => {
-      component.cancelBtnLabel = undefined as unknown as string;
+      fixture.componentRef.setInput(
+        'cancelBtnLabel',
+        undefined as unknown as string
+      );
       fixture.detectChanges();
       expect(
         // eslint-disable-next-line no-restricted-syntax
@@ -611,13 +614,13 @@ describe('AddressFormComponent', () => {
     });
 
     it('should not create back button when "showCancelBtn" is false', () => {
-      component.showCancelBtn = false;
+      fixture.componentRef.setInput('showCancelBtn', false);
       fixture.detectChanges();
       expect(getBackBtn()).toBeNull();
     });
 
     it('should create back button when "showCancelBtn" is true', () => {
-      component.showCancelBtn = true;
+      fixture.componentRef.setInput('showCancelBtn', true);
       fixture.detectChanges();
       expect(getBackBtn()).toBeDefined();
     });

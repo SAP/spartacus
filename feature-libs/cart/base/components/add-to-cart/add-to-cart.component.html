@@ -1,6 +1,6 @@
 @if (productCode) {
   <form [formGroup]="addToCartForm" (submit)="addToCart()">
-    @if (showQuantity) {
+    @if (showQuantity()) {
       <div class="quantity">
         <label>{{ 'addToCart.quantityFull' | cxTranslate }}</label>
         <div class="cx-counter-stock">
@@ -35,7 +35,7 @@
       <button
         #addToCartDialogTriggerEl
         [class]="
-          options?.displayAddToCart
+          options()?.displayAddToCart
             ? 'btn btn-tertiary'
             : 'btn btn-primary btn-block'
         "
@@ -50,14 +50,15 @@
         "
       >
         @if (
-          options?.addToCartString === ('addToCart.buyItAgain' | cxTranslate) &&
-          !unavailable
+          options()?.addToCartString ===
+            ('addToCart.buyItAgain' | cxTranslate) && !unavailable
         ) {
           <span class="repeat-icon"><cx-icon [type]="iconTypes.REPEAT" /></span>
         }
         <span
           [class]="
-            options?.addToCartString === ('addToCart.buyItAgain' | cxTranslate)
+            options()?.addToCartString ===
+            ('addToCart.buyItAgain' | cxTranslate)
               ? 'buyItAgainLink'
               : ''
           "
@@ -65,7 +66,7 @@
           {{
             unavailable
               ? ('addToCart.unavailable' | cxTranslate)
-              : (options?.addToCartString ??
+              : (options()?.addToCartString ??
                 ('addToCart.addToCart' | cxTranslate))
           }}
         </span>

@@ -1,4 +1,4 @@
-@if (text) {
+@if (text()) {
   <span [innerHTML]="textToShow"></span>
   @if (showMore) {
     <button
@@ -9,9 +9,9 @@
           ? (ariaLabelKey!
             | cxTranslate
               : {
-                  attribute: attributeLabel,
-                  value: valueLabel,
-                  item: itemLabel,
+                  attribute: attributeLabel(),
+                  value: valueLabel(),
+                  item: itemLabel(),
                 })
           : null
       "

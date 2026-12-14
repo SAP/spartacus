@@ -11,20 +11,20 @@
       </span>
 
       <span class="cx-message-text">
-        {{ text }}
+        {{ text() }}
       </span>
 
       @if (accordionText) {
         <button
-          (click)="showBody = !showBody"
-          [attr.aria-expanded]="showBody"
+          (click)="showBody.set(!showBody())"
+          [attr.aria-expanded]="showBody()"
           [attr.aria-label]="accordionText"
           class="cx-message-accordion-button link cx-action-link"
           type="button"
         >
           {{ accordionText }}
           <cx-icon
-            [type]="showBody ? 'CARET_UP' : 'CARET_DOWN'"
+            [type]="showBody() ? 'CARET_UP' : 'CARET_DOWN'"
             class="cx-message-accordion-icon"
           />
         </button>
@@ -55,7 +55,7 @@
       }
     </div>
 
-    @if (showBody || !accordionText) {
+    @if (showBody() || !accordionText) {
       <div class="cx-message-body">
         <ng-content />
       </div>

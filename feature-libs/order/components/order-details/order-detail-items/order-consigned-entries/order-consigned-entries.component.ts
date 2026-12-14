@@ -38,7 +38,7 @@ import { ConsignmentTrackingComponent } from '../consignment-tracking/consignmen
   ],
 })
 export class OrderConsignedEntriesComponent {
-  @Input() consignments: Consignment[];
+  readonly consignments = input<Consignment[]>();
   @Input() order: Order;
   readonly enableAddToCart = input<boolean>();
   readonly buyItAgainTranslation = input<string>();

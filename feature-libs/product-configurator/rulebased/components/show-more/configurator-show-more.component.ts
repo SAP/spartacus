@@ -9,7 +9,6 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  Input,
   inject,
   input,
 } from '@angular/core';
@@ -29,7 +28,7 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
   textToShow: string;
   textNormalized: string;
 
-  @Input() text: string;
+  readonly text = input<string>();
   readonly textSize = input(60);
   readonly productName = input<string>();
   readonly tabIndex = input(-1);
@@ -37,17 +36,17 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
    * Label of the attribute the description belongs to. Used for the
    * accessible name of the show more/less button.
    */
-  @Input() attributeLabel?: string;
+  readonly attributeLabel = input<string>();
   /**
    * Label of the attribute value the description belongs to. Used for the
    * accessible name of the show more/less button, together with `attributeLabel`.
    */
-  @Input() valueLabel?: string;
+  readonly valueLabel = input<string>();
   /**
    * Label of the item (product) the description belongs to. Used for the
    * accessible name of the show more/less button, together with `attributeLabel`.
    */
-  @Input() itemLabel?: string;
+  readonly itemLabel = input<string>();
 
   /**
    * Translation key for the accessible name of the show more/less button.
@@ -55,21 +54,21 @@ export class ConfiguratorShowMoreComponent implements AfterViewInit {
    * @returns Translation key, or `undefined` if no attribute label is provided
    */
   get ariaLabelKey(): string | undefined {
-    if (!this.attributeLabel) {
+    if (!this.attributeLabel()) {
       return undefined;
     }
     const moreOrLess = this.showHiddenText ? 'showLess' : 'showMore';
     let descriptionType = 'AttributeDescription';
-    if (this.valueLabel) {
+    if (this.valueLabel()) {
       descriptionType = 'ValueDescription';
-    } else if (this.itemLabel) {
+    } else if (this.itemLabel()) {
       descriptionType = 'ItemDescription';
     }
     return `configurator.a11y.${moreOrLess}${descriptionType}`;
   }
 
   ngAfterViewInit(): void {
-    this.textNormalized = this.normalize(this.text);
+    this.textNormalized = this.normalize(this.text());
 
     if (this.textNormalized.length > this.textSize()) {
       this.showMore = true;

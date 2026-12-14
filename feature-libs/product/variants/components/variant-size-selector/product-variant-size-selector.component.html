@@ -6,12 +6,15 @@
       (change)="changeSize($event.target.value)"
       class="form-control variant-select"
     >
-      @for (v of variants?.options; track v; let i = $index) {
+      @for (v of variants()?.options; track v; let i = $index) {
         <option
           value="{{ v.code }}"
           [attr.aria-label]="
-            ariaLabel$(v.variantOptionQualifiers, i, variants?.options?.length)
-              | async
+            ariaLabel$(
+              v.variantOptionQualifiers,
+              i,
+              variants()?.options?.length
+            ) | async
           "
           [selected]="v.code === product()?.code"
         >

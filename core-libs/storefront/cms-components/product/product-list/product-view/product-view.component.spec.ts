@@ -32,7 +32,7 @@ describe('ProductViewComponent in product-list', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ProductViewComponent);
     component = fixture.componentInstance;
-    component.mode = ViewModes.List;
+    fixture.componentRef.setInput('mode', ViewModes.List);
     fixture.detectChanges();
   });
 
@@ -47,7 +47,7 @@ describe('ProductViewComponent in product-list', () => {
   });
 
   it('should emit list sort event', () => {
-    component.mode = ViewModes.Grid;
+    fixture.componentRef.setInput('mode', ViewModes.Grid);
     vi.spyOn(component.modeChange, 'emit');
     component.changeMode();
     expect(component.modeChange.emit).toHaveBeenCalledWith(ViewModes.List);
@@ -58,7 +58,7 @@ describe('ProductViewComponent in product-list', () => {
   });
 
   it('should return list viewmode', () => {
-    component.mode = ViewModes.List;
+    fixture.componentRef.setInput('mode', ViewModes.List);
     expect(component.viewMode).toEqual(component.iconTypes.GRID);
   });
 });

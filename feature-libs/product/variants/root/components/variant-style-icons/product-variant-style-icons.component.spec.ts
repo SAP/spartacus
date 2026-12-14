@@ -56,7 +56,7 @@ describe('ProductVariantStyleIconsComponent', () => {
     fixture = TestBed.createComponent(ProductVariantStyleIconsComponent);
     component = fixture.componentInstance;
 
-    component.variants = mockVariants;
+    fixture.componentRef.setInput('variants', mockVariants);
 
     fixture.detectChanges();
   });
@@ -73,7 +73,7 @@ describe('ProductVariantStyleIconsComponent', () => {
 
   it('should get variant url for thumbnail type of qualifier', () => {
     const thumbnailUrl = component.getVariantThumbnailUrl(
-      component.variants[0].variantOptionQualifiers
+      component.variants()[0].variantOptionQualifiers
     );
 
     expect(thumbnailUrl).toEqual(

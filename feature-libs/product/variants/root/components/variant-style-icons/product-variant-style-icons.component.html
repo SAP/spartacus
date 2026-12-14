@@ -1,6 +1,6 @@
-@if (variants && variants.length) {
+@if (variants()?.length) {
   <ul class="variant-list">
-    @for (v of variants; track v) {
+    @for (v of variants(); track v) {
       <li>
         <img
           [attr.src]="getVariantThumbnailUrl(v.variantOptionQualifiers)"
