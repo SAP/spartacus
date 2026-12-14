@@ -5,6 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
+import { ListboxValueChangeEvent } from '@angular/cdk/listbox';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -66,6 +67,16 @@ function createValue(
       : undefined,
   };
   return value;
+}
+
+function createListboxValueChangeEvent(
+  value: readonly string[]
+): ListboxValueChangeEvent<string> {
+  return {
+    value,
+    listbox: {} as ListboxValueChangeEvent<string>['listbox'],
+    option: null,
+  };
 }
 
 @Component({
@@ -456,6 +467,172 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       component.attribute.values = [];
       expect(component.getSelectedValueDescription()).toBe('');
     });
+
+    it('should return description of the selected value when present', () => {
+      createComponentWithData();
+      const values = component.attribute.values;
+      if (values) {
+        values[0].description = 'Selected value description';
+      } else {
+        fail(ATTRIBUTE_VALUES_MISSING);
+      }
+      expect(component.getSelectedValueDescription()).toBe(
+        'Selected value description'
+      );
+    });
+  });
+
+  describe('component API', () => {
+    beforeEach(() => {
+      createComponentWithData();
+      fixture.detectChanges();
+    });
+
+    it('should return empty listbox value when no option is selected', () => {
+      const values = component.attribute.values;
+      if (values) {
+        values.forEach((v) => (v.selected = false));
+      } else {
+        fail(ATTRIBUTE_VALUES_MISSING);
+      }
+      expect(component.value).toEqual([]);
+    });
+
+    it('should return selected value code in listbox value', () => {
+      expect(component.value).toEqual([Configurator.RetractValueCode]);
+    });
+
+    it('should return empty selected-value aria-label when nothing is selected', () => {
+      const values = component.attribute.values;
+      if (values) {
+        values.forEach((v) => (v.selected = false));
+      } else {
+        fail(ATTRIBUTE_VALUES_MISSING);
+      }
+      expect(component.getSelectedValueAriaLabel({})).toBe('');
+    });
+
+    it('should prefix positive option prices with a plus sign', () => {
+      const value = createValue('price-pos', 'priced', false, true);
+      value.valuePrice = {
+        currencyIso: 'EUR',
+        formattedValue: '€10.00',
+        value: 10,
+      };
+      expect(component.getOptionPriceDisplay(value, {})).toBe('+€10.00');
+    });
+
+    it('should not prefix negative option prices with a plus sign', () => {
+      const value = createValue('price-neg', 'discount', false);
+      value.valuePrice = {
+        currencyIso: 'EUR',
+        formattedValue: '-€5.00',
+        value: -5,
+      };
+      expect(component.getOptionPriceDisplay(value, {})).toBe('-€5.00');
+    });
+
+    it('should hide option price for selected values', () => {
+      const value = createValue('sel', 'selected', true, true);
+      expect(component.getOptionPriceDisplay(value, {})).toBeUndefined();
+    });
+
+    it('should persist selection via selectOption and close the panel', () => {
+      component.ownerKey = ownerKey;
+      component.isOpen = true;
+      vi.spyOn(component['configuratorCommonsService'], 'updateConfiguration');
+
+      component.selectOption('2');
+
+      expect(component.attributeDropDownForm.value).toBe('2');
+      expect(
+        component['configuratorCommonsService'].updateConfiguration
+      ).toHaveBeenCalled();
+      expect(component.isOpen).toBe(false);
+    });
+
+    it('should delegate listbox value changes to selectOption', () => {
+      const selectSpy = vi.spyOn(component, 'selectOption');
+      component.onValueChange(createListboxValueChangeEvent(['3']));
+      expect(selectSpy).toHaveBeenCalledWith('3');
+    });
+
+    it('should ignore listbox changes without a value', () => {
+      const selectSpy = vi.spyOn(component, 'selectOption');
+      component.onValueChange(createListboxValueChangeEvent([]));
+      expect(selectSpy).not.toHaveBeenCalled();
+    });
+
+    it('should close an open panel when toggle is called again', () => {
+      component.isOpen = true;
+      component.toggle();
+      expect(component.isOpen).toBe(false);
+    });
+
+    it('should no-op close when the panel is already closed', () => {
+      component.isOpen = false;
+      component.close();
+      expect(component.isOpen).toBe(false);
+    });
+
+    it('should close on Escape in the overlay', () => {
+      component.isOpen = true;
+      const event = new KeyboardEvent('keydown', { key: 'Escape' });
+      vi.spyOn(event, 'preventDefault');
+      component.onOverlayKeydown(event);
+      expect(event.preventDefault).toHaveBeenCalled();
+      expect(component.isOpen).toBe(false);
+    });
+
+    it('should mark keyboard open when Enter is pressed on the trigger', () => {
+      TestBed.inject(MockFeatureTogglesController).set(
+        'productConfiguratorDropDownList',
+        true
+      );
+      fixture.detectChanges();
+      component.onTriggerKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+      component.toggle();
+      expect(component.panelArrowKeyNavigation).toBe(true);
+    });
+
+    it('should mark keyboard open when Space is pressed on the trigger', () => {
+      component.onTriggerKeydown(new KeyboardEvent('keydown', { key: ' ' }));
+      component.toggle();
+      expect(component.panelArrowKeyNavigation).toBe(true);
+    });
+
+    it('should enable panel arrow-key styling after vertical navigation', () => {
+      component.onPanelKeydown(
+        new KeyboardEvent('keydown', { key: 'ArrowDown' })
+      );
+      expect(component.panelArrowKeyNavigation).toBe(true);
+      component.onPanelKeydown(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
+      expect(component.panelArrowKeyNavigation).toBe(true);
+    });
+
+    it('should ignore non-Escape keys on the overlay', () => {
+      component.isOpen = true;
+      component.onOverlayKeydown(new KeyboardEvent('keydown', { key: 'Tab' }));
+      expect(component.isOpen).toBe(true);
+    });
+
+    it('should disable panel arrow-key styling on pointer use', () => {
+      component.panelArrowKeyNavigation = true;
+      component.onPanelPointerDown();
+      expect(component.panelArrowKeyNavigation).toBe(false);
+    });
+
+    it('should skip panel focus when the overlay closes before the next render', () => {
+      TestBed.inject(MockFeatureTogglesController).set(
+        'productConfiguratorDropDownList',
+        true
+      );
+      fixture.detectChanges();
+      component.toggle();
+      component.close();
+      fixture.detectChanges();
+      expect(component.isOpen).toBe(false);
+    });
   });
 
   describe('Rendering for additional value', () => {
@@ -688,7 +865,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
           expect,
           htmlElem,
           'button',
-          'cx-dropdown-trigger',
+          'cx-trigger',
           0,
           'aria-haspopup',
           'listbox'
@@ -701,7 +878,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
           getOverlayContainerElement(),
-          '.cx-dropdown-panel[cdklistbox]'
+          '.cx-panel[cdklistbox]'
         );
       });
 
@@ -725,7 +902,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
           expect,
           getOverlayContainerElement(),
-          '.cx-dropdown-panel'
+          '.cx-panel'
         );
       });
 
@@ -745,7 +922,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
           getOverlayContainerElement(),
-          '.cx-dropdown-option-price'
+          '.cx-option-price'
         );
       });
 
@@ -763,7 +940,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         component.toggle();
         fixture.detectChanges();
         const priceEls = getOverlayContainerElement().querySelectorAll(
-          '.cx-dropdown-option[aria-selected="true"] .cx-dropdown-option-price'
+          '.cx-option[aria-selected="true"] .cx-option-price'
         );
         expect(priceEls.length).toBe(0);
       });
@@ -774,7 +951,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
           getOverlayContainerElement(),
-          'li.cx-dropdown-option.cdk-option'
+          'li.cx-option.cdk-option'
         );
       });
 
@@ -794,7 +971,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
           expect,
           htmlElem,
           'button',
-          'cx-dropdown-trigger',
+          'cx-trigger',
           0,
           'aria-label',
           'configurator.a11y.selectedValueOfAttributeFullWithPrice attribute:' +
@@ -819,7 +996,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
           expect,
           htmlElem,
           'button',
-          'cx-dropdown-trigger',
+          'cx-trigger',
           0,
           'data-selected-value-code',
           component.attribute.values?.[1]?.valueCode
@@ -843,7 +1020,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
           expect,
           getOverlayContainerElement(),
           'li',
-          'cx-dropdown-option',
+          'cx-option',
           1,
           'aria-label',
           'configurator.a11y.valueOfAttributeFullWithPrice attribute:' +

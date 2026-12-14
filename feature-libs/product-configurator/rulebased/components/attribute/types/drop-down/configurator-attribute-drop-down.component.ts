@@ -51,12 +51,16 @@ import { ConfiguratorAttributeQuantityService } from '../../quantity/configurato
 import { ConfiguratorAttributeSingleSelectionBaseComponent } from '../base/configurator-attribute-single-selection-base.component';
 import { ConfiguratorAttributeInputFieldComponent } from '../input-field/configurator-attribute-input-field.component';
 import { ConfiguratorAttributeNumericInputFieldComponent } from '../numeric-input-field/configurator-attribute-numeric-input-field.component';
+import { CONFIGURATOR_CDK_OVERLAY_PROVIDERS } from './cdk-overlay/configurator-cdk-overlay.providers';
 
 @Component({
   selector: 'cx-configurator-attribute-drop-down',
   templateUrl: './configurator-attribute-drop-down.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ConfiguratorAttributePriceChangeService],
+  providers: [
+    ConfiguratorAttributePriceChangeService,
+    ...CONFIGURATOR_CDK_OVERLAY_PROVIDERS,
+  ],
   imports: [
     NgIf,
     NgClass,
@@ -85,6 +89,15 @@ export class ConfiguratorAttributeDropDownComponent
   attributeDropDownForm = new UntypedFormControl('');
   group: string;
   isOpen = false;
+
+  /**
+   * When true, the CDK active list option shows Spartacus visual focus (keyboard use).
+   * Enabled when the panel is opened via Enter/Space on the trigger or after ArrowUp/ArrowDown in the list.
+   */
+  panelArrowKeyNavigation = false;
+
+  /** Set on trigger keydown so the ensuing click opens the panel in keyboard mode. */
+  private openPanelViaKeyboard = false;
 
   /** Width (px) applied to the overlay panel so it matches the trigger. */
   dropdownWidth = 0;
@@ -157,6 +170,8 @@ export class ConfiguratorAttributeDropDownComponent
       return;
     }
     this.dropdownWidth = this.dropdownTrigger?.offsetWidth ?? 0;
+    this.panelArrowKeyNavigation = this.openPanelViaKeyboard;
+    this.openPanelViaKeyboard = false;
     this.isOpen = true;
     afterNextRender(
       () => {
@@ -177,6 +192,7 @@ export class ConfiguratorAttributeDropDownComponent
       return;
     }
     this.isOpen = false;
+    this.panelArrowKeyNavigation = false;
 
     queueMicrotask(() => this.dropdownTrigger?.focus());
   }
@@ -189,6 +205,29 @@ export class ConfiguratorAttributeDropDownComponent
       event.preventDefault();
       this.close();
     }
+  }
+
+  /**
+   * Records keyboard activation on the trigger so open-via-Enter/Space shows the active-option ring.
+   */
+  onTriggerKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter' || event.key === ' ') {
+      this.openPanelViaKeyboard = true;
+    }
+  }
+
+  /**
+   * Enables the active-option focus ring after vertical listbox keyboard navigation.
+   */
+  onPanelKeydown(event: KeyboardEvent): void {
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      this.panelArrowKeyNavigation = true;
+    }
+  }
+
+  /** Turns off arrow-key focus styling when the user switches to pointer input. */
+  onPanelPointerDown(): void {
+    this.panelArrowKeyNavigation = false;
   }
 
   /**

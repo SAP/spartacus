@@ -28,7 +28,7 @@ const pdpQuantityStepperSelector =
 
 const variantCarouselSelector = '.cx-variant-carousel-container';
 
-const dropdownSelector = 'cx-dropdown-trigger';
+const dropdownSelector = 'cx-trigger';
 
 /**
  * ui types
@@ -367,7 +367,7 @@ export function selectDropDownAttributeValue(
     cy.get(`#${attributeId}.${dropdownSelector}`).click();
     cy.get(`#${attributeId}`)
       .closest('.cx-dropdown')
-      .find(`.cx-dropdown-panel li[data-value-code="${valueName}"]`)
+      .find(`.cx-panel li[data-value-code="${valueName}"]`)
       .click();
   });
 }

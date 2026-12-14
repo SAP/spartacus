@@ -1,22 +1,23 @@
 @use '@angular/cdk' as cdk;
 
-// CDK overlay base styles and portaled panel for the custom attribute drop-down
-// (`cx-configurator-attribute-drop-down`, `cdkConnectedOverlay`).
+// CDK overlay base styles (normally injected at runtime by OverlayContainer) and
+// portaled panel for the custom attribute drop-down (`cx-configurator-attribute-drop-down`,
+// `cdkConnectedOverlay`). Runtime injection is disabled on the drop-down component injector.
 @include cdk.overlay();
 
 .cdk-overlay-container {
-  .cdk-overlay-pane.cx-dropdown-overlay-pane {
+  .cdk-overlay-pane.cx-overlay-pane {
     &,
     &:focus,
     &:focus-visible,
-    .cx-dropdown-panel,
-    .cx-dropdown-panel:focus,
-    .cx-dropdown-panel:focus-visible {
+    .cx-panel,
+    .cx-panel:focus,
+    .cx-panel:focus-visible {
       outline: none;
       box-shadow: none;
     }
 
-    .cx-dropdown-panel {
+    .cx-panel {
       box-sizing: border-box;
       width: 100%;
       margin: 0;
@@ -27,7 +28,7 @@
       max-height: 200px;
       overflow-y: auto;
 
-      .cx-dropdown-option {
+      .cx-option {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -40,9 +41,19 @@
           border-block-end: none;
         }
 
-        &:active,
-        &.cdk-option-active {
+        &:active {
           background-color: var(--cx-color-ghost);
+        }
+
+        &.cdk-option-active {
+          outline: none;
+          box-shadow: none;
+        }
+
+        &:focus,
+        &:focus-visible {
+          outline: none;
+          box-shadow: none;
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -55,15 +66,23 @@
           font-weight: 600;
         }
 
-        .cx-dropdown-option-label {
+        .cx-option-label {
           flex: 1;
         }
 
-        .cx-dropdown-option-price {
+        .cx-option-price {
           color: var(--cx-color-secondary);
           margin-inline-start: 1rem;
           white-space: nowrap;
         }
+      }
+
+      // CDK sets `cdk-option-active` on open; ring + row highlight only after ArrowUp/Down.
+      &.cx-panel-arrow-nav .cx-option.cdk-option-active {
+        background-color: var(--cx-color-ghost);
+        outline: var(--cx-visual-focus-width, 2px) solid
+          var(--cx-color-visual-focus);
+        outline-offset: -2px;
       }
     }
   }

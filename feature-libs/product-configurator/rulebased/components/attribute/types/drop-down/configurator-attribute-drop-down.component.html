@@ -25,7 +25,7 @@
               #trigger="cdkOverlayOrigin"
               type="button"
               id="{{ createAttributeIdForConfigurator(attribute) }}"
-              class="form-control cx-dropdown-trigger"
+              class="form-control cx-trigger"
               [ngClass]="{
                 'cx-required-error-msg': (showRequiredErrorMessage$ | async),
               }"
@@ -38,9 +38,10 @@
               "
               aria-haspopup="listbox"
               (click)="toggle()"
+              (keydown)="onTriggerKeydown($event)"
               [cxFocus]="{ key: attribute.name }"
             >
-              <span class="cx-dropdown-selected-label">{{
+              <span class="cx-selected-label">{{
                 getOptionLabel(ctx.selected)
               }}</span>
             </button>
@@ -51,7 +52,7 @@
               [cdkConnectedOverlayPositions]="overlayPositions"
               [cdkConnectedOverlayWidth]="dropdownWidth"
               [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
-              cdkConnectedOverlayPanelClass="cx-dropdown-overlay-pane"
+              cdkConnectedOverlayPanelClass="cx-overlay-pane"
               [cdkConnectedOverlayHasBackdrop]="true"
               cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
               (backdropClick)="close()"
@@ -61,9 +62,12 @@
               <ul
                 cdkListbox
                 cdkListboxUseActiveDescendant
-                class="cx-dropdown-panel"
+                class="cx-panel"
+                [class.cx-panel-arrow-nav]="panelArrowKeyNavigation"
                 [cdkListboxValue]="value"
                 (cdkListboxValueChange)="onValueChange($event)"
+                (keydown)="onPanelKeydown($event)"
+                (pointerdown)="onPanelPointerDown()"
               >
                 <li
                   *ngFor="let item of attribute.values"
@@ -71,14 +75,14 @@
                   [cdkOptionTypeaheadLabel]="item.valueDisplay ?? null"
                   [attr.aria-label]="getOptionAriaLabel(item, changedPrices)"
                   [attr.data-value-code]="item.valueCode"
-                  class="cx-dropdown-option"
+                  class="cx-option"
                 >
-                  <span class="cx-dropdown-option-label">{{
+                  <span class="cx-option-label">{{
                     getOptionLabel(item)
                   }}</span>
                   <span
                     *ngIf="getOptionPriceDisplay(item, changedPrices) as price"
-                    class="cx-dropdown-option-price"
+                    class="cx-option-price"
                     aria-hidden="true"
                     >{{ price }}</span
                   >
