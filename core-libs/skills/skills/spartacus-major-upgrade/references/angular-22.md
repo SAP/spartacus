@@ -22,6 +22,7 @@ Review the Angular application's actual builder configuration. The framework now
 | 11-migration-v221121_24-constructor-deprecations | Removes matching legacy super arguments and constructor parameters used only for forwarding. | Review skipped inheritance patterns and dependencies still used by customer logic. |
 | 12-migration-v221121_24-deprecated-api-cleanup | Adds review comments for removed exports/members and EPD Visualization. | Adapt the referenced code/templates and remove the retired integration. Comments are not completed fixes. |
 | 13-migration-v221121_24-remove-feature-level | Removes `level` from `features` objects passed to `provideConfig`, `provideDefaultConfig`, `ConfigModule.withConfig` or `ConfigModule.forRoot`, then the empty provider and unused `FeaturesConfig` import. | Remove `features.level` set in other ways (variables, factories, custom helpers) by hand; the build reports it. |
+| 14-migration-v221121_24-signal-member-access | Calls Spartacus members that became `input()`, `model()` or signal queries when the receiver's Spartacus class is known from the file: `this`/`super` in a direct subclass, fields typed with or created by `inject()`/`viewChild()`, typed variables and parameters, `TestBed.inject()` and `ComponentFixture<T>.componentInstance`. Rewrites `x.member = value` to `x.member.set(value)` for `model()` members. | Resolve its comments on writes to read-only inputs/queries and on subclass templates. Search the remaining access paths it cannot type; see [Silent signal reads](#silent-signal-reads). |
 | add-or-update-ai-skills | Refreshes installed tool guidance or offers installation in an interactive update. | Use the selected tool's project copy. An opt-out or non-interactive app with no installed skills retains the manual-install path. |
 
 The constructor migration recognizes matching named base imports, including aliases, and direct subclasses with the expected old argument order/types. Expressions, namespace imports, indirect inheritance with explicit constructors, narrowed types and different argument sets can require manual work. Review output for TODO:Spartacus and remaining TypeScript errors; no review-comment inventory is a complete proof that all customer usage has been found.
@@ -78,7 +79,7 @@ Cart/order entry products can be partial: their price can be on the entry instea
 
 ## Signal inputs, outputs and queries
 
-This release applies Angular's official output, signal-input and signal-query migrations to framework components and directives. The API is intentionally mixed: inputs with internal writes or unsupported setters, outputs not initialized as EventEmitter fields, and unsupported query patterns retain their previous declarations. Inspect the selected package's declaration for each member; do not assume every input or query is a signal. HostBinding and HostListener decorators are retained by this migration.
+This release applies Angular's official output, signal-input and signal-query migrations to framework components and directives. The API is intentionally mixed: inputs with internal writes or unsupported setters, outputs not initialized as EventEmitter fields, and unsupported query patterns retain their previous declarations. Inspect the selected package's declaration for each member; do not assume every input or query is a signal. HostListener decorators are retained. Some inputs that the component also changes itself became `model()` signals: write them with `.set()` and expect an extra `<name>Change` output. Where such an input had a `@HostBinding`, the binding moved to the component's `host` metadata (for example NavigationUIComponent `flyout`/`isOpen`, PageSlotComponent `isPageFold`/`hasComponents`, StarRatingComponent `disabled`/`rating`, ItemCounterComponent `readonly`, ViewComponent `position` and `tabindex` of the keyboard focus directives). Remove a subclass redeclaration of such a member instead of adding another `@HostBinding` to it.
 
 For a migrated input, read its value by calling the signal. Preserve template binding names and aliases. Replace imperative input assignment with a host binding or ComponentRef.setInput; do not overwrite the signal property. For example, a test setting MediaComponent.format should use fixture.componentRef.setInput('format', 'product') and read component.format(). Review subclasses that override input fields, input setters, direct assignments, bracket access and untyped DebugElement.componentInstance references. The official migration cannot reliably infer every such usage.
 
@@ -95,6 +96,30 @@ ng generate @angular/core:output-migration --path=src
 ng generate @angular/core:signal-input-migration --path=src --best-effort-mode=false --insert-todos=true
 ng generate @angular/core:signal-queries-migration --path=src --best-effort-mode=false --insert-todos=true
 ~~~
+
+### Silent signal reads
+
+Reading a migrated member without calling it still compiles in many contexts because a signal is a function, and a function is always truthy. `!navigation.isOpen` is always `false`, `if (component.flyout)` is always taken, and `a && component.readonly`, `x ? a : b`, `!!member`, string interpolation, `===` comparisons with `any`, and arguments typed `any` hide the change. In a real upgrade, a customer directive that injected NavigationUIComponent checked `!this.navigation.isOpen` in a document keydown listener; after the upgrade it swallowed every Escape key, so no dialog closed. Build, unit tests and type-checks passed.
+
+The `14-migration-v221121_24-signal-member-access` migration fixes the access paths it can type from the file alone. Confirm that it ran: the `ng update` output contains `Updating access to members that became signals...`, followed by the changed files or `No access to migrated signal members found`. If the application was updated without it, or the code changed afterwards, commit the current state and run it again; review the result with `git diff` (the CLI has no dry run for migrations):
+
+~~~bash
+ng update @spartacus/schematics --migrate-only --name=14-migration-v221121_24-signal-member-access
+~~~
+
+Afterwards, find the rest:
+
+1. Build the list of migrated members. The downloadable public API change table (`public-api-changes.json` or `.csv` of the release) lists them: filter `kind` `signal-input-output-query` and `afterType` containing `InputSignal`, `ModelSignal` or `Signal` (not `OutputEmitterRef`), then keep the classes the application references. `beforeType` shows the previous plain type. The installed `.d.ts` files are the source of truth when in doubt; inherited members apply to every subclass.
+2. Find every customer reference to the classes that declare or inherit those members: subclasses at any depth (including through customer base classes and workspace libraries), `inject()`, constructor parameters, `@ViewChild`/`viewChild()` and content queries, `ComponentRef.instance`, `DebugElement.componentInstance`, `LaunchDialogService` component references, `any`-typed and untyped variables, and component templates of subclasses (own `template`/`templateUrl`).
+3. For each reference, check reads and writes of the listed members. Call the member to read it: `x.member()`. Write a `model()` member with `x.member.set(value)`. Do not assign an `input()` or query; pass the value through a binding or `ComponentRef.setInput()` (tests), or keep customer state in a separate field. In templates, call the member: `@if (isOpen())`.
+4. Leave intentional signal references unchanged, for example `toObservable(x.member)`, `computed(() => x.member())` or binding the signal itself to an input that expects a signal.
+5. Validate. With type-aware ESLint, run `@typescript-eslint/no-unnecessary-condition` once; it reports conditions on functions that are always truthy. Without ESLint, search for uncalled accesses of the listed member names and review each hit, for example:
+
+   ~~~bash
+   rg -n --pcre2 '\.(isOpen|flyout|hasComponents)\b(?!\s*(\(|\.(set|update|asReadonly|subscribe)\b))' -g '*.ts' -g '*.html' src
+   ~~~
+
+   Replace the names with the members of the classes the application uses. In templates of subclasses, search the bare names (`@if (isOpen)`). Then run the browser scenarios that depend on the changed state, such as menus, dialogs, Escape handling, focus and toggles. A successful build or unit test run is not evidence for this class of change unless a test exercises the behavior.
 
 In an Nx workspace, include every relevant build and test tsconfig in the analysis. Vitest targets configured only through run-commands may not expose their tsconfig to Angular's discovery. An analysis that misses tests can convert a declaration while leaving its test accesses unchanged. Keep real builders and test configuration intact when arranging the migration analysis.
 

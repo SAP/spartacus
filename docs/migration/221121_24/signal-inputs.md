@@ -6,6 +6,18 @@ Do not mechanically replace these fields with input(): first account for interna
 
 Inputs that the component also updates itself use model() (writable signal, `.set()`, extra `<name>Change` output). Fields that previously combined @Input with @HostBinding now bind through the `host` metadata; the rendered classes and attributes are unchanged. Customer-facing tables for both cases are in the Signal Inputs, Outputs and Queries page of the 221121.24 upgrade guide.
 
+## Customer reads that still compile
+
+An uncalled signal is a truthy function, so customer checks such as `!navigation.isOpen` compile but no longer depend on the value. The `14-migration-v221121_24-signal-member-access` migration (`core-libs/schematics/src/migrations/221121_24/signal-member-access/`) calls migrated members when the receiver's Spartacus class is known from the file: `this`/`super` in direct subclasses, fields typed with or created by `inject()`/`viewChild()`/`contentChild()`, typed variables and parameters, `TestBed.inject()` and `ComponentFixture<T>.componentInstance`. It rewrites assignments to `model()` members to `.set()` and adds review comments for writes to read-only inputs/queries and for subclass templates.
+
+Its data (`data/generated-signal-members.ts`) lists public and protected members, including inherited ones, that were plain properties in 221121.22.0 and are `InputSignal`, `ModelSignal` or `Signal` now. Regenerate it after changing signal declarations:
+
+~~~bash
+node tools/breaking-changes/generate-signal-members.cjs <extracted-221121.22.0-packages> dist
+~~~
+
+The baseline folder contains one extracted npm package per sub-folder, for example `<root>/storefront/package/package.json`. The `spartacus-major-upgrade` skill (`references/angular-22.md#silent-signal-reads`) covers the access paths the migration cannot type.
+
 | Class | Retained @Input fields | Signal inputs |
 | --- | --- | --- |
 | TabComponent | — | disabled, tabs$, tabs, config |

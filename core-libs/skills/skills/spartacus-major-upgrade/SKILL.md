@@ -20,6 +20,7 @@ Read [the Angular 22 migration reference](references/angular-22.md) for dependen
 | Base DI constructors replaced by inject() | Review super-call edits; preserve customer dependencies, initialization and provider overrides. |
 | Deprecated exports, class members and copied template bindings removed | Apply the recorded replacement or adapt customer behavior to the current feature; resolve schematic review comments. |
 | Outlet context now asynchronous | Consume context$ and validate delayed/repeated rendering. |
+| Inputs, models and queries became signals | Call them when reading, use `.set()` for `model()` writes, setInput() in tests. Check subclasses and every reference to Spartacus components or directives (`inject()`, constructor parameters, queries, component instances) for uncalled reads that still compile (see [silent signal reads](references/angular-22.md#silent-signal-reads)). |
 | EPD Visualization retired | Remove the confirmed integration, styles and CMS placements; no replacement is provided. |
 | SSR host validation and prerender configuration | Configure trusted hosts/public origin and validate actual server/browser behavior. |
 | Theme, configurator formatting and current feature templates changed | Preserve branding and supported flags; review copied templates, locales and affected interactions. |
@@ -38,6 +39,7 @@ Use the customer's selected target release and registry. Keep installed Spartacu
 
 - Check each custom subclass against its target base declaration. Remove obsolete forwarded DI arguments without deleting dependencies or initialization that customer code still uses. Validate provider overrides at the injector where the feature is created.
 - Resolve every relevant TODO:Spartacus review comment and missing/removed API diagnostic against the target declarations. Update customer templates as well as TypeScript. Do not recreate removed framework compatibility APIs to make compilation pass.
+- Check every customer read of a Spartacus member that became a signal, not only the ones that fail to compile. An uncalled signal in a condition is always truthy; follow [silent signal reads](references/angular-22.md#silent-signal-reads) after the signal-member migration.
 - Remove a confirmed EPD Visualization integration, including its package, providers, styles and CMS mappings. Other customer visualization features are outside that retirement.
 - Preserve supported feature-toggle choices, lazy feature boundaries, branding, backend URLs and authentication behavior. If a target declaration proves a flag has been retired, record and remove only that stale configuration entry; do not change other flags to work around a failure.
 - Keep SSR request-host validation and configure the application's real deployment hosts and prerender origin. Preserve browser-only guards and test real hydration, not just annotated HTML.

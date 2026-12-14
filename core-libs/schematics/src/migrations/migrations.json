@@ -144,6 +144,11 @@
       "version": "221121.24.0",
       "factory": "./221121_24/remove-feature-level/index#migrate",
       "description": "Remove the obsolete features.level config (feature levels were removed)"
+    },
+    "14-migration-v221121_24-signal-member-access": {
+      "version": "221121.24.0",
+      "factory": "./221121_24/signal-member-access/index#migrate",
+      "description": "Call Spartacus members that became signals and use set() for model() writes"
     }
   }
 }
