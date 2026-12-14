@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgFor, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
   OnChanges,
-  Output,
   SimpleChanges,
+  inject,
+  output,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OrderEntry } from '@spartacus/cart/base/root';
@@ -39,8 +39,6 @@ import {
   imports: [
     RouterLink,
     MediaComponent,
-    NgIf,
-    NgFor,
     InnerComponentsHostDirective,
     AtMessageDirective,
     TranslatePipe,
@@ -48,16 +46,12 @@ import {
   ],
 })
 export class WishListItemComponent implements OnChanges {
-  @Input()
-  isLoading = false;
+  protected productListItemContextSource = inject(ProductListItemContextSource);
+
+  readonly isLoading = input(false);
   @Input() cartEntry: OrderEntry;
 
-  @Output()
-  remove = new EventEmitter<OrderEntry>();
-
-  constructor(
-    protected productListItemContextSource: ProductListItemContextSource
-  ) {}
+  readonly remove = output<OrderEntry>();
 
   ngOnChanges(changes?: SimpleChanges): void {
     if (changes?.cartEntry) {

@@ -1,10 +1,10 @@
 import {
   Component,
   DebugElement,
-  EventEmitter,
   Input,
-  Output,
-  ViewChild,
+  output,
+  input,
+  viewChild,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -33,10 +33,10 @@ describe('AsmCustomer360ProductListingComponent', () => {
       '[cx-asm-customer-360-product-item], cx-asm-customer-360-product-item',
   })
   class MockAsmProductItemComponent {
-    @Input() product: Product;
-    @Input() quantity: number;
-    @Input() isOrderEntry = true;
-    @Output() selectProduct = new EventEmitter<Product>();
+    readonly product = input<Product>();
+    readonly quantity = input<number>();
+    readonly isOrderEntry = input(true);
+    readonly selectProduct = output<Product>();
   }
 
   @Component({
@@ -60,8 +60,7 @@ describe('AsmCustomer360ProductListingComponent', () => {
   })
   // eslint-disable-next-line @angular-eslint/component-class-suffix
   class AsmCustomerProductListingComponentTest {
-    @ViewChild(AsmCustomer360ProductListingComponent)
-    componentRef: AsmCustomer360ProductListingComponent;
+    readonly componentRef = viewChild(AsmCustomer360ProductListingComponent);
 
     @Input()
     headerInactive: boolean;
@@ -120,7 +119,7 @@ describe('AsmCustomer360ProductListingComponent', () => {
         quantity: 2,
       },
     ];
-    component.headerText = 'Header text';
+    fixture.componentRef.setInput('headerText', 'Header text');
 
     el = fixture.debugElement;
   }
@@ -216,7 +215,10 @@ describe('AsmCustomer360ProductListingComponent', () => {
   it('should show a text explaining that there are no items to render', () => {
     createComponent();
 
-    component.emptyResultDescription = 'There are no items';
+    fixture.componentRef.setInput(
+      'emptyResultDescription',
+      'There are no items'
+    );
     component.products = [];
 
     fixture.detectChanges();

@@ -3,7 +3,6 @@ import { By } from '@angular/platform-browser';
 import {
   CxDatePipe,
   EventService,
-  FeatureConfigService,
   FeatureToggles,
   I18nTestingModule,
   MockDatePipe,
@@ -89,20 +88,6 @@ describe('CustomerTicketingDetailsComponent', () => {
       })
       .overrideProvider(FeatureToggles, {
         useFactory: () => TestBed.inject(MockFeatureTogglesController),
-      })
-      .overrideProvider(FeatureConfigService, {
-        useFactory: () => {
-          const controller = TestBed.inject(MockFeatureTogglesController);
-          return {
-            isEnabled: vi
-              .fn()
-              .mockImplementation(
-                (feature: string) =>
-                  !!(controller as Record<string, unknown>)[feature]
-              ),
-            isLevel: vi.fn().mockReturnValue(false),
-          };
-        },
       })
       .compileComponents();
     eventService = TestBed.inject(EventService);

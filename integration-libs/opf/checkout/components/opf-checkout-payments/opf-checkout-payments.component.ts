@@ -4,19 +4,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  EventEmitter,
+  inject,
   Input,
+  input,
   OnDestroy,
   OnInit,
-  Output,
+  output,
   TemplateRef,
-  inject,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -60,8 +60,6 @@ import { tap } from 'rxjs/operators';
   templateUrl: './opf-checkout-payments.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgIf,
-    NgFor,
     IconComponent,
     NgTemplateOutlet,
     OpfCheckoutPaymentWrapperComponent,
@@ -90,50 +88,38 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
   protected subscription = new Subscription();
 
   protected paginationIndex = 0;
-  @Input()
-  isHeadingDisplayed? = true;
+  readonly isHeadingDisplayed = input<boolean | undefined>(true);
 
-  @Input()
-  headingTranslationKey?: string;
+  readonly headingTranslationKey = input<string>();
 
-  @Input()
-  isPaymentRenderBelow? = true;
+  readonly isPaymentRenderBelow = input<boolean | undefined>(true);
 
-  @Input()
-  isPaymentInfoMessageEnabled? = true;
+  readonly isPaymentInfoMessageEnabled = input<boolean | undefined>(true);
 
-  @Input()
-  elementsPerPage?: number;
+  readonly elementsPerPage = input<number>();
 
-  @Input()
-  disabled = true;
+  readonly disabled = input(true);
 
-  @Input()
-  explicitTermsAndConditions: boolean | null | undefined;
+  readonly explicitTermsAndConditions = input<boolean | null | undefined>();
 
-  @Input()
-  onlyPaymentWrapperMode? = false;
+  readonly onlyPaymentWrapperMode = input<boolean | undefined>(false);
 
-  @Input()
-  showBeforePaymentOptionsOutlet? = true;
+  readonly showBeforePaymentOptionsOutlet = input<boolean | undefined>(true);
 
   @Input()
   customPaymentTemplate?: TemplateRef<any>;
 
-  @Input()
-  hideOnlyOnePaymentProviderLabel? = false;
+  readonly hideOnlyOnePaymentProviderLabel = input<boolean | undefined>(false);
 
-  @Input()
-  forceRadioInputsView? = false;
+  readonly forceRadioInputsView = input<boolean | undefined>(false);
 
-  @Input()
-  forceDefaultPaymentOptionInputSelection? = false;
+  readonly forceDefaultPaymentOptionInputSelection = input<boolean | undefined>(
+    false
+  );
 
-  @Input()
-  renderPaymentWrapper? = true;
+  readonly renderPaymentWrapper = input<boolean | undefined>(true);
 
-  @Input()
-  noRenderPaymentWrapperMessage?: string;
+  readonly noRenderPaymentWrapperMessage = input<string>();
 
   readonly opfCheckoutOutlets = OpfCheckoutOutlets;
 
@@ -149,9 +135,9 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
 
   iconTypes = ICON_TYPE;
 
-  @Output() paymentChange = new EventEmitter<OpfActiveConfiguration>();
+  readonly paymentChange = output<OpfActiveConfiguration>();
 
-  @Output() selectedPaymentProviderName = new EventEmitter<string>();
+  readonly selectedPaymentProviderName = output<string>();
 
   protected paginationModel: PaginationModel | undefined;
   protected paymentDisabled$ =
@@ -181,7 +167,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
     });
 
     if (
-      this.forceDefaultPaymentOptionInputSelection &&
+      this.forceDefaultPaymentOptionInputSelection() &&
       !this.selectedPaymentId
     ) {
       this.selectedPaymentId = firstPaymentOption?.id;
@@ -202,7 +188,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
   > {
     return this.opfBaseService
       .getActiveConfigurationsState({
-        pageSize: this.elementsPerPage,
+        pageSize: this.elementsPerPage(),
         pageNumber: this.paginationIndex + 1,
       })
       .pipe(
@@ -222,7 +208,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
                   x.providerType !== OpfPaymentProviderType.STORED_VALUE_PAYMENT
               );
 
-              if (this.onlyPaymentWrapperMode && this.selectedPaymentId) {
+              if (this.onlyPaymentWrapperMode() && this.selectedPaymentId) {
                 state.data.value = state.data.value.filter(
                   (config) => config.id === this.selectedPaymentId
                 );
@@ -256,7 +242,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
   get isPaymentInfoMessageVisible(): boolean {
     return Boolean(
       this.opfConfig?.opf?.paymentOption?.enableInfoMessage &&
-        this.isPaymentInfoMessageEnabled
+      this.isPaymentInfoMessageEnabled()
     );
   }
 
@@ -287,7 +273,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
         this.emitOutletContext();
       } else if (
         !state.termsAndConditionsChecked &&
-        this.explicitTermsAndConditions
+        this.explicitTermsAndConditions()
       ) {
         isPreselected = false;
         this.selectedPaymentId = undefined;
@@ -318,7 +304,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
   ): boolean {
     return (
       !isPreselected &&
-      (state.termsAndConditionsChecked || !this.explicitTermsAndConditions)
+      (state.termsAndConditionsChecked || !this.explicitTermsAndConditions())
     );
   }
 
@@ -334,7 +320,7 @@ export class OpfCheckoutPaymentsComponent implements OnInit, OnDestroy {
       selectedPaymentId: this.selectedPaymentId,
       savedCardsId: SAVED_CARDS_ID,
       showSavedCardsList: this.selectedPaymentId === SAVED_CARDS_ID,
-      disabled: this.disabled && this.explicitTermsAndConditions,
+      disabled: this.disabled() && this.explicitTermsAndConditions(),
       savedCardsSelected: this.onSavedCardsSelected.bind(this),
     });
     this.cdr.markForCheck();

@@ -120,7 +120,7 @@ describe('StoreFinderListItemComponent', () => {
     fixture = TestBed.createComponent(StoreFinderListItemComponent);
     component = fixture.componentInstance;
     component.location = sampleStore;
-    component.locationIndex = 1;
+    fixture.componentRef.setInput('locationIndex', 1);
     fixture.detectChanges();
   });
 

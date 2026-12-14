@@ -7,11 +7,10 @@
 import {
   Directive,
   ElementRef,
-  EventEmitter,
   inject,
-  Input,
   OnDestroy,
-  Output,
+  output,
+  input,
 } from '@angular/core';
 
 /**
@@ -32,22 +31,21 @@ export class DomChangeDirective implements OnDestroy {
   /**
    * Optional Css Selector Input filtering DOM mutations to those targeting only elements described via provided selector
    */
-  @Input() cxDomChangeTargetSelector?: string;
+  readonly cxDomChangeTargetSelector = input<string>();
 
-  @Output()
-  public cxDomChange = new EventEmitter<MutationRecord>();
+  public readonly cxDomChange = output<MutationRecord>();
 
   protected elementRef: ElementRef;
 
   constructor() {
     this.elementRef = inject(ElementRef);
     this.changes = new MutationObserver((mutations: MutationRecord[]) => {
-      const affectedMutations = this.cxDomChangeTargetSelector
+      const affectedMutations = this.cxDomChangeTargetSelector()
         ? mutations.filter(
             (mutation) =>
               mutation.target ===
               this.elementRef.nativeElement.querySelector(
-                this.cxDomChangeTargetSelector
+                this.cxDomChangeTargetSelector()
               )
           )
         : mutations;

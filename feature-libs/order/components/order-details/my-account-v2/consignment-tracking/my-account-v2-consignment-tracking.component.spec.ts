@@ -57,7 +57,7 @@ describe('MyAccountV2ConsignmentTrackingComponent', () => {
 
   it('should fill consignment and order', () => {
     component.ngOnInit();
-    expect(component.consignment).toEqual(mockConsignment);
+    expect(component.consignment()).toEqual(mockConsignment);
     expect(component.orderCode).toEqual('order1');
   });
   it('should fill order as empty string', () => {
@@ -67,7 +67,7 @@ describe('MyAccountV2ConsignmentTrackingComponent', () => {
     });
     fixture.detectChanges();
     component.ngOnInit();
-    expect(component.consignment).toEqual(mockConsignment);
+    expect(component.consignment()).toEqual(mockConsignment);
     expect(component.orderCode).toEqual('');
   });
   it('should open tracking dialog', () => {

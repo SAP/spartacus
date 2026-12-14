@@ -4,14 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgFor, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnDestroy,
   OnInit,
-  Optional,
+  inject,
+  model,
 } from '@angular/core';
 import {
   OccConfig,
@@ -31,22 +30,20 @@ import { EMPTY, Observable, Subscription } from 'rxjs';
   templateUrl: './product-variant-style-icons.component.html',
   styleUrls: ['./product-variant-style-icons.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, NgFor],
+  imports: [],
 })
 export class ProductVariantStyleIconsComponent implements OnInit, OnDestroy {
-  constructor(
-    private config: OccConfig,
-    @Optional()
-    protected productListItemContext?: ProductListItemContext
-  ) {}
+  private config = inject(OccConfig);
+  protected productListItemContext? = inject(ProductListItemContext, {
+    optional: true,
+  });
 
   protected subscriptions = new Subscription();
   readonly ProductListOutlets = ProductListOutlets;
   readonly product$: Observable<Product> =
     this.productListItemContext?.product$ ?? EMPTY;
 
-  @Input()
-  variants: VariantOption[];
+  readonly variants = model<VariantOption[]>();
 
   variantNames: { [key: string]: string } = {};
 
@@ -56,7 +53,7 @@ export class ProductVariantStyleIconsComponent implements OnInit, OnDestroy {
     this.subscriptions.add(
       this.product$.subscribe((product: Product) => {
         if (product.variantOptions && product.variantOptions.length) {
-          this.variants = product.variantOptions;
+          this.variants.set(product.variantOptions);
           this.setVariantsNames();
         }
       })
@@ -64,7 +61,7 @@ export class ProductVariantStyleIconsComponent implements OnInit, OnDestroy {
   }
 
   private setVariantsNames() {
-    this.variants?.forEach((variant) => {
+    this.variants()?.forEach((variant) => {
       if (variant.code && variant.variantOptionQualifiers) {
         this.variantNames[variant.code] =
           this.getVariantName(variant.variantOptionQualifiers) || '';

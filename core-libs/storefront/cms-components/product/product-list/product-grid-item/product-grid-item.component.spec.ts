@@ -3,16 +3,15 @@ import {
   Component,
   Directive,
   Injector,
-  Input,
   Pipe,
   PipeTransform,
   SimpleChange,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import {
-  FeatureLevelDirective,
   I18nTestingModule,
   MockTranslatePipe,
   ProductService,
@@ -32,7 +31,6 @@ import {
   StarRatingComponent,
 } from '@spartacus/storefront';
 import { BehaviorSubject } from 'rxjs';
-import { MockFeatureLevelDirective } from '../../../../shared/test/mock-feature-level-directive';
 import { ProductListItemContextSource } from '../model/product-list-item-context-source.model';
 import { ProductListItemContext } from '../model/product-list-item-context.model';
 import { ProductGridItemComponent } from './product-grid-item.component';
@@ -43,9 +41,9 @@ import { ProductGridItemComponent } from './product-grid-item.component';
   imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockStarRatingComponent {
-  @Input() rating;
-  @Input() disabled;
-  @Input() steps;
+  readonly rating = input(undefined);
+  readonly disabled = input(undefined);
+  readonly steps = input(undefined);
 }
 
 @Component({
@@ -54,9 +52,9 @@ class MockStarRatingComponent {
   imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockMediaComponent {
-  @Input() container;
-  @Input() alt;
-  @Input() fetchPriority: ImageFetchPriority | null | undefined;
+  readonly container = input(undefined);
+  readonly alt = input(undefined);
+  readonly fetchPriority = input<ImageFetchPriority | null>();
 }
 
 @Component({
@@ -65,7 +63,7 @@ class MockMediaComponent {
   imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockCxIconComponent {
-  @Input() type;
+  readonly type = input(undefined);
 }
 
 @Pipe({ name: 'cxUrl' })
@@ -129,7 +127,6 @@ describe('ProductGridItemComponent in product-list', () => {
             MockStarRatingComponent,
             MockUrlPipe,
             MockCxIconComponent,
-            MockFeatureLevelDirective,
             MockTranslatePipe,
             MockInnerComponentsHostDirective,
           ],
@@ -142,7 +139,6 @@ describe('ProductGridItemComponent in product-list', () => {
             StarRatingComponent,
             UrlPipe,
             IconComponent,
-            FeatureLevelDirective,
             TranslatePipe,
             InnerComponentsHostDirective,
           ],
@@ -196,23 +192,23 @@ describe('ProductGridItemComponent in product-list', () => {
       });
 
       it('should prioritize downloading the image of the FIRST carousel item', () => {
-        fixture.componentInstance.itemIndex = 0;
+        fixture.componentRef.setInput('itemIndex', 0);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
         );
-        expect(mediaComponents[0].componentInstance.fetchPriority).toBe(
+        expect(mediaComponents[0].componentInstance.fetchPriority()).toBe(
           ImageFetchPriority.HIGH
         );
       });
 
       it('should NOT prioritize downloading the image of the carousel items other than the first', () => {
-        fixture.componentInstance.itemIndex = 1;
+        fixture.componentRef.setInput('itemIndex', 1);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
         );
-        expect(mediaComponents[0].componentInstance.fetchPriority).toBe(
+        expect(mediaComponents[0].componentInstance.fetchPriority()).toBe(
           undefined
         );
       });
@@ -228,7 +224,7 @@ describe('ProductGridItemComponent in product-list', () => {
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
         );
-        expect(mediaComponents[0].componentInstance.fetchPriority).toBe(
+        expect(mediaComponents[0].componentInstance.fetchPriority()).toBe(
           undefined
         );
       });

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -11,7 +11,7 @@ import { ProductViewComponent, ViewModes } from './product-view.component';
   template: '',
 })
 class MockCxIconComponent {
-  @Input() type;
+  readonly type = input(undefined);
 }
 
 describe('ProductViewComponent in product-list', () => {
@@ -32,7 +32,7 @@ describe('ProductViewComponent in product-list', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ProductViewComponent);
     component = fixture.componentInstance;
-    component.mode = ViewModes.List;
+    fixture.componentRef.setInput('mode', ViewModes.List);
     fixture.detectChanges();
   });
 
@@ -47,7 +47,7 @@ describe('ProductViewComponent in product-list', () => {
   });
 
   it('should emit list sort event', () => {
-    component.mode = ViewModes.Grid;
+    fixture.componentRef.setInput('mode', ViewModes.Grid);
     vi.spyOn(component.modeChange, 'emit');
     component.changeMode();
     expect(component.modeChange.emit).toHaveBeenCalledWith(ViewModes.List);
@@ -58,7 +58,7 @@ describe('ProductViewComponent in product-list', () => {
   });
 
   it('should return list viewmode', () => {
-    component.mode = ViewModes.List;
+    fixture.componentRef.setInput('mode', ViewModes.List);
     expect(component.viewMode).toEqual(component.iconTypes.GRID);
   });
 });

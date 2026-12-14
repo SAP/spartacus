@@ -4,18 +4,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   inject,
-  Input,
+  model,
   OnDestroy,
   OnInit,
-  QueryList,
-  ViewChildren,
+  input,
+  viewChildren,
 } from '@angular/core';
 import { TranslatePipe, TranslationService } from '@spartacus/core';
 import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
@@ -29,14 +29,7 @@ import { wrapIntoBounds } from './tab.utils';
   selector: 'cx-tab',
   templateUrl: './tab.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    NgIf,
-    NgFor,
-    NgTemplateOutlet,
-    TabPanelComponent,
-    AsyncPipe,
-    TranslatePipe,
-  ],
+  imports: [NgTemplateOutlet, TabPanelComponent, AsyncPipe, TranslatePipe],
 })
 export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
   /**
@@ -46,10 +39,10 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
    *
    * Note: You should NOT set the `tabs` property if using this.
    */
-  @Input() tabs$: Observable<Tab[] | any>;
-  @Input() tabs: Tab[] | any;
-  @Input() config: TabConfig | any;
-  @Input() disabled: boolean = false;
+  readonly tabs$ = input<Observable<Tab[] | any>>();
+  readonly tabs = model<Tab[] | any>();
+  readonly config = input<TabConfig | any>();
+  readonly disabled = input<boolean>(false);
 
   readonly TAB_MODE = TAB_MODE;
 
@@ -57,14 +50,16 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
   protected translationService = inject(TranslationService);
   protected cd = inject(ChangeDetectorRef);
 
-  @ViewChildren('tabHeader') tabHeaders: QueryList<any>;
+  readonly tabHeaders = viewChildren<any>('tabHeader');
 
   openTabs$: BehaviorSubject<number[]>;
   mode$: Observable<TAB_MODE>;
   protected subscriptions = new Subscription();
 
   ngOnInit(): void {
-    this.openTabs$ = new BehaviorSubject<number[]>(this.config?.openTabs ?? []);
+    this.openTabs$ = new BehaviorSubject<number[]>(
+      this.config()?.openTabs ?? []
+    );
     this.mode$ = this.getMode();
   }
 
@@ -75,8 +70,8 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
      * initialized. It will be overwritten by this otherwise.
      */
     this.subscriptions.add(
-      this.tabs$?.subscribe((tabs) => {
-        this.tabs = tabs;
+      this.tabs$()?.subscribe((tabs) => {
+        this.tabs.set(tabs);
         this.cd.detectChanges();
       })
     );
@@ -108,7 +103,7 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
    * Focuses the given tab according to the number.
    */
   focus(tabNum: number): void {
-    this.tabHeaders.toArray()[tabNum].nativeElement.focus();
+    this.tabHeaders()[tabNum].nativeElement.focus();
   }
 
   /**
@@ -146,7 +141,7 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
 
     // Disable some keys is `restrictDirectionKeys` is enabled.
     if (
-      this.config.restrictDirectionKeys &&
+      this.config().restrictDirectionKeys &&
       this.shouldRestrictKeys(mode, event)
     ) {
       return;
@@ -219,7 +214,7 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   getTitle(mode: TAB_MODE, index: number) {
-    const tab = this.tabs[index];
+    const tab = this.tabs()[index];
 
     // Not required in Tab mode.
     if (mode === TAB_MODE.TAB) {
@@ -252,13 +247,14 @@ export class TabComponent implements OnInit, AfterViewInit, OnDestroy {
    * If unspecified breakpoint, return 'TAB' mode by default.
    */
   protected getMode(): Observable<TAB_MODE> {
-    if (this.config.mode) {
-      return of<TAB_MODE>(this.config.mode);
+    const config = this.config();
+    if (config.mode) {
+      return of<TAB_MODE>(config.mode);
     }
 
-    if (this.config.breakpoint) {
+    if (config.breakpoint) {
       return this.breakpointService
-        .isUp(this.config.breakpoint)
+        .isUp(config.breakpoint)
         .pipe(
           map((isUp: boolean) => (isUp ? TAB_MODE.TAB : TAB_MODE.ACCORDIAN))
         );

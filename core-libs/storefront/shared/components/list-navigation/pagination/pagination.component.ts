@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgFor } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
-  Output,
   inject,
+  output,
+  input,
 } from '@angular/core';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 import {
@@ -36,7 +36,6 @@ import { PaginationItem, PaginationItemType } from './pagination.model';
   templateUrl: './pagination.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgFor,
     RouterLink,
     FocusDirective,
     AsyncPipe,
@@ -45,8 +44,11 @@ import { PaginationItem, PaginationItemType } from './pagination.model';
   ],
 })
 export class PaginationComponent {
+  private paginationBuilder = inject(PaginationBuilder);
+  private activatedRoute = inject(ActivatedRoute);
+
   /** The (optional) pageRoute used for the anchor links created in the pagination   */
-  @Input() pageRoute: string = '.';
+  readonly pageRoute = input<string>('.');
 
   /** The (optional) query parameter which is added to the page route.  */
   @Input() queryParam: string;
@@ -55,7 +57,7 @@ export class PaginationComponent {
    * Whenever there's a default page specified, the routing logic
    * will omit the page number in routeLink or parameters.
    */
-  @Input() defaultPage: number | undefined;
+  readonly defaultPage = input<number>();
 
   private _pagination: PaginationModel;
   get pagination(): PaginationModel {
@@ -110,19 +112,14 @@ export class PaginationComponent {
    * If more than one pagination is present on a page, a unique id should be set for each instance.
    * This ensures the focus can be preserved after navigating to a different page.
    */
-  @Input() paginationID: string = 'pagination';
+  readonly paginationID = input<string>('pagination');
 
-  @Output() viewPageEvent: EventEmitter<number> = new EventEmitter<number>();
+  readonly viewPageEvent = output<number>();
 
   pages: PaginationItem[] = [];
 
   translationService = inject(TranslationService);
   private readonly featureToggles = inject(FeatureToggles);
-
-  constructor(
-    private paginationBuilder: PaginationBuilder,
-    private activatedRoute: ActivatedRoute
-  ) {}
 
   protected render(pagination: PaginationModel): void {
     if (!pagination) {
@@ -212,13 +209,15 @@ export class PaginationComponent {
     }
     // omit the page number from the query parameters in case it's the default
     // to clean up the experience and avoid unnecessary polluting of the URL
-    if (queryParams[this.queryParam] === this.defaultPage) {
+    if (queryParams[this.queryParam] === this.defaultPage()) {
       delete queryParams[this.queryParam];
     }
     return queryParams;
   }
 
   pageChange(page: PaginationItem): void {
-    this.viewPageEvent.emit(page.number);
+    if (page.number !== undefined) {
+      this.viewPageEvent.emit(page.number);
+    }
   }
 }

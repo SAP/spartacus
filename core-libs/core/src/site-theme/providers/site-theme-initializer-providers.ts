@@ -4,7 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, inject, Provider } from '@angular/core';
+import {
+  EnvironmentProviders,
+  inject,
+  provideAppInitializer,
+  Provider,
+} from '@angular/core';
 import { SiteThemeInitializer } from '../services/site-theme-initializer';
 
 export function initializeTheme(): () => void {
@@ -14,10 +19,6 @@ export function initializeTheme(): () => void {
   };
 }
 
-export const siteThemeInitializerProviders: Provider[] = [
-  {
-    provide: APP_INITIALIZER,
-    useFactory: initializeTheme,
-    multi: true,
-  },
-];
+export const siteThemeInitializerProviders: (
+  Provider | EnvironmentProviders
+)[] = [provideAppInitializer(() => initializeTheme()())];

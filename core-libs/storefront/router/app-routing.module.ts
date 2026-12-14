@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { provideDefaultConfig } from '@spartacus/core';
 import { defaultOnNavigateConfig } from './config/default-on-navigate-config';
@@ -19,12 +19,7 @@ import { OnNavigateService } from './on-navigate.service';
   ],
   providers: [
     provideDefaultConfig(defaultOnNavigateConfig),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: onNavigateFactory,
-      deps: [OnNavigateService],
-      multi: true,
-    },
+    provideAppInitializer(() => onNavigateFactory(inject(OnNavigateService))()),
   ],
 })
 export class AppRoutingModule {}

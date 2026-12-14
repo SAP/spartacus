@@ -4,8 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgClass, NgFor, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
 import { ConfiguratorTranslatableMessage } from '../service/configurator-message.service';
@@ -20,7 +19,7 @@ import { ConfiguratorTranslatableMessage } from '../service/configurator-message
   selector: 'cx-configurator-message',
   templateUrl: './configurator-message.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, NgFor, NgClass, IconComponent, TranslatePipe],
+  imports: [IconComponent, TranslatePipe],
 })
 export class ConfiguratorMessageComponent {
   /**
@@ -29,28 +28,28 @@ export class ConfiguratorMessageComponent {
    * Callers merge their plain and translatable messages into this single list.
    * Empty or undefined lists render nothing.
    */
-  @Input() messages?: ConfiguratorTranslatableMessage[];
+  readonly messages = input<ConfiguratorTranslatableMessage[]>();
   /**
    * CSS class applied to each message row.
    */
-  @Input() messageClass?: string;
+  readonly messageClass = input<string>();
   /**
    * Icon representing the message severity.
    */
-  @Input() iconType?: ICON_TYPE;
+  readonly iconType = input<ICON_TYPE>();
   /**
    * Whether the severity icon is displayed.
    */
-  @Input() showIcon = false;
+  readonly showIcon = input(false);
   /**
    * Prefix used to build a unique id for each message row. The row index
    * is appended as a suffix.
    */
-  @Input() idPrefix?: string;
+  readonly idPrefix = input<string>();
   /**
    * Optional ARIA role, for example `alert` for errors.
    */
-  @Input() role?: string;
+  readonly role = input<string>();
 
   /**
    * Type guard used by the template to decide whether a message must be
@@ -70,6 +69,7 @@ export class ConfiguratorMessageComponent {
    * @returns Id, or `undefined` if no prefix is provided
    */
   getMessageId(index: number): string | undefined {
-    return this.idPrefix ? `${this.idPrefix}-${index}` : undefined;
+    const idPrefix = this.idPrefix();
+    return idPrefix ? `${idPrefix}-${index}` : undefined;
   }
 }

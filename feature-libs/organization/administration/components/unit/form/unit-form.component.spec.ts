@@ -139,7 +139,7 @@ describe('UnitFormComponent', () => {
   });
 
   it('should disable parentOrgUnit form control', () => {
-    component.createChildUnit = true;
+    fixture.componentRef.setInput('createChildUnit', true);
     component.units$.subscribe().unsubscribe();
     expect(component.form.get('parentOrgUnit.uid').disabled).toBeTruthy();
   });

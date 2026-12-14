@@ -1,9 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
   CxDatePipe,
-  FeatureLevelDirective,
   GlobalMessageService,
   GlobalMessageType,
   MockDatePipe,
@@ -13,7 +12,6 @@ import {
 } from '@spartacus/core';
 import { OrderFacade } from '@spartacus/order/root';
 import { AddToHomeScreenBannerComponent } from '@spartacus/storefront';
-import { MockFeatureLevelDirective } from '@spartacus/storefront/testing';
 import { of } from 'rxjs';
 import { OrderGuestRegisterFormComponent } from '../order-guest-register-form/order-guest-register-form.component';
 import { OrderConfirmationThankYouMessageComponent } from './order-confirmation-thank-you-message.component';
@@ -37,8 +35,8 @@ class MockAddtoHomeScreenBannerComponent {}
   template: '',
 })
 class MockGuestRegisterFormComponent {
-  @Input() guid: string;
-  @Input() email: string;
+  readonly guid = input<string>();
+  readonly email = input<string>();
 }
 
 class MockOrderFacade implements Partial<OrderFacade> {
@@ -77,7 +75,6 @@ describe('OrderConfirmationThankYouMessageComponent', () => {
             CxDatePipe,
             AddToHomeScreenBannerComponent,
             OrderGuestRegisterFormComponent,
-            FeatureLevelDirective,
           ],
         },
         add: {
@@ -86,7 +83,6 @@ describe('OrderConfirmationThankYouMessageComponent', () => {
             MockDatePipe,
             MockAddtoHomeScreenBannerComponent,
             MockGuestRegisterFormComponent,
-            MockFeatureLevelDirective,
           ],
         },
       })

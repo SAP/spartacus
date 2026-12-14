@@ -4,14 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   inject,
-  Input,
   OnInit,
+  input,
+  model,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { OpfMetadataStoreService } from '@spartacus/opf/base/root';
@@ -23,7 +24,7 @@ import { OpfCheckoutBillingAddressFormService } from '../opf-checkout-billing-ad
   selector: 'cx-opf-checkout-terms-and-conditions-alert',
   templateUrl: './opf-checkout-terms-and-conditions-alert.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, IconComponent, TranslatePipe, AsyncPipe],
+  imports: [IconComponent, TranslatePipe, AsyncPipe],
 })
 export class OpfCheckoutTermsAndConditionsAlertComponent implements OnInit {
   protected opfMetadataStoreService = inject(OpfMetadataStoreService);
@@ -39,17 +40,17 @@ export class OpfCheckoutTermsAndConditionsAlertComponent implements OnInit {
   /**
    * Defines if alert could be dismissed or not
    */
-  @Input() isDismissible: boolean;
+  readonly isDismissible = input<boolean>();
 
-  @Input() isVisible: boolean;
+  readonly isVisible = model<boolean>();
   /**
    * Explicit Terms and Conditions (isExplicit true) requires user to accept T&C to see and select payments options.
    * Implicit Terms and Conditions (isExplicit false) only displays the T&C message without checkbox, payment options are always enabled.
    */
-  @Input() isExplicit: boolean | undefined | null;
+  readonly isExplicit = input<boolean | null>();
 
   close() {
-    this.isVisible = false;
+    this.isVisible.set(false);
     this.opfMetadataStoreService.updateOpfMetadata({
       isTermsAndConditionsAlertClosed: true,
     });
@@ -66,7 +67,7 @@ export class OpfCheckoutTermsAndConditionsAlertComponent implements OnInit {
         )
       )
       .subscribe(() => {
-        this.isVisible = false;
+        this.isVisible.set(false);
         this.cdr.markForCheck();
       });
   }

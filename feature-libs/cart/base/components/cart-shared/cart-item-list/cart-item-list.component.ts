@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -12,8 +12,8 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  Optional,
   inject,
+  model,
 } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import {
@@ -40,9 +40,14 @@ import {
   useFeatureStyles,
 } from '@spartacus/core';
 import { OutletContextData, OutletDirective } from '@spartacus/storefront';
-import { Observable, Subject, Subscription } from 'rxjs';
+import { Observable, Subject, Subscription, merge } from 'rxjs';
 import { map, startWith, switchMap, tap } from 'rxjs/operators';
 import { CartItemListRowComponent } from '../cart-item-list-row/cart-item-list-row.component';
+
+/** Sentinel emitted by `getControl` when the form is enabled/disabled, so those
+ * emissions re-emit the control to OnPush children without being mistaken for a
+ * quantity value change (which would trigger `updateEntry`). */
+const FORM_ENABLEMENT_CHANGE = Symbol('formEnablementChange');
 
 interface ItemListContext {
   readonly?: boolean;
@@ -59,28 +64,36 @@ interface ItemListContext {
   templateUrl: './cart-item-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgIf,
     OutletDirective,
-    NgFor,
     CartItemListRowComponent,
     AsyncPipe,
     TranslatePipe,
   ],
 })
 export class CartItemListComponent implements OnInit, OnDestroy {
+  protected activeCartService = inject(ActiveCartFacade);
+  protected selectiveCartService = inject(SelectiveCartFacade);
+  protected userIdService = inject(UserIdService);
+  protected multiCartService = inject(MultiCartFacade);
+  protected cd = inject(ChangeDetectorRef);
+  protected outlet? = inject<OutletContextData<ItemListContext>>(
+    OutletContextData,
+    { optional: true }
+  );
+
   protected productCatalogService = inject(ProductCatalogService);
   protected subscription = new Subscription();
   protected userId: string;
 
-  @Input() readonly: boolean = false;
+  readonly readonly = model<boolean>(false);
 
-  @Input() hasHeader: boolean = true;
+  readonly hasHeader = model<boolean>(true);
 
-  @Input() options: CartItemComponentOptions = {
+  readonly options = model<CartItemComponentOptions>({
     isSaveForLater: false,
     optionalBtn: null,
     displayAddToCart: false,
-  };
+  });
 
   @Input() cartId: string;
 
@@ -95,21 +108,21 @@ export class CartItemListComponent implements OnInit, OnDestroy {
     return this._items;
   }
 
-  @Input() promotionLocation: PromotionLocation = PromotionLocation.ActiveCart;
+  readonly promotionLocation = model<PromotionLocation>(
+    PromotionLocation.ActiveCart
+  );
 
   @Input() set cartIsLoading(value: boolean) {
-    this.setLoading = value; // CXSPA-13739: Replace with underlying logic
-  }
-
-  /** @deprecated Use `cartIsLoading` */
-  // CXSPA-13739: Move logic to `cartIsLoading` when removing
-  set setLoading(value: boolean) {
-    if (!this.readonly) {
+    if (!this.readonly()) {
       // Whenever the cart is loading, we disable the complete form
-      // to avoid any user interaction with the cart.
+      // to avoid any user interaction with the cart. `emitEvent: false` keeps
+      // the quantity `valueChanges` side-effect in `getControl` from firing a
+      // spurious `updateEntry`; OnPush children are notified of the
+      // enabled/disabled change through `formEnablementChange$` instead.
       value
         ? this.form.disable({ emitEvent: false })
         : this.form.enable({ emitEvent: false });
+      this.formEnablementChange$.next();
       this.cd.markForCheck();
     }
   }
@@ -121,14 +134,13 @@ export class CartItemListComponent implements OnInit, OnDestroy {
 
   protected revalidate$ = new Subject<void>();
 
-  constructor(
-    protected activeCartService: ActiveCartFacade,
-    protected selectiveCartService: SelectiveCartFacade,
-    protected userIdService: UserIdService,
-    protected multiCartService: MultiCartFacade,
-    protected cd: ChangeDetectorRef,
-    @Optional() protected outlet?: OutletContextData<ItemListContext>
-  ) {
+  /** Emits whenever the quantity form is enabled/disabled (e.g. while the cart
+   * loads). Used by `getControl` to re-emit the control so OnPush children
+   * re-read `quantityControl.disabled` without relying on the suppressed
+   * (`emitEvent: false`) form events. */
+  protected formEnablementChange$ = new Subject<void>();
+
+  constructor() {
     useFeatureStyles('a11yCartItemListHideEmptyOutlets');
     useFeatureStyles('cartValidationDisplayBackendMessages');
   }
@@ -180,20 +192,20 @@ export class CartItemListComponent implements OnInit, OnDestroy {
     return this.outlet?.context$.subscribe((context) => {
       let contextRequiresRerender = false;
       if (context.readonly !== undefined) {
-        contextRequiresRerender = this.readonly !== context.readonly;
-        this.readonly = context.readonly;
+        contextRequiresRerender = this.readonly() !== context.readonly;
+        this.readonly.set(context.readonly);
       }
       if (context.hasHeader !== undefined) {
-        this.hasHeader = context.hasHeader;
+        this.hasHeader.set(context.hasHeader);
       }
       if (context.options !== undefined) {
-        this.options = context.options;
+        this.options.set(context.options);
       }
       if (context.cartId !== undefined) {
         this.cartId = context.cartId;
       }
       if (context.promotionLocation !== undefined) {
-        this.promotionLocation = context.promotionLocation;
+        this.promotionLocation.set(context.promotionLocation);
       }
       if (context.cartIsLoading !== undefined) {
         this.cartIsLoading = context.cartIsLoading;
@@ -311,10 +323,21 @@ export class CartItemListComponent implements OnInit, OnDestroy {
 
       // If we disable form group before adding, disabled status will reset
       // Which forces us to disable control after including to form object
-      if (!item.updateable || this.readonly) {
+      if (!item.updateable || this.readonly()) {
         this.form.controls[controlName].disable();
       }
     });
+  }
+
+  /**
+   * Tracks cart items by their entry number so the OnPush `@for` block reliably
+   * creates/destroys rows when items move between the cart and Save For Later,
+   * instead of reusing row instances by index (which, with OnPush child rows,
+   * can leave stale rows rendered). Falls back to the object reference when no
+   * entry number is present.
+   */
+  trackByItem(_index: number, item: OrderEntry): number | string | OrderEntry {
+    return item?.entryNumber ?? item;
   }
 
   protected getControlName(item: OrderEntry): string {
@@ -322,7 +345,7 @@ export class CartItemListComponent implements OnInit, OnDestroy {
   }
 
   removeEntry(item: OrderEntry): void {
-    if (this.options.isSaveForLater) {
+    if (this.options().isSaveForLater) {
       this.selectiveCartService.removeEntry(item);
     } else if (this.cartId && this.userId) {
       this.multiCartService.removeEntry(
@@ -337,12 +360,31 @@ export class CartItemListComponent implements OnInit, OnDestroy {
   }
 
   getControl(item: OrderEntry): Observable<UntypedFormGroup> | undefined {
-    return this.form.get(this.getControlName(item))?.valueChanges.pipe(
+    const controlName = this.getControlName(item);
+    const control = this.form.get(controlName);
+    if (!control) {
+      return undefined;
+    }
+    // Re-emit the control on value changes AND on form enable/disable changes.
+    // Enablement emissions are tagged so the quantity update side-effect is
+    // skipped for them, while still re-emitting the control so OnPush children
+    // (e.g. the configurator "Edit" link / "Move to cart" button, which read
+    // `quantityControl.disabled`) re-evaluate when the control gets
+    // enabled/disabled during cart loading.
+    return merge(
+      control.valueChanges,
+      this.formEnablementChange$.pipe(map(() => FORM_ENABLEMENT_CHANGE))
+    ).pipe(
       // eslint-disable-next-line import/no-deprecated
       startWith(null),
       tap((value) => {
-        if (item.updateable && value && !this.readonly) {
-          if (this.options.isSaveForLater) {
+        if (
+          value !== FORM_ENABLEMENT_CHANGE &&
+          item.updateable &&
+          value &&
+          !this.readonly()
+        ) {
+          if (this.options().isSaveForLater) {
             this.selectiveCartService.updateEntry(
               value.entryNumber,
               value.quantity
@@ -363,7 +405,7 @@ export class CartItemListComponent implements OnInit, OnDestroy {
           this.revalidateCart();
         }
       }),
-      map(() => <UntypedFormGroup>this.form.get(this.getControlName(item)))
+      map(() => <UntypedFormGroup>this.form.get(controlName))
     );
   }
 
@@ -381,10 +423,10 @@ export class CartItemListComponent implements OnInit, OnDestroy {
    */
   protected revalidateCart(): void {
     if (
-      this.readonly ||
-      this.options.isSaveForLater ||
-      (this.options.cartType !== undefined &&
-        this.options.cartType !== CartType.ACTIVE) ||
+      this.readonly() ||
+      this.options().isSaveForLater ||
+      (this.options().cartType !== undefined &&
+        this.options().cartType !== CartType.ACTIVE) ||
       !this.cartItemValidationService.isEnabled()
     ) {
       return;
@@ -394,10 +436,10 @@ export class CartItemListComponent implements OnInit, OnDestroy {
 
   getOptions(item: OrderEntry): CartItemComponentOptions {
     if (!this.productCatalogService.isProductInCatalog(item.product)) {
-      return { ...this.options, disableItemLink: true };
+      return { ...this.options(), disableItemLink: true };
     }
 
-    return this.options;
+    return this.options();
   }
 
   ngOnDestroy(): void {

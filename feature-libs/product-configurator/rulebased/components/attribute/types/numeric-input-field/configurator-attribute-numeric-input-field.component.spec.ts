@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
-  FeaturesConfig,
   I18nTestingModule,
   LanguageService,
   LoggerTestingModule,
@@ -139,12 +138,6 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
           provide: ConfiguratorStorefrontUtilsService,
           useClass: MockConfigUtilsService,
         },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '*' },
-          },
-        },
       ],
     })
       .overrideComponent(ConfiguratorAttributeNumericInputFieldComponent, {
@@ -156,7 +149,7 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
         },
       })
       .overrideComponent(ConfiguratorAttributeNumericInputFieldComponent, {
-        set: { changeDetection: ChangeDetectionStrategy.Default },
+        set: { changeDetection: ChangeDetectionStrategy.Eager },
       })
       .compileComponents();
   });

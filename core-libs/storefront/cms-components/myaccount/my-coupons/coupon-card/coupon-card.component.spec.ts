@@ -11,7 +11,6 @@ import { By } from '@angular/platform-browser';
 import {
   CustomerCoupon,
   CxDatePipe,
-  FeaturesConfig,
   I18nTestingModule,
   MockDatePipe,
   MockTranslatePipe,
@@ -95,12 +94,6 @@ describe('CouponCardComponent', () => {
         {
           provide: MyCouponsComponentService,
           useValue: couponComponentService,
-        },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
         },
       ],
     })

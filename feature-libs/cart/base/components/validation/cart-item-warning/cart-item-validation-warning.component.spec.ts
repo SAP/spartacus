@@ -1,9 +1,9 @@
 import {
   Component,
   DebugElement,
-  Input,
   Pipe,
   PipeTransform,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -55,7 +55,7 @@ class MockCartValidationFacade {
   template: '',
 })
 class MockCxIconComponent {
-  @Input() type: ICON_TYPE;
+  readonly type = input<ICON_TYPE>();
 }
 
 @Pipe({ name: 'cxTranslate' })
@@ -134,7 +134,7 @@ describe('CartItemValidationWarningComponent', () => {
         CartModification[]
       >
     ).next([]);
-    component.code = mockCode;
+    fixture.componentRef.setInput('code', mockCode);
 
     fixture.detectChanges();
   }
@@ -217,7 +217,7 @@ describe('CartItemValidationWarningComponent', () => {
       const zeroCode = '00000';
       const zeroCodeMessage = `The minimum required quantity for product code ${zeroCode} has not been met. Min=5, Actual=1.`;
       createComponent();
-      component.code = zeroCode;
+      fixture.componentRef.setInput('code', zeroCode);
       (
         cartValidationFacade.getValidationResults() as ReplaySubject<
           CartModification[]
@@ -237,7 +237,7 @@ describe('CartItemValidationWarningComponent', () => {
 
     it('should NOT match an entry-less modification when the code is empty', () => {
       createComponent();
-      component.code = '';
+      fixture.componentRef.setInput('code', '');
       (
         cartValidationFacade.getValidationResults() as ReplaySubject<
           CartModification[]

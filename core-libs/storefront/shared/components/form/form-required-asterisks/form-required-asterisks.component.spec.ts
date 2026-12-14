@@ -24,15 +24,15 @@ describe('FormRequiredAsterisksComponent', () => {
 
   it('should render correctly', () => {
     fixture.detectChanges();
-    expect(component.titleTranslation).toEqual('common.required');
+    expect(component.titleTranslation()).toEqual('common.required');
     expect(fixture.debugElement.nativeElement.textContent?.trim()).toBe('*');
   });
 
   it('should render correctly, when provided titleTranslation input value', () => {
     const translation = 'custom.common.required';
-    component.titleTranslation = translation;
+    fixture.componentRef.setInput('titleTranslation', translation);
     fixture.detectChanges();
-    expect(component.titleTranslation).toEqual(translation);
+    expect(component.titleTranslation()).toEqual(translation);
     expect(fixture.debugElement.nativeElement.textContent?.trim()).toBe('*');
     expect(
       fixture.debugElement.nativeElement.querySelector('abbr.required-asterisk')

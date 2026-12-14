@@ -1,9 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  DebugElement,
-  Directive,
-  Input,
-} from '@angular/core';
+import { outputToObservable } from '@angular/core/rxjs-interop';
+import { DebugElement, Directive, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -145,7 +141,10 @@ class MockLaunchDialogService implements Partial<LaunchDialogService> {
 
 @Directive({ selector: '[cxNgSelectA11y]' })
 class MockNgSelectA11yDirective {
-  @Input() cxNgSelectA11y: { ariaLabel?: string; ariaControls?: string };
+  readonly cxNgSelectA11y = input<{
+    ariaLabel?: string;
+    ariaControls?: string;
+  }>();
 }
 
 describe('AddressFormComponent', () => {
@@ -200,7 +199,6 @@ describe('AddressFormComponent', () => {
     })
       .overrideComponent(AddressFormComponent, {
         add: {
-          changeDetection: ChangeDetectionStrategy.Eager,
           imports: [MockFeatureDirective],
         },
         remove: {
@@ -218,7 +216,7 @@ describe('AddressFormComponent', () => {
     fixture = TestBed.createComponent(AddressFormComponent);
     component = fixture.componentInstance;
     controls = component.addressForm.controls;
-    component.showTitleCode = true;
+    fixture.componentRef.setInput('showTitleCode', true);
 
     vi.spyOn(component.submitAddress, 'emit');
     vi.spyOn(component.backToAddress, 'emit');
@@ -356,7 +354,9 @@ describe('AddressFormComponent', () => {
       decision: 'REVIEW',
     };
 
-    const addressPromise = firstValueFrom(component.submitAddress);
+    const addressPromise = firstValueFrom(
+      outputToObservable(component.submitAddress)
+    );
     component.openSuggestedAddress(mockAddressVerificationResult);
     dialogClose$.next(mockAddress);
 
@@ -395,11 +395,11 @@ describe('AddressFormComponent', () => {
 
   it('should call back()', () => {
     component.back();
-    expect(component.backToAddress.emit).toHaveBeenCalledWith();
+    expect(component.backToAddress.emit).toHaveBeenCalledWith(undefined);
   });
 
   it('should toggleDefaultAddress() adapt control value', () => {
-    component.setAsDefaultField = true;
+    fixture.componentRef.setInput('setAsDefaultField', true);
     vi.spyOn(userAddressService, 'getAddresses').mockReturnValue(
       of([mockAddress])
     );
@@ -579,7 +579,7 @@ describe('AddressFormComponent', () => {
 
   describe('UI cancel button', () => {
     it('should show the "Back to cart", if it is provided as an input', () => {
-      component.cancelBtnLabel = 'Back to cart';
+      fixture.componentRef.setInput('cancelBtnLabel', 'Back to cart');
       fixture.detectChanges();
       expect(
         // eslint-disable-next-line no-restricted-syntax
@@ -590,7 +590,10 @@ describe('AddressFormComponent', () => {
     });
 
     it('should show the "Choose Address", if there is no "cancelBtnLabel" input provided', () => {
-      component.cancelBtnLabel = undefined as unknown as string;
+      fixture.componentRef.setInput(
+        'cancelBtnLabel',
+        undefined as unknown as string
+      );
       fixture.detectChanges();
       expect(
         // eslint-disable-next-line no-restricted-syntax
@@ -611,13 +614,13 @@ describe('AddressFormComponent', () => {
     });
 
     it('should not create back button when "showCancelBtn" is false', () => {
-      component.showCancelBtn = false;
+      fixture.componentRef.setInput('showCancelBtn', false);
       fixture.detectChanges();
       expect(getBackBtn()).toBeNull();
     });
 
     it('should create back button when "showCancelBtn" is true', () => {
-      component.showCancelBtn = true;
+      fixture.componentRef.setInput('showCancelBtn', true);
       fixture.detectChanges();
       expect(getBackBtn()).toBeDefined();
     });
@@ -955,11 +958,7 @@ describe('AddressFormComponent — enableFormFieldMaxLength', () => {
         },
         ...provideMockFeatureToggles({ enableFormFieldMaxLength: enabled }),
       ],
-    })
-      .overrideComponent(AddressFormComponent, {
-        add: { changeDetection: ChangeDetectionStrategy.Eager },
-      })
-      .compileComponents();
+    }).compileComponents();
 
   describe('when enabled', () => {
     let component: AddressFormComponent;

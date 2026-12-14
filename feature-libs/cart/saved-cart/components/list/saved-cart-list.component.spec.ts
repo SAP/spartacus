@@ -16,7 +16,6 @@ import {
 import {
   CxDatePipe,
   FeatureDirective,
-  FeaturesConfig,
   MockDatePipe,
   MockTranslatePipe,
   RoutingService,
@@ -81,9 +80,7 @@ class MockRoutingService implements Partial<RoutingService> {
   go = () => Promise.resolve(true);
 }
 
-class MockSiteContextComponentService
-  implements Partial<SiteContextComponentService>
-{
+class MockSiteContextComponentService implements Partial<SiteContextComponentService> {
   getActiveItem = () =>
     interval(100).pipe(
       map(() => 'en'),
@@ -125,12 +122,6 @@ describe('SavedCartListComponent', () => {
           useClass: MockSiteContextComponentService,
         },
         { provide: LaunchDialogService, useClass: MockLaunchDialogService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
       ],
     })
       .overrideComponent(SavedCartListComponent, {
@@ -214,7 +205,7 @@ describe('SavedCartListComponent', () => {
 
     expect(launchDialogService.openDialog).toHaveBeenCalledWith(
       LAUNCH_CALLER.SAVED_CART,
-      component.restoreButton,
+      component.restoreButton(),
       component['vcr'],
       {
         cart: mockCart1,

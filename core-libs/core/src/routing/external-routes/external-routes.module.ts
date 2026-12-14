@@ -4,7 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, ModuleWithProviders, NgModule } from '@angular/core';
+import {
+  inject,
+  ModuleWithProviders,
+  NgModule,
+  provideAppInitializer,
+} from '@angular/core';
 import { addExternalRoutesFactory } from './external-routes.providers';
 import { ExternalRoutesService } from './external-routes.service';
 
@@ -17,12 +22,9 @@ export class ExternalRoutesModule {
     return {
       ngModule: ExternalRoutesModule,
       providers: [
-        {
-          provide: APP_INITIALIZER,
-          multi: true,
-          useFactory: addExternalRoutesFactory,
-          deps: [ExternalRoutesService],
-        },
+        provideAppInitializer(() =>
+          addExternalRoutesFactory(inject(ExternalRoutesService))()
+        ),
       ],
     };
   }

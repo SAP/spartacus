@@ -4,7 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, Provider } from '@angular/core';
+import {
+  EnvironmentProviders,
+  inject,
+  provideAppInitializer,
+  Provider,
+} from '@angular/core';
 import { BaseSiteInitializer } from '../services/base-site-initializer';
 import { CurrencyInitializer } from '../services/currency-initializer';
 import { LanguageInitializer } from '../services/language-initializer';
@@ -33,23 +38,15 @@ export function initializeBaseSite(
   };
 }
 
-export const contextInitializerProviders: Provider[] = [
-  {
-    provide: APP_INITIALIZER,
-    useFactory: initializeLanguage,
-    deps: [LanguageInitializer],
-    multi: true,
-  },
-  {
-    provide: APP_INITIALIZER,
-    useFactory: initializeCurrency,
-    deps: [CurrencyInitializer],
-    multi: true,
-  },
-  {
-    provide: APP_INITIALIZER,
-    useFactory: initializeBaseSite,
-    deps: [BaseSiteInitializer],
-    multi: true,
-  },
-];
+export const contextInitializerProviders: (Provider | EnvironmentProviders)[] =
+  [
+    provideAppInitializer(() =>
+      initializeLanguage(inject(LanguageInitializer))()
+    ),
+    provideAppInitializer(() =>
+      initializeCurrency(inject(CurrencyInitializer))()
+    ),
+    provideAppInitializer(() =>
+      initializeBaseSite(inject(BaseSiteInitializer))()
+    ),
+  ];

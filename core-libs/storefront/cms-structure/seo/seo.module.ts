@@ -4,7 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, Injector, NgModule } from '@angular/core';
+import {
+  inject,
+  Injector,
+  NgModule,
+  provideAppInitializer,
+} from '@angular/core';
 import { provideDefaultConfig } from '@spartacus/core';
 import { defaultSeoConfig } from './config';
 import { htmlLangProvider } from './html-lang-provider';
@@ -23,12 +28,7 @@ export function initSeoService(injector: Injector): () => void {
   imports: [StructuredDataModule],
   providers: [
     provideDefaultConfig(defaultSeoConfig),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initSeoService,
-      deps: [Injector],
-      multi: true,
-    },
+    provideAppInitializer(() => initSeoService(inject(Injector))()),
     htmlLangProvider,
   ],
 })

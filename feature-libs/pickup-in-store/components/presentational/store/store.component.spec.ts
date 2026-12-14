@@ -62,7 +62,7 @@ describe('StoreComponent', () => {
   it('selectStore emits the storeDetails and returns false', () => {
     vi.spyOn(component.storeSelected, 'emit');
 
-    component.storeDetails = { name: 'storeName' };
+    fixture.componentRef.setInput('storeDetails', { name: 'storeName' });
     fixture.detectChanges();
 
     expect(component.selectStore()).toEqual(false);
@@ -72,12 +72,12 @@ describe('StoreComponent', () => {
   });
 
   it('should disable the select button if the store is out of stock', () => {
-    component.storeDetails = {
+    fixture.componentRef.setInput('storeDetails', {
       name: 'storeName',
       stockInfo: {
         stockLevelStatus: 'outOfStock',
       },
-    };
+    });
     fixture.detectChanges();
 
     const button = fixture.debugElement.nativeElement.querySelector(
@@ -87,12 +87,12 @@ describe('StoreComponent', () => {
   });
 
   it('should disable the select button if the store is low on stock', () => {
-    component.storeDetails = {
+    fixture.componentRef.setInput('storeDetails', {
       name: 'storeName',
       stockInfo: {
         stockLevelStatus: 'lowStock',
       },
-    };
+    });
     fixture.detectChanges();
 
     const button = fixture.debugElement.nativeElement.querySelector(
@@ -110,7 +110,7 @@ describe('StoreComponent', () => {
     let iconDebugElement = fixture.debugElement.query(
       By.css('.cx-store-opening-hours-icon cx-icon')
     );
-    expect(iconDebugElement.componentInstance.type).toEqual(
+    expect(iconDebugElement.componentInstance.type()).toEqual(
       ICON_TYPE.CARET_DOWN
     );
 
@@ -125,7 +125,9 @@ describe('StoreComponent', () => {
     iconDebugElement = fixture.debugElement.query(
       By.css('.cx-store-opening-hours-icon cx-icon')
     );
-    expect(iconDebugElement.componentInstance.type).toEqual(ICON_TYPE.CARET_UP);
+    expect(iconDebugElement.componentInstance.type()).toEqual(
+      ICON_TYPE.CARET_UP
+    );
 
     toggleButton.click();
     fixture.detectChanges();
@@ -134,7 +136,7 @@ describe('StoreComponent', () => {
     iconDebugElement = fixture.debugElement.query(
       By.css('.cx-store-opening-hours-icon cx-icon')
     );
-    expect(iconDebugElement.componentInstance.type).toEqual(
+    expect(iconDebugElement.componentInstance.type()).toEqual(
       ICON_TYPE.CARET_DOWN
     );
   });

@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import {
   ANONYMOUS_CONSENT_STATUS,
   ConsentTemplate,
+  FeatureToggles,
   MockTranslatePipe,
   TranslatePipe,
 } from '@spartacus/core';
@@ -17,6 +18,12 @@ describe('ConsentManagementFormComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [ConsentManagementFormComponent],
+      providers: [
+        {
+          provide: FeatureToggles,
+          useValue: { a11yConsentManagementFocusPreservation: true },
+        },
+      ],
     })
       .overrideComponent(ConsentManagementFormComponent, {
         remove: { imports: [TranslatePipe] },
@@ -29,8 +36,8 @@ describe('ConsentManagementFormComponent', () => {
     fixture = TestBed.createComponent(ConsentManagementFormComponent);
     component = fixture.componentInstance;
     component.consentTemplate = {};
-    component.requiredConsents = [];
-    component.consent = null;
+    fixture.componentRef.setInput('requiredConsents', []);
+    fixture.componentRef.setInput('consent', null);
     el = fixture.debugElement;
   });
 
@@ -39,11 +46,42 @@ describe('ConsentManagementFormComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('restores checkbox focus when the disabled signal changes back to false', () => {
+    fixture.detectChanges();
+    const checkbox: HTMLInputElement =
+      fixture.nativeElement.querySelector('input');
+    checkbox.focus();
+    expect(document.activeElement).toBe(checkbox);
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+    expect(checkbox.disabled).toBe(true);
+    checkbox.blur();
+    expect(document.activeElement).not.toBe(checkbox);
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
+    expect(checkbox.disabled).toBe(false);
+    expect(document.activeElement).toBe(checkbox);
+  });
+
+  it('does not steal focus when an unfocused checkbox is re-enabled', () => {
+    fixture.detectChanges();
+    const checkbox: HTMLInputElement =
+      fixture.nativeElement.querySelector('input');
+    checkbox.blur();
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
+    expect(document.activeElement).not.toBe(checkbox);
+  });
+
   describe('component method tests', () => {
     describe('ngOnInit', () => {
       describe('when anonymous consents feature is enabled and consent is provided', () => {
         it('should set consentGiven according to the state of the provided consent', () => {
-          component.consent = { consentState: ANONYMOUS_CONSENT_STATUS.GIVEN };
+          fixture.componentRef.setInput('consent', {
+            consentState: ANONYMOUS_CONSENT_STATUS.GIVEN,
+          });
           component.ngOnInit();
           expect(component.consentGiven).toEqual(true);
         });
@@ -97,17 +135,21 @@ describe('ConsentManagementFormComponent', () => {
     describe('isRequired', () => {
       it('should return TRUE if the id is included in the required array', () => {
         const templateId = 'TEMPLATE_ID';
-        component.requiredConsents = [templateId, 'OTHER1', 'OTHER2'];
+        fixture.componentRef.setInput('requiredConsents', [
+          templateId,
+          'OTHER1',
+          'OTHER2',
+        ]);
 
         expect(component.isRequired(templateId)).toBeTruthy();
       });
       it('should return FALSE if the id is NOT included in the required array', () => {
         const templateId = 'TEMPLATE_ID';
-        component.requiredConsents = ['OTHER1', 'OTHER2'];
+        fixture.componentRef.setInput('requiredConsents', ['OTHER1', 'OTHER2']);
 
         expect(component.isRequired(templateId)).toBeFalsy();
 
-        component.requiredConsents = [];
+        fixture.componentRef.setInput('requiredConsents', []);
         expect(component.isRequired(templateId)).toBeFalsy();
       });
     });
@@ -132,7 +174,9 @@ describe('ConsentManagementFormComponent', () => {
       });
       it('should disable required consents', () => {
         component.consentTemplate = mockConsentTemplate;
-        component.requiredConsents = [mockConsentTemplate.id];
+        fixture.componentRef.setInput('requiredConsents', [
+          mockConsentTemplate.id,
+        ]);
 
         fixture.detectChanges();
 

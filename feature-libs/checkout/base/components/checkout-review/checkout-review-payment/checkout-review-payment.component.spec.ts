@@ -1,9 +1,9 @@
 import {
   Component,
   Directive,
-  Input,
   Pipe,
   PipeTransform,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -15,7 +15,6 @@ import {
 } from '@spartacus/checkout/base/root';
 import {
   CxDatePipe,
-  FeatureConfigService,
   I18nTestingModule,
   MockDatePipe,
   MockTranslatePipe,
@@ -23,6 +22,7 @@ import {
   TranslatePipe,
   UrlPipe,
 } from '@spartacus/core';
+import { provideMockFeatureToggles } from '@spartacus/core/testing/mock-feature-toggles';
 import {
   Card,
   CardComponent,
@@ -71,11 +71,6 @@ class MockCheckoutPaymentService implements Partial<CheckoutPaymentFacade> {
     );
 }
 
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn();
-  isLevel = vi.fn();
-}
-
 class MockCheckoutStepService {
   steps$ = of([
     {
@@ -94,8 +89,7 @@ class MockCheckoutStepService {
   imports: [I18nTestingModule, IconTestingModule],
 })
 class MockCardComponent {
-  @Input()
-  content: Card;
+  readonly content = input<Card>();
 }
 
 @Pipe({ name: 'cxUrl' })
@@ -105,7 +99,7 @@ class MockUrlPipe implements PipeTransform {
 
 @Directive({ selector: '[cxFocus]' })
 class MockFocusDirective {
-  @Input() cxFocus: FocusConfig | undefined;
+  readonly cxFocus = input<FocusConfig>();
 }
 
 describe('CheckoutReviewPaymentComponent', () => {
@@ -217,7 +211,9 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
           useClass: MockCheckoutPaymentService,
         },
         { provide: CheckoutStepService, useClass: MockCheckoutStepService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({
+          a11yImproveCheckoutFocus: featureToggle,
+        }),
       ],
     })
       .overrideComponent(CheckoutReviewPaymentComponent, {
@@ -242,12 +238,6 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
       })
       .compileComponents();
 
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) =>
-      f.startsWith('!') ? !featureToggle : featureToggle
-    );
-
     fixture = TestBed.createComponent(CheckoutReviewPaymentComponent);
     fixture.detectChanges();
   }
@@ -261,7 +251,7 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
         fixture.debugElement.query(By.css('.cx-review-summary-edit-step'))
       ).toBeTruthy();
       const directive = summary.injector.get(MockFocusDirective);
-      expect(directive.cxFocus).toEqual(
+      expect(directive.cxFocus()).toEqual(
         expect.objectContaining({ autofocus: true })
       );
     });

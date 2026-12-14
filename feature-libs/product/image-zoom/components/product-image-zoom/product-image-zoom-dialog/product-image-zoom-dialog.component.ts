@@ -9,7 +9,8 @@ import {
   Component,
   ElementRef,
   HostListener,
-  Input,
+  inject,
+  model,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import {
@@ -33,6 +34,9 @@ import { ProductImageZoomViewComponent } from '../product-image-zoom-view/produc
   ],
 })
 export class ProductImageZoomDialogComponent {
+  protected launchDialogService = inject(LaunchDialogService);
+  protected el = inject(ElementRef);
+
   iconType = ICON_TYPE;
 
   focusConfig: FocusConfig = {
@@ -42,7 +46,7 @@ export class ProductImageZoomDialogComponent {
     focusOnEscape: true,
   };
 
-  @Input() galleryIndex: number;
+  readonly galleryIndex = model<number>();
 
   @HostListener('click', ['$event'])
   handleClick(event: UIEvent): void {
@@ -51,11 +55,6 @@ export class ProductImageZoomDialogComponent {
       this.close('Cross click');
     }
   }
-
-  constructor(
-    protected launchDialogService: LaunchDialogService,
-    protected el: ElementRef
-  ) {}
 
   close(reason = ''): void {
     this.launchDialogService.closeDialog(reason);

@@ -5,11 +5,7 @@
  */
 
 import { CommonModule } from '@angular/common';
-import {
-  APP_INITIALIZER,
-  ComponentFactoryResolver,
-  NgModule,
-} from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import {
   ConfigModule,
   I18nModule,
@@ -34,12 +30,7 @@ import { SkipLinkDirective } from './directive/skip-link.directive';
   exports: [SkipLinkDirective],
   providers: [
     provideDefaultConfig(defaultSkipLinkConfig),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: skipLinkFactory,
-      deps: [ComponentFactoryResolver, OutletService],
-      multi: true,
-    },
+    provideAppInitializer(() => skipLinkFactory(inject(OutletService))()),
   ],
 })
 export class SkipLinkModule {}
@@ -47,14 +38,13 @@ export class SkipLinkModule {}
 /**
  * Adds the skip link component before the cx-storefront.
  */
-export function skipLinkFactory(
-  componentFactoryResolver: ComponentFactoryResolver,
-  outletService: OutletService
-): () => void {
+export function skipLinkFactory(outletService: OutletService): () => void {
   const isReady = () => {
-    const factory =
-      componentFactoryResolver.resolveComponentFactory(SkipLinkComponent);
-    outletService.add('cx-storefront', <any>factory, OutletPosition.BEFORE);
+    outletService.add(
+      'cx-storefront',
+      SkipLinkComponent,
+      OutletPosition.BEFORE
+    );
   };
   return isReady;
 }

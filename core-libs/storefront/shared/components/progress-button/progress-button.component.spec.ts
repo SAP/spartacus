@@ -51,7 +51,7 @@ describe('ProgressButtonComponent', () => {
   });
 
   it('should display spinner inside the button', () => {
-    component.loading = true;
+    fixture.componentRef.setInput('loading', true);
     fixture.detectChanges();
 
     expect(
@@ -60,7 +60,7 @@ describe('ProgressButtonComponent', () => {
   });
 
   it('should not display spinner inside the disabled button', () => {
-    component.disabled = true;
+    fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
 
     const button = el.query(By.css('.btn-primary')).nativeElement;
@@ -90,7 +90,7 @@ describe('ProgressButtonComponent', () => {
   });
 
   it('should add additional class', () => {
-    component.class = 'testClass';
+    fixture.componentRef.setInput('class', 'testClass');
     fixture.detectChanges();
 
     const button = el.query(By.css('.btn-primary')).nativeElement;
@@ -98,7 +98,7 @@ describe('ProgressButtonComponent', () => {
   });
 
   it('should add aria label attribute', () => {
-    component.ariaLabel = 'testAriaLabel';
+    fixture.componentRef.setInput('ariaLabel', 'testAriaLabel');
     fixture.detectChanges();
 
     const button = el.query(By.css('.btn-primary')).nativeElement;
@@ -111,7 +111,7 @@ describe('ProgressButtonComponent', () => {
     });
 
     it('button is disabled', () => {
-      component.disabled = true;
+      fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
 
       const button = el.query(By.css('.btn-primary')).nativeElement;
@@ -121,7 +121,7 @@ describe('ProgressButtonComponent', () => {
     });
 
     it('component is loading', () => {
-      component.loading = true;
+      fixture.componentRef.setInput('loading', true);
       fixture.detectChanges();
 
       const button = el.query(By.css('.btn-primary')).nativeElement;

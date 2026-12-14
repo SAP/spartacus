@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, OnInit, inject, input, model } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
 import { Observable } from 'rxjs';
@@ -17,31 +17,35 @@ import { DisableInfoService } from './disable-info.service';
   selector: 'cx-org-disable-info',
   templateUrl: './disable-info.component.html',
   host: { class: 'content-wrapper' },
-  imports: [NgIf, IconComponent, AsyncPipe, TranslatePipe],
+  imports: [IconComponent, AsyncPipe, TranslatePipe],
 })
 export class DisableInfoComponent<T extends BaseItem> implements OnInit {
+  protected itemService = inject<ItemService<T>>(ItemService);
+  protected disableInfoService =
+    inject<DisableInfoService<T>>(DisableInfoService);
+
   /**
    * The localization of messages is based on the i18n root. Messages are
    * concatenated to the root, such as:
    *
    * `[i18nRoot].info.disabledEdit`
    */
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
 
   /**
    * To configure the messages to display and override defaultMessageConfig
    */
-  @Input() displayInfoConfig: {
+  readonly displayInfoConfig = model<{
     disabledCreate?: boolean;
     disabledEdit?: boolean;
     disabledEnable?: boolean;
     disabledDisable?: boolean;
-  };
+  }>();
 
   /**
    * Flag to enable display custom message(s) even if no condition has been met
    */
-  @Input() displayCustomInfo = false;
+  readonly displayCustomInfo = input(false);
 
   /**
    * resolves the current item.
@@ -49,11 +53,6 @@ export class DisableInfoComponent<T extends BaseItem> implements OnInit {
   current$: Observable<T | undefined> = this.itemService.current$;
 
   iconTypes = ICON_TYPE;
-
-  constructor(
-    protected itemService: ItemService<T>,
-    protected disableInfoService: DisableInfoService<T>
-  ) {}
 
   protected get defaultInfoConfig() {
     return {
@@ -65,36 +64,36 @@ export class DisableInfoComponent<T extends BaseItem> implements OnInit {
   }
 
   ngOnInit() {
-    this.displayInfoConfig = {
+    this.displayInfoConfig.set({
       ...this.defaultInfoConfig,
-      ...this.displayInfoConfig,
-    };
+      ...this.displayInfoConfig(),
+    });
   }
 
   displayDisabledCreate(item: T) {
     return (
-      this.displayInfoConfig?.disabledCreate &&
+      this.displayInfoConfig()?.disabledCreate &&
       this.disableInfoService.isItemDisabled(item)
     );
   }
 
   displayDisabledEdit(item: T) {
     return (
-      this.displayInfoConfig?.disabledEdit &&
+      this.displayInfoConfig()?.disabledEdit &&
       this.disableInfoService.isItemDisabled(item)
     );
   }
 
   displayDisabledEnable(item: T) {
     return (
-      this.displayInfoConfig?.disabledEnable &&
+      this.displayInfoConfig()?.disabledEnable &&
       this.disableInfoService.isParentDisabled(item)
     );
   }
 
   displayDisabledDisable(item: T) {
     return (
-      this.displayInfoConfig?.disabledDisable &&
+      this.displayInfoConfig()?.disabledDisable &&
       this.disableInfoService.isRootUnit(item)
     );
   }

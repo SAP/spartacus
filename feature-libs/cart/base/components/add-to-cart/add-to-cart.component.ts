@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgClass, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -15,9 +15,10 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  Optional,
-  ViewChild,
   inject,
+  viewChild,
+  input,
+  model,
 } from '@angular/core';
 import {
   FormsModule,
@@ -63,23 +64,31 @@ import { filter, map, startWith, take } from 'rxjs/operators';
   templateUrl: './add-to-cart.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgIf,
     FormsModule,
     ReactiveFormsModule,
     ItemCounterComponent,
     OutletDirective,
-    NgClass,
     IconComponent,
     AsyncPipe,
     TranslatePipe,
   ],
 })
 export class AddToCartComponent implements OnInit, OnDestroy {
+  protected currentProductService = inject(CurrentProductService);
+  protected cd = inject(ChangeDetectorRef);
+  protected activeCartService = inject(ActiveCartFacade);
+  protected component =
+    inject<CmsComponentData<CmsAddToCartComponent>>(CmsComponentData);
+  protected eventService = inject(EventService);
+  protected productListItemContext? = inject(ProductListItemContext, {
+    optional: true,
+  });
+
   @Input() productCode: string;
-  @Input() showQuantity = true;
-  @Input() options: CartItemComponentOptions;
-  @Input() pickupStore: string | undefined;
-  @Input() savedCart: Cart | undefined;
+  readonly showQuantity = model(true);
+  readonly options = input<CartItemComponentOptions>();
+  readonly pickupStore = model<string>();
+  readonly savedCart = input<Cart>();
 
   /**
    * As long as we do not support #5026, we require product input, as we need
@@ -90,7 +99,9 @@ export class AddToCartComponent implements OnInit, OnDestroy {
   /**
    * Element responsible for opening the modal. The reference is used to refocus the modal after it closes.
    */
-  @ViewChild('addToCartDialogTriggerEl') addToCartDialogTriggerEl: ElementRef;
+  readonly addToCartDialogTriggerEl = viewChild<ElementRef>(
+    'addToCartDialogTriggerEl'
+  );
 
   maxQuantity: number;
 
@@ -139,14 +150,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
     }
   }
 
-  constructor(
-    protected currentProductService: CurrentProductService,
-    protected cd: ChangeDetectorRef,
-    protected activeCartService: ActiveCartFacade,
-    protected component: CmsComponentData<CmsAddToCartComponent>,
-    protected eventService: EventService,
-    @Optional() protected productListItemContext?: ProductListItemContext
-  ) {
+  constructor() {
     useFeatureStyles('a11yInStockInfoTextContrast');
   }
 
@@ -156,8 +160,8 @@ export class AddToCartComponent implements OnInit, OnDestroy {
     if (this.product) {
       this.productCode = this.product.code ?? '';
       // Order history and saved cart pass product as an input; in those contexts
-      // OrderEntry.product has no price, so the purchasable check is skipped.
-      this.isPurchasable = true;
+      // OrderEntry.product has no price; retain an explicit purchasable=false.
+      this.isPurchasable = this.product.purchasable !== false;
       this.setStockInfo(this.product);
       this.unavailable = !this.productCatalogService.isProductInCatalog(
         this.product
@@ -211,7 +215,12 @@ export class AddToCartComponent implements OnInit, OnDestroy {
   }
 
   protected isProductPurchasable(product: Product): boolean {
-    return Boolean(product.price) && product.purchasable !== false;
+    // Cart and order entry actions receive partial products whose price is
+    // stored on the entry, rather than on product.price.
+    return (
+      (Boolean(product.price) || this.options()?.displayAddToCart === true) &&
+      product.purchasable !== false
+    );
   }
 
   protected setStockInfo(product: Product): void {
@@ -220,7 +229,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
     this.addToCartForm.controls['quantity'].setValue(1);
     this.inventoryThreshold = product.stock?.isValueRounded ?? false;
     if (this.productListItemContext) {
-      this.showQuantity = false;
+      this.showQuantity.set(false);
     }
 
     if (this.realTimeStockEnabled && product.sapUnit?.sapCode) {
@@ -268,7 +277,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
   addToCart() {
     let quantity = 0;
 
-    if (this.savedCart) {
+    if (this.savedCart()) {
       quantity = this.getQuantityFromSavedCart(this.productCode);
     } else {
       quantity = this.addToCartForm.get('quantity')?.value;
@@ -282,10 +291,11 @@ export class AddToCartComponent implements OnInit, OnDestroy {
       this.pickupOptionCompRef.instance.intendedPickupLocation$
         .pipe(take(1))
         .subscribe((intendedPickupLocation: any) => {
-          this.pickupStore =
+          this.pickupStore.set(
             intendedPickupLocation?.pickupOption === 'pickup'
               ? intendedPickupLocation.name
-              : undefined;
+              : undefined
+          );
         });
     }
 
@@ -296,7 +306,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
         this.activeCartService.addEntry(
           this.productCode,
           quantity,
-          this.pickupStore
+          this.pickupStore()
         );
 
         // A CartUiEventAddToCart is dispatched.  This event is intended for the UI
@@ -310,7 +320,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
             this.productCode,
             quantity,
             cartEntries.length,
-            this.pickupStore
+            this.pickupStore()
           )
         );
       });
@@ -327,7 +337,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
     newEvent.quantity = quantity;
     newEvent.numberOfEntriesBeforeAdd = numberOfEntriesBeforeAdd;
     newEvent.pickupStoreName = storeName;
-    newEvent.triggerElementRef = this.addToCartDialogTriggerEl;
+    newEvent.triggerElementRef = this.addToCartDialogTriggerEl();
     return newEvent;
   }
 
@@ -351,7 +361,7 @@ export class AddToCartComponent implements OnInit, OnDestroy {
 
   protected getQuantityFromSavedCart(productCode: string): number {
     return (
-      this.savedCart?.entries?.find((e) => e?.product?.code === productCode)
+      this.savedCart()?.entries?.find((e) => e?.product?.code === productCode)
         ?.quantity ?? 0
     );
   }

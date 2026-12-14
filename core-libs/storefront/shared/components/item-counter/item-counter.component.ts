@@ -7,11 +7,11 @@
 import {
   Component,
   ElementRef,
-  HostBinding,
   Input,
   OnDestroy,
   OnInit,
-  ViewChild,
+  input,
+  viewChild,
 } from '@angular/core';
 import {
   FormsModule,
@@ -38,6 +38,7 @@ import { FocusDirective } from '../../../layout/a11y/keyboard-focus/focus.direct
     ReactiveFormsModule,
     TranslatePipe,
   ],
+  host: { '[class.readonly]': 'readonly()' },
 })
 export class ItemCounterComponent implements OnInit, OnDestroy {
   /**
@@ -62,7 +63,7 @@ export class ItemCounterComponent implements OnInit, OnDestroy {
    * positive integer or float.
    * @default 1
    */
-  @Input() step = 1;
+  readonly step = input(1);
 
   /**
    * Indicates that the input can be manually set to zero,
@@ -83,9 +84,10 @@ export class ItemCounterComponent implements OnInit, OnDestroy {
    * Please not that readonly is different from the `disabled` form state.
    * @default false
    */
-  @HostBinding('class.readonly') @Input() readonly = false;
+  readonly readonly = input(false);
 
-  @ViewChild('qty') private input: ElementRef<HTMLInputElement>;
+  private readonly input =
+    viewChild.required<ElementRef<HTMLInputElement>>('qty');
 
   /**
    * Subscription responsible for auto-correcting control's value when it's invalid.
@@ -112,19 +114,19 @@ export class ItemCounterComponent implements OnInit, OnDestroy {
    */
   updateValue(): void {
     // Convert string value to number(prevents us from having '1' + 1 = '11' on increment)
-    this.control.setValue(+this.input.nativeElement.value);
+    this.control.setValue(+this.input().nativeElement.value);
     this.control.markAsDirty();
   }
 
   increment() {
     // it's too early to use the `stepUp` and `stepDown` API...
     // let's wait for FF: https://caniuse.com/#search=stepUp
-    this.control.setValue(this.control.value + this.step);
+    this.control.setValue(this.control.value + this.step());
     this.control.markAsDirty();
   }
 
   decrement() {
-    this.control.setValue(this.control.value - this.step);
+    this.control.setValue(this.control.value - this.step());
     this.control.markAsDirty();
   }
 

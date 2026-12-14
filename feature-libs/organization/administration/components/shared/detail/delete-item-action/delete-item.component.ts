@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, Input, OnDestroy } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, OnDestroy, inject, input } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { LoadStatus } from '@spartacus/organization/administration/core';
 import { Observable, Subject, Subscription } from 'rxjs';
@@ -23,29 +23,33 @@ import { BaseItem } from '../../organization.model';
   selector: 'cx-org-delete-item',
   templateUrl: './delete-item.component.html',
   host: { class: 'content-wrapper' },
-  imports: [NgIf, AsyncPipe, TranslatePipe],
+  imports: [AsyncPipe, TranslatePipe],
 })
 export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
+  protected itemService = inject<ItemService<T>>(ItemService);
+  protected messageService =
+    inject<MessageService<ConfirmationMessageData>>(MessageService);
+
   /**
    * The localization of messages is based on the i18n root. Messages are
    * concatenated to the root, such as:
    *
    * `[i18nRoot].messages.deactivate`
    */
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
 
   /**
    * The key input can be used to add a custom key.
    *
    * Most _organization_ entities use the `code` key, but there is some variations.
    */
-  @Input() key = 'code';
+  readonly key = input('code');
 
   /**
    * The additionalParam input can be used to provide additional data if it's required
    * for API request
    */
-  @Input() additionalParam?: string;
+  readonly additionalParam = input<string>();
 
   /**
    * resolves the current item.
@@ -60,20 +64,15 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
   protected subscription = new Subscription();
   protected confirmation: Subject<ConfirmationMessageData> | null;
 
-  constructor(
-    protected itemService: ItemService<T>,
-    protected messageService: MessageService<ConfirmationMessageData>
-  ) {}
-
   delete(item: T) {
     if (!this.confirmation) {
       this.confirmation = this.messageService.add({
         message: {
-          key: this.i18nRoot + '.messages.delete',
+          key: this.i18nRoot() + '.messages.delete',
           params: { item },
         },
         messageTitle: {
-          key: this.i18nRoot + '.messages.deleteTitle',
+          key: this.i18nRoot() + '.messages.deleteTitle',
           params: { item },
         },
         component: ConfirmationMessageComponent,
@@ -97,8 +96,8 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
   protected confirmDelete(item: T): void {
     this.itemService
       .delete?.(
-        item[this.key as keyof BaseItem] as string,
-        this.additionalParam
+        item[this.key() as keyof BaseItem] as string,
+        this.additionalParam()
       )
       .pipe(
         take(1),
@@ -110,7 +109,7 @@ export class DeleteItemComponent<T extends BaseItem> implements OnDestroy {
   protected notify(item: T) {
     this.messageService.add({
       message: {
-        key: `${this.i18nRoot}.messages.deleted`,
+        key: `${this.i18nRoot()}.messages.deleted`,
         params: { item },
       },
     });

@@ -1,5 +1,4 @@
-import { NgFor } from '@angular/common';
-import { Component, DebugElement } from '@angular/core';
+import { Component, DebugElement, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { WindowRef } from '@spartacus/core';
@@ -12,9 +11,13 @@ import { HorizontalScrollingPositionDirective } from './horizontal-scrolling-pos
     <ng-container
       cxHorizontalScrollingPosition
       #dir="cxHorizontalScrollingPosition"
-      [scrollingArea]="scrollingArea"
-      [scrollingAreaStart]="scrollingAreaStart"
-      [scrollingAreaEnd]="scrollingAreaEnd"
+      [scrollingArea]="inputs() ? inputs()?.scrollingArea : scrollingArea"
+      [scrollingAreaStart]="
+        inputs() ? inputs()?.scrollingAreaStart : scrollingAreaStart
+      "
+      [scrollingAreaEnd]="
+        inputs() ? inputs()?.scrollingAreaEnd : scrollingAreaEnd
+      "
     >
       <div
         #scrollingArea
@@ -22,17 +25,30 @@ import { HorizontalScrollingPositionDirective } from './horizontal-scrolling-pos
         style="overflow-x: auto; white-space: nowrap; width: 300px; display: flex;"
       >
         <div #scrollingAreaStart></div>
-        <div *ngFor="let item of items" class="item" style="flex: 0 0 100px">
-          {{ item }}
-        </div>
+        @for (item of items; track item) {
+          <div class="item" style="flex: 0 0 100px">
+            {{ item }}
+          </div>
+        }
         <div #scrollingAreaEnd></div>
       </div>
     </ng-container>
   `,
-  imports: [HorizontalScrollingPositionDirective, NgFor],
+  imports: [HorizontalScrollingPositionDirective],
 })
 export class TestComponent {
   items = [1, 2, 3, 4, 5];
+  /**
+   * When provided, overrides the directive inputs bound by default to the template elements.
+   */
+  inputs = signal<
+    | {
+        scrollingArea?: HTMLElement;
+        scrollingAreaStart?: HTMLElement;
+        scrollingAreaEnd?: HTMLElement;
+      }
+    | undefined
+  >(undefined);
 }
 
 class MockWindowRef implements Partial<WindowRef> {
@@ -110,6 +126,11 @@ describe('HorizontalScrollingPositionDirective', () => {
     mockWindowRef = TestBed.inject(WindowRef) as MockWindowRef;
   });
 
+  function setDirectiveInputs(inputs: ReturnType<TestComponent['inputs']>) {
+    fixture.componentInstance.inputs.set(inputs);
+    fixture.detectChanges();
+  }
+
   describe('ngOnChanges', () => {
     describe('in CSR', () => {
       beforeEach(() => {
@@ -117,6 +138,15 @@ describe('HorizontalScrollingPositionDirective', () => {
       });
 
       it('should subscribe to new inputs scrolling position', () => {
+        const mockScrollingArea = document.createElement('div');
+        const mockScrollingAreaStart = document.createElement('div');
+        const mockScrollingAreaEnd = document.createElement('div');
+        setDirectiveInputs({
+          scrollingArea: mockScrollingArea,
+          scrollingAreaStart: mockScrollingAreaStart,
+          scrollingAreaEnd: mockScrollingAreaEnd,
+        });
+
         const mockIntersectionObserver = new IntersectionObserver(() => {});
         vi.spyOn(mockIntersectionObserver, 'disconnect');
         const mockResizeObserver = new ResizeObserver(() => {});
@@ -124,13 +154,6 @@ describe('HorizontalScrollingPositionDirective', () => {
         directive['scrollingAreaIntersectionObserver'] =
           mockIntersectionObserver;
         directive['scrollingAreaResizeObserver'] = mockResizeObserver;
-
-        const mockScrollingArea = document.createElement('div');
-        const mockScrollingAreaStart = document.createElement('div');
-        const mockScrollingAreaEnd = document.createElement('div');
-        directive.scrollingArea = mockScrollingArea;
-        directive.scrollingAreaStart = mockScrollingAreaStart;
-        directive.scrollingAreaEnd = mockScrollingAreaEnd;
 
         vi.spyOn(directive as any, 'subscribeScrollingArea');
         vi.spyOn(directive as any, 'unsubscribeScrollingArea');
@@ -170,6 +193,12 @@ describe('HorizontalScrollingPositionDirective', () => {
       });
 
       it('should unsubscribe from previous inputs scrolling position', () => {
+        setDirectiveInputs({
+          scrollingArea: undefined,
+          scrollingAreaStart: undefined,
+          scrollingAreaEnd: undefined,
+        });
+
         const mockIntersectionObserver = new IntersectionObserver(() => {});
         vi.spyOn(mockIntersectionObserver, 'disconnect');
         const mockResizeObserver = new ResizeObserver(() => {});
@@ -180,9 +209,6 @@ describe('HorizontalScrollingPositionDirective', () => {
 
         vi.spyOn(directive as any, 'unsubscribeScrollingArea');
         vi.spyOn(directive as any, 'subscribeScrollingArea');
-        directive.scrollingArea = undefined;
-        directive.scrollingAreaStart = undefined;
-        directive.scrollingAreaEnd = undefined;
 
         directive.ngOnChanges();
 
@@ -205,9 +231,11 @@ describe('HorizontalScrollingPositionDirective', () => {
         const mockScrollingArea = document.createElement('div');
         const mockScrollingAreaStart = document.createElement('div');
         const mockScrollingAreaEnd = document.createElement('div');
-        directive.scrollingArea = mockScrollingArea;
-        directive.scrollingAreaStart = mockScrollingAreaStart;
-        directive.scrollingAreaEnd = mockScrollingAreaEnd;
+        setDirectiveInputs({
+          scrollingArea: mockScrollingArea,
+          scrollingAreaStart: mockScrollingAreaStart,
+          scrollingAreaEnd: mockScrollingAreaEnd,
+        });
 
         vi.spyOn(directive as any, 'subscribeScrollingArea');
 
@@ -222,9 +250,11 @@ describe('HorizontalScrollingPositionDirective', () => {
         const mockScrollingArea = document.createElement('div');
         const mockScrollingAreaStart = document.createElement('div');
         const mockScrollingAreaEnd = document.createElement('div');
-        directive.scrollingArea = mockScrollingArea;
-        directive.scrollingAreaStart = mockScrollingAreaStart;
-        directive.scrollingAreaEnd = mockScrollingAreaEnd;
+        setDirectiveInputs({
+          scrollingArea: mockScrollingArea,
+          scrollingAreaStart: mockScrollingAreaStart,
+          scrollingAreaEnd: mockScrollingAreaEnd,
+        });
 
         vi.spyOn(directive as any, 'unsubscribeScrollingArea');
 
@@ -269,7 +299,7 @@ describe('HorizontalScrollingPositionDirective', () => {
           capturedIntersectionCallback(
             [
               {
-                target: directive.scrollingAreaStart ?? {},
+                target: directive.scrollingAreaStart() ?? {},
                 isIntersecting: false,
               },
             ] as IntersectionObserverEntry[],
@@ -307,7 +337,7 @@ describe('HorizontalScrollingPositionDirective', () => {
           capturedIntersectionCallback(
             [
               {
-                target: directive.scrollingAreaEnd ?? {},
+                target: directive.scrollingAreaEnd() ?? {},
                 isIntersecting: true,
               },
             ] as IntersectionObserverEntry[],
@@ -345,10 +375,10 @@ describe('HorizontalScrollingPositionDirective', () => {
           capturedIntersectionCallback(
             [
               {
-                target: directive.scrollingAreaStart ?? {},
+                target: directive.scrollingAreaStart() ?? {},
                 isIntersecting: true,
               },
-              { target: directive.scrollingAreaEnd, isIntersecting: true },
+              { target: directive.scrollingAreaEnd(), isIntersecting: true },
             ] as IntersectionObserverEntry[],
             (directive as any)['scrollingAreaIntersectionObserver']
           );
@@ -407,7 +437,11 @@ describe('HorizontalScrollingPositionDirective', () => {
 
       it('should not scroll if scrollingArea is undefined', () => {
         directive['_isScrollEnd$'].next(false);
-        directive.scrollingArea = undefined;
+        setDirectiveInputs({
+          scrollingArea: undefined,
+          scrollingAreaStart: directive.scrollingAreaStart(),
+          scrollingAreaEnd: directive.scrollingAreaEnd(),
+        });
         directive.scrollForward();
         expect(scrollingArea.nativeElement.scrollBy).not.toHaveBeenCalled();
       });
@@ -449,7 +483,11 @@ describe('HorizontalScrollingPositionDirective', () => {
 
       it('should not scroll if scrollingArea is undefined', () => {
         directive['_isScrollStart$'].next(true);
-        directive.scrollingArea = undefined;
+        setDirectiveInputs({
+          scrollingArea: undefined,
+          scrollingAreaStart: directive.scrollingAreaStart(),
+          scrollingAreaEnd: directive.scrollingAreaEnd(),
+        });
         directive.scrollBackward();
         expect(scrollingArea.nativeElement.scrollBy).not.toHaveBeenCalled();
       });

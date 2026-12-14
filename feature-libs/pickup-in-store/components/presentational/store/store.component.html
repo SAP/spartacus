@@ -1,7 +1,7 @@
 <div class="cx-store">
   <div class="cx-store-address">
     <div class="cx-store-full-address">
-      <cx-store-address [storeDetails]="storeDetails" />
+      <cx-store-address [storeDetails]="storeDetails()" />
 
       <div>
         <div>
@@ -11,7 +11,7 @@
             [attr.aria-label]="
               ('store.viewHours' | cxTranslate) +
               ', ' +
-              storeDetails.displayName
+              storeDetails().displayName
             "
             class="cx-store-opening-hours-toggle"
           >
@@ -25,31 +25,31 @@
             /></span>
           </button>
         </div>
-        <cx-store-schedule
-          *ngIf="openHoursOpen"
-          [storeDetails]="storeDetails"
-        />
+        @if (openHoursOpen) {
+          <cx-store-schedule [storeDetails]="storeDetails()" />
+        }
         <cx-set-preferred-store
           [pointOfServiceName]="{
-            name: storeDetails?.name,
-            displayName: storeDetails?.displayName,
+            name: storeDetails()?.name,
+            displayName: storeDetails()?.displayName,
           }"
         />
       </div>
     </div>
   </div>
   <div>
-    <div class="cx-store-distance">{{ storeDetails?.formattedDistance }}</div>
+    <div class="cx-store-distance">{{ storeDetails()?.formattedDistance }}</div>
     <div>
-      <cx-icon
-        class="cx-store-stock-icon"
-        aria-hidden="true"
-        *ngIf="isInStock"
-        [type]="ICON_TYPE.CHECK"
-      />
+      @if (isInStock) {
+        <cx-icon
+          class="cx-store-stock-icon"
+          aria-hidden="true"
+          [type]="ICON_TYPE.CHECK"
+        />
+      }
       <span
         class="cx-stock-level"
-        [ngClass]="{
+        [class]="{
           'cx-store-in-stock': isInStock,
           'cx-store-out-of-stock': !isInStock,
         }"
@@ -59,7 +59,7 @@
             | cxTranslate
               : {
                   context: isInStock ? 'inStock' : 'outOfStock',
-                  count: storeDetails?.stockInfo?.stockLevel,
+                  count: storeDetails()?.stockInfo?.stockLevel,
                 }
         }}</span
       >
@@ -71,9 +71,9 @@
     (click)="selectStore()"
     class="btn btn-secondary btn-block"
     [disabled]="!isInStock"
-    [attr.data-pickup-in-store-button]="storeDetails.name"
+    [attr.data-pickup-in-store-button]="storeDetails().name"
     [attr.aria-label]="
-      ('store.pickupFromHere' | cxTranslate) + ', ' + storeDetails.displayName
+      ('store.pickupFromHere' | cxTranslate) + ', ' + storeDetails().displayName
     "
   >
     {{ 'store.pickupFromHere' | cxTranslate }}

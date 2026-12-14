@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Directive, Input } from '@angular/core';
+import { Directive, input } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { Store } from '@ngrx/store';
@@ -30,7 +30,7 @@ import createSpy = jasmine.createSpy;
 
 @Directive({ selector: '[cxAtMessage]' })
 class MockAtMessageDirective {
-  @Input() cxAtMessage: string | string[] | undefined;
+  readonly cxAtMessage = input<string | string[]>();
 }
 
 class MockCheckoutPlaceOrderComponent {
@@ -116,13 +116,13 @@ describe('OpfB2bCheckoutPlaceOrderComponent', () => {
   });
 
   it('should set terms and conditions to true when not disabled', () => {
-    component.isDisabled = false;
+    fixture.componentRef.setInput('isDisabled', false);
     component.ngOnInit();
     expect(controls.termsAndConditions.value).toBe(true);
   });
 
   it('should set terms and conditions to false when disabled', () => {
-    component.isDisabled = true;
+    fixture.componentRef.setInput('isDisabled', true);
     component.ngOnInit();
     expect(controls.termsAndConditions.value).toBe(false);
   });

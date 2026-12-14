@@ -1,12 +1,11 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   Directive,
   Injector,
-  Input,
   Pipe,
   PipeTransform,
   SimpleChange,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -41,8 +40,8 @@ import { ProductListItemComponent } from './product-list-item.component';
   template: '*****',
 })
 class MockStarRatingComponent {
-  @Input() rating: number;
-  @Input() disabled: boolean;
+  readonly rating = input<number>();
+  readonly disabled = input<boolean>();
 }
 
 @Component({
@@ -50,14 +49,11 @@ class MockStarRatingComponent {
   template: 'mock picture component',
 })
 class MockMediaComponent {
-  @Input() container:
-    | MediaContainer
-    | Image
-    | ImageGroup
-    | ImageGroup[]
-    | undefined;
-  @Input() alt: string;
-  @Input() fetchPriority: ImageFetchPriority | null | undefined;
+  readonly container = input<
+    MediaContainer | Image | ImageGroup | ImageGroup[]
+  >();
+  readonly alt = input<string>();
+  readonly fetchPriority = input<ImageFetchPriority | null>();
 }
 @Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
@@ -124,7 +120,6 @@ describe('ProductListItemComponent in product-list', () => {
     })
       .overrideComponent(ProductListItemComponent, {
         add: {
-          changeDetection: ChangeDetectionStrategy.Eager,
           imports: [
             MockMediaComponent,
             MockStarRatingComponent,
@@ -269,7 +264,9 @@ describe('ProductListItemComponent in product-list', () => {
     it('should display product summary with a cx-read-more', () => {
       const readMoreEl = fixture.debugElement.query(By.css('cx-read-more'));
       expect(readMoreEl).not.toBeNull();
-      expect(readMoreEl.componentInstance.text).toBe(component.product.summary);
+      expect(readMoreEl.componentInstance.text()).toBe(
+        component.product.summary
+      );
     });
   });
 
@@ -280,23 +277,23 @@ describe('ProductListItemComponent in product-list', () => {
       });
 
       it('should prioritize downloading the image of the FIRST carousel item', () => {
-        fixture.componentInstance.itemIndex = 0;
+        fixture.componentRef.setInput('itemIndex', 0);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
         );
-        expect(mediaComponents[0].componentInstance.fetchPriority).toBe(
+        expect(mediaComponents[0].componentInstance.fetchPriority()).toBe(
           ImageFetchPriority.HIGH
         );
       });
 
       it('should NOT prioritize downloading the image of the carousel items other than the first', () => {
-        fixture.componentInstance.itemIndex = 1;
+        fixture.componentRef.setInput('itemIndex', 1);
         fixture.detectChanges();
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
         );
-        expect(mediaComponents[0].componentInstance.fetchPriority).toBe(
+        expect(mediaComponents[0].componentInstance.fetchPriority()).toBe(
           undefined
         );
       });
@@ -312,7 +309,7 @@ describe('ProductListItemComponent in product-list', () => {
         const mediaComponents = fixture.debugElement.queryAll(
           By.directive(MockMediaComponent)
         );
-        expect(mediaComponents[0].componentInstance.fetchPriority).toBe(
+        expect(mediaComponents[0].componentInstance.fetchPriority()).toBe(
           undefined
         );
       });

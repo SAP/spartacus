@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +12,7 @@ import {
   OnChanges,
   SimpleChanges,
   inject,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -48,7 +49,6 @@ import { ProductListService } from '../product-list.service';
     LcpContextDirective,
     MediaComponent,
     OutletDirective,
-    NgIf,
     ReadMoreComponent,
     StarRatingComponent,
     InnerComponentsHostDirective,
@@ -58,6 +58,8 @@ import { ProductListService } from '../product-list.service';
   ],
 })
 export class ProductListItemComponent implements OnChanges {
+  protected productListItemContextSource = inject(ProductListItemContextSource);
+
   protected productListService = inject(ProductListService);
   hideAddToCartButton = false;
 
@@ -72,11 +74,9 @@ export class ProductListItemComponent implements OnChanges {
   /**
    * The index of the item in the product list.
    */
-  @Input() itemIndex?: number;
+  readonly itemIndex = input<number>();
 
-  constructor(
-    protected productListItemContextSource: ProductListItemContextSource
-  ) {
+  constructor() {
     useFeatureStyles('productListItemSummaryReadMore');
     useFeatureStyles('a11yProductListItemNameMargin');
   }

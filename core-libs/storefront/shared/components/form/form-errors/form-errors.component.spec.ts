@@ -126,8 +126,8 @@ describe('FormErrors', () => {
 
       it('should use the error key with default fallback prefix', () => {
         const errorKeys = [
-          `${component.prefix}.${mockErrorName}`,
-          `${component.fallbackPrefix}.${mockErrorName}`,
+          `${component.prefix()}.${mockErrorName}`,
+          `${component.fallbackPrefix()}.${mockErrorName}`,
         ];
         vi.spyOn(MockTranslatePipe.prototype, 'transform').mockImplementation(
           (key: any, params: any) =>
@@ -146,7 +146,7 @@ describe('FormErrors', () => {
       });
 
       it('should use the error key with prefix @Input', () => {
-        component.prefix = 'customPrefix';
+        fixture.componentRef.setInput('prefix', 'customPrefix');
         control.setErrors(mockError);
         control.markAsTouched();
         fixture.detectChanges();
@@ -156,10 +156,10 @@ describe('FormErrors', () => {
       });
 
       it('should use the error key with fallbackPrefix @Input', () => {
-        component.fallbackPrefix = 'customPrefix';
+        fixture.componentRef.setInput('fallbackPrefix', 'customPrefix');
         const errorKeys = [
-          `${component.prefix}.${mockErrorName}`,
-          `${component.fallbackPrefix}.${mockErrorName}`,
+          `${component.prefix()}.${mockErrorName}`,
+          `${component.fallbackPrefix()}.${mockErrorName}`,
         ];
         vi.spyOn(MockTranslatePipe.prototype, 'transform').mockImplementation(
           (key: any, params: any) =>
@@ -212,12 +212,12 @@ describe('FormErrors', () => {
     });
 
     it('should return the @Input `translationParams`', () => {
-      component.translationParams = { foo: '1' };
+      fixture.componentRef.setInput('translationParams', { foo: '1' });
       expect(component.getTranslationParams(undefined)).toEqual({ foo: '1' });
     });
 
     it('should use the argument `errorDetails` merged with the @Input `translationParams`', () => {
-      component.translationParams = { a: '1', b: '2' };
+      fixture.componentRef.setInput('translationParams', { a: '1', b: '2' });
       expect(component.getTranslationParams({ b: '22', c: '33' })).toEqual({
         a: '1',
         b: '2',

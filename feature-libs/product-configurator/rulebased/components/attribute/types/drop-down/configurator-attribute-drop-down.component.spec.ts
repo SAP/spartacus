@@ -1,25 +1,19 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  output,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { StoreModule } from '@ngrx/store';
-import {
-  FeatureLevelDirective,
-  I18nTestingModule,
-  LoggerTestingModule,
-} from '@spartacus/core';
+import { I18nTestingModule, LoggerTestingModule } from '@spartacus/core';
 import { ConfiguratorShowMoreComponent } from '@spartacus/product-configurator/rulebased';
 import {
   FocusDirective,
   KeyboardFocusTestingModule,
 } from '@spartacus/storefront';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../../../core/facade/configurator-commons.service';
@@ -68,8 +62,9 @@ function createValue(
   imports: [ReactiveFormsModule, NgSelectModule, I18nTestingModule],
 })
 class MockConfiguratorAttributeQuantityComponent {
-  @Input() quantityOptions: ConfiguratorAttributeQuantityComponentOptions;
-  @Output() changeQuantity = new EventEmitter<number>();
+  readonly quantityOptions =
+    input<ConfiguratorAttributeQuantityComponentOptions>();
+  readonly changeQuantity = output<number>();
 }
 
 @Component({
@@ -78,7 +73,7 @@ class MockConfiguratorAttributeQuantityComponent {
   imports: [ReactiveFormsModule, NgSelectModule, I18nTestingModule],
 })
 class MockConfiguratorPriceComponent {
-  @Input() formula: ConfiguratorPriceComponentOptions;
+  readonly formula = input<ConfiguratorPriceComponentOptions>();
 }
 
 @Component({
@@ -87,12 +82,12 @@ class MockConfiguratorPriceComponent {
   imports: [ReactiveFormsModule, NgSelectModule, I18nTestingModule],
 })
 class MockConfiguratorShowMoreComponent {
-  @Input() text: string;
-  @Input() textSize = 60;
-  @Input() productName: string;
-  @Input() attributeLabel?: string;
-  @Input() valueLabel?: string;
-  @Input() itemLabel?: string;
+  readonly text = input<string>();
+  readonly textSize = input(60);
+  readonly productName = input<string>();
+  readonly attributeLabel = input<string>();
+  readonly valueLabel = input<string>();
+  readonly itemLabel = input<string>();
 }
 
 class MockConfiguratorCommonsService {
@@ -203,7 +198,6 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
             FocusDirective,
             ConfiguratorAttributeQuantityComponent,
             ConfiguratorPriceComponent,
-            FeatureLevelDirective,
             ConfiguratorShowMoreComponent,
           ],
         },
@@ -212,13 +206,12 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
             KeyboardFocusTestingModule,
             MockConfiguratorAttributeQuantityComponent,
             MockConfiguratorPriceComponent,
-            MockFeatureLevelDirective,
             MockConfiguratorShowMoreComponent,
           ],
         },
       })
       .overrideComponent(ConfiguratorAttributeDropDownComponent, {
-        set: { changeDetection: ChangeDetectionStrategy.Default },
+        set: { changeDetection: ChangeDetectionStrategy.Eager },
       })
       .compileComponents();
   });

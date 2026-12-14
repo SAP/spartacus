@@ -2,12 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { StoreModule } from '@ngrx/store';
 import { OrderEntry } from '@spartacus/cart/base/root';
-import {
-  FeaturesConfig,
-  I18nTestingModule,
-  ImageType,
-  PriceType,
-} from '@spartacus/core';
+import { I18nTestingModule, ImageType, PriceType } from '@spartacus/core';
 import { ContextService } from '@spartacus/storefront';
 import { of } from 'rxjs';
 import { ExportOrderEntriesToCsvService } from './export-order-entries-to-csv.service';
@@ -123,12 +118,6 @@ describe('ExportOrderEntriesComponent', () => {
         {
           provide: ContextService,
           useClass: MockContextService,
-        },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.2' },
-          },
         },
       ],
     }).compileComponents();

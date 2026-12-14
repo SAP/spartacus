@@ -4,12 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnInit,
+  inject,
+  input,
 } from '@angular/core';
 import {
   AbstractControl,
@@ -60,7 +61,6 @@ import { UnitItemService } from '../services/unit-item.service';
   ],
   imports: [
     FormComponent,
-    NgIf,
     FormsModule,
     ReactiveFormsModule,
     FormRequiredLegendComponent,
@@ -73,16 +73,19 @@ import { UnitItemService } from '../services/unit-item.service';
   ],
 })
 export class UnitFormComponent implements OnInit {
-  @Input() i18nRoot = 'orgUnit';
+  protected itemService = inject<ItemService<B2BUnit>>(ItemService);
+  protected unitService = inject(OrgUnitService);
 
-  @Input() createChildUnit = false;
+  readonly i18nRoot = input('orgUnit');
+
+  readonly createChildUnit = input(false);
 
   form: UntypedFormGroup | null = this.itemService.getForm();
 
   units$: Observable<B2BUnitNode[] | undefined> = this.itemService.unit$.pipe(
     tap((unit) => {
       this.form?.get('parentOrgUnit.uid')?.setValue(unit);
-      if (this.createChildUnit) {
+      if (this.createChildUnit()) {
         this.form?.get('parentOrgUnit')?.disable();
       }
     }),
@@ -106,11 +109,6 @@ export class UnitFormComponent implements OnInit {
       filter(isNotUndefined),
       filter((items) => items.length > 0)
     );
-
-  constructor(
-    protected itemService: ItemService<B2BUnit>,
-    protected unitService: OrgUnitService
-  ) {}
 
   ngOnInit(): void {
     this.unitService.loadList();

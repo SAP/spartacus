@@ -93,9 +93,7 @@ describe('HttpErrorInterceptor', () => {
         },
         {
           provide: HTTP_INTERCEPTORS,
-          useFactory: (unifiedInjector: UnifiedInjector) =>
-            new HttpErrorInterceptor(unifiedInjector),
-          deps: [UnifiedInjector],
+          useFactory: () => new HttpErrorInterceptor(),
           multi: true,
         },
         provideHttpClient(withInterceptorsFromDi()),

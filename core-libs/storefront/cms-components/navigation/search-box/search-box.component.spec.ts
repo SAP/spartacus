@@ -1,11 +1,9 @@
-import { Component, Directive, Input } from '@angular/core';
+import { Component, Directive, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import {
   CmsSearchBoxComponent,
-  FeatureConfigService,
   FeatureStylesService,
   I18nTestingModule,
   MockTranslatePipe,
@@ -16,6 +14,7 @@ import {
   TranslatePipe,
 } from '@spartacus/core';
 import { OutletDirective } from '@spartacus/storefront';
+import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import {
   BehaviorSubject,
   delay,
@@ -63,7 +62,7 @@ class MockCmsComponentData {
   template: '',
 })
 class MockCxIconComponent {
-  @Input() type;
+  readonly type = input(undefined);
 }
 
 @Component({
@@ -71,15 +70,15 @@ class MockCxIconComponent {
   template: '<img>',
 })
 class MockMediaComponent {
-  @Input() container;
-  @Input() format;
-  @Input() alt;
+  readonly container = input(undefined);
+  readonly format = input(undefined);
+  readonly alt = input(undefined);
 }
 
 @Directive({ selector: '[cxOutlet]' })
 class MockOutletDirective implements Partial<OutletDirective> {
-  @Input() cxOutlet: string;
-  @Input() cxOutletContext: string;
+  readonly cxOutlet = input<string>();
+  readonly cxOutletContext = input<string>();
 }
 
 @Component({
@@ -87,10 +86,10 @@ class MockOutletDirective implements Partial<OutletDirective> {
   template: ``,
 })
 class MockCarouselComponent {
-  @Input() items: any;
-  @Input() itemWidth: any;
-  @Input() template: any;
-  @Input() hideIndicators: any;
+  readonly items = input<any>();
+  readonly itemWidth = input<any>();
+  readonly template = input<any>();
+  readonly hideIndicators = input<any>();
 }
 const mockRouterState: RouterState = {
   nextState: undefined,
@@ -125,9 +124,7 @@ describe('SearchBoxComponent', () => {
     return <HTMLElement>document.activeElement;
   }
 
-  class SearchBoxComponentServiceSpy
-    implements Partial<SearchBoxComponentService>
-  {
+  class SearchBoxComponentServiceSpy implements Partial<SearchBoxComponentService> {
     chosenWord = new ReplaySubject<string>();
     sharedEvent = new ReplaySubject<KeyboardEvent>();
     emptyOuterResults$ = new Subject<void>();
@@ -155,11 +152,7 @@ describe('SearchBoxComponent', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [
-        BrowserAnimationsModule,
-        RouterModule.forRoot([]),
-        SearchBoxComponent,
-      ],
+      imports: [RouterModule.forRoot([]), SearchBoxComponent],
       providers: [
         {
           provide: ProductSearchService,
@@ -177,12 +170,8 @@ describe('SearchBoxComponent', () => {
           provide: RoutingService,
           useClass: MockRoutingService,
         },
-        {
-          provide: FeatureConfigService,
-          useValue: {
-            isEnabled: (feature: string) => feature.startsWith('!'),
-          },
-        },
+        // All feature toggles disabled.
+        ...provideMockFeatureToggles(),
       ],
     })
       .overrideComponent(SearchBoxComponent, {
@@ -811,9 +800,7 @@ class MockFeatureStylesService {
   unregisterUsage = vi.fn();
 }
 
-class SearchBoxComponentServiceMock
-  implements Partial<SearchBoxComponentService>
-{
+class SearchBoxComponentServiceMock implements Partial<SearchBoxComponentService> {
   chosenWord = new ReplaySubject<string>();
   sharedEvent = new ReplaySubject<KeyboardEvent>();
   emptyOuterResults$ = new Subject<void>();
@@ -845,10 +832,7 @@ describe('SearchBoxComponent feature toggle registration', () => {
           useClass: SearchBoxComponentServiceMock,
         },
         { provide: RoutingService, useClass: MockRoutingService },
-        {
-          provide: FeatureConfigService,
-          useValue: { isEnabled: (f: string) => f.startsWith('!') },
-        },
+        ...provideMockFeatureToggles(),
         { provide: FeatureStylesService, useClass: MockFeatureStylesService },
       ],
     }).compileComponents();

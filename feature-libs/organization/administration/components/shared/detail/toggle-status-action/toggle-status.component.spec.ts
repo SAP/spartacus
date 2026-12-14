@@ -50,7 +50,7 @@ describe('ToggleStatusComponent', () => {
 
     fixture = TestBed.createComponent(ToggleStatusComponent);
     component = fixture.componentInstance;
-    component.i18nRoot = 'testRoot';
+    fixture.componentRef.setInput('i18nRoot', 'testRoot');
     fixture.detectChanges();
   });
 
@@ -64,22 +64,22 @@ describe('ToggleStatusComponent', () => {
 
   describe('isDisabled', () => {
     it('should use disabled input', () => {
-      component.disabled = true;
+      fixture.componentRef.setInput('disabled', true);
       expect(component.isDisabled({ orgUnit: { active: false } })).toBeTruthy();
     });
 
     it('should use falsy disabled input', () => {
-      component.disabled = false;
+      fixture.componentRef.setInput('disabled', false);
       expect(component.isDisabled({ orgUnit: { active: true } })).toBeFalsy();
     });
 
     it('should use orgUnit.active instead of input', () => {
-      component.disabled = undefined;
+      fixture.componentRef.setInput('disabled', undefined);
       expect(component.isDisabled({ orgUnit: { active: false } })).toBeTruthy();
     });
 
     it('should use unit.active instead of input', () => {
-      component.disabled = undefined;
+      fixture.componentRef.setInput('disabled', undefined);
       expect(
         component.isDisabled({ unit: { active: false } } as any)
       ).toBeTruthy();

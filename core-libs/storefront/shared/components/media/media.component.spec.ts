@@ -155,9 +155,9 @@ function createComponent(elementType: 'picture' | 'img' = 'img') {
     'getMediaBasedOnHTMLElementType'
   );
 
-  component.container = mockImageContainer;
+  fixture.componentRef.setInput('container', mockImageContainer);
 
-  component.elementType = elementType;
+  fixture.componentRef.setInput('elementType', elementType);
 
   component.ngOnChanges();
   fixture.detectChanges();
@@ -261,7 +261,7 @@ describe('MediaComponent', () => {
     );
     const lazyFixture = TestBed.createComponent(MediaComponent);
     const lazyComponent = lazyFixture.componentInstance;
-    lazyComponent.container = mockImageContainer;
+    lazyFixture.componentRef.setInput('container', mockImageContainer);
     lazyComponent.ngOnChanges();
     lazyFixture.detectChanges();
     const el: HTMLElement = <HTMLImageElement>(
@@ -300,14 +300,14 @@ describe('MediaComponent', () => {
     configureTestingModule(new MockMediaService(null));
     const { fixture, component, getMediaSpy } = createComponent();
 
-    component.container = mockImageContainer;
+    fixture.componentRef.setInput('container', mockImageContainer);
 
     component.ngOnChanges();
     fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
 
     getMediaSpy.mockReturnValue(null);
-    component.container = mockMissingImageContainer;
+    fixture.componentRef.setInput('container', mockMissingImageContainer);
 
     component.ngOnChanges();
     fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
@@ -348,9 +348,9 @@ describe('MediaComponent', () => {
   describe('effectiveLoadingStrategy', () => {
     it('should accept fetchPriority input', () => {
       configureTestingModule(new MockMediaService(null));
-      const { component } = createComponent();
-      component.fetchPriority = ImageFetchPriority.HIGH;
-      expect(component.fetchPriority).toBe('high');
+      const { component, fixture } = createComponent();
+      fixture.componentRef.setInput('fetchPriority', ImageFetchPriority.HIGH);
+      expect(component.fetchPriority()).toBe('high');
     });
 
     it('should return EAGER if fetchPriority is HIGH', () => {
@@ -361,8 +361,8 @@ describe('MediaComponent', () => {
         By.css('img')
       ).nativeElement;
 
-      component.fetchPriority = ImageFetchPriority.HIGH;
-      component.loading = ImageLoadingStrategy.LAZY;
+      fixture.componentRef.setInput('fetchPriority', ImageFetchPriority.HIGH);
+      fixture.componentRef.setInput('loading', ImageLoadingStrategy.LAZY);
 
       const load = new UIEvent('load');
       imageNativeElement.dispatchEvent(load);
@@ -389,8 +389,8 @@ describe('MediaComponent', () => {
       const load = new UIEvent('load');
       imageNativeElement.dispatchEvent(load);
 
-      component.fetchPriority = ImageFetchPriority.LOW;
-      component.loading = ImageLoadingStrategy.LAZY;
+      fixture.componentRef.setInput('fetchPriority', ImageFetchPriority.LOW);
+      fixture.componentRef.setInput('loading', ImageLoadingStrategy.LAZY);
 
       fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
       fixture.detectChanges();
@@ -413,8 +413,8 @@ describe('MediaComponent', () => {
       const load = new UIEvent('load');
       imageNativeElement.dispatchEvent(load);
 
-      component.fetchPriority = undefined;
-      component.loading = null;
+      fixture.componentRef.setInput('fetchPriority', undefined);
+      fixture.componentRef.setInput('loading', null);
 
       vi.spyOn(component, 'loadingStrategy', 'get').mockReturnValue(
         ImageLoadingStrategy.LAZY

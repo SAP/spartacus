@@ -5,12 +5,11 @@
  */
 
 import {
-  APP_INITIALIZER,
   inject,
   isDevMode,
   ModuleWithProviders,
   NgModule,
-  Optional,
+  provideAppInitializer,
 } from '@angular/core';
 import { LoggerService } from '../../logger';
 import { ConfigInitializerService } from '../config-initializer/config-initializer.service';
@@ -48,15 +47,14 @@ export class ConfigValidatorModule {
     return {
       ngModule: ConfigValidatorModule,
       providers: [
-        {
-          provide: APP_INITIALIZER,
-          multi: true,
-          useFactory: configValidatorFactory,
-          deps: [
-            ConfigInitializerService,
-            [new Optional(), ConfigValidatorToken],
-          ],
-        },
+        provideAppInitializer(() =>
+          configValidatorFactory(
+            inject(ConfigInitializerService),
+            inject(ConfigValidatorToken, {
+              optional: true,
+            }) as ConfigValidator[]
+          )()
+        ),
       ],
     };
   }

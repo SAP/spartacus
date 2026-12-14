@@ -1,20 +1,15 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { StoreModule } from '@ngrx/store';
-import {
-  FeatureLevelDirective,
-  I18nTestingModule,
-  TranslatePipe,
-} from '@spartacus/core';
+import { I18nTestingModule, TranslatePipe } from '@spartacus/core';
 import {
   FocusDirective,
   KeyboardFocusTestingModule,
 } from '@spartacus/storefront';
 import { UrlTestingModule } from 'core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../../../core/facade/configurator-commons.service';
@@ -50,7 +45,8 @@ const VALUE_DISPLAY_NAME = 'Lorem Ipsum Dolor';
   ],
 })
 class MockProductCardComponent {
-  @Input() productCardOptions: ConfiguratorAttributeProductCardComponentOptions;
+  readonly productCardOptions =
+    input<ConfiguratorAttributeProductCardComponentOptions>();
 }
 
 @Component({
@@ -64,7 +60,8 @@ class MockProductCardComponent {
   ],
 })
 class MockConfiguratorAttributeQuantityComponent {
-  @Input() quantityOptions: ConfiguratorAttributeQuantityComponentOptions;
+  readonly quantityOptions =
+    input<ConfiguratorAttributeQuantityComponentOptions>();
 }
 
 @Component({
@@ -78,7 +75,7 @@ class MockConfiguratorAttributeQuantityComponent {
   ],
 })
 class MockConfiguratorPriceComponent {
-  @Input() formula: ConfiguratorPriceComponentOptions;
+  readonly formula = input<ConfiguratorPriceComponentOptions>();
 }
 
 class MockConfiguratorCommonsService {
@@ -250,7 +247,6 @@ describe('ConfiguratorAttributeSingleSelectionBundleDropdownComponent', () => {
               ConfiguratorAttributeQuantityComponent,
               ConfiguratorPriceComponent,
               FocusDirective,
-              FeatureLevelDirective,
               TranslatePipe,
             ],
           },
@@ -260,7 +256,6 @@ describe('ConfiguratorAttributeSingleSelectionBundleDropdownComponent', () => {
               MockConfiguratorAttributeQuantityComponent,
               MockConfiguratorPriceComponent,
               KeyboardFocusTestingModule,
-              MockFeatureLevelDirective,
               I18nTestingModule,
             ],
             providers: [
@@ -279,7 +274,7 @@ describe('ConfiguratorAttributeSingleSelectionBundleDropdownComponent', () => {
       .overrideComponent(
         ConfiguratorAttributeSingleSelectionBundleDropdownComponent,
         {
-          set: { changeDetection: ChangeDetectionStrategy.Default },
+          set: { changeDetection: ChangeDetectionStrategy.Eager },
         }
       )
       .compileComponents();

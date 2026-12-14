@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import {
   CmsConfig,
   Config,
@@ -57,12 +57,9 @@ export function defaultCdcComponentsConfig(): CmsConfig {
     { provide: LogoutGuard, useExisting: CdcLogoutGuard },
     { provide: LoginGuard, useExisting: CdcLoginGuard },
     { provide: LoginAsGuestGuard, useExisting: CdcLoginAsGuestGuard },
-    {
-      provide: APP_INITIALIZER,
-      useFactory: cdcJsFactory,
-      deps: [CdcJsService, ConfigInitializerService],
-      multi: true,
-    },
+    provideAppInitializer(() =>
+      cdcJsFactory(inject(CdcJsService), inject(ConfigInitializerService))()
+    ),
     provideDefaultConfig(defaultCdcRoutingConfig),
   ],
 })

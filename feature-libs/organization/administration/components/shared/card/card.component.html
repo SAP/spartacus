@@ -1,35 +1,36 @@
 <cx-view
-  [viewTitle]="i18nRoot + '.title' | cxTranslate: { item: item$ | async }"
+  [viewTitle]="i18nRoot() + '.title' | cxTranslate: { item: item$ | async }"
   class="card"
   role="tabpanel"
-  [attr.aria-labelledby]="i18nRoot + '_title'"
+  [attr.aria-labelledby]="i18nRoot() + '_title'"
 >
   <div class="header">
     <div class="title-bar">
       <div class="title">
         <h3>
-          <span id="{{ i18nRoot + '_title' }}">
-            {{ i18nRoot + '.title' | cxTranslate: { item: item$ | async } }}
+          <span id="{{ i18nRoot() + '_title' }}">
+            {{ i18nRoot() + '.title' | cxTranslate: { item: item$ | async } }}
           </span>
-          <button
-            *ngIf="showHint"
-            [cxPopover]="detailHint"
-            [cxPopoverOptions]="{
-              placement: 'auto',
-              class: 'hint-popover',
-              appendToBody: true,
-              displayCloseButton: true,
-            }"
-            [attr.aria-label]="'organization.information' | cxTranslate"
-            [attr.title]="'organization.information' | cxTranslate"
-          >
-            <cx-icon [type]="iconTypes.INFO" />
-          </button>
+          @if (showHint()) {
+            <button
+              [cxPopover]="detailHint"
+              [cxPopoverOptions]="{
+                placement: 'auto',
+                class: 'hint-popover',
+                appendToBody: true,
+                displayCloseButton: true,
+              }"
+              [attr.aria-label]="'organization.information' | cxTranslate"
+              [attr.title]="'organization.information' | cxTranslate"
+            >
+              <cx-icon [type]="iconTypes.INFO" />
+            </button>
+          }
         </h3>
         <h4>
           {{
-            subtitle ||
-              (i18nRoot + '.subtitle' | cxTranslate: { item: item$ | async })
+            subtitle() ||
+              (i18nRoot() + '.subtitle' | cxTranslate: { item: item$ | async })
           }}
         </h4>
       </div>
@@ -37,20 +38,23 @@
         <ng-content select="[actions]" />
       </div>
     </div>
-    <button
-      *ngIf="!!previous"
-      class="link btn btn-link btn-sm close"
-      [attr.aria-label]="'common.close' | cxTranslate"
-      routerLink="../"
-    >
-      <cx-icon
-        *ngIf="previous === true; else prevLabel"
-        type="CLOSE"
-        title="{{ 'common.close' | cxTranslate }}"
-        (click)="closeView($event)"
-      />
-      <ng-template #prevLabel>{{ previousLabel | cxTranslate }}</ng-template>
-    </button>
+    @if (!!previous) {
+      <button
+        class="link btn btn-link btn-sm close"
+        [attr.aria-label]="'common.close' | cxTranslate"
+        routerLink="../"
+      >
+        @if (previous === true) {
+          <cx-icon
+            type="CLOSE"
+            title="{{ 'common.close' | cxTranslate }}"
+            (click)="closeView($event)"
+          />
+        } @else {
+          {{ previousLabel | cxTranslate }}
+        }
+      </button>
+    }
   </div>
 
   <div class="main">
@@ -64,6 +68,6 @@
 
 <ng-template #detailHint>
   <p>
-    {{ i18nRoot + '.hint' | cxTranslate }}
+    {{ i18nRoot() + '.hint' | cxTranslate }}
   </p>
 </ng-template>

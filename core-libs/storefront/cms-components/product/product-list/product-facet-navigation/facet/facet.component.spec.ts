@@ -3,19 +3,19 @@ import {
   Component,
   DebugElement,
   Directive,
-  Input,
   QueryList,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import {
   Facet,
-  FeatureConfigService,
   GlobalMessageService,
   GlobalMessageType,
   I18nTestingModule,
 } from '@spartacus/core';
+import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { of } from 'rxjs';
 import { ICON_TYPE } from '../../../../misc/icon/icon.model';
 import { FacetCollapseState } from '../facet.model';
@@ -27,11 +27,11 @@ import { FacetComponent } from './facet.component';
   template: '',
 })
 class MockCxIconComponent {
-  @Input() type: ICON_TYPE;
+  readonly type = input<ICON_TYPE>();
 }
 @Directive({ selector: '[cxFocus]' })
 class MockKeyboadFocusDirective {
-  @Input() cxFocus;
+  readonly cxFocus = input(undefined);
 }
 
 const MockFacetService = {
@@ -50,11 +50,6 @@ class MockGlobalMessageService {
   add = vi.fn();
   remove = vi.fn();
   get = vi.fn().mockReturnValue(of({}));
-}
-
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn().mockReturnValue(false);
-  isLevel = vi.fn().mockReturnValue(false);
 }
 
 const MockFacet: Facet = {
@@ -164,21 +159,6 @@ describe('FacetComponent', () => {
     });
   });
 
-  describe('toggleGroup', () => {
-    beforeEach(() => {
-      component.facet = MockFacet;
-      fixture.detectChanges();
-    });
-
-    it('should expand the facet', () => {
-      const spyFacetToggle = vi.spyOn(facetService, 'toggle');
-      vi.spyOn(component, 'isExpanded', 'get').mockReturnValue(true);
-      component.toggleGroup(new UIEvent('close'));
-      fixture.detectChanges();
-      expect(spyFacetToggle).toHaveBeenCalledWith(component.facet, true);
-    });
-  });
-
   describe('A11y', () => {
     const firstOptionElement = document.createElement('a');
     const secondOptionElement = document.createElement('a');
@@ -216,7 +196,6 @@ describe('FacetComponent', () => {
       component.facetHeader = {
         nativeElement: facetHeaderElement,
       };
-      vi.spyOn(component, 'toggleGroup');
       vi.spyOn(firstOptionElement, 'focus');
       vi.spyOn(secondOptionElement, 'focus');
     });
@@ -293,21 +272,13 @@ describe('FacetComponent with a11yFilteredFacetAnnouncement', () => {
       providers: [
         { provide: FacetService, useValue: MockFacetService },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({ a11yFilteredFacetAnnouncement: true }),
       ],
     })
       .overrideComponent(FacetComponent, {
         set: { changeDetection: ChangeDetectionStrategy.Default },
       })
       .compileComponents();
-
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) =>
-      f.startsWith('!')
-        ? f !== '!a11yFilteredFacetAnnouncement'
-        : f === 'a11yFilteredFacetAnnouncement'
-    );
   });
 
   beforeEach(() => {

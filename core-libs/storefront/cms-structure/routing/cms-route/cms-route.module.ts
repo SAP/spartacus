@@ -4,17 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgModule, APP_INITIALIZER, Injector } from '@angular/core';
+import {
+  inject,
+  Injector,
+  NgModule,
+  provideAppInitializer,
+} from '@angular/core';
 import { addCmsRoute } from './add-cms-route';
 
 @NgModule({
-  providers: [
-    {
-      provide: APP_INITIALIZER,
-      multi: true,
-      deps: [Injector],
-      useFactory: addCmsRoute,
-    },
-  ],
+  providers: [provideAppInitializer(() => addCmsRoute(inject(Injector))())],
 })
 export class CmsRouteModule {}

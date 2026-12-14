@@ -3,9 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
   CxDatePipe,
-  FeatureLevelDirective,
   FeatureModulesService,
-  FeaturesConfig,
   I18nTestingModule,
   MockDatePipe,
   MockTranslatePipe,
@@ -14,7 +12,6 @@ import {
 } from '@spartacus/core';
 import { LAUNCH_CALLER, LaunchDialogService } from '@spartacus/storefront';
 import { UserAccountFacade } from '@spartacus/user/account/root';
-import { MockFeatureLevelDirective } from '@spartacus/storefront/testing/mock-feature-level-directive';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { AsmBindCartComponent } from '../public_api';
 import { AsmComponentService } from '../services/asm-component.service';
@@ -76,30 +73,14 @@ describe('CustomerEmulationComponent', () => {
         { provide: UserAccountFacade, useClass: MockUserAccountFacade },
         { provide: AsmComponentService, useClass: MockAsmComponentService },
         { provide: LaunchDialogService, useClass: MockLaunchDialogService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '6.3' },
-          },
-        },
       ],
     })
       .overrideComponent(CustomerEmulationComponent, {
         remove: {
-          imports: [
-            TranslatePipe,
-            CxDatePipe,
-            AsmBindCartComponent,
-            FeatureLevelDirective,
-          ],
+          imports: [TranslatePipe, CxDatePipe, AsmBindCartComponent],
         },
         add: {
-          imports: [
-            MockTranslatePipe,
-            MockDatePipe,
-            MockAsmBindCartComponent,
-            MockFeatureLevelDirective,
-          ],
+          imports: [MockTranslatePipe, MockDatePipe, MockAsmBindCartComponent],
         },
       })
       .compileComponents();

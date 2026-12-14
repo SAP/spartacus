@@ -4,16 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgFor, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   HostBinding,
   inject,
   Input,
   isDevMode,
-  Output,
+  output,
 } from '@angular/core';
 import {
   FeatureDirective,
@@ -59,15 +57,11 @@ import {
   selector: 'cx-table',
   templateUrl: './table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    NgIf,
-    NgFor,
-    OutletDirective,
-    FeatureDirective,
-    CxRovingTabindexDirective,
-  ],
+  imports: [OutletDirective, FeatureDirective, CxRovingTabindexDirective],
 })
 export class TableComponent<T> {
+  protected rendererService = inject(TableRendererService);
+
   @HostBinding('attr.__cx-table-type') tableType: string;
   @HostBinding('class.horizontal') horizontalLayout: boolean;
   @HostBinding('class.vertical') verticalLayout: boolean;
@@ -100,9 +94,9 @@ export class TableComponent<T> {
    */
   @Input() currentItem: { value: any; property: string };
 
-  @Output() launch = new EventEmitter();
+  readonly launch = output<any>();
 
-  constructor(protected rendererService: TableRendererService) {
+  constructor() {
     useFeatureStyles('a11yTableKeyboardNavigation');
   }
 

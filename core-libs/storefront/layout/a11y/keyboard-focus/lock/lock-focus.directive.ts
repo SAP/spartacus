@@ -7,13 +7,12 @@
 import {
   AfterViewInit,
   Directive,
-  ElementRef,
-  EventEmitter,
   HostBinding,
   HostListener,
   OnInit,
-  Output,
   Renderer2,
+  inject,
+  output,
 } from '@angular/core';
 import { FOCUS_GROUP_ATTR, LockFocusConfig } from '../keyboard-focus.model';
 import { TrapFocusDirective } from '../trap/trap-focus.directive';
@@ -34,6 +33,9 @@ export class LockFocusDirective
   extends TrapFocusDirective
   implements OnInit, AfterViewInit
 {
+  protected override service = inject(LockFocusService);
+  protected renderer = inject(Renderer2);
+
   protected defaultConfig: LockFocusConfig = { lock: true };
 
   // @Input('cxLockFocus')
@@ -53,7 +55,7 @@ export class LockFocusDirective
   /**
    * Emits an event when the host is unlocked.
    */
-  @Output() unlock = new EventEmitter<boolean>();
+  readonly unlock = output<boolean>();
 
   /**
    * When the user selects enter or space, the focusable childs are
@@ -81,14 +83,6 @@ export class LockFocusDirective
     }
   }
 
-  constructor(
-    protected elementRef: ElementRef,
-    protected service: LockFocusService,
-    protected renderer: Renderer2
-  ) {
-    super(elementRef, service);
-  }
-
   protected lockFocus() {
     this.addTabindexToChildren(-1);
   }
@@ -112,7 +106,7 @@ export class LockFocusDirective
     this.shouldLock = this.config?.lock;
 
     if (this.shouldLock) {
-      this.tabindex = 0;
+      this.tabindex.set(0);
 
       // Locked elements will be set to `autofocus` by default if it's not
       // been configured. This will ensure that autofocus kicks in upon unlock.

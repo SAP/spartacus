@@ -5,7 +5,12 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { APP_INITIALIZER, ModuleWithProviders, NgModule } from '@angular/core';
+import {
+  inject,
+  ModuleWithProviders,
+  NgModule,
+  provideAppInitializer,
+} from '@angular/core';
 import { FeaturesConfigModule } from '@spartacus/core';
 import { MediaPreconnectService } from '../../../cms-structure';
 import { MediaSourcesPipe } from './media-sources.pipe';
@@ -31,12 +36,9 @@ export class MediaModule {
     return {
       ngModule: MediaModule,
       providers: [
-        {
-          provide: APP_INITIALIZER,
-          useFactory: mediaPreconnectInitializer,
-          deps: [MediaPreconnectService],
-          multi: true,
-        },
+        provideAppInitializer(() =>
+          mediaPreconnectInitializer(inject(MediaPreconnectService))()
+        ),
       ],
     };
   }

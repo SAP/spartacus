@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {
   CmsNavigationComponent,
   CmsNavigationNode,
@@ -19,10 +19,8 @@ import { NavigationNode } from './navigation-node.model';
   providedIn: 'root',
 })
 export class NavigationService {
-  constructor(
-    protected cmsService: CmsService,
-    protected semanticPathService: SemanticPathService
-  ) {}
+  protected cmsService = inject(CmsService);
+  protected semanticPathService = inject(SemanticPathService);
 
   public createNavigation(
     data$: Observable<CmsNavigationComponent>
@@ -156,8 +154,14 @@ export class NavigationService {
       }
     }
 
-    // return null in case there are no children
-    return Object.keys(node).length === 0 ? null : node;
+    // A CMS identity alone does not make an empty node renderable.
+    if (Object.keys(node).length === 0) {
+      return null;
+    }
+    if (nodeData.uid) {
+      node.uid = nodeData.uid;
+    }
+    return node;
   }
 
   /**

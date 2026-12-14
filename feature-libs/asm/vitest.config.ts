@@ -4,17 +4,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
-import { defineConfig } from 'vitest/config';
 import angular from '@analogjs/vite-plugin-angular';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   root: import.meta.dirname,
-  plugins: [angular(), nxViteTsPaths()],
+  plugins: [angular()],
   resolve: {
+    tsconfigPaths: true,
     alias: {
       '@spartacus/storefront/testing/mock-feature-directive': `${import.meta.dirname}/../../core-libs/storefront/shared/test/mock-feature-directive.ts`,
-      '@spartacus/storefront/testing/mock-feature-level-directive': `${import.meta.dirname}/../../core-libs/storefront/shared/test/mock-feature-level-directive.ts`,
       '@spartacus/core/testing/process-reducers': `${import.meta.dirname}/../../core-libs/core/src/process/store/reducers/index.ts`,
       'core-libs/storefront/shared/test/mock-window-ref': `${import.meta.dirname}/../../core-libs/storefront/shared/test/mock-window-ref.ts`,
     },

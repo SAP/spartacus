@@ -96,7 +96,7 @@ describe('ConsignmentTrackingComponent', () => {
     );
     el = fixture.debugElement;
     component = fixture.componentInstance;
-    component.consignment = mockConsignment;
+    fixture.componentRef.setInput('consignment', mockConsignment);
     component.orderCode = 'test_order_id';
 
     userOrderService.getConsignmentTracking.mockReturnValue(
@@ -111,7 +111,7 @@ describe('ConsignmentTrackingComponent', () => {
   });
 
   it('should not display tracking package button when there is no consignment', () => {
-    component.consignment = undefined;
+    fixture.componentRef.setInput('consignment', undefined);
     fixture.detectChanges();
     expect(
       arrayEqyals(consignmentStatus, component.consignmentStatus)

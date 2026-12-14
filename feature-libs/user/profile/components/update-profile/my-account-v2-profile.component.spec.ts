@@ -3,7 +3,7 @@ import {
   Component,
   DebugElement,
   Directive,
-  Input,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
@@ -15,7 +15,6 @@ import { By } from '@angular/platform-browser';
 import { NgSelectModule } from '@ng-select/ng-select';
 import {
   FeatureDirective,
-  FeaturesConfig,
   MockTranslatePipe,
   PageMeta,
   PageMetaService,
@@ -48,7 +47,10 @@ class MockCxSpinnerComponent {}
 
 @Directive({ selector: '[cxNgSelectA11y]' })
 class MockNgSelectA11yDirective {
-  @Input() cxNgSelectA11y: { ariaLabel?: string; ariaControls?: string };
+  readonly cxNgSelectA11y = input<{
+    ariaLabel?: string;
+    ariaControls?: string;
+  }>();
 }
 
 const isBusySubject = new BehaviorSubject(false);
@@ -88,12 +90,6 @@ describe('MyAccountV2ProfileComponent', () => {
         {
           provide: UpdateProfileComponentService,
           useClass: MockProfileService,
-        },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.2' },
-          },
         },
         { provide: PageMetaService, useClass: MockPageMetaService },
         ...provideMockFeatureToggles({ a11yFormFieldSectionLegend: true }),

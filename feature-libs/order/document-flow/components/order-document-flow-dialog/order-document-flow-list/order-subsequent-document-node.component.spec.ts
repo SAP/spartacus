@@ -115,7 +115,7 @@ describe('OrderSubsequentDocumentNodeComponent', () => {
   });
 
   it('should display button for document rows with subsequent documents', () => {
-    component.documents = subsequentDocumentsData;
+    fixture.componentRef.setInput('documents', subsequentDocumentsData);
     fixture.detectChanges();
 
     const buttonEls = fixture.debugElement.queryAll(By.css('td button'));
@@ -123,7 +123,10 @@ describe('OrderSubsequentDocumentNodeComponent', () => {
   });
 
   it('should not display button for document rows without subsequent documents', () => {
-    component.documents = subsequentDocumentsData.slice(1);
+    fixture.componentRef.setInput(
+      'documents',
+      subsequentDocumentsData.slice(1)
+    );
     fixture.detectChanges();
 
     const buttonEls = fixture.debugElement.queryAll(By.css('td button'));
@@ -131,8 +134,11 @@ describe('OrderSubsequentDocumentNodeComponent', () => {
   });
 
   it('should add class to selected document row', () => {
-    component.documents = subsequentDocumentsData;
-    component.selectedDocument = subsequentDocumentsData[0];
+    fixture.componentRef.setInput('documents', subsequentDocumentsData);
+    fixture.componentRef.setInput(
+      'selectedDocument',
+      subsequentDocumentsData[0]
+    );
     fixture.detectChanges();
 
     const selectedRowEls = fixture.debugElement.queryAll(By.css('tr.selected'));
@@ -140,7 +146,7 @@ describe('OrderSubsequentDocumentNodeComponent', () => {
   });
 
   it('should display all document tree nodes', () => {
-    component.documents = subsequentDocumentsData;
+    fixture.componentRef.setInput('documents', subsequentDocumentsData);
     fixture.detectChanges();
 
     const documentRowEls = fixture.debugElement.queryAll(By.css('tr'));

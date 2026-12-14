@@ -8,18 +8,18 @@ import {
   ChangeDetectionStrategy,
   Component,
   DebugElement,
-  Input,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import {
   Breadcrumb,
-  FeatureConfigService,
   GlobalMessageService,
   GlobalMessageType,
   I18nTestingModule,
 } from '@spartacus/core';
+import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { EMPTY, of } from 'rxjs';
 import { KeyboardFocusModule } from '../../../../../layout/a11y/keyboard-focus/keyboard-focus.module';
 import { ICON_TYPE } from '../../../../misc/icon/icon.model';
@@ -33,7 +33,7 @@ import { ActiveFacetsComponent } from './active-facets.component';
   imports: [I18nTestingModule, KeyboardFocusModule],
 })
 class MockCxIconComponent {
-  @Input() type: ICON_TYPE;
+  readonly type = input<ICON_TYPE>();
 }
 
 class MockFacetService {
@@ -45,11 +45,6 @@ class MockGlobalMessageService {
   add = vi.fn();
   remove = vi.fn();
   get = vi.fn().mockReturnValue(of({}));
-}
-
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn().mockReturnValue(false);
-  isLevel = vi.fn().mockReturnValue(false);
 }
 
 const mockFacetList: FacetList = {
@@ -74,17 +69,13 @@ describe('ActiveFacetsComponent', () => {
       providers: [
         { provide: FacetService, useClass: MockFacetService },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({ a11yFilteredFacetAnnouncement: false }),
       ],
     })
       .overrideComponent(ActiveFacetsComponent, {
         set: { changeDetection: ChangeDetectionStrategy.Default },
       })
       .compileComponents();
-
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) => (f.startsWith('!') ? true : false));
   });
 
   beforeEach(() => {
@@ -176,21 +167,13 @@ describe('ActiveFacetsComponent with a11yFilteredFacetAnnouncement', () => {
       providers: [
         { provide: FacetService, useClass: MockFacetService },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({ a11yFilteredFacetAnnouncement: true }),
       ],
     })
       .overrideComponent(ActiveFacetsComponent, {
         set: { changeDetection: ChangeDetectionStrategy.Default },
       })
       .compileComponents();
-
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) =>
-      f.startsWith('!')
-        ? f !== '!a11yFilteredFacetAnnouncement'
-        : f === 'a11yFilteredFacetAnnouncement'
-    );
   });
 
   beforeEach(() => {

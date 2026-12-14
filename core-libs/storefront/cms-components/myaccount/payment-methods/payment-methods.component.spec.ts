@@ -1,10 +1,9 @@
-import { Component, DebugElement, Directive, Input } from '@angular/core';
+import { Component, DebugElement, Directive, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
   CxDatePipe,
   FeatureDirective,
-  FeaturesConfig,
   GlobalMessageService,
   I18nTestingModule,
   MockDatePipe,
@@ -36,7 +35,7 @@ class MockCxSpinnerComponent {}
 
 @Directive({ selector: '[cxAtMessage]' })
 class MockAtMessageDirective {
-  @Input() cxAtMessage: string | string[] | undefined;
+  readonly cxAtMessage = input<string | string[]>();
 }
 
 const mockPayment: PaymentDetails = {
@@ -56,7 +55,7 @@ const mockPayment: PaymentDetails = {
   template: '',
 })
 class MockCxIconComponent {
-  @Input() type: ICON_TYPE;
+  readonly type = input<ICON_TYPE>();
 }
 
 class MockUserPaymentService {
@@ -88,12 +87,6 @@ describe('PaymentMethodsComponent', () => {
       providers: [
         { provide: UserPaymentService, useClass: MockUserPaymentService },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
       ],
     })
       .overrideComponent(PaymentMethodsComponent, {

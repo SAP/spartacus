@@ -1,16 +1,15 @@
+import { MockMediaComponent } from 'core-libs/storefront/shared/test/mock-media.component';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  output,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import {
   CxDatePipe,
-  FeatureConfigService,
   FeatureToggles,
   I18nTestingModule,
   Product,
@@ -54,7 +53,6 @@ import {
   ConfiguratorAttributeQuantityComponent,
   ConfiguratorAttributeQuantityComponentOptions,
 } from '../quantity/configurator-attribute-quantity.component';
-import { MockMediaComponent } from 'core-libs/storefront/shared/test/mock-media.component';
 import { ConfiguratorAttributeProductCardComponent } from './configurator-attribute-product-card.component';
 
 const product: Product = {
@@ -109,7 +107,7 @@ let focusService: KeyboardFocusService;
   imports: [I18nTestingModule, ReactiveFormsModule, UrlTestingModule],
 })
 class MockConfiguratorPriceComponent {
-  @Input() formula: ConfiguratorPriceComponentOptions;
+  readonly formula = input<ConfiguratorPriceComponentOptions>();
 }
 
 @Component({
@@ -118,8 +116,9 @@ class MockConfiguratorPriceComponent {
   imports: [I18nTestingModule, ReactiveFormsModule, UrlTestingModule],
 })
 class MockConfiguratorAttributeQuantityComponent {
-  @Input() quantityOptions: ConfiguratorAttributeQuantityComponentOptions;
-  @Output() changeQuantity = new EventEmitter<number>();
+  readonly quantityOptions =
+    input<ConfiguratorAttributeQuantityComponentOptions>();
+  readonly changeQuantity = output<number>();
 }
 
 function setProductBoundValueAttributes(
@@ -212,20 +211,6 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         },
       ],
     })
-      .overrideProvider(FeatureConfigService, {
-        useFactory: () => ({
-          isEnabled: (feature: string) => {
-            const ctrl = TestBed.inject(
-              MockFeatureTogglesController
-            ) as unknown as Record<string, unknown>;
-            const negated = feature.startsWith('!');
-            const key = negated ? feature.slice(1) : feature;
-            const val = !!ctrl[key];
-            return negated ? !val : val;
-          },
-          isLevel: () => false,
-        }),
-      })
       .overrideComponent(ConfiguratorAttributeProductCardComponent, {
         remove: {
           imports: [
@@ -250,7 +235,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         },
       })
       .overrideComponent(ConfiguratorAttributeProductCardComponent, {
-        set: { changeDetection: ChangeDetectionStrategy.Default },
+        set: { changeDetection: ChangeDetectionStrategy.Eager },
       })
       .compileComponents();
   });
@@ -286,9 +271,6 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
       },
       singleDropdown: false,
       withQuantity: true,
-      attributeId: 123,
-      attributeLabel: 'Attribute Label',
-      attributeName: 'Attribute Name',
       itemCount: 3,
       itemIndex: 1,
     };
@@ -304,22 +286,11 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
   it('create a focus config with key', () => {
     expect(component.focusConfig.key).toContain(
-      component.productCardOptions.attributeId.toString()
+      component.productCardOptions.attribute.attrCode.toString()
     );
     const valueCode =
       component.productCardOptions.productBoundValue?.valueCode ?? 'noCode';
     expect(component.focusConfig.key).toContain(valueCode);
-  });
-
-  it('should resolve label, name and focus key from deprecated fields when attribute is omitted', () => {
-    delete component.productCardOptions.attribute;
-    component.productCardOptions.attributeId = 456;
-    component.productCardOptions.attributeLabel = 'Legacy Label';
-    component.productCardOptions.attributeName = 'Legacy Name';
-
-    expect(component.productCardAttributeLabel).toBe('Legacy Label');
-    expect(component.productCardAttributeName).toBe('Legacy Name');
-    expect(component.focusConfig.key).toContain('456');
   });
 
   it('should indicate loading state when fetching product data', () => {
@@ -663,9 +634,6 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         singleDropdown: false,
         withQuantity: true,
         disableAllButtons: true,
-        attributeId: 123,
-        attributeLabel: 'Attribute Label',
-        attributeName: 'Attribute Name',
         itemCount: 3,
         itemIndex: 1,
       };
@@ -750,9 +718,6 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         },
         singleDropdown: false,
         withQuantity: true,
-        attributeId: 123,
-        attributeLabel: 'Attribute Label',
-        attributeName: 'Attribute Name',
         itemCount: 3,
         itemIndex: 1,
       };
@@ -856,9 +821,6 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         },
         singleDropdown: false,
         withQuantity: true,
-        attributeId: 123,
-        attributeLabel: 'Attribute Label',
-        attributeName: 'Attribute Name',
         itemCount: 3,
         itemIndex: 1,
       };
@@ -1360,7 +1322,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelSingleSelectedNoButton(product)).toBe(
         'configurator.a11y.itemOfAttributeSelectedWithPrice attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1388,7 +1350,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelSingleSelectedNoButton(product)).toBe(
         'configurator.a11y.itemOfAttributeSelected attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1421,7 +1383,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelSingleSelected(product)).toBe(
         'configurator.a11y.itemOfAttributeSelectedPressToUnselectWithPrice attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1449,7 +1411,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelSingleSelected(product)).toBe(
         'configurator.a11y.itemOfAttributeSelectedPressToUnselect attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1482,7 +1444,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelMultiSelected(product)).toBe(
         'configurator.a11y.itemOfAttributeSelectedPressToUnselectWithPrice attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1510,7 +1472,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelMultiSelected(product)).toBe(
         'configurator.a11y.itemOfAttributeSelectedPressToUnselect attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1543,7 +1505,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelMultiUnselected(product)).toBe(
         'configurator.a11y.itemOfAttributeUnselectedWithPrice attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1571,7 +1533,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelMultiUnselected(product)).toBe(
         'configurator.a11y.itemOfAttributeUnselected attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1604,7 +1566,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelSingleUnselected(product)).toBe(
         'configurator.a11y.itemOfAttributeUnselectedWithPrice attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1632,7 +1594,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
 
       expect(component.getAriaLabelSingleUnselected(product)).toBe(
         'configurator.a11y.itemOfAttributeUnselected attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +
@@ -1659,7 +1621,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         component.getAriaLabelSingleUnselected({ ...product, name: '' })
       ).toBe(
         'configurator.a11y.itemOfAttributeUnselected attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.code +
           ' itemCount:' +
@@ -1675,7 +1637,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
       const itemIndex = component.productCardOptions.itemIndex + 1;
       expect(component.getAriaLabelSingleUnselected(product)).toBe(
         'configurator.a11y.selectNoItemOfAttribute attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' itemCount:' +
           component.productCardOptions.itemCount +
           ' itemIndex:' +
@@ -1695,7 +1657,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         0,
         'aria-label',
         'configurator.a11y.itemOfAttribute attribute:' +
-          component.productCardOptions.attributeLabel
+          component.productCardOptions.attribute.label
       );
     });
 
@@ -1723,7 +1685,7 @@ describe('ConfiguratorAttributeProductCardComponent', () => {
         0,
         'aria-label',
         'configurator.a11y.itemOfAttributeUnselectedWithPrice attribute:' +
-          component.productCardOptions.attributeLabel +
+          component.productCardOptions.attribute.label +
           ' item:' +
           product.name +
           ' itemCount:' +

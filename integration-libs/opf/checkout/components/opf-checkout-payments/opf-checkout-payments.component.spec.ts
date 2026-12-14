@@ -22,13 +22,7 @@ import {
   OpfMetadataStoreService,
   OpfPaymentProviderType,
 } from '@spartacus/opf/base/root';
-import {
-  Component,
-  DebugElement,
-  EventEmitter,
-  Input,
-  Output,
-} from '@angular/core';
+import { Component, DebugElement, output, input } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { PaginationComponent } from '@spartacus/storefront';
@@ -46,8 +40,8 @@ import { OpfPaymentEventsService } from '@spartacus/opf/payment/root';
   imports: [I18nTestingModule, OpfCheckoutTermsAndConditionsAlertModule],
 })
 class MockPaginationComponent {
-  @Input() pagination: PaginationModel;
-  @Output() viewPageEvent = new EventEmitter<string>();
+  readonly pagination = input<PaginationModel>();
+  readonly viewPageEvent = output<string>();
 }
 
 @Component({
@@ -397,8 +391,8 @@ describe('OpfCheckoutPaymentsComponent', () => {
     });
 
     it('should include disabled flag based on explicit terms and conditions', (done) => {
-      component.disabled = true;
-      component.explicitTermsAndConditions = true;
+      fixture.componentRef.setInput('disabled', true);
+      fixture.componentRef.setInput('explicitTermsAndConditions', true);
       component['outletContext$'].subscribe((context) => {
         expect(context.disabled).toBe(true);
         done();
@@ -571,7 +565,10 @@ describe('OpfCheckoutPaymentsComponent', () => {
     });
 
     it('should force select default payment when flag is set', () => {
-      component.forceDefaultPaymentOptionInputSelection = true;
+      fixture.componentRef.setInput(
+        'forceDefaultPaymentOptionInputSelection',
+        true
+      );
       component.selectedPaymentId = undefined;
       const state: QueryState<OpfActiveConfigurationsResponse | undefined> = {
         loading: false,
@@ -630,7 +627,7 @@ describe('OpfCheckoutPaymentsComponent', () => {
     });
 
     it('should return false when isPaymentInfoMessageEnabled is false', () => {
-      component.isPaymentInfoMessageEnabled = false;
+      fixture.componentRef.setInput('isPaymentInfoMessageEnabled', false);
       const opfConfig = TestBed.inject(OpfConfig);
       (opfConfig as any).opf = {
         paymentOption: {
@@ -642,7 +639,7 @@ describe('OpfCheckoutPaymentsComponent', () => {
     });
 
     it('should return true when both flags are enabled', () => {
-      component.isPaymentInfoMessageEnabled = true;
+      fixture.componentRef.setInput('isPaymentInfoMessageEnabled', true);
       const opfConfig = TestBed.inject(OpfConfig);
       (opfConfig as any).opf = {
         paymentOption: {
@@ -667,7 +664,7 @@ describe('OpfCheckoutPaymentsComponent', () => {
         })
       );
 
-      component.explicitTermsAndConditions = true;
+      fixture.componentRef.setInput('explicitTermsAndConditions', true);
 
       fixture.detectChanges();
 
@@ -686,7 +683,7 @@ describe('OpfCheckoutPaymentsComponent', () => {
         })
       );
 
-      component.explicitTermsAndConditions = false;
+      fixture.componentRef.setInput('explicitTermsAndConditions', false);
 
       fixture.detectChanges();
 

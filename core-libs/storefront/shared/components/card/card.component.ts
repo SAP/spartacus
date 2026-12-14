@@ -4,15 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  NgClass,
-  NgFor,
-  NgIf,
-  NgSwitch,
-  NgSwitchCase,
-  NgTemplateOutlet,
-} from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, Input, OnInit, output, input, model } from '@angular/core';
 import { TranslatePipe, useFeatureStyles } from '@spartacus/core';
 import { IconComponent } from '../../../cms-components/misc/icon/icon.component';
 import { ICON_TYPE } from '../../../cms-components/misc/icon/icon.model';
@@ -52,16 +45,11 @@ export interface Card {
   selector: 'cx-card',
   templateUrl: './card.component.html',
   imports: [
-    NgIf,
-    NgFor,
     NgTemplateOutlet,
     IconComponent,
     FocusDirective,
     AtMessageDirective,
-    NgSwitch,
-    NgSwitchCase,
     GenericLinkComponent,
-    NgClass,
     TruncateTextPopoverComponent,
     TranslatePipe,
   ],
@@ -69,25 +57,18 @@ export interface Card {
 export class CardComponent implements OnInit {
   iconTypes = ICON_TYPE;
 
-  @Output()
-  deleteCard: EventEmitter<number> = new EventEmitter();
-  @Output()
-  setDefaultCard: EventEmitter<number> = new EventEmitter();
-  @Output()
-  sendCard: EventEmitter<number> = new EventEmitter();
-  @Output()
-  editCard: EventEmitter<number> = new EventEmitter();
-  @Output()
-  cancelCard: EventEmitter<number> = new EventEmitter();
+  readonly deleteCard = output<number>();
+  readonly setDefaultCard = output<number>();
+  readonly sendCard = output<number>();
+  readonly editCard = output<number>();
+  readonly cancelCard = output<number>();
 
   @Input()
   border = false;
 
-  @Input()
-  editMode = false;
+  readonly editMode = model(false);
 
-  @Input()
-  isDefault = false;
+  readonly isDefault = model(false);
 
   @Input()
   content: Card | null;
@@ -107,17 +88,16 @@ export class CardComponent implements OnInit {
   @Input()
   index: number;
 
-  @Input()
-  role?: string;
+  readonly role = input<string>();
 
   // ACTIONS
 
   setEditMode(): void {
-    this.editMode = true;
+    this.editMode.set(true);
   }
 
   cancelEdit(): void {
-    this.editMode = false;
+    this.editMode.set(false);
     this.cancelCard.emit(5);
   }
 
@@ -126,7 +106,7 @@ export class CardComponent implements OnInit {
   }
 
   setDefault(): void {
-    this.isDefault = true;
+    this.isDefault.set(true);
     this.setDefaultCard.emit(2);
   }
 
@@ -162,7 +142,7 @@ export class CardComponent implements OnInit {
   }
 
   protected get isHeaderVisible(): boolean {
-    return !!this.content?.header && !this.editMode;
+    return !!this.content?.header && !this.editMode();
   }
 
   /**

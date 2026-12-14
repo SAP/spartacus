@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  Input,
+  input,
 } from '@angular/core';
 import { FeatureToggles, TranslatePipe } from '@spartacus/core';
 import { ICON_TYPE, IconComponent } from '@spartacus/storefront';
@@ -25,14 +25,15 @@ import {
   selector: 'cx-cart-item-validation-warning',
   templateUrl: './cart-item-validation-warning.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, IconComponent, AsyncPipe, TranslatePipe],
+  imports: [IconComponent, AsyncPipe, TranslatePipe],
 })
 export class CartItemValidationWarningComponent {
+  protected cartValidationFacade = inject(CartValidationFacade);
+
   private featureToggles = inject(FeatureToggles);
   protected cartConfigService = inject(CartConfigService);
 
-  @Input()
-  code: string;
+  readonly code = input<string>();
 
   iconTypes = ICON_TYPE;
   isVisible = true;
@@ -52,14 +53,12 @@ export class CartItemValidationWarningComponent {
         modificationList.find((modification) =>
           cartModificationMatchesCode(
             modification,
-            this.code,
+            this.code(),
             this.displayBackendMessages
           )
         )
       )
     );
-
-  constructor(protected cartValidationFacade: CartValidationFacade) {}
 
   /**
    * Whether the modification is a min/max order quantity violation. For these the

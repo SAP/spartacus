@@ -7,7 +7,6 @@
 import {
   AfterViewInit,
   Directive,
-  ElementRef,
   HostBinding,
   HostListener,
   OnInit,
@@ -21,7 +20,7 @@ import { PersistFocusService } from './persist-focus.service';
 /**
  * Directive that provides persistence of the focused state. This is useful
  * when a group of focusable elements got refocused or even recreated. That
- * happens often when the DOM is constructed with an `*ngIf` or `*ngFor`.
+ * happens often when the DOM is constructed with an `@if` or `@for` block.
  *
  * The focus state is based on a configured _key_, which can be passed in the
  * config input, either by using a string primitive or `PersistFocusConfig.key`:
@@ -49,6 +48,8 @@ export class PersistFocusDirective
   extends BlockFocusDirective
   implements OnInit, AfterViewInit
 {
+  protected override service = inject(PersistFocusService);
+
   protected defaultConfig: PersistFocusConfig = {};
 
   private persistFeatureToggles = inject(FeatureToggles);
@@ -74,13 +75,6 @@ export class PersistFocusDirective
 
     event?.preventDefault();
     event?.stopPropagation();
-  }
-
-  constructor(
-    protected elementRef: ElementRef,
-    protected service: PersistFocusService
-  ) {
-    super(elementRef, service);
   }
 
   ngOnInit() {

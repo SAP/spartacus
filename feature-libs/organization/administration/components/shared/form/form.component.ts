@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnDestroy,
   OnInit,
-  Optional,
+  inject,
+  input,
 } from '@angular/core';
 import { FormsModule, UntypedFormGroup } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -37,7 +37,6 @@ const DISABLED_STATUS = 'DISABLED';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'content-wrapper' },
   imports: [
-    NgIf,
     FormsModule,
     CardComponent,
     ItemActiveDirective,
@@ -48,14 +47,17 @@ const DISABLED_STATUS = 'DISABLED';
   ],
 })
 export class FormComponent<T> implements OnInit, OnDestroy {
+  protected itemService = inject<ItemService<T>>(ItemService);
+  protected messageService = inject(MessageService, { optional: true });
+
   /**
    * i18n root for all localizations. The i18n root key is suffixed with
    * either `.edit` or `.create`, depending on the usage of the component.
    */
-  @Input() i18nRoot: string;
+  readonly i18nRoot = input<string>();
 
-  @Input() animateBack = true;
-  @Input() subtitle?: string;
+  readonly animateBack = input(true);
+  readonly subtitle = input<string>();
 
   /**
    * i18n key for the localizations.
@@ -81,11 +83,6 @@ export class FormComponent<T> implements OnInit, OnDestroy {
     switchMap((form) => form?.statusChanges ?? EMPTY),
     map((status) => status === DISABLED_STATUS)
   );
-
-  constructor(
-    protected itemService: ItemService<T>,
-    @Optional() protected messageService: MessageService
-  ) {}
 
   save(form: UntypedFormGroup): void {
     this.itemService.key$
@@ -114,7 +111,7 @@ export class FormComponent<T> implements OnInit, OnDestroy {
   protected notify(item: T | undefined, action: string) {
     this.messageService?.add({
       message: {
-        key: `${this.i18nRoot}.messages.${action}`,
+        key: `${this.i18nRoot()}.messages.${action}`,
         params: {
           item,
         },
@@ -124,11 +121,11 @@ export class FormComponent<T> implements OnInit, OnDestroy {
 
   protected setI18nRoot(item?: T): void {
     // concatenate the i18n root with .edit or .create suffix
-    this.i18n = this.i18nRoot + (item ? '.edit' : '.create');
+    this.i18n = this.i18nRoot() + (item ? '.edit' : '.create');
   }
 
   back(event: MouseEvent, card: CardComponent<any>) {
-    if (this.animateBack) {
+    if (this.animateBack()) {
       card.closeView(event);
     }
   }

@@ -810,27 +810,6 @@ export interface FeatureTogglesInterface {
   a11yFormErrorIconContrast?: boolean;
 
   /**
-   * When enabled, the default theme's keyboard focus indicator color
-   * (`--cx-color-visual-focus`) is darkened so the focus outline of all UI
-   * elements (input fields, search box, comboboxes, checkboxes, radio buttons,
-   * etc.) meets the WCAG 1.4.11 non-text contrast requirement of >=3:1 against
-   * the adjacent surface.
-   *
-   * @deprecated No longer has any effect: the SCSS override that consumed this
-   * toggle has been removed.
-   */
-  a11yFocusIndicatorContrast?: boolean;
-
-  /**
-   * When enabled, the default theme's primary color (`--cx-color-primary`) is
-   * darkened so the contrast meets the contrast requirement of >= 4.5:1.
-   *
-   * @deprecated No longer has any effect: the SCSS override that consumed this
-   * toggle has been removed.
-   */
-  a11yPrimaryColorContrast?: boolean;
-
-  /**
    * When enabled, disabled action buttons (`.btn-primary`, `.btn-secondary`,
    * `.btn-tertiary`) use the new `--cx-color-disabled` token instead of
    * `--cx-color-border-focus`, so their border/background/text meet the
@@ -1114,8 +1093,6 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   productConfiguratorReadOnlyCartEntryConfiguration: false,
   mergeGuestCartOnCodeFlowLogin: false,
   a11yFormErrorIconContrast: false,
-  a11yFocusIndicatorContrast: false,
-  a11yPrimaryColorContrast: false,
   a11yDisabledButtonContrast: false,
   a11yImproveAddressFormFocus: false,
   a11yFocusBreadcrumbOnNavigation: false,

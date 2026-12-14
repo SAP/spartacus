@@ -63,7 +63,7 @@ describe('ScheduleComponent', () => {
   });
 
   it('should render the schedule', () => {
-    component.location = mockLocation;
+    fixture.componentRef.setInput('location', mockLocation);
     component.ngOnInit();
     fixture.detectChanges();
 
@@ -84,7 +84,7 @@ describe('ScheduleComponent', () => {
 
   it('should not render the schedule when there is no opening hours', () => {
     // given location with no opening hours
-    component.location = {};
+    fixture.componentRef.setInput('location', {});
 
     // when
     component.ngOnInit();

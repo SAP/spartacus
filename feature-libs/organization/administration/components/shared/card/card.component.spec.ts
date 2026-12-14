@@ -87,8 +87,8 @@ describe('CardComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(CardComponent);
     component = fixture.componentInstance;
-    component.i18nRoot = 'organization.budget';
-    component.showHint = true;
+    fixture.componentRef.setInput('i18nRoot', 'organization.budget');
+    fixture.componentRef.setInput('showHint', true);
     // no change detection here because angular will not detect changes
     // when inputs changed directly.
     // See https://github.com/angular/angular/issues/12313
@@ -158,9 +158,10 @@ describe('CardComponent', () => {
       const ev = {
         stopPropagation: () => {},
       };
-      vi.spyOn(component.view, 'toggle');
+      const view = component.view();
+      vi.spyOn(view, 'toggle');
       component.closeView(ev as MouseEvent);
-      expect(component.view.toggle).toHaveBeenCalledWith(true);
+      expect(view.toggle).toHaveBeenCalledWith(true);
     });
   });
 

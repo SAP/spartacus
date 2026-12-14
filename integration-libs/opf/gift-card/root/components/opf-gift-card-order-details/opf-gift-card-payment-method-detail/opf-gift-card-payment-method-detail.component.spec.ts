@@ -64,8 +64,8 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
     });
 
     it('should have order property', () => {
-      component.order = mockOrder;
-      expect(component.order).toEqual(mockOrder);
+      fixture.componentRef.setInput('order', mockOrder);
+      expect(component.order()).toEqual(mockOrder);
     });
   });
 
@@ -81,7 +81,7 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
       contextSubject.next(mockOrder);
 
       setTimeout(() => {
-        expect(component.order).toEqual(mockOrder);
+        expect(component.order()).toEqual(mockOrder);
         done();
       }, 10);
     });
@@ -91,7 +91,7 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
 
       component.ngOnInit();
 
-      expect(component.order).toBeUndefined();
+      expect(component.order()).toBeUndefined();
     });
 
     it('should handle multiple order updates from context', (done) => {
@@ -109,11 +109,11 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
 
       contextSubject.next(orders[0] as Order);
       setTimeout(() => {
-        expect(component.order.code).toBe('order-1');
+        expect(component.order().code).toBe('order-1');
 
         contextSubject.next(orders[1] as Order);
         setTimeout(() => {
-          expect(component.order.code).toBe('order-2');
+          expect(component.order().code).toBe('order-2');
           done();
         }, 10);
       }, 10);
@@ -174,65 +174,65 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
 
   describe('isGiftCardPayment', () => {
     it('should return true when gift card is applied with positive amount', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: 50.0, formattedValue: '$50.00' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(true);
     });
 
     it('should return false when gift card is not applied', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: 0, formattedValue: '$0.00' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(false);
     });
 
     it('should return false when  opfGiftCardSummary is undefined', () => {
-      component.order = {} as Order;
+      fixture.componentRef.setInput('order', {} as Order);
 
       expect(component.isGiftCardPayment).toBe(false);
     });
 
     it('should return false when totalAppliedAmount is undefined', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {},
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(false);
     });
 
     it('should return false when totalAppliedAmount.value is negative', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: -10.0, formattedValue: '-$10.00' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(false);
     });
 
     it('should return true for large applied amounts', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: 9999.99, formattedValue: '$9999.99' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(true);
     });
 
     it('should return true for small positive amounts', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: 0.01, formattedValue: '$0.01' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(true);
     });
@@ -240,19 +240,19 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
 
   describe('Integration Tests', () => {
     it('should update isGiftCardPayment when order changes', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: 0, formattedValue: '$0.00' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(false);
 
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: 100.0, formattedValue: '$100.00' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(true);
     });
@@ -276,17 +276,17 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
 
   describe('Edge Cases', () => {
     it('should handle order with partial gift card summary', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           giftCardsCoverFullAmount: false,
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(false);
     });
 
     it('should handle empty order object', () => {
-      component.order = {};
+      fixture.componentRef.setInput('order', {});
 
       expect(component.isGiftCardPayment).toBe(false);
     });
@@ -332,17 +332,17 @@ describe('OpfGiftCardPaymentMethodDetailComponent', () => {
       orders.forEach((order) => contextSubject.next(order as Order));
 
       setTimeout(() => {
-        expect((component.order as any).code).toBe('order-3');
+        expect((component.order() as any).code).toBe('order-3');
         done();
       }, 10);
     });
 
     it('should handle decimal values in gift card amount', () => {
-      component.order = {
+      fixture.componentRef.setInput('order', {
         opfGiftCardSummary: {
           totalAppliedAmount: { value: 99.99, formattedValue: '$99.99' },
         },
-      } as Order;
+      } as Order);
 
       expect(component.isGiftCardPayment).toBe(true);
     });

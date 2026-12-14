@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MockTranslatePipe, TranslatePipe } from '@spartacus/core';
@@ -12,7 +12,7 @@ import { OpfCheckoutTermsAndConditionsAlertComponent } from './opf-checkout-term
   template: '<ng-content />',
 })
 class MockIconComponent {
-  @Input() type: string;
+  readonly type = input<string>();
 }
 
 const alertSelector = '.cx-opf-checkout-terms-and-conditions-alert';
@@ -56,7 +56,7 @@ describe('OpfCheckoutTermsAndConditionsAlertComponent', () => {
   });
 
   it('should render component if isVisible is set to true', () => {
-    component.isVisible = true;
+    fixture.componentRef.setInput('isVisible', true);
     fixture.detectChanges();
     const alertElement = fixture.nativeElement.querySelector(alertSelector);
 
@@ -64,7 +64,7 @@ describe('OpfCheckoutTermsAndConditionsAlertComponent', () => {
   });
 
   it('should not render component if isVisible is set to false', () => {
-    component.isVisible = false;
+    fixture.componentRef.setInput('isVisible', false);
     fixture.detectChanges();
     const alertElement = fixture.nativeElement.querySelector(alertSelector);
 
@@ -72,13 +72,13 @@ describe('OpfCheckoutTermsAndConditionsAlertComponent', () => {
   });
 
   it('should set isVisible to false, if close method is called', () => {
-    component.isVisible = true;
+    fixture.componentRef.setInput('isVisible', true);
     fixture.detectChanges();
     const alertElement = fixture.nativeElement.querySelector(alertSelector);
 
     expect(alertElement).toBeTruthy();
 
     component.close();
-    expect(component.isVisible).toBeFalsy();
+    expect(component.isVisible()).toBeFalsy();
   });
 });

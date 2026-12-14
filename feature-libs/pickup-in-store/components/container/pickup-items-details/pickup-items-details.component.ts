@@ -4,12 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnInit,
+  inject,
+  model,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CmsPickupItemDetails, TranslatePipe, UrlPipe } from '@spartacus/core';
@@ -31,9 +32,6 @@ import { DeliveryPointsService } from '../../services/delivery-points.service';
   templateUrl: './pickup-items-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgClass,
-    NgIf,
-    NgFor,
     StoreAddressComponent,
     StoreScheduleComponent,
     RouterLink,
@@ -45,26 +43,26 @@ import { DeliveryPointsService } from '../../services/delivery-points.service';
   ],
 })
 export class PickUpItemsDetailsComponent implements OnInit {
-  @Input() showEdit: boolean;
-  @Input() itemsDetails: Observable<Array<DeliveryPointOfService>>;
+  protected component =
+    inject<CmsComponentData<CmsPickupItemDetails>>(CmsComponentData);
+  protected deliveryPointsService = inject(DeliveryPointsService);
+
+  readonly showEdit = model<boolean>();
+  readonly itemsDetails = model<Observable<Array<DeliveryPointOfService>>>();
   readonly ICON_TYPE = ICON_TYPE;
 
   protected context: string;
-
-  constructor(
-    protected component: CmsComponentData<CmsPickupItemDetails>,
-    protected deliveryPointsService: DeliveryPointsService
-  ) {}
   ngOnInit() {
     this.component.data$
       .pipe(
         tap((data: CmsPickupItemDetails) => {
-          this.showEdit = data.showEdit;
+          this.showEdit.set(data.showEdit);
           this.context = data.context;
-          this.itemsDetails =
+          this.itemsDetails.set(
             data.context === 'order'
               ? this.deliveryPointsService.getDeliveryPointsOfServiceFromOrder()
-              : this.deliveryPointsService.getDeliveryPointsOfServiceFromCart();
+              : this.deliveryPointsService.getDeliveryPointsOfServiceFromCart()
+          );
         }),
         take(1)
       )

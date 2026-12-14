@@ -4,19 +4,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgIf, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewChecked,
   Component,
   ElementRef,
-  EventEmitter,
   inject,
   Input,
   OnChanges,
   OnInit,
-  Output,
   SimpleChanges,
-  ViewChild,
+  output,
+  input,
+  viewChild,
 } from '@angular/core';
 import {
   ANONYMOUS_CONSENT_STATUS,
@@ -29,7 +29,7 @@ import {
 @Component({
   selector: 'cx-consent-management-form',
   templateUrl: './consent-management-form.component.html',
-  imports: [NgIf, NgTemplateOutlet, TranslatePipe],
+  imports: [NgTemplateOutlet, TranslatePipe],
 })
 export class ConsentManagementFormComponent
   implements OnInit, OnChanges, AfterViewChecked
@@ -39,24 +39,21 @@ export class ConsentManagementFormComponent
   @Input()
   consentTemplate: ConsentTemplate;
 
-  @Input()
-  requiredConsents: string[] = [];
+  readonly requiredConsents = input<string[]>([]);
 
-  @Input()
-  consent: AnonymousConsent | null;
+  readonly consent = input<AnonymousConsent | null>();
 
-  @Input() disabled: boolean = false;
+  readonly disabled = input<boolean>(false);
 
-  @Input()
-  showMandatory: boolean = false;
+  readonly showMandatory = input<boolean>(false);
 
-  @Output()
-  consentChanged = new EventEmitter<{
+  readonly consentChanged = output<{
     given: boolean;
     template: ConsentTemplate;
   }>();
 
-  @ViewChild('checkboxInput') checkboxInput: ElementRef<HTMLInputElement>;
+  readonly checkboxInput =
+    viewChild<ElementRef<HTMLInputElement>>('checkboxInput');
 
   private hadFocus = false;
   private document = inject(ElementRef).nativeElement.ownerDocument;
@@ -79,19 +76,20 @@ export class ConsentManagementFormComponent
       this.featureToggles.a11yConsentManagementFocusPreservation
     ) {
       this.hadFocus =
-        this.checkboxInput?.nativeElement === this.document.activeElement;
+        this.checkboxInput()?.nativeElement === this.document.activeElement;
     }
   }
 
   ngAfterViewChecked(): void {
+    const checkboxInput = this.checkboxInput();
     if (
       this.hadFocus &&
-      !this.disabled &&
-      this.checkboxInput?.nativeElement &&
+      !this.disabled() &&
+      checkboxInput?.nativeElement &&
       this.featureToggles.a11yConsentManagementFocusPreservation
     ) {
       this.hadFocus = false;
-      this.checkboxInput.nativeElement.focus();
+      checkboxInput.nativeElement.focus();
     }
   }
 
@@ -105,13 +103,14 @@ export class ConsentManagementFormComponent
   }
 
   isRequired(templateId: string | undefined): boolean {
-    return templateId ? this.requiredConsents.includes(templateId) : false;
+    return templateId ? this.requiredConsents().includes(templateId) : false;
   }
 
   protected updateConsentGiven(): void {
-    if (this.consent) {
+    const consent = this.consent();
+    if (consent) {
       this.consentGiven = Boolean(
-        this.consent.consentState === ANONYMOUS_CONSENT_STATUS.GIVEN
+        consent.consentState === ANONYMOUS_CONSENT_STATUS.GIVEN
       );
     } else {
       if (this.consentTemplate && this.consentTemplate.currentConsent) {

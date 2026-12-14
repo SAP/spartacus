@@ -6,12 +6,11 @@
 
 import { CommonModule } from '@angular/common';
 import {
-  APP_INITIALIZER,
-  ComponentFactory,
-  ComponentFactoryResolver,
+  inject,
   ModuleWithProviders,
   NgModule,
   Optional,
+  provideAppInitializer,
   Type,
 } from '@angular/core';
 import { MODULE_INITIALIZER } from '@spartacus/core';
@@ -28,17 +27,13 @@ import { OutletService } from './outlet.service';
  */
 export function registerOutletsFactory(
   providedOutletOptions: ProvideOutletOptions[],
-  componentFactoryResolver: ComponentFactoryResolver,
-  outletService: OutletService<ComponentFactory<Type<any>>>
+  outletService: OutletService<Type<any>>
 ): () => void {
   const result = () => {
     (providedOutletOptions ?? []).forEach((options) => {
-      const factory = componentFactoryResolver.resolveComponentFactory(
-        options.component
-      );
       outletService.add(
         options.id,
-        factory,
+        options.component,
         options.position ?? OutletPosition.AFTER
       );
     });
@@ -55,16 +50,14 @@ export class OutletModule {
     return {
       ngModule: OutletModule,
       providers: [
-        {
-          provide: APP_INITIALIZER,
-          useFactory: registerOutletsFactory,
-          deps: [
-            [new Optional(), PROVIDE_OUTLET_OPTIONS],
-            ComponentFactoryResolver,
-            OutletService,
-          ],
-          multi: true,
-        },
+        provideAppInitializer(() =>
+          registerOutletsFactory(
+            inject(PROVIDE_OUTLET_OPTIONS, {
+              optional: true,
+            }) as unknown as ProvideOutletOptions[],
+            inject(OutletService)
+          )()
+        ),
       ],
     };
   }
@@ -76,11 +69,7 @@ export class OutletModule {
         {
           provide: MODULE_INITIALIZER,
           useFactory: registerOutletsFactory,
-          deps: [
-            [new Optional(), PROVIDE_OUTLET_OPTIONS],
-            ComponentFactoryResolver,
-            OutletService,
-          ],
+          deps: [[new Optional(), PROVIDE_OUTLET_OPTIONS], OutletService],
           multi: true,
         },
       ],

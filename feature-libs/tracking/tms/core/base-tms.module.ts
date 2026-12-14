@@ -4,7 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, ModuleWithProviders, NgModule } from '@angular/core';
+import {
+  inject,
+  ModuleWithProviders,
+  NgModule,
+  provideAppInitializer,
+} from '@angular/core';
 import { TmsService } from './services/tms.service';
 
 /**
@@ -21,12 +26,7 @@ export class BaseTmsModule {
     return {
       ngModule: BaseTmsModule,
       providers: [
-        {
-          provide: APP_INITIALIZER,
-          useFactory: tmsFactory,
-          deps: [TmsService],
-          multi: true,
-        },
+        provideAppInitializer(() => tmsFactory(inject(TmsService))()),
       ],
     };
   }

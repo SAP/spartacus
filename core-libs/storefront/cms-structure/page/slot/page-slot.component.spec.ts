@@ -2,8 +2,8 @@ import {
   ChangeDetectorRef,
   Component,
   Directive,
-  Input,
   Renderer2,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -83,7 +83,7 @@ class MockPageSlotService implements Partial<PageSlotService> {
 }
 @Directive({ selector: '[cxComponentWrapper]' })
 class MockComponentWrapperDirective {
-  @Input() cxComponentWrapper;
+  readonly cxComponentWrapper = input(undefined);
 }
 const providers = [
   Renderer2,
@@ -308,20 +308,20 @@ describe('PageSlotComponent', () => {
     });
 
     it('should add page-fold class when isPageFold=true', () => {
-      pageSlotComponent.isPageFold = true;
+      fixture.componentRef.setInput('isPageFold', true);
       fixture.detectChanges();
       const el = <HTMLElement>fixture.debugElement.nativeElement;
       expect(el.classList).toContain('page-fold');
     });
 
     it('should remove page-fold class when isPageFold=true', () => {
-      pageSlotComponent.isPageFold = true;
+      fixture.componentRef.setInput('isPageFold', true);
       fixture.detectChanges();
 
       const el = <HTMLElement>fixture.debugElement.nativeElement;
       expect(el.classList).toContain('page-fold');
 
-      pageSlotComponent.isPageFold = false;
+      fixture.componentRef.setInput('isPageFold', false);
       fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
       fixture.detectChanges();
 
@@ -336,7 +336,7 @@ describe('PageSlotComponent', () => {
     it('should not add has-components class when slot has no components', () => {
       vi.spyOn(cmsService, 'getContentSlot').mockReturnValue(of({}));
       fixture.detectChanges();
-      expect(pageSlotComponent.hasComponents).toEqual(false);
+      expect(pageSlotComponent.hasComponents()).toEqual(false);
     });
 
     it('should add has-components class when slot has at least one components', () => {
@@ -344,7 +344,7 @@ describe('PageSlotComponent', () => {
         of(slotWithOneComp)
       );
       fixture.detectChanges();
-      expect(pageSlotComponent.hasComponents).toEqual(true);
+      expect(pageSlotComponent.hasComponents()).toEqual(true);
     });
 
     it('should add has-components class when slot has multiple components', () => {
@@ -352,7 +352,7 @@ describe('PageSlotComponent', () => {
         of(slotWithTwoComp)
       );
       fixture.detectChanges();
-      expect(pageSlotComponent.hasComponents).toEqual(true);
+      expect(pageSlotComponent.hasComponents()).toEqual(true);
     });
   });
 

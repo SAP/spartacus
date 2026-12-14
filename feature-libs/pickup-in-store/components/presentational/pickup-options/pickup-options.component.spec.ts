@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -44,7 +44,7 @@ describe('PickupOptionsComponent', () => {
   });
 
   it('should select tab to the selected option whenever it changes', () => {
-    component.selectedOption = 'delivery';
+    fixture.componentRef.setInput('selectedOption', 'delivery');
     component.ngOnChanges();
     fixture.detectChanges();
     let activeTab = fixture.debugElement.queryAll(
@@ -52,11 +52,12 @@ describe('PickupOptionsComponent', () => {
     )[PickupOptionsTabs.DELIVERY].nativeElement;
     expect(activeTab.classList.contains('active')).toBeTruthy();
 
-    vi.spyOn(<any>component.tabComponent, 'select');
-    component.selectedOption = 'pickup';
+    const tabComponent = component.tabComponent();
+    vi.spyOn(<any>tabComponent, 'select');
+    fixture.componentRef.setInput('selectedOption', 'pickup');
     component.ngOnChanges();
     fixture.detectChanges();
-    expect(component.tabComponent?.select).toHaveBeenCalledWith(
+    expect(tabComponent?.select).toHaveBeenCalledWith(
       PickupOptionsTabs.PICKUP,
       TAB_MODE.TAB
     );
@@ -68,7 +69,7 @@ describe('PickupOptionsComponent', () => {
 
     expect(component.pickupOptionChange.emit).toHaveBeenCalledWith({
       option: 'delivery',
-      triggerElement: component.triggerElement,
+      triggerElement: component.triggerElement(),
     });
   });
 
@@ -80,7 +81,7 @@ describe('PickupOptionsComponent', () => {
   });
 
   it('should disable tabs if disabledControls is true', () => {
-    component.disableControls = true;
+    fixture.componentRef.setInput('disableControls', true);
     fixture.detectChanges();
     component.ngOnChanges();
     const tabs = fixture.debugElement.queryAll(
@@ -91,7 +92,7 @@ describe('PickupOptionsComponent', () => {
 
   describe('template', () => {
     it('should show delivery option', () => {
-      component.selectedOption = 'delivery';
+      fixture.componentRef.setInput('selectedOption', 'delivery');
       fixture.detectChanges();
 
       const panel = fixture.debugElement.query(
@@ -101,7 +102,7 @@ describe('PickupOptionsComponent', () => {
     });
 
     it('should show pickup option and select store when no display location is set', () => {
-      component.selectedOption = 'pickup';
+      fixture.componentRef.setInput('selectedOption', 'pickup');
       fixture.detectChanges();
 
       const panel = fixture.debugElement.query(
@@ -111,7 +112,7 @@ describe('PickupOptionsComponent', () => {
     });
 
     it('should show pickup option and change store when display location is set', () => {
-      component.selectedOption = 'pickup';
+      fixture.componentRef.setInput('selectedOption', 'pickup');
       component.displayPickupLocation = 'Test location';
       fixture.detectChanges();
 
@@ -158,7 +159,7 @@ describe('PickupOptionsComponent', () => {
     it('should call onPickupLocationChange when the change store button is clicked', () => {
       fixture.detectChanges();
       vi.spyOn(component, 'onPickupLocationChange');
-      component.selectedOption = 'pickup';
+      fixture.componentRef.setInput('selectedOption', 'pickup');
       component.displayPickupLocation = 'Test location';
       component.ngOnChanges();
       fixture.detectChanges();
@@ -182,7 +183,7 @@ describe('PickupOptionsComponent', () => {
   template: '',
 })
 export class PickupOptionsStubComponent {
-  @Input() selectedOption: PickupOption;
-  @Input() displayPickupLocation: string | undefined;
-  @Input() disableControls: Observable<boolean>;
+  readonly selectedOption = input<PickupOption>();
+  readonly displayPickupLocation = input<string>();
+  readonly disableControls = input<Observable<boolean>>();
 }

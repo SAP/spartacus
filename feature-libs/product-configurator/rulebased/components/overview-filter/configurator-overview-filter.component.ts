@@ -4,13 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   inject,
   Input,
   OnChanges,
+  input,
 } from '@angular/core';
 import {
   FormsModule,
@@ -30,25 +31,21 @@ import { ConfiguratorStorefrontUtilsService } from '../service/configurator-stor
   templateUrl: './configurator-overview-filter.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgIf,
     ConfiguratorOverviewFilterBarComponent,
     FormsModule,
     ReactiveFormsModule,
-    NgFor,
     AsyncPipe,
     TranslatePipe,
   ],
 })
 export class ConfiguratorOverviewFilterComponent implements OnChanges {
+  protected configuratorCommonsService = inject(ConfiguratorCommonsService);
+
   protected configuratorStorefrontUtilsService = inject(
     ConfiguratorStorefrontUtilsService
   );
 
-  constructor(
-    protected configuratorCommonsService: ConfiguratorCommonsService
-  ) {}
-
-  @Input() showFilterBar: boolean = true;
+  readonly showFilterBar = input<boolean>(true);
   @Input() config: Configurator.ConfigurationWithOverview;
 
   priceFilter = new UntypedFormControl('');

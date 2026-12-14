@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -7,7 +7,6 @@ import {
   QuickOrderFacade,
 } from '@spartacus/cart/quick-order/root';
 import {
-  FeaturesConfig,
   FeatureStylesService,
   GlobalMessageService,
   GlobalMessageType,
@@ -73,7 +72,7 @@ class MockGlobalMessageService implements Partial<GlobalMessageService> {
   template: '',
 })
 class MockCxIconComponent {
-  @Input() type: any;
+  readonly type = input<any>();
 }
 
 describe('QuickOrderFormComponent', () => {
@@ -94,12 +93,6 @@ describe('QuickOrderFormComponent', () => {
         QuickOrderConfig,
         { provide: QuickOrderFacade, useClass: MockQuickOrderFacade },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '5.1' },
-          },
-        },
         provideMockFeatureToggles({ a11yQuickOrderResetFocus: true }),
       ],
     })

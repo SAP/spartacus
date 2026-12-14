@@ -3,10 +3,10 @@ import {
   DebugElement,
   Directive,
   Injector,
-  Input,
   Pipe,
   PipeTransform,
   SimpleChange,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
@@ -19,7 +19,6 @@ import { RouterModule } from '@angular/router';
 import { CartItemContext, PromotionLocation } from '@spartacus/cart/base/root';
 import {
   CxDatePipe,
-  FeatureLevelDirective,
   MockDatePipe,
   MockTranslatePipe,
   TranslatePipe,
@@ -32,7 +31,6 @@ import {
   OutletModule,
   PromotionsComponent,
 } from '@spartacus/storefront';
-import { MockFeatureLevelDirective } from '@spartacus/storefront/testing/mock-feature-level-directive';
 import { CartItemValidationWarningComponent } from '../../validation/cart-item-warning/cart-item-validation-warning.component';
 import { CartItemComponent } from './cart-item.component';
 import { CartItemContextSource } from './model/cart-item-context-source.model';
@@ -47,8 +45,8 @@ class MockUrlPipe implements PipeTransform {
   selector: 'cx-media',
 })
 class MockMediaComponent {
-  @Input() container;
-  @Input() format;
+  readonly container = input(undefined);
+  readonly format = input(undefined);
 }
 
 @Component({
@@ -56,10 +54,10 @@ class MockMediaComponent {
   selector: 'cx-item-counter',
 })
 class MockItemCounterComponent {
-  @Input() control;
-  @Input() readonly;
-  @Input() max;
-  @Input() allowZero;
+  readonly control = input(undefined);
+  readonly readonly = input(undefined);
+  readonly max = input(undefined);
+  readonly allowZero = input(undefined);
 }
 
 @Component({
@@ -67,7 +65,7 @@ class MockItemCounterComponent {
   selector: 'cx-promotions',
 })
 class MockPromotionsComponent {
-  @Input() promotions;
+  readonly promotions = input(undefined);
 }
 
 const mockProduct = {
@@ -97,12 +95,12 @@ const mockProduct = {
   template: '',
 })
 class MockCartItemValidationWarningComponent {
-  @Input() code: string;
+  readonly code = input<string>();
 }
 
 @Directive({ selector: '[cxAtMessage]' })
 class MockAtMessageDirective {
-  @Input() cxAtMessage: string | string[] | undefined;
+  readonly cxAtMessage = input<string | string[]>();
 }
 
 describe('CartItemComponent', () => {
@@ -134,7 +132,6 @@ describe('CartItemComponent', () => {
             MediaComponent,
             ItemCounterComponent,
             PromotionsComponent,
-            FeatureLevelDirective,
             CartItemValidationWarningComponent,
             AtMessageDirective,
           ],
@@ -147,7 +144,6 @@ describe('CartItemComponent', () => {
             MockMediaComponent,
             MockItemCounterComponent,
             MockPromotionsComponent,
-            MockFeatureLevelDirective,
             MockCartItemValidationWarningComponent,
             MockAtMessageDirective,
           ],

@@ -5,6 +5,9 @@
  */
 
 export interface NavigationNode {
+  /** Stable CMS identity, unique among siblings, retained when the tree refreshes. */
+  uid?: string;
+
   title?: string;
 
   /** The url or route (parts) */

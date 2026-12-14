@@ -1,4 +1,4 @@
-import { Component, Directive, Input, Type } from '@angular/core';
+import { Component, Directive, Type, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -10,9 +10,7 @@ import {
 import {
   Address,
   CxDatePipe,
-  FeatureConfigService,
   FeatureDirective,
-  FeaturesConfig,
   GlobalMessageService,
   I18nTestingModule,
   MockDatePipe,
@@ -42,7 +40,7 @@ import { CheckoutPaymentMethodComponent } from './checkout-payment-method.compon
   template: '',
 })
 class MockCxIconComponent {
-  @Input() type: ICON_TYPE;
+  readonly type = input<ICON_TYPE>();
 }
 
 const mockPaymentDetails: PaymentDetails = {
@@ -111,9 +109,7 @@ class MockCheckoutPaymentService implements Partial<CheckoutPaymentFacade> {
     return EMPTY;
   }
 }
-class MockCheckoutDeliveryFacade
-  implements Partial<CheckoutDeliveryAddressFacade>
-{
+class MockCheckoutDeliveryFacade implements Partial<CheckoutDeliveryAddressFacade> {
   getDeliveryAddressState(): Observable<QueryState<Address | undefined>> {
     return of({ loading: false, error: false, data: undefined });
   }
@@ -161,14 +157,10 @@ const mockAddress: Address = {
   template: '',
 })
 class MockPaymentFormComponent {
-  @Input()
-  paymentMethodsCount: number;
-  @Input()
-  setAsDefaultField: boolean;
-  @Input()
-  loading: boolean;
-  @Input()
-  paymentDetails?: PaymentDetails;
+  readonly paymentMethodsCount = input<number>();
+  readonly setAsDefaultField = input<boolean>();
+  readonly loading = input<boolean>();
+  readonly paymentDetails = input<PaymentDetails>();
 }
 
 @Component({
@@ -179,12 +171,7 @@ class MockSpinnerComponent {}
 
 @Directive({ selector: '[cxFocus]' })
 class MockFocusDirective {
-  @Input() cxFocus: FocusConfig | undefined;
-}
-
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn().mockReturnValue(true);
-  isLevel = vi.fn().mockReturnValue(false);
+  readonly cxFocus = input<FocusConfig>();
 }
 
 describe('CheckoutPaymentMethodComponent', () => {
@@ -222,12 +209,6 @@ describe('CheckoutPaymentMethodComponent', () => {
         { provide: CheckoutStepService, useClass: MockCheckoutStepService },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '6.3' },
-          },
-        },
       ],
     })
       .overrideComponent(CheckoutPaymentMethodComponent, {
@@ -727,7 +708,9 @@ describe('CheckoutPaymentMethodComponent - a11yImproveCheckoutFocus', () => {
         { provide: CheckoutStepService, useClass: MockCheckoutStepService },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({
+          a11yImproveCheckoutFocus: featureToggle,
+        }),
       ],
     })
       .overrideComponent(CheckoutPaymentMethodComponent, {
@@ -754,12 +737,6 @@ describe('CheckoutPaymentMethodComponent - a11yImproveCheckoutFocus', () => {
       })
       .compileComponents();
 
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) =>
-      f.startsWith('!') ? !featureToggle : featureToggle
-    );
-
     userPaymentService = TestBed.inject(UserPaymentService);
     checkoutPaymentService = TestBed.inject(CheckoutPaymentFacade);
 
@@ -784,7 +761,7 @@ describe('CheckoutPaymentMethodComponent - a11yImproveCheckoutFocus', () => {
     expect(button).toBeTruthy();
 
     const directive = button.injector.get(MockFocusDirective);
-    expect(directive.cxFocus).toEqual(
+    expect(directive.cxFocus()).toEqual(
       expect.objectContaining({ autofocus: true })
     );
   });

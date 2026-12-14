@@ -2,6 +2,9 @@
 set -e
 set -o pipefail
 
+# Vitest transpiles fixtures without checking constructor signatures.
+npm run test:constructors:typecheck
+
 EXCLUDE_APPLICATIONS=storefrontapp,ssr-tests
 JEST_PROJECTS=storefrontstyles,schematics,setup
 

@@ -76,7 +76,7 @@ describe('ViewComponent', () => {
     });
 
     it('should add view with position 3', () => {
-      component.position = '3';
+      fixture.componentRef.setInput('position', '3');
       component.ngOnInit();
       expect(service.add).toHaveBeenCalledWith(3, {});
     });
@@ -89,7 +89,7 @@ describe('ViewComponent', () => {
     });
 
     it('should remove view with position 0', () => {
-      component.position = '3';
+      fixture.componentRef.setInput('position', '3');
       component.ngOnInit();
       component.ngOnDestroy();
       expect(service.remove).toHaveBeenCalledWith(3);
@@ -103,19 +103,19 @@ describe('ViewComponent', () => {
     });
 
     it('should toggle view based on hidden state', () => {
-      component.position = '5';
+      fixture.componentRef.setInput('position', '5');
       component.hidden = true;
       expect(service.toggle).toHaveBeenCalledWith(5, true);
     });
 
     it('should force show', () => {
-      component.position = '0';
+      fixture.componentRef.setInput('position', '0');
       component.toggle(false);
       expect(service.toggle).toHaveBeenCalledWith(0, false);
     });
 
     it('should force hide', () => {
-      component.position = '0';
+      fixture.componentRef.setInput('position', '0');
       component.toggle(true);
       expect(service.toggle).toHaveBeenCalledWith(0, true);
     });
@@ -130,7 +130,7 @@ describe('ViewComponent', () => {
     });
 
     it('should set position attribute to given position', () => {
-      component.position = '5';
+      fixture.componentRef.setInput('position', '5');
       component.ngOnInit();
       fixture.detectChanges();
       const el: HTMLElement = fixture.debugElement.nativeElement;
@@ -140,12 +140,12 @@ describe('ViewComponent', () => {
 
   describe('showAssistiveMessage', () => {
     it('should show assistive message on active view change', () => {
-      component.viewTitle = 'test title';
-      component.position = '0';
+      fixture.componentRef.setInput('viewTitle', 'test title');
+      fixture.componentRef.setInput('position', '0');
       component.ngOnInit();
 
       expect(globalMessageService.add).toHaveBeenCalledWith(
-        component.viewTitle,
+        component.viewTitle(),
         GlobalMessageType.MSG_TYPE_ASSISTIVE,
         500
       );

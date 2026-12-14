@@ -62,7 +62,7 @@ describe('OrderDocumentOrderEntryListComponent', () => {
   });
 
   it('should display all document entries', () => {
-    component.entries = subsequentDocumentEntryData;
+    fixture.componentRef.setInput('entries', subsequentDocumentEntryData);
     fixture.detectChanges();
 
     const documentRowEls = fixture.debugElement.queryAll(By.css('tbody tr'));

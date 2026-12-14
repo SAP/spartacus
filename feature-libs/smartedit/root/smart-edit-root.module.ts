@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { provideDefaultConfig } from '@spartacus/core';
 import { defaultSmartEditConfig } from './config/default-smart-edit-config';
 import { interceptors } from './http-interceptors/index';
@@ -23,12 +23,9 @@ export function smartEditFactory(
   providers: [
     ...interceptors,
     provideDefaultConfig(defaultSmartEditConfig),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: smartEditFactory,
-      deps: [SmartEditLauncherService],
-      multi: true,
-    },
+    provideAppInitializer(() =>
+      smartEditFactory(inject(SmartEditLauncherService))()
+    ),
   ],
 })
 export class SmartEditRootModule {}

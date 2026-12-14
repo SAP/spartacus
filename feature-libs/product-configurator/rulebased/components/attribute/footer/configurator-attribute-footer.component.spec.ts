@@ -6,7 +6,6 @@ import {
   ConfiguratorModelUtils,
 } from '@spartacus/product-configurator/common';
 import { IconComponent, IconTestingModule } from '@spartacus/storefront';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../../common/testing/common-configurator-test-utils.service';
 import { Configurator } from '../../../core/model/configurator.model';
@@ -62,10 +61,7 @@ const owner = ConfiguratorModelUtils.createOwner(
 describe('ConfigAttributeFooterComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ConfiguratorAttributeFooterComponent,
-        MockFeatureLevelDirective,
-      ],
+      imports: [ConfiguratorAttributeFooterComponent],
       providers: [
         {
           provide: ConfiguratorStorefrontUtilsService,
@@ -86,7 +82,7 @@ describe('ConfigAttributeFooterComponent', () => {
         },
       })
       .overrideComponent(ConfiguratorAttributeFooterComponent, {
-        set: { changeDetection: ChangeDetectionStrategy.Default },
+        set: { changeDetection: ChangeDetectionStrategy.Eager },
       })
       .compileComponents();
   });

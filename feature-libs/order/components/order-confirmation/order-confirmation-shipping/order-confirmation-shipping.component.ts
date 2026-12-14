@@ -4,16 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  Input,
   OnDestroy,
   OnInit,
-  Optional,
   inject,
+  model,
 } from '@angular/core';
 import { AbstractOrderContextDirective } from '@spartacus/cart/base/components';
 import {
@@ -48,7 +47,6 @@ import { map, tap } from 'rxjs/operators';
   templateUrl: './order-confirmation-shipping.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgIf,
     CardComponent,
     AbstractOrderContextDirective,
     OutletDirective,
@@ -57,7 +55,17 @@ import { map, tap } from 'rxjs/operators';
   ],
 })
 export class OrderConfirmationShippingComponent implements OnInit, OnDestroy {
-  @Input() showItemList: boolean = true;
+  protected orderFacade = inject(OrderFacade);
+  protected translationService = inject(TranslationService);
+  protected cd = inject(ChangeDetectorRef);
+  protected outlet? = inject<
+    OutletContextData<{
+      showItemList?: boolean;
+      order?: any;
+    }>
+  >(OutletContextData, { optional: true });
+
+  readonly showItemList = model<boolean>(true);
 
   readonly cartOutlets = CartOutlets;
   readonly abstractOrderType = AbstractOrderType;
@@ -77,22 +85,11 @@ export class OrderConfirmationShippingComponent implements OnInit, OnDestroy {
   protected subscription = new Subscription();
   private featureToggles = inject(FeatureToggles);
 
-  constructor(
-    protected orderFacade: OrderFacade,
-    protected translationService: TranslationService,
-    protected cd: ChangeDetectorRef,
-    @Optional()
-    protected outlet?: OutletContextData<{
-      showItemList?: boolean;
-      order?: any;
-    }>
-  ) {}
-
   ngOnInit(): void {
     this.subscription.add(
       this.outlet?.context$.subscribe((context) => {
         if (context.showItemList !== undefined) {
-          this.showItemList = context.showItemList;
+          this.showItemList.set(context.showItemList);
         }
         if (context.order) {
           this.order$ = of(context.order);

@@ -2,7 +2,7 @@
   <button
     (click)="submitForm()"
     class="btn btn-primary btn-block"
-    [disabled]="isDisabled"
+    [disabled]="isDisabled()"
     [cxAtMessage]="'checkoutReview.orderInProcess' | cxTranslate"
   >
     {{ 'checkoutReview.placeOrder' | cxTranslate }}

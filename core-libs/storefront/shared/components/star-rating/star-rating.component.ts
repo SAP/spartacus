@@ -4,15 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  HostBinding,
   HostListener,
-  Input,
-  Output,
+  input,
+  model,
+  output,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { IconComponent } from '../../../cms-components/misc/icon/icon.component';
@@ -24,10 +23,14 @@ import { ICON_TYPE } from '../../../cms-components/misc/index';
  */
 @Component({
   selector: 'cx-star-rating',
-  host: { role: 'group' },
+  host: {
+    role: 'group',
+    '[attr.disabled]': 'disabled()',
+    '[style.--star-fill]': 'rating()',
+  },
   templateUrl: './star-rating.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgIf, NgTemplateOutlet, NgFor, IconComponent, TranslatePipe],
+  imports: [NgTemplateOutlet, IconComponent, TranslatePipe],
 })
 export class StarRatingComponent {
   protected initialRate = 0;
@@ -40,40 +43,38 @@ export class StarRatingComponent {
    *
    * Defaults to true.
    */
-  @Input() @HostBinding('attr.disabled') disabled = true;
+  readonly disabled = input(true);
 
   /**
    * The rating is used to color the rating stars. It can have a
    * precise number. The rating number is used for a CSS custom property
    * (AKA css variable) value. The actually coloring is done in CSS.
    */
-  @Input()
-  @HostBinding('style.--star-fill')
-  rating: number = this.initialRate;
+  readonly rating = model<number>(this.initialRate);
 
   /**
    * Emits the given rating when the user clicks on a star.
    */
   // eslint-disable-next-line @angular-eslint/no-output-native
-  @Output() change = new EventEmitter<number>();
+  readonly change = output<number>();
 
   setRate(value: number): void {
-    if (this.disabled) {
+    if (this.disabled()) {
       return;
     }
-    this.rating = value;
+    this.rating.set(value);
   }
 
   @HostListener('mouseout')
   reset() {
-    if (this.disabled) {
+    if (this.disabled()) {
       return;
     }
-    this.rating = this.initialRate ?? 0;
+    this.rating.set(this.initialRate ?? 0);
   }
 
   saveRate(rating: number): void {
-    if (this.disabled) {
+    if (this.disabled()) {
       return;
     }
     this.initialRate = rating;

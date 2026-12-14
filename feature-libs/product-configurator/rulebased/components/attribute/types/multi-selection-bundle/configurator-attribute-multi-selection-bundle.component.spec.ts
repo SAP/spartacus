@@ -1,9 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  output,
+  input,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -11,7 +10,6 @@ import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import {
   CxDatePipe,
-  FeatureConfigService,
   I18nTestingModule,
   TranslatePipe,
   UrlPipe,
@@ -50,8 +48,8 @@ import { ConfiguratorAttributeMultiSelectionBundleComponent } from './configurat
   imports: [I18nTestingModule, UrlTestingModule, ReactiveFormsModule],
 })
 class MockProductCardComponent {
-  @Input()
-  productCardOptions: ConfiguratorAttributeProductCardComponentOptions;
+  readonly productCardOptions =
+    input<ConfiguratorAttributeProductCardComponentOptions>();
 }
 
 @Component({
@@ -60,8 +58,9 @@ class MockProductCardComponent {
   imports: [I18nTestingModule, UrlTestingModule, ReactiveFormsModule],
 })
 class MockConfiguratorAttributeQuantityComponent {
-  @Input() quantityOptions: ConfiguratorAttributeQuantityComponentOptions;
-  @Output() changeQuantity = new EventEmitter<number>();
+  readonly quantityOptions =
+    input<ConfiguratorAttributeQuantityComponentOptions>();
+  readonly changeQuantity = output<number>();
 }
 
 @Component({
@@ -70,7 +69,7 @@ class MockConfiguratorAttributeQuantityComponent {
   imports: [I18nTestingModule, UrlTestingModule, ReactiveFormsModule],
 })
 class MockConfiguratorPriceComponent {
-  @Input() formula: ConfiguratorPriceComponentOptions;
+  readonly formula = input<ConfiguratorPriceComponentOptions>();
 }
 
 function getSelected(
@@ -153,22 +152,6 @@ describe('ConfiguratorAttributeMultiSelectionBundleComponent', () => {
         }),
       ],
     })
-      .overrideProvider(FeatureConfigService, {
-        useFactory: () => {
-          const ctrl = TestBed.inject(
-            MockFeatureTogglesController
-          ) as unknown as Record<string, unknown>;
-          return {
-            isEnabled: (feature: string) => {
-              const negated = feature.startsWith('!');
-              const key = negated ? feature.slice(1) : feature;
-              const val = !!ctrl[key];
-              return negated ? !val : val;
-            },
-            isLevel: () => false,
-          };
-        },
-      })
       .overrideComponent(ConfiguratorAttributeMultiSelectionBundleComponent, {
         remove: {
           imports: [
@@ -197,7 +180,7 @@ describe('ConfiguratorAttributeMultiSelectionBundleComponent', () => {
         },
       })
       .overrideComponent(ConfiguratorAttributeMultiSelectionBundleComponent, {
-        set: { changeDetection: ChangeDetectionStrategy.Default },
+        set: { changeDetection: ChangeDetectionStrategy.Eager },
       })
       .compileComponents();
   });
@@ -618,8 +601,9 @@ describe('ConfiguratorAttributeMultiSelectionBundleComponent', () => {
     }
 
     function getRenderedProductCardOptions(): ConfiguratorAttributeProductCardComponentOptions {
-      return fixture.debugElement.query(By.directive(MockProductCardComponent))
-        .componentInstance.productCardOptions;
+      return fixture.debugElement
+        .query(By.directive(MockProductCardComponent))
+        .componentInstance.productCardOptions();
     }
 
     beforeEach(() => {

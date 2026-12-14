@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UntypedFormControl } from '@angular/forms';
 import {
@@ -9,7 +9,6 @@ import {
   OrderEntry,
 } from '@spartacus/cart/base/root';
 import {
-  FeatureLevelDirective,
   GlobalMessageService,
   I18nTestingModule,
   RouterState,
@@ -35,7 +34,6 @@ import {
   MockFeatureTogglesController,
   provideMockFeatureToggles,
 } from 'core-libs/core/src/features-config/feature-toggles/testing';
-import { MockFeatureLevelDirective } from 'core-libs/storefront/shared/test/mock-feature-level-directive';
 import { firstValueFrom, Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
@@ -106,11 +104,11 @@ const mockOrder: Order = {
   selector: 'cx-item-counter',
 })
 class MockItemCounterComponent {
-  @Input() min: number;
-  @Input() max: number;
-  @Input() step: any;
-  @Input() control: any;
-  @Input() allowZero: boolean;
+  readonly min = input<number>();
+  readonly max = input<number>();
+  readonly step = input<any>();
+  readonly control = input<any>();
+  readonly allowZero = input<boolean>();
 }
 
 let component: ConfiguratorAddToCartButtonComponent;
@@ -518,18 +516,12 @@ describe('ConfiguratorAddToCartButtonComponent', () => {
     })
       .overrideComponent(ConfiguratorAddToCartButtonComponent, {
         remove: {
-          imports: [
-            ItemCounterComponent,
-            IconComponent,
-            FeatureLevelDirective,
-            TranslatePipe,
-          ],
+          imports: [ItemCounterComponent, IconComponent, TranslatePipe],
         },
         add: {
           imports: [
             MockItemCounterComponent,
             IconTestingModule,
-            MockFeatureLevelDirective,
             I18nTestingModule,
           ],
         },

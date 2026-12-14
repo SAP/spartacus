@@ -4,8 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { I18nModule } from '@spartacus/core';
 
 /**
@@ -16,11 +15,11 @@ import { I18nModule } from '@spartacus/core';
   templateUrl: './form-required-asterisks.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule, I18nModule],
+  imports: [I18nModule],
 })
 export class FormRequiredAsterisksComponent {
   /**
    * Component Title translation (defaulted to common.required)
    */
-  @Input() titleTranslation?: string = 'common.required';
+  readonly titleTranslation = input<string | undefined>('common.required');
 }

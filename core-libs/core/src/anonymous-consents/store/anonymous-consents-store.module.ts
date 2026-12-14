@@ -5,7 +5,7 @@
  */
 
 import { CommonModule } from '@angular/common';
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { EffectsModule } from '@ngrx/effects';
 import { StoreModule } from '@ngrx/store';
 import { StateModule } from '../../state/state.module';
@@ -32,12 +32,11 @@ export function anonymousConsentsStatePersistenceFactory(
   ],
   providers: [
     reducerProvider,
-    {
-      provide: APP_INITIALIZER,
-      useFactory: anonymousConsentsStatePersistenceFactory,
-      deps: [AnonymousConsentsStatePersistenceService],
-      multi: true,
-    },
+    provideAppInitializer(() =>
+      anonymousConsentsStatePersistenceFactory(
+        inject(AnonymousConsentsStatePersistenceService)
+      )()
+    ),
   ],
 })
 export class AnonymousConsentsStoreModule {}

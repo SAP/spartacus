@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, inject, output, input } from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -36,14 +36,15 @@ import { DatePickerService } from './date-picker.service';
   ],
 })
 export class DatePickerComponent {
-  constructor(protected service: DatePickerService) {}
+  protected service = inject(DatePickerService);
+
   @Input() control: UntypedFormControl;
   @Input() min?: string;
   @Input() max?: string;
-  @Input() required?: boolean;
-  @Input() label?: string = 'Date';
+  readonly required = input<boolean>();
+  readonly label = input<string | undefined>('Date');
 
-  @Output() update: EventEmitter<void> = new EventEmitter();
+  readonly update = output<void>();
 
   change() {
     this.update.emit();

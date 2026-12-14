@@ -6,9 +6,8 @@
 
 import { NgModule } from '@angular/core';
 import { MockFeatureDirective } from './mock-feature-directive';
-import { MockFeatureLevelDirective } from './mock-feature-level-directive';
 
 @NgModule({
-  imports: [MockFeatureDirective, MockFeatureLevelDirective],
+  imports: [MockFeatureDirective],
 })
 export class MockFeatureDirectivesModule {}

@@ -7,9 +7,9 @@
 import {
   AfterViewInit,
   Directive,
-  ElementRef,
   OnChanges,
   SimpleChanges,
+  inject,
 } from '@angular/core';
 import { EscapeFocusDirective } from '../escape/escape-focus.directive';
 import { AutoFocusConfig } from '../keyboard-focus.model';
@@ -34,7 +34,7 @@ import { AutoFocusService } from './auto-focus.service';
  *
  * `<div [cxAutoFocus]="{autofocus: ':host'}">[...]</div>`
  *
- * When your element is added dynamically (ie. by using an *ngIf or after a DOM change), the
+ * When your element is added dynamically (ie. by using an `@if` block or after a DOM change), the
  * focus can be refreshed by using the refreshFocus configuration.
  */
 @Directive() // selector: '[cxAutoFocus]'
@@ -42,18 +42,13 @@ export class AutoFocusDirective
   extends EscapeFocusDirective
   implements AfterViewInit, OnChanges
 {
+  protected override service = inject(AutoFocusService);
+
   /** The AutoFocusDirective will be using autofocus by default  */
   protected defaultConfig: AutoFocusConfig = { autofocus: true };
 
   // @Input('cxAutoFocus')
   protected config: AutoFocusConfig;
-
-  constructor(
-    protected elementRef: ElementRef,
-    protected service: AutoFocusService
-  ) {
-    super(elementRef, service);
-  }
 
   /**
    * Focus the element explicitly if it was focussed before.

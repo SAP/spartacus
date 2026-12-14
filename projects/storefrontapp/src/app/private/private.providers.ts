@@ -40,9 +40,6 @@ export const privateProviders = makeEnvironmentProviders([
       },
     },
 
-    // For the development environment and CI, feature level is always the highest:
-    features: { level: '*' },
-
     // For security compliance, by default, google maps does not display.
     // Using special key value 'cx-development' allows google maps to display
     // without a key, for development or demo purposes:

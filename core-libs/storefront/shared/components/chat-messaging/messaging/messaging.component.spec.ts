@@ -1,13 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import {
-  CxDatePipe,
-  FeatureConfigService,
-  I18nTestingModule,
-  TranslatePipe,
-} from '@spartacus/core';
+import { CxDatePipe, I18nTestingModule, TranslatePipe } from '@spartacus/core';
 import { AvatarComponent } from '@spartacus/storefront';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { of } from 'rxjs';
 import { IconModule } from '../../../../cms-components';
 import { FileUploadModule, FormErrorsModule } from '../../form';
@@ -17,11 +16,6 @@ import {
   MessageEventBoundItem,
   MessagingConfigs,
 } from './messaging.model';
-
-class MockFeatureConfigService implements Partial<FeatureConfigService> {
-  isEnabled = vi.fn().mockReturnValue(false);
-  isLevel = vi.fn().mockReturnValue(false);
-}
 
 const mockMessageEvent: MessageEvent = {
   rightAlign: false,
@@ -68,7 +62,7 @@ describe('MessagingComponent', () => {
         FormErrorsModule,
       ],
       providers: [
-        { provide: FeatureConfigService, useClass: MockFeatureConfigService },
+        ...provideMockFeatureToggles({ a11yMessagingListKeyboardFocus: false }),
       ],
     })
       .overrideComponent(MessagingComponent, {
@@ -80,10 +74,6 @@ describe('MessagingComponent', () => {
         },
       })
       .compileComponents();
-
-    (
-      TestBed.inject(FeatureConfigService).isEnabled as ReturnType<typeof vi.fn>
-    ).mockImplementation((f: string) => f.startsWith('!'));
   });
 
   afterEach(() => {
@@ -93,7 +83,7 @@ describe('MessagingComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(MessagingComponent);
     component = fixture.componentInstance;
-    component.messageEvents$ = of(mockMessageEvents);
+    fixture.componentRef.setInput('messageEvents$', of(mockMessageEvents));
     component.messagingConfigs = messagingConfig = {
       displayAddMessageSection: of(true),
     };
@@ -270,23 +260,16 @@ describe('MessagingComponent', () => {
   });
 
   describe('a11yMessagingListKeyboardFocus feature toggle', () => {
-    let featureConfigService: FeatureConfigService;
-
-    beforeEach(() => {
-      featureConfigService = TestBed.inject(FeatureConfigService);
-    });
-
     function setToggle(on: boolean): void {
-      (
-        featureConfigService.isEnabled as ReturnType<typeof vi.fn>
-      ).mockImplementation((f: string) =>
-        on ? !f.startsWith('!') : f.startsWith('!')
+      TestBed.inject(MockFeatureTogglesController).set(
+        'a11yMessagingListKeyboardFocus',
+        on
       );
     }
 
     function createFixture(): { el: Element } {
       const f = TestBed.createComponent(MessagingComponent);
-      f.componentInstance.messageEvents$ = of(mockMessageEvents);
+      f.componentRef.setInput('messageEvents$', of(mockMessageEvents));
       f.componentInstance.messagingConfigs = {
         displayAddMessageSection: of(true),
       };

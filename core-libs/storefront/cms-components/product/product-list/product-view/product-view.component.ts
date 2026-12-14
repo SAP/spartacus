@@ -4,13 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NgClass, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  output,
+  input,
 } from '@angular/core';
 import { TranslatePipe } from '@spartacus/core';
 import { IconComponent } from '../../../misc/icon/icon.component';
@@ -25,14 +23,12 @@ export enum ViewModes {
   selector: 'cx-product-view',
   templateUrl: './product-view.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, NgIf, IconComponent, TranslatePipe],
+  imports: [IconComponent, TranslatePipe],
 })
 export class ProductViewComponent {
   iconTypes = ICON_TYPE;
-  @Input()
-  mode: ViewModes;
-  @Output()
-  modeChange = new EventEmitter<ViewModes>();
+  readonly mode = input<ViewModes>();
+  readonly modeChange = output<ViewModes>();
 
   get buttonClass() {
     const viewName: string = this.viewMode?.toLowerCase();
@@ -44,7 +40,7 @@ export class ProductViewComponent {
    *   to see the view they will navigate to
    */
   get viewMode() {
-    if (this.mode === 'list') {
+    if (this.mode() === 'list') {
       return this.iconTypes.GRID;
     }
     return this.iconTypes.LIST;
@@ -52,7 +48,7 @@ export class ProductViewComponent {
 
   changeMode() {
     const newMode =
-      this.mode === ViewModes.Grid ? ViewModes.List : ViewModes.Grid;
+      this.mode() === ViewModes.Grid ? ViewModes.List : ViewModes.Grid;
     this.modeChange.emit(newMode);
   }
 }
