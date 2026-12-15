@@ -4,9 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, NgFor, NgIf, NgStyle } from '@angular/common';
+import {
+  AsyncPipe,
+  NgFor,
+  NgIf,
+  NgStyle,
+  NgTemplateOutlet,
+} from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { SectionItem, useFeatureStyles } from '@spartacus/core';
+import { FeaturesConfigModule, SectionItem, useFeatureStyles } from '@spartacus/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { OutletDirective } from '../../outlet/outlet.directive';
@@ -19,8 +25,10 @@ import { PageTemplateDirective } from './page-template.directive';
   templateUrl: './page-layout.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FeaturesConfigModule,
     NgIf,
     NgStyle,
+    NgTemplateOutlet,
     PageTemplateDirective,
     OutletDirective,
     NgFor,

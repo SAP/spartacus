@@ -14,15 +14,8 @@ import {
   PageTemplateService,
   UnifiedInjector,
 } from '@spartacus/core';
-import { Observable, of, Subscription } from 'rxjs';
-import {
-  catchError,
-  distinctUntilChanged,
-  filter,
-  map,
-  shareReplay,
-  switchMap,
-} from 'rxjs/operators';
+import { combineLatest, Observable, of, Subscription } from 'rxjs';
+import { catchError, distinctUntilChanged, filter, map, switchMap } from 'rxjs/operators';
 import { BreakpointService } from '../../../layout/breakpoint/breakpoint.service';
 import {
   BREAKPOINT,
@@ -31,9 +24,7 @@ import {
   SlotConfig,
 } from '../../../layout/config/layout-config';
 import { PAGE_LAYOUT_HANDLER, PageLayoutHandler } from './page-layout-handler';
-
 const SHELL_TEMPLATE_SECTIONS = ['header', 'navigation', 'footer'] as string[];
-
 @Injectable({
   providedIn: 'root',
 })
@@ -64,74 +55,20 @@ export class PageLayoutService implements OnDestroy {
   private warnLogMessages: any = {};
   private logSlots: any = {};
 
-  get page$(): Observable<Page> {
-    return this.cms.getCurrentPage().pipe(filter((page) => !!page));
-  }
-
-  get templateName$(): Observable<string> {
-    return this.page$.pipe(
-      map((page: Page) => page.template),
-      filter(isNotUndefined)
-    );
-  }
-
-  /**
-   * Observable that emits true if the current page uses a custom template,
-   * false if it uses a predefined template.
-   */
-  get isCustomTemplate$(): Observable<boolean> {
-    return this.page$.pipe(
-      map((page: Page) => page.templateOrigin === 'CUSTOM')
-    );
-  }
-
-  get customSections$() {
-    return this.page$.pipe(
-      switchMap((page) =>
-        this.featureToggles.enableCustomPageTemplate &&
-        page.templateOrigin === 'CUSTOM' &&
-        page.templateId
-          ? this.pageTemplateService
-              .getPageTemplateSections(page.templateId)
-              .pipe(catchError(() => of(null)))
-          : of(null)
-      )
-    );
-  }
-
-  // Share shell template updates across sections. Re-subscribe on every page
-  // refresh so a failed lookup can recover even when the template ID is unchanged.
-  readonly shellTemplate$ = this.page$.pipe(
-    switchMap((page) =>
-      page.templateOrigin === 'CUSTOM' && page.templateId
-        ? this.pageTemplateService.getShellTemplate(page.templateId).pipe(
-            map((template) => template || undefined),
-            catchError(() => of(undefined))
-          )
-        : of(undefined)
-    ),
-    shareReplay({ bufferSize: 1, refCount: true })
-  );
-
   getSlots(section?: string): Observable<string[]> {
-    return this.page$.pipe(
-      switchMap((page) =>
-        this.getOverrideTemplate(page, section).pipe(
-          switchMap((overrideTemplate) =>
-            this.breakpointService.breakpoint$.pipe(
-              map((breakpoint) => ({ page, breakpoint, overrideTemplate }))
-            )
-          )
-        )
-      ),
-      map(({ page, breakpoint, overrideTemplate }) => {
-        const slots = this.resolveSlots(
-          page,
-          section,
-          breakpoint,
-          overrideTemplate
-        );
-        const pageTemplate = overrideTemplate ?? page.template;
+    if (this.featureToggles.enableCustomPageTemplate){
+      return this.getSlotsNew(section);
+    } else {
+      return this.getSlotsOld(section);
+    }
+  }
+
+  // Will remove this function when the feature toggle is removed
+  private getSlotsOld(section?: string): Observable<string[]> {
+    return combineLatest([this.page$, this.breakpointService.breakpoint$]).pipe(
+      map(([page, breakpoint]) => {
+        const pageTemplate = page.template;
+        const slots = this.resolveSlots(page, section, breakpoint);
         return { slots, pageTemplate, breakpoint };
       }),
       switchMap(({ slots, pageTemplate, breakpoint }) => {
@@ -151,6 +88,50 @@ export class PageLayoutService implements OnDestroy {
           }
         }
         return true;
+      })
+    );
+  }
+
+  private getSlotsNew(section?: string): Observable<string[]> {
+    return combineLatest([this.page$, this.getPageTemplate(), this.breakpointService.breakpoint$]).pipe(
+      map(([page, pageTemplate, breakpoint]) => {
+        const slots = this.resolveSlotsNew(page, pageTemplate, section, breakpoint);
+        return { slots, pageTemplate, breakpoint };
+      }),
+      switchMap(({ slots, pageTemplate, breakpoint }) => {
+        let result = of(slots);
+        for (const handler of this.handlers ?? []) {
+          result = handler.handle(result, pageTemplate, section, breakpoint);
+        }
+        return result;
+      }),
+      distinctUntilChanged((a, b) => {
+        if (a.length !== b.length) {
+          return false;
+        }
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] !== b[i]) {
+            return false;
+          }
+        }
+        return true;
+      })
+    );
+  }
+
+  // if the template is custom and has a shell template, will return shell template, otherwise will return the page template
+  // Because for custom templates who has shellTemplate, it means to use header and footer slots from shellTemplate, the header and footer rendering will be controlled by shellTemplate, not the custom template.
+  private getPageTemplate(): Observable<string | undefined> {
+    return this.page$.pipe(
+      switchMap((page) => {
+        if (page.templateOrigin === 'CUSTOM' && page.templateId) {
+      return this.pageTemplateService.getPageTemplate(page.templateId).pipe(
+        map((template) => template?.shellTemplate ?? page.template),
+        catchError(() => of(page.template))
+      );
+    } else {
+      return of(page.template);
+    }
       })
     );
   }
@@ -179,70 +160,79 @@ export class PageLayoutService implements OnDestroy {
     );
   }
 
-  /**
-   * Resolves the template used to read slot configuration for the current section.
-   * Custom pages reuse the shell template for header/navigation/footer sections
-   * so they inherit the configured slots, while other sections use the page template.
-   */
-  private getOverrideTemplate(
+  private resolveSlotsNew(
     page: Page,
-    section: string | undefined
-  ): Observable<string | undefined> {
-    if (
-      this.featureToggles.enableCustomPageTemplate &&
-      page.templateOrigin === 'CUSTOM' &&
-      SHELL_TEMPLATE_SECTIONS.includes(section || '')
-    ) {
-      return this.shellTemplate$;
+    pageTemplate: string | undefined,
+    section: string | undefined,
+    breakpoint: BREAKPOINT
+  ): string[] {
+    // it the template is not custom, we will use the old logic to resolve slots
+    if (page.templateOrigin !== 'CUSTOM') {
+      return this.resolveSlots(page, section, breakpoint);
     }
-    return of(page.template);
+
+    let config = this.getSlotConfig(
+      pageTemplate ?? '',
+      'slots',
+      section,
+      breakpoint
+    );
+    // if slots are configured, and the section is header/navigation/footer
+    if (config?.slots && SHELL_TEMPLATE_SECTIONS.includes(section ?? '')
+    ) {
+      const pageSlots = page.slots ? Object.keys(page.slots) : [];
+      return config.slots.filter((slot: string) => pageSlots.includes(slot));
+    } else {
+      return [];
+    }
   }
 
   private resolveSlots(
     page: Page,
     section: string | undefined,
-    breakpoint: BREAKPOINT,
-    templateOverride?: string
+    breakpoint: BREAKPOINT
   ): string[] {
-    const templateToUse = templateOverride ?? page.template ?? '';
-    let config = this.getSlotConfig(
-      templateToUse,
+    const config = this.getSlotConfig(
+      page.template ?? '',
       'slots',
       section,
       breakpoint
     );
-    if (
-      !config?.slots &&
-      !templateOverride &&
-      this.featureToggles.enableCustomPageTemplate &&
-      page.templateOrigin === 'CUSTOM' &&
-      section &&
-      SHELL_TEMPLATE_SECTIONS.includes(section)
-    ) {
-      // A missing shell must not hide configured global header/navigation/footer.
-      const sectionConfig = this.config.layoutSlots?.[section];
-      if (sectionConfig) {
-        config = this.getResponsiveSlotConfig(
-          sectionConfig as LayoutSlotConfig,
-          'slots',
-          breakpoint
-        );
-      }
-    }
     if (config?.slots) {
       const pageSlots = page.slots ? Object.keys(page.slots) : [];
-      return config.slots.filter((slot: string) => pageSlots.includes(slot));
-    } else if (!section && page.templateOrigin !== 'CUSTOM') {
+      return config.slots.filter((slot) => pageSlots.includes(slot));
+    } else if (!section) {
       this.logMissingLayoutConfig(page);
       return page.slots ? Object.keys(page.slots) : [];
-    } else if (page.templateOrigin === 'CUSTOM') {
-      return [];
     } else {
       this.logMissingLayoutConfig(page, section);
       return [];
     }
   }
 
+  get page$(): Observable<Page> {
+    return this.cms.getCurrentPage().pipe(filter((page) => !!page));
+  }
+
+  get templateName$(): Observable<string> {
+    return this.page$.pipe(
+      map((page: Page) => page.template),
+      filter(isNotUndefined)
+    );
+  }
+
+  get customSections$() {
+    return this.page$.pipe(
+      switchMap((page) =>
+        page.templateOrigin === 'CUSTOM' &&
+        page.templateId
+          ? this.pageTemplateService
+              .getPageTemplateSections(page.templateId)
+              .pipe(catchError(() => of(null)))
+          : of(null)
+      )
+    );
+  }
   /**
    * load slots from the layout configuration. The breakpoint is used
    * to load a specific configuration for the given breakpoint. If there's
