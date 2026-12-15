@@ -21,8 +21,14 @@
   &.searchbox-is-active {
     // the searchbox requires an overlay over the page (except for the header)
     // we do this with an overlay under the header, on top of the rest of the page.
-    // When searchBoxNarrowHeaderZIndex is disabled, also elevate all .header elements
-    // (:where keeps legacy specificity); when enabled, scope to header .header only.
+    // Note: `@include forFeature(...)` cannot be used here because `%cx-searchbox__body`
+    // is extended on `body`, while feature classes live on `<app-root>` (inside `body`).
+    // When removing `searchBoxNarrowHeaderZIndex`, simplify this block to:
+    //   header,
+    //   header .header {
+    //     position: relative;
+    //     z-index: 100;
+    //   }
     header,
     &:where(:not(:has(.#{getFeatureCssClass('searchBoxNarrowHeaderZIndex')})))
       .header,
