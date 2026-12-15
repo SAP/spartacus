@@ -12,6 +12,10 @@ import { ConfiguratorMessageConfig } from '../config/configurator-message.config
 import { defaultConfiguratorMessageConfig } from '../config/default-configurator-message.config';
 import { ConfiguratorUpdateMessageComponent } from './configurator-update-message.component';
 
+/**
+ * @deprecated since 221121.24 - Use `ConfiguratorFormModule` global message handling
+ * instead. The `ConfiguratorUpdateMessage` CMS component can be removed from page templates.
+ */
 @NgModule({
   imports: [
     CommonModule,

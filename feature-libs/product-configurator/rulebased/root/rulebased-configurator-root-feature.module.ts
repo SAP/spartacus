@@ -12,6 +12,8 @@ const cmsComponents: string[] = [
   'ConfiguratorForm',
   'ConfiguratorOverviewForm',
   'ConfiguratorOverviewMenu',
+  // @deprecated since 221121.24 - remove `ConfiguratorUpdateMessage` from OCC page templates;
+  // pending updates are handled in `ConfiguratorForm`.
   'ConfiguratorUpdateMessage',
   'ConfiguratorAddToCartButton',
   'ConfiguratorMenu',

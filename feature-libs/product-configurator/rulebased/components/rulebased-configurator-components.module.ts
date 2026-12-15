@@ -27,6 +27,7 @@ import { ConfiguratorPriceSummaryModule } from './price-summary/configurator-pri
 import { ConfiguratorProductTitleModule } from './product-title/configurator-product-title.module';
 import { ConfiguratorRestartDialogModule } from './restart-dialog/configurator-restart-dialog.module';
 import { ConfiguratorTabBarModule } from './tab-bar/configurator-tab-bar.module';
+// ConfiguratorUpdateMessageModule is deprecated since 221121.24; kept for existing CMS slots.
 import { ConfiguratorUpdateMessageModule } from './update-message/configurator-update-message.module';
 import { ConfiguratorVariantCarouselModule } from './variant-carousel/configurator-variant-carousel.module';
 @NgModule({

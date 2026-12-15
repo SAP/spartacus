@@ -26,7 +26,7 @@ import {
   LAUNCH_CALLER,
   LaunchDialogService,
 } from '@spartacus/storefront';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, Subscription, of } from 'rxjs';
 import {
   delay,
   distinctUntilChanged,
@@ -39,6 +39,7 @@ import { ConfiguratorCommonsService } from '../../core/facade/configurator-commo
 import { ConfiguratorGroupsService } from '../../core/facade/configurator-groups.service';
 import { Configurator } from '../../core/model/configurator.model';
 import { ConfiguratorExpertModeService } from '../../core/services/configurator-expert-mode.service';
+import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 import { ConfiguratorGroupComponent } from '../group/configurator-group.component';
 
 @Component({
@@ -49,9 +50,12 @@ import { ConfiguratorGroupComponent } from '../group/configurator-group.componen
 })
 export class ConfiguratorFormComponent implements OnInit, OnDestroy {
   protected subscription = new Subscription();
+  protected updateMessageVisible = false;
 
   protected keyboardFocusService = inject(KeyboardFocusService);
   private featureToggles = inject(FeatureToggles);
+  protected configuratorMessageConfig = inject(ConfiguratorMessageConfig);
+
   routerData$: Observable<ConfiguratorRouter.Data> =
     this.configRouterExtractorService.extractRouterData();
 
@@ -85,7 +89,56 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnDestroy(): void {
+    this.removeUpdateMessage();
     this.subscription.unsubscribe();
+  }
+
+  protected listenForPendingChanges(): void {
+    this.subscription.add(
+      this.routerData$
+        .pipe(
+          switchMap((routerData) =>
+            this.configuratorCommonsService.hasPendingChanges(routerData.owner)
+          ),
+          distinctUntilChanged(),
+          switchMap((hasPendingChanges) =>
+            hasPendingChanges
+              ? of(true).pipe(
+                  delay(
+                    this.configuratorMessageConfig.productConfigurator
+                      ?.updateConfigurationMessage?.waitingTime || 1000
+                  )
+                )
+              : of(false)
+          )
+        )
+        .subscribe((showUpdateMessage) => {
+          if (showUpdateMessage) {
+            this.displayUpdateMessage();
+          } else {
+            this.removeUpdateMessage();
+          }
+        })
+    );
+  }
+
+  protected displayUpdateMessage(): void {
+    if (this.updateMessageVisible) {
+      return;
+    }
+    this.globalMessageService.add(
+      { key: 'configurator.header.updateMessage' },
+      GlobalMessageType.MSG_TYPE_INFO
+    );
+    this.updateMessageVisible = true;
+  }
+
+  protected removeUpdateMessage(): void {
+    if (!this.updateMessageVisible) {
+      return;
+    }
+    this.globalMessageService.remove(GlobalMessageType.MSG_TYPE_INFO);
+    this.updateMessageVisible = false;
   }
 
   protected listenForConflictResolution(): void {
@@ -111,6 +164,7 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.listenForPendingChanges();
     this.listenForConflictResolution();
 
     this.routerData$

@@ -7,7 +7,9 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { I18nModule, provideDefaultConfig } from '@spartacus/core';
+import { Config, I18nModule, provideDefaultConfig } from '@spartacus/core';
+import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
+import { defaultConfiguratorMessageConfig } from '../config/default-configurator-message.config';
 import { ConfiguratorGroupModule } from '../group/configurator-group.module';
 import { ConfiguratorFormComponent } from './configurator-form.component';
 
@@ -20,6 +22,8 @@ import { ConfiguratorFormComponent } from './configurator-form.component';
     ConfiguratorFormComponent,
   ],
   providers: [
+    provideDefaultConfig(defaultConfiguratorMessageConfig),
+    { provide: ConfiguratorMessageConfig, useExisting: Config },
     provideDefaultConfig({
       cmsComponents: {
         ConfiguratorForm: {

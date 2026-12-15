@@ -14,6 +14,13 @@ import { delay, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
 import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 
+/**
+ * Displays a pending configuration update banner in the configurator page slot.
+ *
+ * @deprecated since 221121.24 - Pending updates are shown by `ConfiguratorFormComponent`
+ * via the global message service (`GlobalMessageType.MSG_TYPE_INFO`). Remove the
+ * `ConfiguratorUpdateMessage` CMS component from configuration page templates.
+ */
 @Component({
   selector: 'cx-configurator-update-message',
   templateUrl: './configurator-update-message.component.html',

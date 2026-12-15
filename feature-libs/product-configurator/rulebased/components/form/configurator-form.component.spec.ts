@@ -5,6 +5,7 @@ import { RouterState } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import {
   GlobalMessageService,
+  GlobalMessageType,
   I18nTestingModule,
   RoutingService,
   TranslatePipe,
@@ -23,7 +24,7 @@ import {
   provideMockFeatureToggles,
 } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { cold } from 'jasmine-marbles';
-import { EMPTY, NEVER, Observable, of } from 'rxjs';
+import { EMPTY, NEVER, Observable, Subject, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
 import { ConfiguratorGroupsService } from '../../core/facade/configurator-groups.service';
@@ -32,6 +33,7 @@ import { ConfiguratorExpertModeService } from '../../core/services/configurator-
 import * as ConfigurationTestData from '../../testing/configurator-test-data';
 import { productConfiguration } from '../../testing/configurator-test-data';
 import { ConfiguratorTestUtils } from '../../testing/configurator-test-utils';
+import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 import { ConfiguratorGroupComponent } from '../group';
 import { ConfiguratorFormComponent } from './configurator-form.component';
 
@@ -97,6 +99,8 @@ let configurationCreateObservable: Observable<Configurator.Configuration> =
   EMPTY;
 let currentGroupObservable: Observable<string> = EMPTY;
 let isConfigurationLoadingObservable: Observable<boolean> = EMPTY;
+let hasPendingChangesObservable: Observable<boolean> = of(false);
+let waitingTime: number | undefined = 1000;
 
 class MockRoutingService {
   getRouterState(): Observable<RouterState> {
@@ -124,7 +128,20 @@ class MockConfiguratorCommonsService {
   hasConflicts(): Observable<boolean> {
     return hasConfigurationConflictsObservable;
   }
+
+  hasPendingChanges(): Observable<boolean> {
+    return hasPendingChangesObservable;
+  }
+
   checkConflictSolverDialog(): void {}
+}
+
+class MockMessageConfig {
+  productConfigurator = {
+    updateConfigurationMessage: {
+      waitingTime: waitingTime,
+    },
+  };
 }
 
 class MockConfiguratorGroupsService {
@@ -175,6 +192,8 @@ class MockLaunchDialogService {
 
 class MockGlobalMessageService {
   add(): void {}
+
+  remove(): void {}
 }
 
 function checkConfigurationObs(
@@ -294,6 +313,10 @@ describe('ConfiguratorFormComponent', () => {
           provide: LaunchDialogService,
           useClass: MockLaunchDialogService,
         },
+        {
+          provide: ConfiguratorMessageConfig,
+          useClass: MockMessageConfig,
+        },
         ...provideMockFeatureToggles({
           productConfiguratorCPQContainer: false,
         }),
@@ -332,8 +355,11 @@ describe('ConfiguratorFormComponent', () => {
 
     globalMessageService = TestBed.inject(GlobalMessageService);
     vi.spyOn(globalMessageService, 'add');
+    vi.spyOn(globalMessageService, 'remove');
 
     isConfigurationLoadingObservable = of(false);
+    hasPendingChangesObservable = of(false);
+    waitingTime = 1000;
 
     configExpertModeService = TestBed.inject(ConfiguratorExpertModeService);
     vi.spyOn(configExpertModeService, 'setExpModeRequested');
@@ -668,6 +694,96 @@ describe('ConfiguratorFormComponent', () => {
       createComponentWithoutData();
       component['displayConflictResolvedMessage']();
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+      expect(globalMessageService.add).toHaveBeenCalledWith(
+        { key: 'configurator.header.conflictsResolved' },
+        GlobalMessageType.MSG_TYPE_CONFIRMATION
+      );
+    });
+  });
+
+  describe('listenForPendingChanges()', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+      routerStateObservable = of(mockRouterState);
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('should not show update message if pending changes is false', () => {
+      hasPendingChangesObservable = of(false);
+      createComponentWithData();
+      expect(globalMessageService.add).not.toHaveBeenCalled();
+    });
+
+    it('should show update message after delay time if pending changes is true', async () => {
+      hasPendingChangesObservable = of(true);
+      createComponentWithData();
+      expect(globalMessageService.add).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+      expect(globalMessageService.add).toHaveBeenCalledWith(
+        { key: 'configurator.header.updateMessage' },
+        GlobalMessageType.MSG_TYPE_INFO
+      );
+    });
+
+    it('should show update message after default delay time if pending changes is true and no delay time configured', async () => {
+      const messageConfig = TestBed.inject(ConfiguratorMessageConfig);
+      messageConfig.productConfigurator = {
+        updateConfigurationMessage: { waitingTime: undefined },
+      };
+      hasPendingChangesObservable = of(true);
+      createComponentWithData();
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not show update message if pending changes is true but delay time not reached', async () => {
+      hasPendingChangesObservable = of(true);
+      createComponentWithData();
+      await vi.advanceTimersByTimeAsync(500);
+      expect(globalMessageService.add).not.toHaveBeenCalled();
+    });
+
+    it('should remove update message immediately when pending changes turns false', async () => {
+      const pendingChanges$ = new Subject<boolean>();
+      hasPendingChangesObservable = pendingChanges$.asObservable();
+      createComponentWithData();
+      pendingChanges$.next(true);
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+      pendingChanges$.next(false);
+      expect(globalMessageService.remove).toHaveBeenCalledWith(
+        GlobalMessageType.MSG_TYPE_INFO
+      );
+    });
+  });
+
+  describe('displayUpdateMessage()', () => {
+    it('should call global message service only once', () => {
+      createComponentWithoutData();
+      component['displayUpdateMessage']();
+      component['displayUpdateMessage']();
+      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+      expect(globalMessageService.add).toHaveBeenCalledWith(
+        { key: 'configurator.header.updateMessage' },
+        GlobalMessageType.MSG_TYPE_INFO
+      );
+    });
+  });
+
+  describe('removeUpdateMessage()', () => {
+    it('should call global message service only when message is visible', () => {
+      createComponentWithoutData();
+      component['removeUpdateMessage']();
+      expect(globalMessageService.remove).not.toHaveBeenCalled();
+      component['displayUpdateMessage']();
+      component['removeUpdateMessage']();
+      expect(globalMessageService.remove).toHaveBeenCalledWith(
+        GlobalMessageType.MSG_TYPE_INFO
+      );
     });
   });
 });
