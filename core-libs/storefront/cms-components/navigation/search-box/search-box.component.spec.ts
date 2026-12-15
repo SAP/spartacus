@@ -862,4 +862,11 @@ describe('SearchBoxComponent feature toggle registration', () => {
       'a11yHighContrastFix'
     );
   });
+
+  it('should register useFeatureStyles for searchBoxNarrowHeaderZIndex', () => {
+    TestBed.createComponent(SearchBoxComponent);
+    expect(featureStylesService.registerUsage).toHaveBeenCalledWith(
+      'searchBoxNarrowHeaderZIndex'
+    );
+  });
 });
