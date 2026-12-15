@@ -493,7 +493,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-customer-selection'))).toBeTruthy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
     expect(el.query(By.css('cx-customer-emulation'))).toBeFalsy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should not display the customer selection state when an agent is signed in and when the collapse state is true', () => {
@@ -512,7 +512,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-customer-selection'))).toBeFalsy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
     expect(el.query(By.css('cx-customer-emulation'))).toBeFalsy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should display customer emulation state when a customer is signed in and when the collapse state is false', () => {
@@ -530,7 +530,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-csagent-login-form'))).toBeFalsy();
     expect(el.query(By.css('cx-customer-selection'))).toBeFalsy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should not display customer emulation state when a customer is signed in and when the collapse state is true', () => {
@@ -551,7 +551,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-csagent-login-form'))).toBeFalsy();
     expect(el.query(By.css('cx-customer-selection'))).toBeFalsy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should redirect to home when starting a customer emulation session.', () => {
