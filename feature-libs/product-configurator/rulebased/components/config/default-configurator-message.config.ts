@@ -9,7 +9,7 @@ import { ConfiguratorMessageConfig } from './configurator-message.config';
 export const defaultConfiguratorMessageConfig: ConfiguratorMessageConfig = {
   productConfigurator: {
     updateConfigurationMessage: {
-      waitingTime: 100,
+      waitingTime: 1000,
       hideWaitingTime: 1000,
     },
   },

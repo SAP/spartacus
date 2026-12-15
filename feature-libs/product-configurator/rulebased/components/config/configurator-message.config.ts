@@ -7,17 +7,14 @@
 export interface ProductConfiguratorMessageConfig {
   updateConfigurationMessage?: {
     /**
-     * Milliseconds to wait after an update starts before the message is shown.
-     * Opposite effect to {@link hideWaitingTime}: a higher value delays the start and
-     * shortens how long the banner is visible for a given update; a lower value shows
-     * the banner sooner and extends its visible time.
+     * Milliseconds to wait after a background update starts before the update
+     * banner is shown. The banner appears only if the update is still in progress
+     * when this delay elapses.
      */
     waitingTime?: number;
     /**
-     * Milliseconds to wait after an update finishes before the message is hidden.
-     * Opposite effect to {@link waitingTime}: a higher value keeps the banner visible
-     * longer and extends its appearance; a lower value hides it sooner and
-     * shortens how long it stays on screen.
+     * Milliseconds to wait after a background update finishes before the update
+     * banner is hidden.
      */
     hideWaitingTime?: number;
   };

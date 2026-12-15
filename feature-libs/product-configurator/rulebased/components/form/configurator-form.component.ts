@@ -108,15 +108,23 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Returns the delay in milliseconds applied before showing the 'Conflicts resolved'
-   * global message, matching how long the update message banner stays visible
-   * after changes finish, so that the banners do not overlap.
+   * Returns the delay in milliseconds applied before showing the 'conflicts resolved'
+   * global message. When `waitingTime` is greater than or equal to `hideWaitingTime`,
+   * the update banner does not appear and this method returns 0.
+   * Otherwise, defer by `hideWaitingTime` so the global message follows the update banner hide phase.
    */
   protected getConflictResolvedMessageDelay(): number {
     const messageConfig =
       this.configuratorMessageConfig.productConfigurator
         ?.updateConfigurationMessage;
-    return messageConfig?.hideWaitingTime ?? messageConfig?.waitingTime ?? 1000;
+    const waitingTime = messageConfig?.waitingTime ?? 1000;
+    const hideWaitingTime = messageConfig?.hideWaitingTime ?? waitingTime;
+
+    if (waitingTime >= hideWaitingTime) {
+      return 0;
+    }
+
+    return hideWaitingTime;
   }
 
   protected displayConflictResolvedMessage(): void {
