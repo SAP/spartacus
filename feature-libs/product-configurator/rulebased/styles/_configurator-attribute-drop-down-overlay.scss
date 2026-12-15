@@ -1,9 +1,6 @@
-@use '@angular/cdk' as cdk;
-
-// CDK overlay base styles (normally injected at runtime by OverlayContainer) and
-// portaled panel for the custom attribute drop-down (`cx-configurator-attribute-drop-down`,
-// `cdkConnectedOverlay`). Runtime injection is disabled on the drop-down component injector.
-@include cdk.overlay();
+// Styling for the custom attribute drop-down panel portaled by the CDK
+// connected overlay (`cx-configurator-attribute-drop-down`, `cdkConnectedOverlay`).
+// CDK injects its structural overlay base styles at runtime.
 
 .cdk-overlay-container {
   .cdk-overlay-pane.cx-overlay-pane {

@@ -51,16 +51,12 @@ import { ConfiguratorAttributeQuantityService } from '../../quantity/configurato
 import { ConfiguratorAttributeSingleSelectionBaseComponent } from '../base/configurator-attribute-single-selection-base.component';
 import { ConfiguratorAttributeInputFieldComponent } from '../input-field/configurator-attribute-input-field.component';
 import { ConfiguratorAttributeNumericInputFieldComponent } from '../numeric-input-field/configurator-attribute-numeric-input-field.component';
-import { CONFIGURATOR_CDK_OVERLAY_PROVIDERS } from './cdk-overlay/configurator-cdk-overlay.providers';
 
 @Component({
   selector: 'cx-configurator-attribute-drop-down',
   templateUrl: './configurator-attribute-drop-down.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    ConfiguratorAttributePriceChangeService,
-    ...CONFIGURATOR_CDK_OVERLAY_PROVIDERS,
-  ],
+  providers: [ConfiguratorAttributePriceChangeService],
   imports: [
     NgIf,
     NgClass,
