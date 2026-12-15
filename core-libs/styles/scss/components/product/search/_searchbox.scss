@@ -20,9 +20,13 @@
   // we display the searchbox
   &.searchbox-is-active {
     // the searchbox requires an overlay over the page (except for the header)
-    // we do this with an overlay under the header, on top of the rest of the page
+    // we do this with an overlay under the header, on top of the rest of the page.
+    // When searchBoxNarrowHeaderZIndex is disabled, also elevate all .header elements
+    // (:where keeps legacy specificity); when enabled, scope to header .header only.
     header,
-    .header {
+    &:where(:not(:has(.#{getFeatureCssClass('searchBoxNarrowHeaderZIndex')})))
+      .header,
+    .#{getFeatureCssClass('searchBoxNarrowHeaderZIndex')} header .header {
       position: relative;
       z-index: 100;
     }
