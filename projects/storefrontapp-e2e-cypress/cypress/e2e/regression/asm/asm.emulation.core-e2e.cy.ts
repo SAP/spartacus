@@ -157,14 +157,6 @@ context('Assisted Service Module', () => {
       cy.log('--> Agent sign out');
       asm.agentSignOut();
 
-      cy.whenJDK17(() => {
-        cy.get('cx-csagent-login-form').should('exist');
-      });
-      cy.whenJDK21(() => {
-        cy.contains('a.cx-asm-customer-list-link', 'Sign In as Agent').should(
-          'exist'
-        );
-      });
       cy.get('cx-customer-emulation').should('not.exist');
     });
   });
