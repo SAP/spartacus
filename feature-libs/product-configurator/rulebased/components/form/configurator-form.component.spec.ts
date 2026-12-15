@@ -5,6 +5,7 @@ import { RouterState } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import {
   GlobalMessageService,
+  GlobalMessageType,
   I18nTestingModule,
   RoutingService,
   TranslatePipe,
@@ -32,6 +33,7 @@ import { ConfiguratorExpertModeService } from '../../core/services/configurator-
 import * as ConfigurationTestData from '../../testing/configurator-test-data';
 import { productConfiguration } from '../../testing/configurator-test-data';
 import { ConfiguratorTestUtils } from '../../testing/configurator-test-utils';
+import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 import { ConfiguratorGroupComponent } from '../group';
 import { ConfiguratorFormComponent } from './configurator-form.component';
 
@@ -268,6 +270,20 @@ let hasConfigurationConflictsObservable: Observable<boolean> = EMPTY;
 let keyboardFocusService: KeyboardFocusService;
 let featureToggles: MockFeatureTogglesController;
 
+let messageWaitingTime: number | undefined = 1000;
+let messageHideWaitingTime: number | undefined = 1000;
+
+class MockConfiguratorMessageConfig {
+  get productConfigurator() {
+    return {
+      updateConfigurationMessage: {
+        waitingTime: messageWaitingTime,
+        hideWaitingTime: messageHideWaitingTime,
+      },
+    };
+  }
+}
+
 describe('ConfiguratorFormComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -294,6 +310,10 @@ describe('ConfiguratorFormComponent', () => {
           provide: LaunchDialogService,
           useClass: MockLaunchDialogService,
         },
+        {
+          provide: ConfiguratorMessageConfig,
+          useClass: MockConfiguratorMessageConfig,
+        },
         ...provideMockFeatureToggles({
           productConfiguratorCPQContainer: false,
         }),
@@ -316,6 +336,9 @@ describe('ConfiguratorFormComponent', () => {
   beforeEach(() => {
     featureToggles = TestBed.inject(MockFeatureTogglesController);
     featureToggles.set('productConfiguratorCPQContainer', false);
+
+    messageWaitingTime = 1000;
+    messageHideWaitingTime = 1000;
 
     configuratorGroupsService = TestBed.inject(ConfiguratorGroupsService);
 
@@ -621,21 +644,36 @@ describe('ConfiguratorFormComponent', () => {
 
   describe('listenForConflictResolution()', () => {
     beforeEach(() => {
+      vi.useFakeTimers();
       routerStateObservable = of(mockRouterState);
     });
-    it('should raise message in case a conflict has been resolved', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+    it('should raise message in case a conflict has been resolved', async () => {
       hasConfigurationConflictsObservable = of(true, false);
       createComponentWithData();
+      await vi.advanceTimersByTimeAsync(1000);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 
-    it('should not raise a message in case the configuration has no issues (as we skipped the first submission)', () => {
+    it('should defer the message until the update message banner had its turn', async () => {
+      hasConfigurationConflictsObservable = of(true, false);
+      createComponentWithData();
+      await vi.advanceTimersByTimeAsync(999);
+      expect(globalMessageService.add).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not raise a message in case the configuration has no issues (as we skipped the first submission)', async () => {
       hasConfigurationConflictsObservable = of(false);
       createComponentWithData();
+      await vi.advanceTimersByTimeAsync(1000);
       expect(globalMessageService.add).toHaveBeenCalledTimes(0);
     });
 
-    it('should only emit on status changes', () => {
+    it('should only emit on status changes', async () => {
       hasConfigurationConflictsObservable = of(
         true,
         true,
@@ -645,10 +683,11 @@ describe('ConfiguratorFormComponent', () => {
         false
       );
       createComponentWithData();
+      await vi.advanceTimersByTimeAsync(1000);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 
-    it('should emit on every status change from conflicting to non-conflicting', () => {
+    it('should emit on every status change from conflicting to non-conflicting', async () => {
       hasConfigurationConflictsObservable = of(
         false,
         true,
@@ -659,15 +698,42 @@ describe('ConfiguratorFormComponent', () => {
         false
       );
       createComponentWithData();
+      await vi.advanceTimersByTimeAsync(1000);
       expect(globalMessageService.add).toHaveBeenCalledTimes(3);
     });
   });
 
+  describe('getConflictResolvedMessageDelay()', () => {
+    it('should use hideWaitingTime when configured', () => {
+      messageWaitingTime = 100;
+      messageHideWaitingTime = 500;
+      createComponentWithoutData();
+      expect(component['getConflictResolvedMessageDelay']()).toBe(500);
+    });
+
+    it('should fall back to waitingTime when hideWaitingTime is not configured', () => {
+      messageWaitingTime = 100;
+      messageHideWaitingTime = undefined;
+      createComponentWithoutData();
+      expect(component['getConflictResolvedMessageDelay']()).toBe(100);
+    });
+
+    it('should fall back to 1000ms when nothing is configured', () => {
+      messageWaitingTime = undefined;
+      messageHideWaitingTime = undefined;
+      createComponentWithoutData();
+      expect(component['getConflictResolvedMessageDelay']()).toBe(1000);
+    });
+  });
+
   describe('displayConflictResolvedMessage()', () => {
-    it('should call global message service', () => {
+    it('should call global message service with confirmation message', () => {
       createComponentWithoutData();
       component['displayConflictResolvedMessage']();
-      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+      expect(globalMessageService.add).toHaveBeenCalledWith(
+        { key: 'configurator.header.conflictsResolved' },
+        GlobalMessageType.MSG_TYPE_CONFIRMATION
+      );
     });
   });
 });

@@ -1,5 +1,9 @@
 <div aria-live="polite" aria-atomic="false">
-  <div class="cx-update-msg" [class.visible]="hasPendingChanges$ | async">
+  <div
+    class="cx-update-msg"
+    [class.visible]="hasPendingChanges$ | async"
+    [class.cx-pin-to-viewport]="pinToViewportTop"
+  >
     <cx-spinner />
     <strong>{{ 'configurator.header.updateMessage' | cxTranslate }}</strong>
   </div>

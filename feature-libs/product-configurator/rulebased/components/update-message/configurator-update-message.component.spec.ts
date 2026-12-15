@@ -10,6 +10,10 @@ import {
   TranslatePipe,
 } from '@spartacus/core';
 import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
+import {
   CommonConfigurator,
   CommonConfiguratorUtilsService,
 } from '@spartacus/product-configurator/common';
@@ -56,11 +60,35 @@ class MockMessageConfig {
   imports: [I18nTestingModule, ReactiveFormsModule, NgSelectModule],
 })
 class MockCxSpinnerComponent {}
+
+let intersectionCallback: IntersectionObserverCallback | undefined;
+let intersectionObserverDisconnectSpy = vi.fn();
+
+class MockIntersectionObserver implements IntersectionObserver {
+  readonly root: Element | Document | null = null;
+  readonly rootMargin = '';
+  readonly thresholds: ReadonlyArray<number> = [0];
+
+  constructor(callback: IntersectionObserverCallback) {
+    intersectionCallback = callback;
+  }
+
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {
+    intersectionObserverDisconnectSpy();
+  }
+  takeRecords(): IntersectionObserverEntry[] {
+    return [];
+  }
+}
+
 describe('ConfiguratorUpdateMessageComponent', () => {
   let component: ConfiguratorUpdateMessageComponent;
   let configuratorUtils: CommonConfiguratorUtilsService;
   let fixture: ComponentFixture<ConfiguratorUpdateMessageComponent>;
   let htmlElem: HTMLElement;
+  let featureToggles: MockFeatureTogglesController;
 
   beforeEach(async () => {
     routerStateObservable = of(ConfigurationTestData.mockRouterState);
@@ -83,6 +111,7 @@ describe('ConfiguratorUpdateMessageComponent', () => {
           provide: ConfiguratorCommonsService,
           useClass: MockConfiguratorCommonsService,
         },
+        provideMockFeatureToggles({ productConfiguratorUpdateMsg: true }),
       ],
     }).overrideComponent(ConfiguratorUpdateMessageComponent, {
       remove: {
@@ -94,6 +123,15 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     });
   });
   beforeEach(() => {
+    featureToggles = TestBed.inject(MockFeatureTogglesController);
+    featureToggles.set('productConfiguratorUpdateMsg', true);
+    intersectionCallback = undefined;
+    intersectionObserverDisconnectSpy = vi.fn();
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    const header = document.createElement('header');
+    header.id = 'cx-header';
+    document.body.appendChild(header);
+
     hasPendingChangesSubject.next(false);
     waitingTime = 1000;
     hideWaitingTime = undefined;
@@ -109,6 +147,8 @@ describe('ConfiguratorUpdateMessageComponent', () => {
   });
   afterEach(() => {
     vi.useRealTimers();
+    document.getElementById('cx-header')?.remove();
+    vi.unstubAllGlobals();
   });
 
   it('should create component', () => {
@@ -199,6 +239,53 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
       0
     );
+  });
+
+  it('should not observe the header when productConfiguratorUpdateMsg is disabled', () => {
+    featureToggles.set('productConfiguratorUpdateMsg', false);
+    fixture.detectChanges();
+    expect(intersectionCallback).toBeUndefined();
+  });
+
+  it('should not observe the header when it is missing from the document', () => {
+    document.getElementById('cx-header')?.remove();
+    fixture.detectChanges();
+    expect(intersectionCallback).toBeUndefined();
+  });
+
+  it('should not observe the header when IntersectionObserver is unavailable', () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    fixture.detectChanges();
+    expect(intersectionCallback).toBeUndefined();
+  });
+
+  it('should disconnect the header observer on destroy', () => {
+    fixture.detectChanges();
+    component.ngOnDestroy();
+    expect(intersectionObserverDisconnectSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('should pin update banner when storefront header leaves the viewport', () => {
+    fixture.detectChanges();
+    expect(intersectionCallback).toBeDefined();
+
+    intersectionCallback?.(
+      [{ isIntersecting: true } as IntersectionObserverEntry],
+      {} as IntersectionObserver
+    );
+    fixture.detectChanges();
+    expect(
+      htmlElem.querySelectorAll('div.cx-update-msg.cx-pin-to-viewport').length
+    ).toBe(0);
+
+    intersectionCallback?.(
+      [{ isIntersecting: false } as IntersectionObserverEntry],
+      {} as IntersectionObserver
+    );
+    fixture.detectChanges();
+    expect(
+      htmlElem.querySelectorAll('div.cx-update-msg.cx-pin-to-viewport').length
+    ).toBe(1);
   });
 
   it('should use hideWaitingTime when configured', async () => {

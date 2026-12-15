@@ -4,9 +4,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TranslatePipe, useFeatureStyles } from '@spartacus/core';
+import { AsyncPipe, DOCUMENT } from '@angular/common';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  inject,
+  OnDestroy,
+} from '@angular/core';
+import {
+  FeatureToggles,
+  TranslatePipe,
+  useFeatureStyles,
+} from '@spartacus/core';
 import { ConfiguratorRouterExtractorService } from '@spartacus/product-configurator/common';
 import { SpinnerComponent } from '@spartacus/storefront';
 import { Observable, of } from 'rxjs';
@@ -20,7 +31,23 @@ import { ConfiguratorMessageConfig } from '../config/configurator-message.config
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SpinnerComponent, AsyncPipe, TranslatePipe],
 })
-export class ConfiguratorUpdateMessageComponent {
+export class ConfiguratorUpdateMessageComponent
+  implements AfterViewInit, OnDestroy
+{
+  protected static readonly HEADER_ELEMENT_ID = 'cx-header';
+
+  /**
+   * When true, the storefront header is not visible and the update banner is
+   * pinned to the viewport top (same visual goal as scrolling past the header).
+   */
+  pinToViewportTop = false;
+
+  private headerIntersectionObserver?: IntersectionObserver;
+
+  private featureToggles = inject(FeatureToggles);
+  protected changeDetectorRef = inject(ChangeDetectorRef);
+  protected document = inject(DOCUMENT);
+
   hasPendingChanges$: Observable<boolean> = this.configRouterExtractorService
     .extractRouterData()
     .pipe(
@@ -47,5 +74,38 @@ export class ConfiguratorUpdateMessageComponent {
     protected config: ConfiguratorMessageConfig
   ) {
     useFeatureStyles('productConfiguratorUpdateMsg');
+  }
+
+  ngAfterViewInit(): void {
+    if (
+      !this.featureToggles.productConfiguratorUpdateMsg ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      return;
+    }
+
+    const header = this.document.getElementById(
+      ConfiguratorUpdateMessageComponent.HEADER_ELEMENT_ID
+    );
+    if (!header) {
+      return;
+    }
+
+    this.headerIntersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        const pinToViewportTop = !entry?.isIntersecting;
+        if (pinToViewportTop === this.pinToViewportTop) {
+          return;
+        }
+        this.pinToViewportTop = pinToViewportTop;
+        this.changeDetectorRef.markForCheck();
+      },
+      { threshold: 0 }
+    );
+    this.headerIntersectionObserver.observe(header);
+  }
+
+  ngOnDestroy(): void {
+    this.headerIntersectionObserver?.disconnect();
   }
 }

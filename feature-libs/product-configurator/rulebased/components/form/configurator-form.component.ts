@@ -39,6 +39,7 @@ import { ConfiguratorCommonsService } from '../../core/facade/configurator-commo
 import { ConfiguratorGroupsService } from '../../core/facade/configurator-groups.service';
 import { Configurator } from '../../core/model/configurator.model';
 import { ConfiguratorExpertModeService } from '../../core/services/configurator-expert-mode.service';
+import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 import { ConfiguratorGroupComponent } from '../group/configurator-group.component';
 
 @Component({
@@ -52,6 +53,8 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
 
   protected keyboardFocusService = inject(KeyboardFocusService);
   private featureToggles = inject(FeatureToggles);
+  protected configuratorMessageConfig = inject(ConfiguratorMessageConfig);
+
   routerData$: Observable<ConfiguratorRouter.Data> =
     this.configRouterExtractorService.extractRouterData();
 
@@ -97,10 +100,23 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
           ),
           distinctUntilChanged(), // we are interested only in status changes
           skip(1), // we skip the very first emission to avoid the change fron undefined -> no conflicts
-          filter((hasConflicts) => !hasConflicts)
+          filter((hasConflicts) => !hasConflicts),
+          delay(this.getConflictResolvedMessageDelay())
         )
         .subscribe(() => this.displayConflictResolvedMessage())
     );
+  }
+
+  /**
+   * Returns the delay in milliseconds applied before showing the 'Conflicts resolved'
+   * global message, matching how long the update message banner stays visible
+   * after changes finish, so that the banners do not overlap.
+   */
+  protected getConflictResolvedMessageDelay(): number {
+    const messageConfig =
+      this.configuratorMessageConfig.productConfigurator
+        ?.updateConfigurationMessage;
+    return messageConfig?.hideWaitingTime ?? messageConfig?.waitingTime ?? 1000;
   }
 
   protected displayConflictResolvedMessage(): void {

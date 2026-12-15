@@ -4,8 +4,10 @@
   z-index: 99;
 
   @include forFeature('productConfiguratorUpdateMsg') {
-    position: static;
-    z-index: auto;
+    position: sticky;
+    display: block;
+    top: 0;
+    z-index: 2;
   }
 
   div.cx-update-msg {
@@ -21,11 +23,32 @@
     padding-inline-end: 10px;
     padding-block-start: 10px;
     padding-block-end: 10px;
+
+    @include forFeature('productConfiguratorUpdateMsg') {
+      padding-block-start: 1rem;
+      padding-block-end: 1rem;
+      margin-block-end: 1rem;
+    }
+
     background-color: mix(#ffffff, theme-color('info'), 80%);
     position: sticky;
 
+    @include forFeature('productConfiguratorUpdateMsg') {
+      position: static;
+    }
+
     &.visible {
       display: flex;
+
+      @include forFeature('productConfiguratorUpdateMsg') {
+        &.cx-pin-to-viewport {
+          position: fixed;
+          inset-inline-start: 0;
+          inline-size: 100%;
+          z-index: 2;
+          margin-block-end: 0;
+        }
+      }
 
       cx-spinner {
         margin-inline-start: 10px;
@@ -47,20 +70,6 @@
             }
           }
         }
-      }
-    }
-
-    @include forFeature('productConfiguratorUpdateMsg') {
-      position: static;
-      top: auto;
-
-      &.visible {
-        position: fixed;
-        inset-block-start: 0;
-        inset-inline-start: 0;
-        inset-inline-end: 0;
-        z-index: calc(var(--cx-popover-z-index, 10000) + 5);
-        box-shadow: 0 2px 5px var(--cx-color-light);
       }
     }
   }
