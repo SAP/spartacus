@@ -25,6 +25,19 @@ import { delay, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
 import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 
+/**
+ * Displays a persistent "update in progress" banner while a background
+ * configuration update is pending.
+ *
+ * Unlike a `GlobalMessageService` message, it shows a loading spinner and its
+ * visibility is bound to live state rather than being a one-shot notification:
+ *
+ * - Visible while `hasPendingChanges` is true, hidden the instant it turns false.
+ * - Debounced: shown only if an update is still running after `waitingTime`
+ *   (see {@link ConfiguratorMessageConfig}), so quick updates never flash it.
+ * - Pins to the viewport top once the storefront header scrolls away (see
+ *   {@link pinToViewportTop}).
+ */
 @Component({
   selector: 'cx-configurator-update-message',
   templateUrl: './configurator-update-message.component.html',
@@ -55,17 +68,17 @@ export class ConfiguratorUpdateMessageComponent
         this.configuratorCommonsService.hasPendingChanges(routerData.owner)
       ),
       distinctUntilChanged(), // avoid subsequent emissions of the same value from the source observable
-      switchMap((hasPendingChanges) => {
-        const messageConfig =
-          this.config.productConfigurator?.updateConfigurationMessage;
-        const showDelayMs = messageConfig?.waitingTime ?? 1000;
-        const hideDelayMs =
-          messageConfig?.hideWaitingTime ?? messageConfig?.waitingTime ?? 1000;
-
-        return of(hasPendingChanges).pipe(
-          delay(hasPendingChanges ? showDelayMs : hideDelayMs)
-        );
-      })
+      switchMap(
+        (isLoading) =>
+          isLoading
+            ? of(isLoading).pipe(
+                delay(
+                  this.config.productConfigurator?.updateConfigurationMessage
+                    ?.waitingTime || 1000
+                )
+              ) // delay information if it is loading
+            : of(isLoading) // inform immediately if it's not loading anymore
+      )
     );
 
   constructor(

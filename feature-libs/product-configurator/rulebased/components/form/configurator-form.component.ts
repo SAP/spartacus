@@ -39,7 +39,6 @@ import { ConfiguratorCommonsService } from '../../core/facade/configurator-commo
 import { ConfiguratorGroupsService } from '../../core/facade/configurator-groups.service';
 import { Configurator } from '../../core/model/configurator.model';
 import { ConfiguratorExpertModeService } from '../../core/services/configurator-expert-mode.service';
-import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 import { ConfiguratorGroupComponent } from '../group/configurator-group.component';
 
 @Component({
@@ -53,8 +52,6 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
 
   protected keyboardFocusService = inject(KeyboardFocusService);
   private featureToggles = inject(FeatureToggles);
-  protected configuratorMessageConfig = inject(ConfiguratorMessageConfig);
-
   routerData$: Observable<ConfiguratorRouter.Data> =
     this.configRouterExtractorService.extractRouterData();
 
@@ -96,35 +93,26 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
       this.routerData$
         .pipe(
           switchMap((routerData) =>
-            this.configuratorCommonsService.hasConflicts(routerData.owner)
-          ),
-          distinctUntilChanged(), // we are interested only in status changes
-          skip(1), // we skip the very first emission to avoid the change fron undefined -> no conflicts
-          filter((hasConflicts) => !hasConflicts),
-          delay(this.getConflictResolvedMessageDelay())
+            this.configuratorCommonsService.hasConflicts(routerData.owner).pipe(
+              distinctUntilChanged(), // we are interested only in status changes
+              skip(1), // we skip the very first emission to avoid the change fron undefined -> no conflicts
+              filter((hasConflicts) => !hasConflicts),
+              // Defer the 'conflicts resolved' message until there are no more
+              // pending changes, so it follows the update banner lifecycle
+              // (hasPendingChanges) instead of a statically configured delay.
+              switchMap(() =>
+                this.configuratorCommonsService
+                  .hasPendingChanges(routerData.owner)
+                  .pipe(
+                    filter((hasPendingChanges) => !hasPendingChanges),
+                    take(1)
+                  )
+              )
+            )
+          )
         )
         .subscribe(() => this.displayConflictResolvedMessage())
     );
-  }
-
-  /**
-   * Returns the delay in milliseconds applied before showing the 'conflicts resolved'
-   * global message. When `waitingTime` is greater than or equal to `hideWaitingTime`,
-   * the update banner does not appear and this method returns 0.
-   * Otherwise, defer by `hideWaitingTime` so the global message follows the update banner hide phase.
-   */
-  protected getConflictResolvedMessageDelay(): number {
-    const messageConfig =
-      this.configuratorMessageConfig.productConfigurator
-        ?.updateConfigurationMessage;
-    const waitingTime = messageConfig?.waitingTime ?? 1000;
-    const hideWaitingTime = messageConfig?.hideWaitingTime ?? waitingTime;
-
-    if (waitingTime >= hideWaitingTime) {
-      return 0;
-    }
-
-    return hideWaitingTime;
   }
 
   protected displayConflictResolvedMessage(): void {

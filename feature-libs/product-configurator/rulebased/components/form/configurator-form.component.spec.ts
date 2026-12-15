@@ -24,7 +24,7 @@ import {
   provideMockFeatureToggles,
 } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { cold } from 'jasmine-marbles';
-import { EMPTY, NEVER, Observable, of } from 'rxjs';
+import { BehaviorSubject, EMPTY, NEVER, Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
 import { ConfiguratorGroupsService } from '../../core/facade/configurator-groups.service';
@@ -33,7 +33,6 @@ import { ConfiguratorExpertModeService } from '../../core/services/configurator-
 import * as ConfigurationTestData from '../../testing/configurator-test-data';
 import { productConfiguration } from '../../testing/configurator-test-data';
 import { ConfiguratorTestUtils } from '../../testing/configurator-test-utils';
-import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
 import { ConfiguratorGroupComponent } from '../group';
 import { ConfiguratorFormComponent } from './configurator-form.component';
 
@@ -125,6 +124,10 @@ class MockConfiguratorCommonsService {
 
   hasConflicts(): Observable<boolean> {
     return hasConfigurationConflictsObservable;
+  }
+
+  hasPendingChanges(): Observable<boolean> {
+    return hasPendingChangesObservable;
   }
   checkConflictSolverDialog(): void {}
 }
@@ -267,22 +270,9 @@ let component: ConfiguratorFormComponent;
 let htmlElem: HTMLElement;
 let configExpertModeService: ConfiguratorExpertModeService;
 let hasConfigurationConflictsObservable: Observable<boolean> = EMPTY;
+let hasPendingChangesObservable: Observable<boolean> = of(false);
 let keyboardFocusService: KeyboardFocusService;
 let featureToggles: MockFeatureTogglesController;
-
-let messageWaitingTime: number | undefined = 1000;
-let messageHideWaitingTime: number | undefined = 1000;
-
-class MockConfiguratorMessageConfig {
-  get productConfigurator() {
-    return {
-      updateConfigurationMessage: {
-        waitingTime: messageWaitingTime,
-        hideWaitingTime: messageHideWaitingTime,
-      },
-    };
-  }
-}
 
 describe('ConfiguratorFormComponent', () => {
   beforeEach(async () => {
@@ -310,10 +300,6 @@ describe('ConfiguratorFormComponent', () => {
           provide: LaunchDialogService,
           useClass: MockLaunchDialogService,
         },
-        {
-          provide: ConfiguratorMessageConfig,
-          useClass: MockConfiguratorMessageConfig,
-        },
         ...provideMockFeatureToggles({
           productConfiguratorCPQContainer: false,
         }),
@@ -337,9 +323,6 @@ describe('ConfiguratorFormComponent', () => {
     featureToggles = TestBed.inject(MockFeatureTogglesController);
     featureToggles.set('productConfiguratorCPQContainer', false);
 
-    messageWaitingTime = 1000;
-    messageHideWaitingTime = 1000;
-
     configuratorGroupsService = TestBed.inject(ConfiguratorGroupsService);
 
     vi.spyOn(configuratorGroupsService, 'setGroupStatusVisited');
@@ -362,6 +345,7 @@ describe('ConfiguratorFormComponent', () => {
     vi.spyOn(configExpertModeService, 'setExpModeRequested');
 
     hasConfigurationConflictsObservable = of(false);
+    hasPendingChangesObservable = of(false);
 
     launchDialogService = TestBed.inject(LaunchDialogService);
     vi.spyOn(launchDialogService, 'openDialogAndSubscribe');
@@ -644,38 +628,34 @@ describe('ConfiguratorFormComponent', () => {
 
   describe('listenForConflictResolution()', () => {
     beforeEach(() => {
-      vi.useFakeTimers();
       routerStateObservable = of(mockRouterState);
     });
-    afterEach(() => {
-      vi.useRealTimers();
-    });
-    it('should raise message immediately when show and hide delays are equal', async () => {
+
+    it('should raise the message once conflicts are resolved and there are no pending changes', () => {
       hasConfigurationConflictsObservable = of(true, false);
+      hasPendingChangesObservable = of(false);
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(0);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 
-    it('should defer the message until the update message banner hide phase ends', async () => {
-      messageWaitingTime = 100;
-      messageHideWaitingTime = 500;
+    it('should defer the message until there are no more pending changes', () => {
+      const pendingChanges = new BehaviorSubject<boolean>(true);
       hasConfigurationConflictsObservable = of(true, false);
+      hasPendingChangesObservable = pendingChanges.asObservable();
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(499);
       expect(globalMessageService.add).not.toHaveBeenCalled();
-      await vi.advanceTimersByTimeAsync(1);
+
+      pendingChanges.next(false);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 
-    it('should not raise a message in case the configuration has no issues (as we skipped the first submission)', async () => {
+    it('should not raise a message in case the configuration has no issues (as we skipped the first submission)', () => {
       hasConfigurationConflictsObservable = of(false);
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(1000);
       expect(globalMessageService.add).toHaveBeenCalledTimes(0);
     });
 
-    it('should only emit on status changes', async () => {
+    it('should only emit on status changes', () => {
       hasConfigurationConflictsObservable = of(
         true,
         true,
@@ -685,11 +665,10 @@ describe('ConfiguratorFormComponent', () => {
         false
       );
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(0);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 
-    it('should emit on every status change from conflicting to non-conflicting', async () => {
+    it('should emit on every status change from conflicting to non-conflicting', () => {
       hasConfigurationConflictsObservable = of(
         false,
         true,
@@ -700,45 +679,7 @@ describe('ConfiguratorFormComponent', () => {
         false
       );
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(0);
       expect(globalMessageService.add).toHaveBeenCalledTimes(3);
-    });
-  });
-
-  describe('getConflictResolvedMessageDelay()', () => {
-    it('should use hideWaitingTime when it differs from waitingTime', () => {
-      messageWaitingTime = 100;
-      messageHideWaitingTime = 500;
-      createComponentWithoutData();
-      expect(component['getConflictResolvedMessageDelay']()).toBe(500);
-    });
-
-    it('should not defer when hideWaitingTime is not configured', () => {
-      messageWaitingTime = 100;
-      messageHideWaitingTime = undefined;
-      createComponentWithoutData();
-      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
-    });
-
-    it('should not defer when defaults apply and both delays are equal', () => {
-      messageWaitingTime = undefined;
-      messageHideWaitingTime = undefined;
-      createComponentWithoutData();
-      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
-    });
-
-    it('should not defer when show and hide delays are equal', () => {
-      messageWaitingTime = 1000;
-      messageHideWaitingTime = 1000;
-      createComponentWithoutData();
-      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
-    });
-
-    it('should not defer when waitingTime is greater than hideWaitingTime', () => {
-      messageWaitingTime = 500;
-      messageHideWaitingTime = 100;
-      createComponentWithoutData();
-      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
     });
   });
 

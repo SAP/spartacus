@@ -10,7 +10,6 @@ export const defaultConfiguratorMessageConfig: ConfiguratorMessageConfig = {
   productConfigurator: {
     updateConfigurationMessage: {
       waitingTime: 1000,
-      hideWaitingTime: 1000,
     },
   },
 };

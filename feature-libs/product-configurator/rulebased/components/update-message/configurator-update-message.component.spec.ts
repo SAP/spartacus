@@ -36,7 +36,6 @@ const owner: CommonConfigurator.Owner =
 
 const hasPendingChangesSubject = new BehaviorSubject<boolean>(false);
 let waitingTime: number | undefined = 1000;
-let hideWaitingTime: number | undefined;
 
 class MockConfiguratorCommonsService {
   hasPendingChanges(): Observable<boolean> {
@@ -49,7 +48,6 @@ class MockMessageConfig {
     return {
       updateConfigurationMessage: {
         waitingTime: waitingTime,
-        hideWaitingTime: hideWaitingTime,
       },
     };
   }
@@ -134,7 +132,6 @@ describe('ConfiguratorUpdateMessageComponent', () => {
 
     hasPendingChangesSubject.next(false);
     waitingTime = 1000;
-    hideWaitingTime = undefined;
     fixture = TestBed.createComponent(ConfiguratorUpdateMessageComponent);
     htmlElem = fixture.nativeElement;
     component = fixture.componentInstance;
@@ -213,7 +210,7 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     await vi.advanceTimersByTimeAsync(1000);
   });
 
-  it('should hide update banner after hide delay when pending changes become false', async () => {
+  it('should hide update banner immediately when pending changes become false', async () => {
     hasPendingChangesSubject.next(true);
     fixture.detectChanges();
     await vi.advanceTimersByTimeAsync(1000);
@@ -223,18 +220,6 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     );
 
     hasPendingChangesSubject.next(false);
-    fixture.detectChanges();
-    expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
-      1
-    );
-
-    await vi.advanceTimersByTimeAsync(999);
-    fixture.detectChanges();
-    expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
-      1
-    );
-
-    await vi.advanceTimersByTimeAsync(1);
     fixture.detectChanges();
     expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
       0
@@ -286,28 +271,5 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     expect(
       htmlElem.querySelectorAll('div.cx-update-msg.cx-pin-to-viewport').length
     ).toBe(1);
-  });
-
-  it('should use hideWaitingTime when configured', async () => {
-    hideWaitingTime = 500;
-    hasPendingChangesSubject.next(true);
-    fixture.detectChanges();
-    await vi.advanceTimersByTimeAsync(1000);
-    fixture.detectChanges();
-
-    hasPendingChangesSubject.next(false);
-    fixture.detectChanges();
-
-    await vi.advanceTimersByTimeAsync(499);
-    fixture.detectChanges();
-    expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
-      1
-    );
-
-    await vi.advanceTimersByTimeAsync(1);
-    fixture.detectChanges();
-    expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
-      0
-    );
   });
 });

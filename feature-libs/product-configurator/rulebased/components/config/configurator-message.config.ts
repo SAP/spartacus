@@ -7,16 +7,21 @@
 export interface ProductConfiguratorMessageConfig {
   updateConfigurationMessage?: {
     /**
-     * Milliseconds to wait after a background update starts before the update
-     * banner is shown. The banner appears only if the update is still in progress
-     * when this delay elapses.
+     * Debounce delay, in milliseconds, between the start of a background
+     * configuration update and the moment the "update in progress" banner
+     * becomes visible.
+     *
+     * The banner is intentionally not shown immediately: most updates complete
+     * within a few hundred milliseconds, and flashing a banner for every quick
+     * update would be distracting. Instead, when an update starts, a timer of
+     * `waitingTime` is armed, and the banner is shown only if the update is
+     * still in progress once the timer elapses. Updates that finish before then
+     * never show the banner at all.
+     *
+     * Once there are no more pending changes the banner is hidden immediately,
+     * so this value only governs the show delay, never the hide behavior.
      */
     waitingTime?: number;
-    /**
-     * Milliseconds to wait after a background update finishes before the update
-     * banner is hidden.
-     */
-    hideWaitingTime?: number;
   };
 }
 
