@@ -650,17 +650,19 @@ describe('ConfiguratorFormComponent', () => {
     afterEach(() => {
       vi.useRealTimers();
     });
-    it('should raise message in case a conflict has been resolved', async () => {
+    it('should raise message immediately when show and hide delays are equal', async () => {
       hasConfigurationConflictsObservable = of(true, false);
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(1000);
+      await vi.advanceTimersByTimeAsync(0);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 
-    it('should defer the message until the update message banner had its turn', async () => {
+    it('should defer the message until the update message banner hide phase ends', async () => {
+      messageWaitingTime = 100;
+      messageHideWaitingTime = 500;
       hasConfigurationConflictsObservable = of(true, false);
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(999);
+      await vi.advanceTimersByTimeAsync(499);
       expect(globalMessageService.add).not.toHaveBeenCalled();
       await vi.advanceTimersByTimeAsync(1);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
@@ -683,7 +685,7 @@ describe('ConfiguratorFormComponent', () => {
         false
       );
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(1000);
+      await vi.advanceTimersByTimeAsync(0);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 
@@ -698,31 +700,45 @@ describe('ConfiguratorFormComponent', () => {
         false
       );
       createComponentWithData();
-      await vi.advanceTimersByTimeAsync(1000);
+      await vi.advanceTimersByTimeAsync(0);
       expect(globalMessageService.add).toHaveBeenCalledTimes(3);
     });
   });
 
   describe('getConflictResolvedMessageDelay()', () => {
-    it('should use hideWaitingTime when configured', () => {
+    it('should use hideWaitingTime when it differs from waitingTime', () => {
       messageWaitingTime = 100;
       messageHideWaitingTime = 500;
       createComponentWithoutData();
       expect(component['getConflictResolvedMessageDelay']()).toBe(500);
     });
 
-    it('should fall back to waitingTime when hideWaitingTime is not configured', () => {
+    it('should not defer when hideWaitingTime is not configured', () => {
       messageWaitingTime = 100;
       messageHideWaitingTime = undefined;
       createComponentWithoutData();
-      expect(component['getConflictResolvedMessageDelay']()).toBe(100);
+      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
     });
 
-    it('should fall back to 1000ms when nothing is configured', () => {
+    it('should not defer when defaults apply and both delays are equal', () => {
       messageWaitingTime = undefined;
       messageHideWaitingTime = undefined;
       createComponentWithoutData();
-      expect(component['getConflictResolvedMessageDelay']()).toBe(1000);
+      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
+    });
+
+    it('should not defer when show and hide delays are equal', () => {
+      messageWaitingTime = 1000;
+      messageHideWaitingTime = 1000;
+      createComponentWithoutData();
+      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
+    });
+
+    it('should not defer when waitingTime is greater than hideWaitingTime', () => {
+      messageWaitingTime = 500;
+      messageHideWaitingTime = 100;
+      createComponentWithoutData();
+      expect(component['getConflictResolvedMessageDelay']()).toBe(0);
     });
   });
 
