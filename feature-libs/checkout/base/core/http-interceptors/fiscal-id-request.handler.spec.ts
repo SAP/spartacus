@@ -180,6 +180,15 @@ describe('FiscalIdRequestHandler', () => {
     { status: 500, url: '/cart/fiscalIds' },
     { status: 0, url: '/cart/fiscalIds' },
     { status: 401, url: '/cart/fiscalIds' },
+    { status: 404, url: '/cart/fiscalIds' },
+    { status: 404, url: '/cart/paymentdetails' },
+    { status: 404, url: '/cart/fiscalIds/another-resource' },
+    { status: 404 },
+    {
+      status: 404,
+      url: '/cart/paymentdetails',
+      error: { errors: [{ errorCode: 'fiscal.id.invalid.format' }] },
+    },
     {
       status: 400,
       url: '/cart/paymentdetails',

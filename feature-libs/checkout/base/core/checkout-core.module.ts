@@ -12,6 +12,7 @@ import { CheckoutDeliveryModesConnector } from './connectors/checkout-delivery-m
 import { CheckoutPaymentConnector } from './connectors/checkout-payment/checkout-payment.connector';
 import { CheckoutFiscalIdConnector } from './connectors/checkout-fiscal-id/checkout-fiscal-id.connector';
 import { FiscalIdRequestHandler } from './http-interceptors/fiscal-id-request.handler';
+import { FiscalIdNotFoundHandler } from './http-interceptors/fiscal-id-not-found.handler';
 import { CheckoutConnector } from './connectors/checkout/checkout.connector';
 import { facadeProviders } from './facade/facade-providers';
 import { CheckoutPageMetaResolver } from './services/checkout-page-meta.resolver';
@@ -23,6 +24,11 @@ import { CheckoutPageMetaResolver } from './services/checkout-page-meta.resolver
     {
       provide: HttpErrorHandler,
       useClass: FiscalIdRequestHandler,
+      multi: true,
+    },
+    {
+      provide: HttpErrorHandler,
+      useExisting: FiscalIdNotFoundHandler,
       multi: true,
     },
     CheckoutDeliveryAddressConnector,

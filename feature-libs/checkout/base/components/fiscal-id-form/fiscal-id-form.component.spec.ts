@@ -1,3 +1,11 @@
+import {
+  provideHttpClient,
+  withInterceptorsFromDi,
+} from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { translationChunksConfig, translationsEn } from '@spartacus/assets';
 import { ActiveCartFacade, Cart } from '@spartacus/cart/base/root';
@@ -7,15 +15,24 @@ import {
 } from '@spartacus/checkout/base/root';
 import {
   GlobalMessageService,
+  GlobalMessageType,
+  httpErrorInterceptors,
   I18NEXT_INSTANCE,
   I18nConfig,
   I18nextTranslationService,
+  LoggerService,
+  NotFoundHandler,
+  OccEndpointsService,
   TranslationService,
+  UnifiedInjector,
 } from '@spartacus/core';
 import { provideMockFeatureToggles } from '@spartacus/core/testing/mock-feature-toggles';
 import { createInstance, i18n } from 'i18next';
 import { BehaviorSubject, firstValueFrom, of, Subject, throwError } from 'rxjs';
 import { FiscalIdFormComponent } from './fiscal-id-form.component';
+import { FiscalIdRequestHandler } from '../../core/http-interceptors/fiscal-id-request.handler';
+import { FiscalIdNotFoundHandler } from '../../core/http-interceptors/fiscal-id-not-found.handler';
+import { OccCheckoutFiscalIdAdapter } from '../../occ/adapters/occ-checkout-fiscal-id.adapter';
 
 describe('FiscalIdFormComponent', () => {
   let fixture: ComponentFixture<FiscalIdFormComponent>;
@@ -48,6 +65,35 @@ describe('FiscalIdFormComponent', () => {
     await TestBed.configureTestingModule({
       imports: [FiscalIdFormComponent],
       providers: [
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+        ...httpErrorInterceptors,
+        FiscalIdRequestHandler,
+        FiscalIdNotFoundHandler,
+        OccCheckoutFiscalIdAdapter,
+        {
+          provide: OccEndpointsService,
+          useValue: { buildUrl: () => '/cart/fiscalIds' },
+        },
+        {
+          provide: LoggerService,
+          useValue: { debug: vi.fn(), error: vi.fn() },
+        },
+        {
+          provide: UnifiedInjector,
+          useFactory: (
+            fiscalId: FiscalIdRequestHandler,
+            fiscalIdNotFound: FiscalIdNotFoundHandler,
+            notFound: NotFoundHandler
+          ) => ({
+            getMulti: () => of([notFound, fiscalId, fiscalIdNotFound]),
+          }),
+          deps: [
+            FiscalIdRequestHandler,
+            FiscalIdNotFoundHandler,
+            NotFoundHandler,
+          ],
+        },
         { provide: I18NEXT_INSTANCE, useValue: i18next },
         { provide: TranslationService, useClass: I18nextTranslationService },
         {
@@ -68,6 +114,8 @@ describe('FiscalIdFormComponent', () => {
     host = fixture.nativeElement;
     fixture.detectChanges();
   });
+
+  afterEach(() => TestBed.inject(HttpTestingController).verify());
 
   it('prefills the full saved value and renders a single input without an information icon', () => {
     const input = host.querySelector('input');
@@ -102,6 +150,41 @@ describe('FiscalIdFormComponent', () => {
     expect(await firstValueFrom(component.submit())).toBe(true);
     expect(setFiscalId).toHaveBeenCalledWith('');
   });
+
+  it.each([
+    null,
+    { errors: [{ type: 'UnknownIdentifierError', message: 'Cart not found' }] },
+  ])(
+    'blocks checkout and displays one global fallback for a 404 without recognized validation errors: %j',
+    async (error) => {
+      const adapter = TestBed.inject(OccCheckoutFiscalIdAdapter);
+      setFiscalId.mockImplementation((value: string) =>
+        adapter.setFiscalId('current', 'cart', {
+          sapCountry: 'PT',
+          sapFiscalIdEntries: [{ sapValue: value }],
+        })
+      );
+      const notFound = vi.spyOn(TestBed.inject(NotFoundHandler), 'handleError');
+      component.control.setValue('987654321');
+      component.control.markAsDirty();
+      const result = firstValueFrom(component.submit());
+      TestBed.inject(HttpTestingController)
+        .expectOne('/cart/fiscalIds')
+        .flush(error, {
+          status: 404,
+          statusText: 'Not Found',
+        });
+      expect(await result).toBe(false);
+      expect(addMessage).toHaveBeenCalledExactlyOnceWith(
+        { key: 'fiscalId.errors.unknown' },
+        GlobalMessageType.MSG_TYPE_ERROR
+      );
+      expect(notFound).not.toHaveBeenCalled();
+      expect(component.control.value).toBe('987654321');
+      expect(component.control.errors).toBeNull();
+      expect(component.saving).toBe(false);
+    }
+  );
 
   it('submits a cleared optional value and keeps the input empty after Cart refresh', async () => {
     configuration.next({ enabled: true, required: false });
