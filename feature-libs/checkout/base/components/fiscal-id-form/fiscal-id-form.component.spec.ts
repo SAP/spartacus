@@ -103,6 +103,28 @@ describe('FiscalIdFormComponent', () => {
     expect(setFiscalId).toHaveBeenCalledWith('');
   });
 
+  it('submits a cleared optional value and keeps the input empty after Cart refresh', async () => {
+    configuration.next({ enabled: true, required: false });
+    const request = new Subject<void>();
+    setFiscalId.mockReturnValue(request);
+    const input = host.querySelector('input');
+    if (!input) throw new Error('Expected Fiscal ID input');
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    const result = firstValueFrom(component.submit());
+    fixture.detectChanges();
+    expect(setFiscalId).toHaveBeenCalledWith('');
+    expect(input.readOnly).toBe(true);
+    cart.next({ code: 'cart' });
+    request.next();
+    request.complete();
+    expect(await result).toBe(true);
+    fixture.detectChanges();
+    expect(input.value).toBe('');
+    expect(component.control.pristine).toBe(true);
+    expect(input.readOnly).toBe(false);
+  });
+
   it('preserves an edited value when unrelated Cart changes arrive', () => {
     component.control.setValue('987654321');
     component.control.markAsDirty();

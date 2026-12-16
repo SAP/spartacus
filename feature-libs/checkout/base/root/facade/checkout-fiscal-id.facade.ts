@@ -29,6 +29,6 @@ export interface CheckoutFiscalIdConfiguration {
 export abstract class CheckoutFiscalIdFacade {
   abstract getConfiguration(): Observable<CheckoutFiscalIdConfiguration>;
 
-  /** Saves the value and updates the cart before completing. */
+  /** Saves the value (or clears it with an optional empty value) and refreshes the cart before completing. */
   abstract setFiscalId(value: string): Observable<unknown>;
 }

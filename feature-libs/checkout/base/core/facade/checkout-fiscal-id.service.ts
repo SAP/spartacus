@@ -61,10 +61,10 @@ export class CheckoutFiscalIdService implements CheckoutFiscalIdFacade {
     return this.getConfiguration().pipe(
       take(1),
       switchMap((configuration) => {
-        if (!configuration.enabled || (!value && !configuration.required)) {
+        if (!configuration.enabled) {
           return of(undefined);
         }
-        if (!value) {
+        if (!value && configuration.required) {
           throw new Error('Fiscal ID is required.');
         }
         return combineLatest([
@@ -79,8 +79,9 @@ export class CheckoutFiscalIdService implements CheckoutFiscalIdFacade {
               throw new Error('Checkout conditions not met');
             }
             if (
+              value !== '' &&
               cart.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue ===
-              value
+                value
             ) {
               return of(undefined);
             }

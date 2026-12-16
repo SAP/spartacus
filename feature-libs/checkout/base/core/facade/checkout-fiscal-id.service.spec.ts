@@ -196,20 +196,100 @@ describe('CheckoutFiscalIdService', () => {
     );
   });
 
-  it('skips an unchanged value and preserves an existing optional value on empty input', async () => {
+  it('skips an unchanged non-empty value', async () => {
     cart.sapCustomerFiscalId = { sapFiscalIdEntries: [{ sapValue: '12345' }] };
     await firstValueFrom(service.setFiscalId('12345'));
+    expect(connector.setFiscalId).not.toHaveBeenCalled();
+    expect(multiCart.loadCart).not.toHaveBeenCalled();
+  });
+
+  it.each([FiscalIdMode.OPTIONAL_STRICT, FiscalIdMode.OPTIONAL_UNCHECKED])(
+    'sends an empty value in mode %s, even when no value or an empty value is already saved',
+    async (mode) => {
+      site.next({
+        baseStore: {
+          sapFiscalIdMode: mode,
+          sapFiscalIdRules: [
+            { sapCountry: 'PT', sapFiscalIdRuleEntries: [{ sapType: 'NIF' }] },
+          ],
+        },
+      });
+      for (const value of [undefined, '']) {
+        cart.sapCustomerFiscalId =
+          value === undefined
+            ? undefined
+            : {
+                sapFiscalIdEntries: [{ sapValue: value }],
+              };
+        await firstValueFrom(service.setFiscalId(''));
+      }
+      expect(connector.setFiscalId).toHaveBeenCalledTimes(2);
+      expect(connector.setFiscalId).toHaveBeenLastCalledWith(
+        'current',
+        'cart',
+        {
+          sapCountry: 'PT',
+          sapFiscalIdEntries: [{ sapValue: '', sapType: 'NIF' }],
+        }
+      );
+      expect(multiCart.loadCart).toHaveBeenCalledTimes(2);
+    }
+  );
+
+  it('waits for the refreshed Cart to confirm an optional value was removed', async () => {
     site.next({
       baseStore: {
         sapFiscalIdMode: FiscalIdMode.OPTIONAL_STRICT,
         sapFiscalIdRules: [{ sapCountry: 'PT' }],
       },
     });
-    await firstValueFrom(service.setFiscalId(''));
-    expect(connector.setFiscalId).not.toHaveBeenCalled();
-    expect(cart.sapCustomerFiscalId.sapFiscalIdEntries?.[0].sapValue).toBe(
+    cart.sapCustomerFiscalId = { sapFiscalIdEntries: [{ sapValue: '12345' }] };
+    multiCart.loadCart.mockImplementation(() => {
+      entity.next({ value: cart, loading: true });
+    });
+    let completed = false;
+    const result = firstValueFrom(service.setFiscalId('')).then(() => {
+      completed = true;
+    });
+    expect(connector.setFiscalId).toHaveBeenCalledWith('current', 'cart', {
+      sapCountry: 'PT',
+      sapFiscalIdEntries: [{ sapValue: '' }],
+    });
+    await Promise.resolve();
+    expect(completed).toBe(false);
+    expect(cart.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue).toBe(
       '12345'
     );
+    cart = { ...cart, sapCustomerFiscalId: undefined };
+    entity.next({ value: cart, loading: false, success: true });
+    await result;
+    expect(completed).toBe(true);
+    expect(cart.sapCustomerFiscalId).toBeUndefined();
+  });
+
+  it('keeps the saved value when an optional empty-value request fails', async () => {
+    site.next({
+      baseStore: { sapFiscalIdMode: FiscalIdMode.OPTIONAL_UNCHECKED },
+    });
+    cart.sapCustomerFiscalId = { sapFiscalIdEntries: [{ sapValue: '12345' }] };
+    connector.setFiscalId.mockReturnValue(throwError(() => ({ status: 400 })));
+    await expect(firstValueFrom(service.setFiscalId(''))).rejects.toEqual({
+      status: 400,
+    });
+    expect(connector.setFiscalId).toHaveBeenCalledWith('current', 'cart', {
+      sapFiscalIdEntries: [{ sapValue: '' }],
+    });
+    expect(multiCart.loadCart).not.toHaveBeenCalled();
+    expect(cart.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue).toBe(
+      '12345'
+    );
+  });
+
+  it('skips empty input when Fiscal ID is disabled', async () => {
+    site.next({ baseStore: { sapFiscalIdMode: FiscalIdMode.DISABLED } });
+    await firstValueFrom(service.setFiscalId(''));
+    expect(connector.setFiscalId).not.toHaveBeenCalled();
+    expect(multiCart.loadCart).not.toHaveBeenCalled();
   });
 
   it('rejects empty required input', async () => {

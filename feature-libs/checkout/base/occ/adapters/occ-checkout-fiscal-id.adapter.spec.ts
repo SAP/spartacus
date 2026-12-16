@@ -30,12 +30,17 @@ describe('OccCheckoutFiscalIdAdapter', () => {
     http = TestBed.inject(HttpTestingController);
   });
   afterEach(() => http.verify());
-  it.each(['PT', undefined])(
-    'sends PUT with country %s and accepts an empty 204 response',
-    async (sapCountry) => {
+  it.each([
+    { sapCountry: 'PT', sapValue: '12345' },
+    { sapCountry: undefined, sapValue: '12345' },
+    { sapCountry: 'PT', sapValue: '' },
+    { sapCountry: undefined, sapValue: '' },
+  ])(
+    'sends PUT with country $sapCountry and value "$sapValue" and accepts an empty 204 response',
+    async ({ sapCountry, sapValue }) => {
       const payload = {
         ...(sapCountry ? { sapCountry } : {}),
-        sapFiscalIdEntries: [{ sapValue: '12345' }],
+        sapFiscalIdEntries: [{ sapValue }],
       };
       const result = firstValueFrom(
         adapter.setFiscalId('anonymous', 'guid', payload)
