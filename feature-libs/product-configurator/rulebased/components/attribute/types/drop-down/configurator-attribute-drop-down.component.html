@@ -15,68 +15,170 @@
               }
       }}
     </label>
-    <div class="cx-value-label-pair">
-      <select
-        id="{{ createAttributeIdForConfigurator(attribute) }}"
-        class="form-control"
-        [ngClass]="{
-          'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
-        }"
-        [formControl]="attributeDropDownForm"
-        [cxFocus]="{ key: attribute.name }"
-        (change)="onSelect(attributeDropDownForm.value)"
-        [attr.aria-describedby]="createAttributeUiKey('label', attribute.name)"
+    <ng-container *ngIf="{ selected: getSelectedValue() } as ctx">
+      <div class="cx-value-label-pair">
+        <ng-container *cxFeature="'productConfiguratorDropDownList'">
+          <div class="cx-dropdown">
+            <button
+              #dropdownTrigger
+              cdkOverlayOrigin
+              #trigger="cdkOverlayOrigin"
+              type="button"
+              id="{{ createAttributeIdForConfigurator(attribute) }}"
+              class="form-control cx-trigger"
+              [ngClass]="{
+                'cx-required-error-msg': (showRequiredErrorMessage$ | async),
+              }"
+              [attr.aria-expanded]="isOpen"
+              [attr.aria-controls]="isOpen ? getListboxId() : null"
+              [attr.aria-label]="getSelectedValueAriaLabel(changedPrices)"
+              [attr.data-selected-value-code]="ctx.selected?.valueCode ?? null"
+              [attr.aria-describedby]="getAttributeLabelId()"
+              aria-haspopup="listbox"
+              (click)="toggle()"
+              (keydown)="onTriggerKeydown($event)"
+              [cxFocus]="{ key: attribute.name }"
+            >
+              <span class="cx-selected-label">{{
+                getOptionLabel(ctx.selected)
+              }}</span>
+            </button>
+            <!-- Announces asynchronously changed prices of the selected value -->
+            <span
+              *ngIf="listenForPriceChanges"
+              class="cx-visually-hidden"
+              aria-live="polite"
+              aria-atomic="true"
+              >{{ getSelectedValueAriaLabel(changedPrices) }}</span
+            >
+            <ng-template
+              cdkConnectedOverlay
+              [cdkConnectedOverlayOrigin]="trigger"
+              [cdkConnectedOverlayOpen]="isOpen"
+              [cdkConnectedOverlayPositions]="overlayPositions"
+              [cdkConnectedOverlayViewportMargin]="overlayViewportMargin"
+              cdkConnectedOverlayMatchWidth
+              cdkConnectedOverlayUsePopover="inline"
+              [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+              cdkConnectedOverlayPanelClass="cx-overlay-pane"
+              (overlayOutsideClick)="onOutsideClick()"
+              (detach)="close()"
+              (overlayKeydown)="onOverlayKeydown($event)"
+            >
+              <ul
+                cdkListbox
+                cdkListboxUseActiveDescendant
+                [id]="getListboxId()"
+                [attr.aria-labelledby]="getAttributeLabelId()"
+                class="cx-panel"
+                [class.cx-panel-arrow-nav]="panelArrowKeyNavigation"
+                [cdkListboxValue]="value"
+                (cdkListboxValueChange)="onValueChange($event)"
+                (keydown)="onPanelKeydown($event)"
+                (pointerdown)="onPanelPointerDown()"
+              >
+                <li
+                  *ngFor="let item of attribute.values"
+                  [cdkOption]="item.valueCode"
+                  [cdkOptionTypeaheadLabel]="item.valueDisplay ?? null"
+                  [attr.aria-label]="getOptionAriaLabel(item, changedPrices)"
+                  [attr.data-value-code]="item.valueCode"
+                  (click)="onOptionClick()"
+                  class="cx-option"
+                >
+                  <span class="cx-option-label">{{
+                    getOptionLabel(item)
+                  }}</span>
+                  <span
+                    *ngIf="getOptionPriceDisplay(item, changedPrices) as price"
+                    class="cx-option-price"
+                    aria-hidden="true"
+                    >{{ price }}</span
+                  >
+                </li>
+              </ul>
+            </ng-template>
+          </div>
+          <cx-configurator-show-more
+            *ngIf="ctx.selected?.description as description"
+            [text]="description"
+            [textSize]="getValueDescriptionLength()"
+            [productName]="getOptionLabel(ctx.selected)"
+            [tabIndex]="0"
+            [attributeLabel]="attribute.label"
+            [valueLabel]="ctx.selected?.valueDisplay"
+          />
+        </ng-container>
+        <ng-container *cxFeature="'!productConfiguratorDropDownList'">
+          <select
+            id="{{ createAttributeIdForConfigurator(attribute) }}"
+            class="form-control"
+            [ngClass]="{
+              'cx-required-error-msg ': (showRequiredErrorMessage$ | async),
+            }"
+            [formControl]="attributeDropDownForm"
+            [cxFocus]="{ key: attribute.name }"
+            (change)="onSelect(attributeDropDownForm.value)"
+            [attr.aria-describedby]="
+              createAttributeUiKey('label', attribute.name)
+            "
+          >
+            <option
+              *ngFor="let item of attribute.values"
+              [selected]="item.selected"
+              [label]="
+                getLabel(
+                  expMode,
+                  item.valueDisplay,
+                  item.valueCode,
+                  enrichValueWithPrice(item, changedPrices)
+                )
+              "
+              [attr.aria-label]="getAriaLabel(item, attribute)"
+              [value]="item.valueCode"
+            >
+              {{
+                getLabel(
+                  expMode,
+                  item.valueDisplay,
+                  item.valueCode,
+                  enrichValueWithPrice(item, changedPrices)
+                )
+              }}
+            </option>
+          </select>
+          <cx-configurator-show-more
+            *ngIf="getSelectedValueDescription()"
+            [text]="getSelectedValueDescription()"
+            [textSize]="getValueDescriptionLength()"
+            [productName]="
+              getLabel(
+                expMode,
+                ctx.selected?.valueDisplay,
+                ctx.selected?.valueCode,
+                ctx.selected
+              )
+            "
+            [tabIndex]="0"
+            [attributeLabel]="attribute.label"
+            [valueLabel]="ctx.selected?.valueDisplay"
+          />
+        </ng-container>
+      </div>
+      <div
+        *ngIf="!withQuantity && ctx.selected"
+        class="cx-value-price"
+        [attr.aria-hidden]="isDropDownListEnabled() ? 'true' : null"
       >
-        <option
-          *ngFor="let item of attribute.values"
-          [selected]="item.selected"
-          [label]="
-            getLabel(
-              expMode,
-              item.valueDisplay,
-              item.valueCode,
-              enrichValueWithPrice(item, changedPrices)
+        <cx-configurator-price
+          [formula]="
+            extractValuePriceFormulaParameters(
+              enrichValueWithPrice(ctx.selected, changedPrices)
             )
           "
-          [attr.aria-label]="getAriaLabel(item, attribute)"
-          [value]="item.valueCode"
-        >
-          {{
-            getLabel(
-              expMode,
-              item.valueDisplay,
-              item.valueCode,
-              enrichValueWithPrice(item, changedPrices)
-            )
-          }}
-        </option>
-      </select>
-      <cx-configurator-show-more
-        *ngIf="getSelectedValueDescription()"
-        [text]="getSelectedValueDescription()"
-        [textSize]="getValueDescriptionLength()"
-        [productName]="
-          getLabel(
-            expMode,
-            getSelectedValue()?.valueDisplay,
-            getSelectedValue()?.valueCode,
-            getSelectedValue()
-          )
-        "
-        [tabIndex]="0"
-        [attributeLabel]="attribute.label"
-        [valueLabel]="getSelectedValue()?.valueDisplay"
-      />
-    </div>
-    <div *ngIf="!withQuantity && getSelectedValue()" class="cx-value-price">
-      <cx-configurator-price
-        [formula]="
-          extractValuePriceFormulaParameters(
-            enrichValueWithPrice(getSelectedValue(), changedPrices)
-          )
-        "
-      />
-    </div>
+        />
+      </div>
+    </ng-container>
   </div>
   <div *ngIf="withQuantity" class="cx-attribute-level-quantity-price">
     <cx-configurator-attribute-quantity
