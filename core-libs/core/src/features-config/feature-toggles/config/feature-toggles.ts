@@ -782,8 +782,13 @@ export interface FeatureTogglesInterface {
 
   /**
    * When enabled, the rule-based configurator drop-down attribute uses
-   * a custom listbox (Angular CDK `CdkListbox`) with flex layout and
-   * right-aligned option prices instead of the native `<select>` element.
+   * a custom drop-down list instead of the native `<select>` element:
+   * a trigger button that opens an Angular CDK listbox (`CdkListbox`) in a
+   * CDK connected overlay (`cdkConnectedOverlay`, rendered as inline popover).
+   * Options show right-aligned price surcharges; the trigger's accessible name
+   * includes the price of the selected value.
+   *
+   * Requires `@angular/cdk` as peer dependency of `@spartacus/product-configurator`.
    *
    * Affects: `ConfiguratorAttributeDropDownComponent`
    */

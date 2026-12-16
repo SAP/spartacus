@@ -28,7 +28,7 @@ const pdpQuantityStepperSelector =
 
 const variantCarouselSelector = '.cx-variant-carousel-container';
 
-const dropdownSelector = 'cx-trigger';
+const dropdownTriggerSelector = 'cx-trigger';
 
 /**
  * ui types
@@ -364,7 +364,7 @@ export function selectDropDownAttributeValue(
       cy.get(`select#${attributeId}`).select(valueName);
       return;
     }
-    cy.get(`#${attributeId}.${dropdownSelector}`).click();
+    cy.get(`#${attributeId}.${dropdownTriggerSelector}`).click();
     // Only one panel is open at a time. Query it via its pane class so the lookup works
     // both for the inline popover (next to the trigger) and the overlay-container fallback.
     cy.get(`.cx-overlay-pane .cx-panel li[data-value-code="${valueName}"]`)
@@ -388,7 +388,7 @@ export function checkDropDownValueSelected(
       cy.get(`select#${attributeId}`).should('have.value', valueName);
       return;
     }
-    cy.get(`#${attributeId}.${dropdownSelector}`).should(
+    cy.get(`#${attributeId}.${dropdownTriggerSelector}`).should(
       'have.attr',
       'data-selected-value-code',
       valueName

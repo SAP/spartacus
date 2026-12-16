@@ -13,8 +13,9 @@ import {
   CdkConnectedOverlay,
   CdkOverlayOrigin,
   ConnectedPosition,
-  Overlay,
+  createRepositionScrollStrategy,
   ScrollStrategy,
+  STANDARD_DROPDOWN_BELOW_POSITIONS,
 } from '@angular/cdk/overlay';
 import {
   afterNextRender,
@@ -104,7 +105,8 @@ export class ConfiguratorAttributeDropDownComponent
 
   /**
    * When true, the CDK active list option shows Spartacus visual focus (keyboard use).
-   * Enabled when the panel is opened via Enter/Space on the trigger or after ArrowUp/ArrowDown in the list.
+   * Enabled when the panel is opened via the keyboard or after any keyboard navigation in the list
+   * (arrow keys, Home/End, typeahead); disabled again on pointer use.
    */
   panelArrowKeyNavigation = false;
 
@@ -112,13 +114,14 @@ export class ConfiguratorAttributeDropDownComponent
   private openPanelViaKeyboard = false;
 
   /**
-   * Preferred (below) and fallback (above) positions for the CDK overlay panel.
-   * The flexible position strategy flips automatically when there is no room below.
+   * Positions for the CDK overlay panel: below the trigger, with fallbacks above
+   * and end-aligned. The flexible position strategy picks the first one that fits.
    */
-  readonly overlayPositions: ConnectedPosition[] = [
-    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
-    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
-  ];
+  readonly overlayPositions: ConnectedPosition[] =
+    STANDARD_DROPDOWN_BELOW_POSITIONS;
+
+  /** Minimum distance (px) the panel keeps to the viewport edges. */
+  readonly overlayViewportMargin = 8;
 
   @ViewChild('dropdownTrigger')
   protected dropdownTriggerRef?: ElementRef<HTMLButtonElement>;
@@ -134,7 +137,6 @@ export class ConfiguratorAttributeDropDownComponent
   protected dropdownOptions?: QueryList<CdkOption<string>>;
 
   protected readonly injector = inject(Injector);
-  protected readonly overlay = inject(Overlay);
   private readonly featureToggles = inject(FeatureToggles);
 
   /**
@@ -147,9 +149,30 @@ export class ConfiguratorAttributeDropDownComponent
     return !!this.featureToggles.productConfiguratorDropDownList;
   }
 
-  /** Repositions the panel when the page scrolls; keeps it open like a native select. */
+  /**
+   * Repositions the panel when the page scrolls and closes it once the trigger
+   * is scrolled out of view, so that the panel never floats detached from it.
+   */
   protected readonly scrollStrategy: ScrollStrategy =
-    this.overlay.scrollStrategies.reposition();
+    createRepositionScrollStrategy(this.injector, { autoClose: true });
+
+  /**
+   * Returns the id of the listbox panel, referenced by the trigger's `aria-controls`.
+   *
+   * @returns Listbox element id
+   */
+  getListboxId(): string {
+    return this.createAttributeUiKey('listbox', this.attribute.name);
+  }
+
+  /**
+   * Returns the id of the attribute label, used as accessible name of the listbox.
+   *
+   * @returns Attribute label element id
+   */
+  getAttributeLabelId(): string {
+    return this.createAttributeUiKey('label', this.attribute.name);
+  }
 
   constructor(
     protected quantityService: ConfiguratorAttributeQuantityService,
@@ -209,9 +232,11 @@ export class ConfiguratorAttributeDropDownComponent
 
   /**
    * Closes the custom drop-down panel.
-   * `Escape` is handled by `cdkConnectedOverlay` itself, which emits `detach`.
+   * `Escape` and scrolling the trigger out of view are handled by `cdkConnectedOverlay`
+   * itself, which emits `detach`.
    *
-   * @param restoreFocus - Whether focus is moved back to the trigger button (default `true`)
+   * @param restoreFocus - Whether focus is moved back to the trigger button (default `true`).
+   * The page is not scrolled when focus is restored, e.g. if the trigger was scrolled out of view.
    */
   close(restoreFocus = true): void {
     if (!this.isOpen) {
@@ -221,8 +246,19 @@ export class ConfiguratorAttributeDropDownComponent
     this.panelArrowKeyNavigation = false;
 
     if (restoreFocus) {
-      queueMicrotask(() => this.dropdownTrigger?.focus());
+      queueMicrotask(() =>
+        this.dropdownTrigger?.focus({ preventScroll: true })
+      );
     }
+  }
+
+  /**
+   * Closes the panel on a click outside of it. Focus is not restored to the trigger,
+   * so that it stays on the element the user clicked.
+   * Clicks on the trigger itself are excluded by the CDK and handled by {@link toggle}.
+   */
+  onOutsideClick(): void {
+    this.close(false);
   }
 
   /**
@@ -257,23 +293,33 @@ export class ConfiguratorAttributeDropDownComponent
   }
 
   /**
-   * Records keyboard activation on the trigger so open-via-Enter/Space shows the active-option ring.
+   * Handles keyboard activation on the trigger.
+   * `Enter`/`Space` open the panel via the ensuing click event; `ArrowDown`/`ArrowUp`
+   * (also with `Alt`) open it directly, like a native select.
+   * In both cases the panel opens in keyboard mode, showing the active-option ring.
    */
   onTriggerKeydown(event: KeyboardEvent): void {
     if (event.key === 'Enter' || event.key === ' ') {
       this.openPanelViaKeyboard = true;
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (!this.isOpen) {
+        this.openPanelViaKeyboard = true;
+        this.toggle();
+      }
     }
   }
 
   /**
-   * Enables the active-option focus ring after vertical listbox keyboard navigation
-   * and closes the panel when `Enter`/`Space` confirms the already selected option.
+   * Enables the active-option focus ring on keyboard use inside the listbox
+   * (arrow keys, Home/End, typeahead) and closes the panel when `Enter`/`Space`
+   * confirms the already selected option.
    */
   onPanelKeydown(event: KeyboardEvent): void {
-    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-      this.panelArrowKeyNavigation = true;
-    } else if (event.key === 'Enter' || event.key === ' ') {
+    if (event.key === 'Enter' || event.key === ' ') {
       this.closeIfActiveOptionSelected();
+    } else if (event.key !== 'Tab' && event.key !== 'Escape') {
+      this.panelArrowKeyNavigation = true;
     }
   }
 

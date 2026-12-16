@@ -30,12 +30,10 @@
                 'cx-required-error-msg': (showRequiredErrorMessage$ | async),
               }"
               [attr.aria-expanded]="isOpen"
+              [attr.aria-controls]="isOpen ? getListboxId() : null"
               [attr.aria-label]="getSelectedValueAriaLabel(changedPrices)"
-              [attr.aria-live]="listenForPriceChanges ? 'polite' : null"
               [attr.data-selected-value-code]="ctx.selected?.valueCode ?? null"
-              [attr.aria-describedby]="
-                createAttributeUiKey('label', attribute.name)
-              "
+              [attr.aria-describedby]="getAttributeLabelId()"
               aria-haspopup="listbox"
               (click)="toggle()"
               (keydown)="onTriggerKeydown($event)"
@@ -45,24 +43,33 @@
                 getOptionLabel(ctx.selected)
               }}</span>
             </button>
+            <!-- Announces asynchronously changed prices of the selected value -->
+            <span
+              *ngIf="listenForPriceChanges"
+              class="cx-visually-hidden"
+              aria-live="polite"
+              aria-atomic="true"
+              >{{ getSelectedValueAriaLabel(changedPrices) }}</span
+            >
             <ng-template
               cdkConnectedOverlay
               [cdkConnectedOverlayOrigin]="trigger"
               [cdkConnectedOverlayOpen]="isOpen"
               [cdkConnectedOverlayPositions]="overlayPositions"
+              [cdkConnectedOverlayViewportMargin]="overlayViewportMargin"
               cdkConnectedOverlayMatchWidth
               cdkConnectedOverlayUsePopover="inline"
               [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
               cdkConnectedOverlayPanelClass="cx-overlay-pane"
-              [cdkConnectedOverlayHasBackdrop]="true"
-              cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
-              (backdropClick)="close()"
+              (overlayOutsideClick)="onOutsideClick()"
               (detach)="close()"
               (overlayKeydown)="onOverlayKeydown($event)"
             >
               <ul
                 cdkListbox
                 cdkListboxUseActiveDescendant
+                [id]="getListboxId()"
+                [attr.aria-labelledby]="getAttributeLabelId()"
                 class="cx-panel"
                 [class.cx-panel-arrow-nav]="panelArrowKeyNavigation"
                 [cdkListboxValue]="value"

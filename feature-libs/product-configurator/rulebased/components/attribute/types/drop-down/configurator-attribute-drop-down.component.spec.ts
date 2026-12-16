@@ -6,6 +6,7 @@ import {
   Output,
 } from '@angular/core';
 import { ListboxValueChangeEvent } from '@angular/cdk/listbox';
+import { STANDARD_DROPDOWN_BELOW_POSITIONS } from '@angular/cdk/overlay';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -619,6 +620,57 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       expect(component.isOpen).toBe(true);
     });
 
+    it('should open the panel on ArrowUp and Alt+ArrowDown on the trigger', () => {
+      component.onTriggerKeydown(
+        new KeyboardEvent('keydown', { key: 'ArrowUp' })
+      );
+      expect(component.isOpen).toBe(true);
+      expect(component.panelArrowKeyNavigation).toBe(true);
+      component.close();
+      component.onTriggerKeydown(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true })
+      );
+      expect(component.isOpen).toBe(true);
+    });
+
+    it('should not toggle an open panel on ArrowDown on the trigger', () => {
+      component.isOpen = true;
+      const toggleSpy = vi.spyOn(component, 'toggle');
+      component.onTriggerKeydown(
+        new KeyboardEvent('keydown', { key: 'ArrowDown' })
+      );
+      expect(toggleSpy).not.toHaveBeenCalled();
+      expect(component.isOpen).toBe(true);
+    });
+
+    it('should enable panel keyboard styling on Home, End and typeahead', () => {
+      ['Home', 'End', 'v'].forEach((key) => {
+        component.panelArrowKeyNavigation = false;
+        component.onPanelKeydown(new KeyboardEvent('keydown', { key }));
+        expect(component.panelArrowKeyNavigation).toBe(true);
+      });
+    });
+
+    it('should not enable panel keyboard styling on Tab and Escape', () => {
+      ['Tab', 'Escape'].forEach((key) => {
+        component.panelArrowKeyNavigation = false;
+        component.onPanelKeydown(new KeyboardEvent('keydown', { key }));
+        expect(component.panelArrowKeyNavigation).toBe(false);
+      });
+    });
+
+    it('should close without restoring focus on outside click', () => {
+      const closeSpy = vi.spyOn(component, 'close');
+      component.onOutsideClick();
+      expect(closeSpy).toHaveBeenCalledWith(false);
+    });
+
+    it('should use the standard CDK drop-down positions', () => {
+      expect(component.overlayPositions).toBe(
+        STANDARD_DROPDOWN_BELOW_POSITIONS
+      );
+    });
+
     it('should disable panel arrow-key styling on pointer use', () => {
       component.panelArrowKeyNavigation = true;
       component.onPanelPointerDown();
@@ -999,22 +1051,104 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         expect(component.isOpen).toBe(true);
       });
 
-      it('should show backdrop when dropdown is open', () => {
+      it('should not render a backdrop when dropdown is open', () => {
         component.toggle();
         fixture.detectChanges();
-        CommonConfiguratorTestUtilsService.expectElementPresent(
+        CommonConfiguratorTestUtilsService.expectElementNotPresent(
           expect,
-          htmlElem,
+          document.body,
           '.cdk-overlay-backdrop'
         );
       });
 
-      it('should hide dropdown panel after closing', () => {
+      it('should close the panel on a click outside of it without restoring focus', async () => {
+        const trigger = getTriggerWithFocusSpy();
+        trigger.click();
+        fixture.detectChanges();
+        expect(component.isOpen).toBe(true);
+        document.body.dispatchEvent(
+          new MouseEvent('pointerdown', { bubbles: true })
+        );
+        document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        fixture.detectChanges();
+        await Promise.resolve();
+        expect(component.isOpen).toBe(false);
+        CommonConfiguratorTestUtilsService.expectElementNotPresent(
+          expect,
+          htmlElem,
+          '.cx-panel'
+        );
+        expect(trigger.focus).not.toHaveBeenCalled();
+      });
+
+      it('should restore focus without scrolling the page', async () => {
+        const trigger = getTriggerWithFocusSpy();
+        component.isOpen = true;
+        component.close();
+        await Promise.resolve();
+        expect(trigger.focus).toHaveBeenCalledWith({ preventScroll: true });
+      });
+
+      it('should reference the listbox via aria-controls only while open', () => {
+        fixture.detectChanges();
+        const trigger = htmlElem.querySelector('button.cx-trigger');
+        expect(trigger?.hasAttribute('aria-controls')).toBe(false);
+        trigger?.dispatchEvent(new MouseEvent('click'));
+        fixture.detectChanges();
+        const listbox = htmlElem.querySelector('.cx-panel');
+        expect(listbox?.id).toBe(component.getListboxId());
+        expect(trigger?.getAttribute('aria-controls')).toBe(listbox?.id);
+      });
+
+      it('should label the listbox with the attribute label', () => {
         component.toggle();
         fixture.detectChanges();
-        htmlElem.querySelector<HTMLElement>('.cdk-overlay-backdrop')?.click();
+        expect(
+          htmlElem.querySelector('.cx-panel')?.getAttribute('aria-labelledby')
+        ).toBe(component.getAttributeLabelId());
+      });
+
+      it('should not set aria-live on the trigger', () => {
+        component.listenForPriceChanges = true;
+        fixture.detectChanges();
+        expect(
+          htmlElem.querySelector('button.cx-trigger')?.hasAttribute('aria-live')
+        ).toBe(false);
+      });
+
+      it('should render a live region with the selected value when listening for price changes', () => {
+        component.listenForPriceChanges = true;
+        fixture.detectChanges();
+        const liveRegion = htmlElem.querySelector(
+          '.cx-dropdown [aria-live="polite"]'
+        );
+        expect(liveRegion?.textContent?.trim()).toBe(
+          component.getSelectedValueAriaLabel({})
+        );
+      });
+
+      it('should not render a live region when not listening for price changes', () => {
+        component.listenForPriceChanges = false;
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
+          expect,
+          htmlElem,
+          '.cx-dropdown [aria-live]'
+        );
+      });
+
+      it('should open the panel in keyboard mode on ArrowDown on the trigger', () => {
+        fixture.detectChanges();
+        const event = new KeyboardEvent('keydown', {
+          key: 'ArrowDown',
+          cancelable: true,
+        });
+        htmlElem.querySelector('button.cx-trigger')?.dispatchEvent(event);
+        fixture.detectChanges();
+        expect(event.defaultPrevented).toBe(true);
+        expect(component.isOpen).toBe(true);
+        expect(component.panelArrowKeyNavigation).toBe(true);
+        CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
           htmlElem,
           '.cx-panel'
