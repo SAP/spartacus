@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
   AuthActions,
@@ -14,11 +14,13 @@ import {
   OCC_USER_ID_ANONYMOUS,
   OCC_USER_ID_CURRENT,
   UserIdService,
+  WindowRef,
 } from '@spartacus/core';
 
 import { UserAccountFacade } from '@spartacus/user/account/root';
 import { combineLatest, Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { ASM_ENABLED_LOCAL_STORAGE_KEY } from '../asm-constants';
 import { AsmAuthStorageService, TokenTarget } from './asm-auth-storage.service';
 
 /**
@@ -29,6 +31,8 @@ import { AsmAuthStorageService, TokenTarget } from './asm-auth-storage.service';
   providedIn: 'root',
 })
 export class CsAgentAuthService {
+  protected winRef = inject(WindowRef);
+
   constructor(
     protected authService: AuthService,
     protected authStorageService: AsmAuthStorageService,
@@ -120,7 +124,7 @@ export class CsAgentAuthService {
       }
 
       this.authStorageService.switchTokenTargetToCSAgent();
-      await this.oAuthLibWrapperService.initLoginFlow();
+      this.oAuthLibWrapperService.initLoginFlow();
     } catch {
       this.authStorageService.switchTokenTargetToUser();
     }
@@ -193,6 +197,10 @@ export class CsAgentAuthService {
       .unsubscribe();
 
     await this.oAuthLibWrapperService.revokeAndLogout();
+
+    this.winRef.localStorage?.removeItem(ASM_ENABLED_LOCAL_STORAGE_KEY);
+    this.oAuthLibWrapperService.refreshAuthConfig();
+    this.authService.updateIsUsingASMClient(false);
 
     this.store.dispatch({ type: '[Auth] Logout Customer Support Agent' });
     this.authStorageService.setTokenTarget(TokenTarget.User);

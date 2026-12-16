@@ -17,6 +17,7 @@ import {
   AsmEnablerService,
   AsmSessionCreationOptions,
   AsmUi,
+  CLOSE_DIALOG_REASON,
   CsAgentAuthService,
   CustomerListColumnActionType,
 } from '@spartacus/asm/root';
@@ -191,6 +192,8 @@ class MockAsmService implements Partial<AsmService> {
   createAsmSessionEvent(_option: AsmSessionCreationOptions): void {}
 
   customerSearch(_searchTerm: unknown): void {}
+
+  updateAsmUiState(_asmUi: AsmUi): void {}
 }
 
 const mockAsmUi: AsmUi = {
@@ -335,18 +338,63 @@ describe('AsmMainUiComponent', () => {
     ).toHaveBeenCalled();
   });
 
-  it('should call logoutCustomerSupportAgentAndCustomer() on agent logout', () => {
+  it('should hide ASM without changing auth configuration when Exit ASM is clicked', () => {
+    vi.spyOn(
+      csAgentAuthService,
+      'isCustomerSupportAgentLoggedIn'
+    ).mockReturnValue(of(true));
     fixture.detectChanges();
     vi.spyOn(
       asmComponentService,
       'logoutCustomerSupportAgentAndCustomer'
     ).mockImplementation(() => {});
+    vi.spyOn(asmComponentService, 'unload');
+    const oAuthLibWrapperService = TestBed.inject(OAuthLibWrapperService);
+    vi.spyOn(oAuthLibWrapperService, 'refreshAuthConfig');
+    vi.spyOn(authService, 'updateIsUsingASMClient');
 
-    component.logout();
+    fixture.debugElement
+      .query(By.css('button.logout'))
+      .triggerEventHandler('click', null);
+    fixture.detectChanges();
 
     expect(
       asmComponentService.logoutCustomerSupportAgentAndCustomer
     ).toHaveBeenCalled();
+    expect(fixture.debugElement.classes['hidden']).toBe(true);
+    expect(asmComponentService.unload).not.toHaveBeenCalled();
+    expect(oAuthLibWrapperService.refreshAuthConfig).not.toHaveBeenCalled();
+    expect(authService.updateIsUsingASMClient).not.toHaveBeenCalled();
+  });
+
+  it('should logout and hide ASM without calling hideUi on a forbidden ASM state', () => {
+    vi.spyOn(asmService, 'getAsmUiState').mockReturnValue(
+      of({ status: component.forbiddenResponseStatus })
+    );
+    vi.spyOn(asmService, 'updateAsmUiState');
+    vi.spyOn(component, 'logout');
+    vi.spyOn(component, 'hideUi');
+
+    fixture.detectChanges();
+
+    expect(component.logout).toHaveBeenCalledTimes(1);
+    expect(component.disabled).toBe(true);
+    expect(component.hideUi).not.toHaveBeenCalled();
+    expect(asmService.updateAsmUiState).toHaveBeenCalledWith({
+      status: undefined,
+    });
+  });
+
+  it('should logout and hide ASM without calling hideUi when a dialog returns forbidden', () => {
+    fixture.detectChanges();
+    vi.spyOn(component, 'logout');
+    vi.spyOn(component, 'hideUi');
+
+    dialogClose$.next(CLOSE_DIALOG_REASON.FORBIDDEN);
+
+    expect(component.logout).toHaveBeenCalledTimes(1);
+    expect(component.disabled).toBe(true);
+    expect(component.hideUi).not.toHaveBeenCalled();
   });
 
   it('should call authService.startCustomerEmulationSession() and asmService.createAsmSessionEvent() when startCustomerEmulationSession() is called', () => {
@@ -445,7 +493,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-customer-selection'))).toBeTruthy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
     expect(el.query(By.css('cx-customer-emulation'))).toBeFalsy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should not display the customer selection state when an agent is signed in and when the collapse state is true', () => {
@@ -464,7 +512,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-customer-selection'))).toBeFalsy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
     expect(el.query(By.css('cx-customer-emulation'))).toBeFalsy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should display customer emulation state when a customer is signed in and when the collapse state is false', () => {
@@ -482,7 +530,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-csagent-login-form'))).toBeFalsy();
     expect(el.query(By.css('cx-customer-selection'))).toBeFalsy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should not display customer emulation state when a customer is signed in and when the collapse state is true', () => {
@@ -503,7 +551,7 @@ describe('AsmMainUiComponent', () => {
     expect(el.query(By.css('cx-csagent-login-form'))).toBeFalsy();
     expect(el.query(By.css('cx-customer-selection'))).toBeFalsy();
     expect(el.query(By.css('cx-asm-session-timer'))).toBeTruthy();
-    expect(el.query(By.css('button[title="asm.logout"]'))).toBeTruthy();
+    expect(el.query(By.css('button[title="asm.exitAsm"]'))).toBeTruthy();
   });
 
   it('should redirect to home when starting a customer emulation session.', () => {

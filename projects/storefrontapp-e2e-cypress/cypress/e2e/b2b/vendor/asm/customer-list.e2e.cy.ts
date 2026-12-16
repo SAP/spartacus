@@ -70,8 +70,8 @@ context('Assisted Service Module', () => {
       cy.contains('button[formcontrolname="logoutCustomer"]', 'End Session')
         .should('be.visible')
         .click();
-      cy.get('button.logout[title="Sign Out"]').should('be.visible').click();
-      cy.get('button.close[title="Close ASM"]').should('be.visible').click();
+      cy.get('cx-asm-main-ui button.logout').should('be.visible').click();
+      cy.get('cx-asm-main-ui:visible').should('not.exist');
     });
 
     it('checking pagination (CXSPA-2109)', () => {
