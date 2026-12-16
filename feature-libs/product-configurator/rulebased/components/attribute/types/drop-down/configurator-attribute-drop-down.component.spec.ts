@@ -826,6 +826,19 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         );
       });
 
+      it('should report the drop-down list as disabled', () => {
+        expect(component.isDropDownListEnabled()).toBe(false);
+      });
+
+      it('should not hide the selected value price from assistive technologies', () => {
+        component.attribute.dataType =
+          Configurator.DataType.USER_SELECTION_NO_QTY;
+        fixture.detectChanges();
+        const price = htmlElem.querySelector('.cx-value-price');
+        expect(price).toBeTruthy();
+        expect(price?.hasAttribute('aria-hidden')).toBe(false);
+      });
+
       it('should not render custom dropdown', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
@@ -842,6 +855,19 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
           'productConfiguratorDropDownList',
           true
         );
+      });
+
+      it('should report the drop-down list as enabled', () => {
+        expect(component.isDropDownListEnabled()).toBe(true);
+      });
+
+      it('should hide the selected value price from assistive technologies', () => {
+        component.attribute.dataType =
+          Configurator.DataType.USER_SELECTION_NO_QTY;
+        fixture.detectChanges();
+        expect(
+          htmlElem.querySelector('.cx-value-price')?.getAttribute('aria-hidden')
+        ).toBe('true');
       });
 
       it('should render custom dropdown', () => {

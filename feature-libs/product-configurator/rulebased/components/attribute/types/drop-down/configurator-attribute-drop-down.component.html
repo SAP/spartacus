@@ -127,7 +127,7 @@
                   enrichValueWithPrice(item, changedPrices)
                 )
               "
-              [attr.aria-label]="getOptionAriaLabel(item, changedPrices)"
+              [attr.aria-label]="getAriaLabel(item, attribute)"
               [value]="item.valueCode"
             >
               {{
@@ -161,7 +161,7 @@
       <div
         *ngIf="!withQuantity && ctx.selected"
         class="cx-value-price"
-        aria-hidden="true"
+        [attr.aria-hidden]="isDropDownListEnabled() ? 'true' : null"
       >
         <cx-configurator-price
           [formula]="

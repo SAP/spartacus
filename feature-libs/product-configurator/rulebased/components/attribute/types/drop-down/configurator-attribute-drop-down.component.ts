@@ -36,7 +36,9 @@ import {
   UntypedFormControl,
 } from '@angular/forms';
 import {
+  Config,
   FeatureDirective,
+  FeatureToggles,
   TranslatePipe,
   TranslationService,
 } from '@spartacus/core';
@@ -89,6 +91,11 @@ export class ConfiguratorAttributeDropDownComponent
   isOpen = false;
 
   /**
+   * @deprecated since 2211.21. Not used by this component; will be removed in the next major release.
+   */
+  protected config = inject(Config);
+
+  /**
    * Value bound to the CDK listbox (single selection is still an array).
    * Cached in a stable field so the binding does not emit a new array reference
    * on every change-detection cycle.
@@ -128,6 +135,17 @@ export class ConfiguratorAttributeDropDownComponent
 
   protected readonly injector = inject(Injector);
   protected readonly overlay = inject(Overlay);
+  private readonly featureToggles = inject(FeatureToggles);
+
+  /**
+   * Whether the custom CDK drop-down list is used instead of the native `select`
+   * (feature toggle `productConfiguratorDropDownList`).
+   *
+   * @returns `true` if the feature toggle is enabled
+   */
+  isDropDownListEnabled(): boolean {
+    return !!this.featureToggles.productConfiguratorDropDownList;
+  }
 
   /** Repositions the panel when the page scrolls; keeps it open like a native select. */
   protected readonly scrollStrategy: ScrollStrategy =
