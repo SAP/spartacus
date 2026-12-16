@@ -365,9 +365,10 @@ export function selectDropDownAttributeValue(
       return;
     }
     cy.get(`#${attributeId}.${dropdownSelector}`).click();
-    cy.get(`#${attributeId}`)
-      .closest('.cx-dropdown')
-      .find(`.cx-panel li[data-value-code="${valueName}"]`)
+    // Only one panel is open at a time. Query it via its pane class so the lookup works
+    // both for the inline popover (next to the trigger) and the overlay-container fallback.
+    cy.get(`.cx-overlay-pane .cx-panel li[data-value-code="${valueName}"]`)
+      .should('be.visible')
       .click();
   });
 }

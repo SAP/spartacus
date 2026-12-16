@@ -50,7 +50,8 @@
               [cdkConnectedOverlayOrigin]="trigger"
               [cdkConnectedOverlayOpen]="isOpen"
               [cdkConnectedOverlayPositions]="overlayPositions"
-              [cdkConnectedOverlayWidth]="dropdownWidth"
+              cdkConnectedOverlayMatchWidth
+              cdkConnectedOverlayUsePopover="inline"
               [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
               cdkConnectedOverlayPanelClass="cx-overlay-pane"
               [cdkConnectedOverlayHasBackdrop]="true"
@@ -75,6 +76,7 @@
                   [cdkOptionTypeaheadLabel]="item.valueDisplay ?? null"
                   [attr.aria-label]="getOptionAriaLabel(item, changedPrices)"
                   [attr.data-value-code]="item.valueCode"
+                  (click)="onOptionClick()"
                   class="cx-option"
                 >
                   <span class="cx-option-label">{{

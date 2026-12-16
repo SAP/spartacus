@@ -6,7 +6,6 @@ import {
   Output,
 } from '@angular/core';
 import { ListboxValueChangeEvent } from '@angular/cdk/listbox';
-import { OverlayContainer } from '@angular/cdk/overlay';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -139,7 +138,6 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
   let component: ConfiguratorAttributeDropDownComponent;
   let htmlElem: HTMLElement;
   let fixture: ComponentFixture<ConfiguratorAttributeDropDownComponent>;
-  let overlayContainer: OverlayContainer;
   const ownerKey = 'theOwnerKey';
   const name = 'group1@attribute_1_1';
   const groupId = 'theGroupId';
@@ -260,19 +258,26 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       .compileComponents();
   });
 
-  afterEach(() => {
-    // Remove the body-level CDK overlay container between tests.
-    overlayContainer?.ngOnDestroy();
+  // jsdom does not implement the Popover API; without it the CDK falls back to the
+  // body-level overlay container. Stub it so the inline popover path used in browsers is tested.
+  // `scrollIntoView` is stubbed as well because CdkListbox scrolls the active option into view.
+  const domMethods = ['showPopover', 'hidePopover', 'scrollIntoView'] as const;
+
+  beforeEach(() => {
+    domMethods.forEach((method) =>
+      Object.defineProperty(HTMLElement.prototype, method, {
+        configurable: true,
+        writable: true,
+        value: () => {},
+      })
+    );
   });
 
-  /**
-   * Returns the body-level CDK overlay container element, into which the custom
-   * drop-down panel is rendered (`cdkConnectedOverlay`).
-   */
-  function getOverlayContainerElement(): HTMLElement {
-    overlayContainer = TestBed.inject(OverlayContainer);
-    return overlayContainer.getContainerElement();
-  }
+  afterEach(() => {
+    domMethods.forEach(
+      (method) => delete (HTMLElement.prototype as Partial<HTMLElement>)[method]
+    );
+  });
 
   it('should create', () => {
     createComponentWithData();
@@ -576,15 +581,6 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       expect(component.isOpen).toBe(false);
     });
 
-    it('should close on Escape in the overlay', () => {
-      component.isOpen = true;
-      const event = new KeyboardEvent('keydown', { key: 'Escape' });
-      vi.spyOn(event, 'preventDefault');
-      component.onOverlayKeydown(event);
-      expect(event.preventDefault).toHaveBeenCalled();
-      expect(component.isOpen).toBe(false);
-    });
-
     it('should mark keyboard open when Enter is pressed on the trigger', () => {
       TestBed.inject(MockFeatureTogglesController).set(
         'productConfiguratorDropDownList',
@@ -615,9 +611,11 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       expect(component.panelArrowKeyNavigation).toBe(true);
     });
 
-    it('should ignore non-Escape keys on the overlay', () => {
+    it('should ignore non-Tab keys on the overlay', () => {
       component.isOpen = true;
-      component.onOverlayKeydown(new KeyboardEvent('keydown', { key: 'Tab' }));
+      component.onOverlayKeydown(
+        new KeyboardEvent('keydown', { key: 'ArrowDown' })
+      );
       expect(component.isOpen).toBe(true);
     });
 
@@ -882,9 +880,97 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          getOverlayContainerElement(),
+          htmlElem,
           '.cx-panel[cdklistbox]'
         );
+      });
+
+      function getTriggerWithFocusSpy(): HTMLButtonElement {
+        fixture.detectChanges();
+        const trigger =
+          htmlElem.querySelector<HTMLButtonElement>('button.cx-trigger');
+        if (!trigger) {
+          throw new Error('trigger button not rendered');
+        }
+        vi.spyOn(trigger, 'focus');
+        return trigger;
+      }
+
+      it('should close on Tab in the overlay without restoring focus to the trigger', async () => {
+        const trigger = getTriggerWithFocusSpy();
+        component.isOpen = true;
+        component.onOverlayKeydown(
+          new KeyboardEvent('keydown', { key: 'Tab' })
+        );
+        await Promise.resolve();
+        expect(component.isOpen).toBe(false);
+        expect(trigger.focus).not.toHaveBeenCalled();
+      });
+
+      it('should restore focus to the trigger on close by default', async () => {
+        const trigger = getTriggerWithFocusSpy();
+        component.isOpen = true;
+        component.close();
+        await Promise.resolve();
+        expect(component.isOpen).toBe(false);
+        expect(trigger.focus).toHaveBeenCalled();
+      });
+
+      it('should render the panel inline right after the trigger', () => {
+        component.toggle();
+        fixture.detectChanges();
+        const trigger = htmlElem.querySelector('button.cx-trigger');
+        const pane = trigger?.nextElementSibling?.querySelector(
+          '.cdk-overlay-pane.cx-overlay-pane'
+        );
+        expect(pane).toBeTruthy();
+        expect(pane?.querySelector('.cx-panel')).toBeTruthy();
+      });
+
+      it('should close the panel when the already selected option is clicked', () => {
+        const selectSpy = vi.spyOn(component, 'selectOption');
+        component.toggle();
+        fixture.detectChanges();
+        htmlElem
+          .querySelector<HTMLElement>(
+            `li.cx-option[data-value-code="${Configurator.RetractValueCode}"]`
+          )
+          ?.click();
+        fixture.detectChanges();
+        expect(selectSpy).not.toHaveBeenCalled();
+        expect(component.isOpen).toBe(false);
+      });
+
+      it('should select and close when another option is clicked', () => {
+        const selectSpy = vi.spyOn(component, 'selectOption');
+        component.toggle();
+        fixture.detectChanges();
+        htmlElem
+          .querySelector<HTMLElement>('li.cx-option[data-value-code="2"]')
+          ?.click();
+        fixture.detectChanges();
+        expect(selectSpy).toHaveBeenCalledWith('2');
+        expect(component.isOpen).toBe(false);
+      });
+
+      it('should close the panel when Enter confirms the already selected option', () => {
+        component.toggle();
+        fixture.detectChanges();
+        component['dropdownPanel']?.focus();
+        const panel = htmlElem.querySelector<HTMLElement>('.cx-panel');
+        panel?.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })
+        );
+        fixture.detectChanges();
+        expect(component.isOpen).toBe(false);
+      });
+
+      it('should keep the panel open on Enter when no option is active', () => {
+        component.isOpen = true;
+        component.onPanelKeydown(
+          new KeyboardEvent('keydown', { key: 'Enter' })
+        );
+        expect(component.isOpen).toBe(true);
       });
 
       it('should show backdrop when dropdown is open', () => {
@@ -892,7 +978,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          getOverlayContainerElement(),
+          htmlElem,
           '.cdk-overlay-backdrop'
         );
       });
@@ -900,13 +986,11 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
       it('should hide dropdown panel after closing', () => {
         component.toggle();
         fixture.detectChanges();
-        getOverlayContainerElement()
-          .querySelector<HTMLElement>('.cdk-overlay-backdrop')
-          ?.click();
+        htmlElem.querySelector<HTMLElement>('.cdk-overlay-backdrop')?.click();
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementNotPresent(
           expect,
-          getOverlayContainerElement(),
+          htmlElem,
           '.cx-panel'
         );
       });
@@ -926,7 +1010,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          getOverlayContainerElement(),
+          htmlElem,
           '.cx-option-price'
         );
       });
@@ -944,7 +1028,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         }
         component.toggle();
         fixture.detectChanges();
-        const priceEls = getOverlayContainerElement().querySelectorAll(
+        const priceEls = htmlElem.querySelectorAll(
           '.cx-option[aria-selected="true"] .cx-option-price'
         );
         expect(priceEls.length).toBe(0);
@@ -955,7 +1039,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementPresent(
           expect,
-          getOverlayContainerElement(),
+          htmlElem,
           'li.cx-option.cdk-option'
         );
       });
@@ -1023,7 +1107,7 @@ describe('ConfiguratorAttributeDropDownComponent', () => {
         fixture.detectChanges();
         CommonConfiguratorTestUtilsService.expectElementContainsA11y(
           expect,
-          getOverlayContainerElement(),
+          htmlElem,
           'li',
           'cx-option',
           1,

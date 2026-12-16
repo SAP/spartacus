@@ -24,7 +24,9 @@ import {
   inject,
   Injector,
   OnInit,
+  QueryList,
   ViewChild,
+  ViewChildren,
 } from '@angular/core';
 
 import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
@@ -102,9 +104,6 @@ export class ConfiguratorAttributeDropDownComponent
   /** Set on trigger keydown so the ensuing click opens the panel in keyboard mode. */
   private openPanelViaKeyboard = false;
 
-  /** Width (px) applied to the overlay panel so it matches the trigger. */
-  dropdownWidth = 0;
-
   /**
    * Preferred (below) and fallback (above) positions for the CDK overlay panel.
    * The flexible position strategy flips automatically when there is no room below.
@@ -123,6 +122,9 @@ export class ConfiguratorAttributeDropDownComponent
 
   @ViewChild(CdkListbox)
   protected dropdownPanel?: CdkListbox<string>;
+
+  @ViewChildren(CdkOption)
+  protected dropdownOptions?: QueryList<CdkOption<string>>;
 
   protected readonly injector = inject(Injector);
   protected readonly overlay = inject(Overlay);
@@ -173,7 +175,6 @@ export class ConfiguratorAttributeDropDownComponent
       this.close();
       return;
     }
-    this.dropdownWidth = this.dropdownTrigger?.offsetWidth ?? 0;
     this.panelArrowKeyNavigation = this.openPanelViaKeyboard;
     this.openPanelViaKeyboard = false;
     this.isOpen = true;
@@ -189,26 +190,52 @@ export class ConfiguratorAttributeDropDownComponent
   }
 
   /**
-   * Closes the custom drop-down panel and returns focus to the trigger button.
+   * Closes the custom drop-down panel.
+   * `Escape` is handled by `cdkConnectedOverlay` itself, which emits `detach`.
+   *
+   * @param restoreFocus - Whether focus is moved back to the trigger button (default `true`)
    */
-  close(): void {
+  close(restoreFocus = true): void {
     if (!this.isOpen) {
       return;
     }
     this.isOpen = false;
     this.panelArrowKeyNavigation = false;
 
-    queueMicrotask(() => this.dropdownTrigger?.focus());
+    if (restoreFocus) {
+      queueMicrotask(() => this.dropdownTrigger?.focus());
+    }
   }
 
   /**
-   * Closes the panel when the user presses `Escape` while it is open.
+   * Closes the panel without restoring focus when the user tabs out of it,
+   * so that the browser moves focus to the next focusable element (like a native select).
    */
   onOverlayKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') {
-      event.preventDefault();
+    if (event.key === 'Tab') {
+      this.close(false);
+    }
+  }
+
+  /**
+   * Closes the panel when the user re-selects the option that is already selected.
+   * `CdkListbox` emits no `valueChange` in that case, so the panel would otherwise stay open.
+   * A newly selected option is handled by {@link onValueChange}.
+   */
+  protected closeIfActiveOptionSelected(): void {
+    const activeOption = this.dropdownOptions?.find((option) =>
+      option.isActive()
+    );
+    if (activeOption?.isSelected()) {
       this.close();
     }
+  }
+
+  /**
+   * Handles a click on a list option.
+   */
+  onOptionClick(): void {
+    this.closeIfActiveOptionSelected();
   }
 
   /**
@@ -221,11 +248,14 @@ export class ConfiguratorAttributeDropDownComponent
   }
 
   /**
-   * Enables the active-option focus ring after vertical listbox keyboard navigation.
+   * Enables the active-option focus ring after vertical listbox keyboard navigation
+   * and closes the panel when `Enter`/`Space` confirms the already selected option.
    */
   onPanelKeydown(event: KeyboardEvent): void {
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       this.panelArrowKeyNavigation = true;
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      this.closeIfActiveOptionSelected();
     }
   }
 
