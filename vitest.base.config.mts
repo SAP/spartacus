@@ -12,10 +12,19 @@ import { mergeConfig, type ViteUserConfig } from 'vitest/config';
 process.env['NX_TSCONFIG_PATH'] = `${import.meta.dirname}/tsconfig.json`;
 
 export function defineVitestConfig(config: ViteUserConfig): ViteUserConfig {
+  const libRoot = config.root ?? process.cwd();
   // Create separate plugin instances for each library's Vite root.
   return mergeConfig(
     {
-      plugins: [angular(), nxViteTsPaths()],
+      plugins: [
+        angular({
+          tsconfig: `${libRoot}/tsconfig.spec.json`,
+          // Report TypeScript and Angular template diagnostics as test failures.
+          // The plugin defaults this to `true`, which silently skips type checking.
+          disableTypeChecking: false,
+        }),
+        nxViteTsPaths(),
+      ],
       resolve: {
         alias: {
           '@spartacus/core/testing/mock-feature-toggles': `${import.meta.dirname}/core-libs/core/src/features-config/feature-toggles/testing/index.ts`,
