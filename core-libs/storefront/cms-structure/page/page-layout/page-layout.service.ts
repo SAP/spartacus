@@ -25,6 +25,10 @@ import {
 } from '../../../layout/config/layout-config';
 import { PAGE_LAYOUT_HANDLER, PageLayoutHandler } from './page-layout-handler';
 const SHELL_TEMPLATE_SECTIONS = ['header', 'navigation', 'footer'] as string[];
+interface ShellLookup {
+  template?: string;
+  failed?: boolean;
+}
 @Injectable({
   providedIn: 'root',
 })
@@ -93,11 +97,19 @@ export class PageLayoutService implements OnDestroy {
   }
 
   private getSlotsNew(section?: string): Observable<string[]> {
-    return combineLatest([this.page$, this.getPageTemplate(), this.breakpointService.breakpoint$]).pipe(
-      map(([page, pageTemplate, breakpoint]) => {
-        const slots = this.resolveSlotsNew(page, pageTemplate, section, breakpoint);
-        return { slots, pageTemplate, breakpoint };
-      }),
+    return this.page$.pipe(
+      switchMap((page) =>
+        combineLatest([
+          this.getShellLookup(page),
+          this.breakpointService.breakpoint$,
+        ]).pipe(
+          map(([shellLookup, breakpoint]) => ({
+            slots: this.resolveSlotsNew(page, shellLookup, section, breakpoint),
+            pageTemplate: shellLookup.template,
+            breakpoint,
+          }))
+        )
+      ),
       switchMap(({ slots, pageTemplate, breakpoint }) => {
         let result = of(slots);
         for (const handler of this.handlers ?? []) {
@@ -121,20 +133,15 @@ export class PageLayoutService implements OnDestroy {
 
   // if the template is custom and has a shell template, will return shell template, otherwise will return the page template
   // Because for custom templates who has shellTemplate, it means to use header and footer slots from shellTemplate, the header and footer rendering will be controlled by shellTemplate, not the custom template.
-  private getPageTemplate(): Observable<string | undefined> {
-    return this.page$.pipe(
-      switchMap((page) => {
-        if (page.templateOrigin === 'CUSTOM' && page.templateId) {
-      return this.pageTemplateService.getPageTemplate(page.templateId).pipe(
-        map((template) => template?.shellTemplate ?? page.template),
-        catchError(() => of(page.template))
-      );
-    } else {
-      return of(page.template);
-    }
-      })
-    );
+  private getShellLookup(page: Page): Observable<ShellLookup> {
+  if (page.templateOrigin !== 'CUSTOM' || !page.templateId) {
+    return of({ template: page.template });
   }
+  return this.pageTemplateService.getPageTemplate(page.templateId).pipe(
+    map((template) => ({ template: template?.shellTemplate ?? page.template })),
+    catchError(() => of({ template: page.template, failed: true }))
+  );
+}
 
   /**
    * Returns an observable with the last page slot above-the-fold
@@ -162,23 +169,32 @@ export class PageLayoutService implements OnDestroy {
 
   private resolveSlotsNew(
     page: Page,
-    pageTemplate: string | undefined,
+    shellLookup: ShellLookup,
     section: string | undefined,
     breakpoint: BREAKPOINT
   ): string[] {
-    // it the template is not custom, we will use the old logic to resolve slots
-    if (page.templateOrigin !== 'CUSTOM') {
+    // if the template is not custom or the shell template lookup failed, we will use the original resolveSlots logic to get the slots
+    if (page.templateOrigin !== 'CUSTOM' || shellLookup.failed) {
       return this.resolveSlots(page, section, breakpoint);
     }
 
+    // It means no shell template
+    if (page.template === shellLookup.template) {
+      return [];
+    }
+
     let config = this.getSlotConfig(
-      pageTemplate ?? '',
-      'slots',
-      section,
-      breakpoint
-    );
-    // if slots are configured, and the section is header/navigation/footer
-    if (config?.slots && SHELL_TEMPLATE_SECTIONS.includes(section ?? '')
+          shellLookup.template ?? '',
+          'slots',
+          section,
+          breakpoint
+        );
+    // it means the shell template is not in the config list
+    if (!config?.slots) {
+      return [];
+    }
+    // if has shell template and the section is header/navigation/footer
+    if (SHELL_TEMPLATE_SECTIONS.includes(section ?? '')
     ) {
       const pageSlots = page.slots ? Object.keys(page.slots) : [];
       return config.slots.filter((slot: string) => pageSlots.includes(slot));
@@ -224,6 +240,7 @@ export class PageLayoutService implements OnDestroy {
   get customSections$() {
     return this.page$.pipe(
       switchMap((page) =>
+        this.featureToggles.enableCustomPageTemplate &&
         page.templateOrigin === 'CUSTOM' &&
         page.templateId
           ? this.pageTemplateService
