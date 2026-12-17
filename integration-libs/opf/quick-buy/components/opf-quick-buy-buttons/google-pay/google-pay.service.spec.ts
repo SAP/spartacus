@@ -19,6 +19,7 @@ import {
   defaultOpfQuickBuyConfig,
   OPF_QUICK_BUY_ADDRESS_FIELD_PLACEHOLDER,
   OpfQuickBuyConfig,
+  OpfQuickBuyDigitalWallet,
   OpfQuickBuyLocation,
   OpfQuickBuyProviderType,
 } from '@spartacus/opf/quick-buy/root';
@@ -839,5 +840,283 @@ describe('OpfGooglePayService', () => {
     delete (window as any).google;
 
     TestBed.resetTestingModule();
+  });
+
+  describe('setAllowedPaymentMethodsConfig', () => {
+    const mockActiveConfiguration: OpfActiveConfiguration = {
+      merchantId: 'gateway-merchant-123',
+      providerType: 'PAYMENT_GATEWAY',
+    } as any;
+
+    it('should use static card parameters when ucpEnabled is false', () => {
+      const mockGooglePayConfig: OpfQuickBuyDigitalWallet = {
+        provider: OpfQuickBuyProviderType.GOOGLE_PAY,
+        enabled: true,
+        googlePayGateway: 'test-gateway',
+        ucpEnabled: false,
+      };
+      mockQuickBuyButtonsService.getQuickBuyProviderConfig.and.returnValue(
+        mockGooglePayConfig
+      );
+
+      service['setAllowedPaymentMethodsConfig'](mockActiveConfiguration);
+
+      const allowedMethods =
+        service['googlePaymentRequest'].allowedPaymentMethods;
+      expect(allowedMethods[0].parameters).toEqual(
+        jasmine.objectContaining(
+          defaultOpfQuickBuyConfig.providers!.googlePay.cardParameters as any
+        )
+      );
+    });
+
+    it('should use API card parameters when ucpEnabled is true', () => {
+      const mockGooglePayConfig: OpfQuickBuyDigitalWallet = {
+        provider: OpfQuickBuyProviderType.GOOGLE_PAY,
+        enabled: true,
+        googlePayGateway: 'test-gateway',
+        ucpEnabled: true,
+        allowedAuthMethods: ['PAN_ONLY'],
+        allowedCardNetworks: ['VISA', 'MASTERCARD'],
+        billingAddressRequired: true,
+        billingAddressFormat: 'FULL',
+      };
+      mockQuickBuyButtonsService.getQuickBuyProviderConfig.and.returnValue(
+        mockGooglePayConfig
+      );
+
+      service['setAllowedPaymentMethodsConfig'](mockActiveConfiguration);
+
+      const params = service['googlePaymentRequest'].allowedPaymentMethods[0]
+        .parameters as any;
+      expect(params.allowedAuthMethods).toEqual(['PAN_ONLY']);
+      expect(params.allowedCardNetworks).toEqual(['VISA', 'MASTERCARD']);
+      expect(params.billingAddressRequired).toBe(true);
+      expect(params.billingAddressParameters).toEqual({ format: 'FULL' });
+    });
+
+    it('should use activeConfiguration.merchantId as gatewayMerchantId when ucpEnabled is false', () => {
+      const mockGooglePayConfig: OpfQuickBuyDigitalWallet = {
+        provider: OpfQuickBuyProviderType.GOOGLE_PAY,
+        enabled: true,
+        googlePayGateway: 'adyen',
+        ucpEnabled: false,
+      };
+      mockQuickBuyButtonsService.getQuickBuyProviderConfig.and.returnValue(
+        mockGooglePayConfig
+      );
+
+      service['setAllowedPaymentMethodsConfig'](mockActiveConfiguration);
+
+      const tokenSpec =
+        service['googlePaymentRequest'].allowedPaymentMethods[0]
+          .tokenizationSpecification;
+      expect(tokenSpec.parameters['gatewayMerchantId']).toBe(
+        'gateway-merchant-123'
+      );
+    });
+
+    it('should use googlePayConfig.gatewayMerchantId as gatewayMerchantId when ucpEnabled is true', () => {
+      const mockGooglePayConfig: OpfQuickBuyDigitalWallet = {
+        provider: OpfQuickBuyProviderType.GOOGLE_PAY,
+        enabled: true,
+        googlePayGateway: 'adyen',
+        ucpEnabled: true,
+        gatewayMerchantId: 'ucp-psp-merchant',
+      };
+      mockQuickBuyButtonsService.getQuickBuyProviderConfig.and.returnValue(
+        mockGooglePayConfig
+      );
+
+      service['setAllowedPaymentMethodsConfig'](mockActiveConfiguration);
+
+      const tokenSpec =
+        service['googlePaymentRequest'].allowedPaymentMethods[0]
+          .tokenizationSpecification;
+      expect(tokenSpec.parameters['gatewayMerchantId']).toBe(
+        'ucp-psp-merchant'
+      );
+    });
+
+    it('should fall back to activeConfiguration.merchantId when ucpEnabled is true but gatewayMerchantId is absent', () => {
+      const mockGooglePayConfig: OpfQuickBuyDigitalWallet = {
+        provider: OpfQuickBuyProviderType.GOOGLE_PAY,
+        enabled: true,
+        googlePayGateway: 'adyen',
+        ucpEnabled: true,
+      };
+      mockQuickBuyButtonsService.getQuickBuyProviderConfig.and.returnValue(
+        mockGooglePayConfig
+      );
+
+      service['setAllowedPaymentMethodsConfig'](mockActiveConfiguration);
+
+      const tokenSpec =
+        service['googlePaymentRequest'].allowedPaymentMethods[0]
+          .tokenizationSpecification;
+      expect(tokenSpec.parameters['gatewayMerchantId']).toBe(
+        'gateway-merchant-123'
+      );
+    });
+  });
+
+  describe('applyUcpSettings', () => {
+    it('should update environment from UCP config', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        environment: 'PRODUCTION',
+      };
+
+      service['applyUcpSettings'](googlePayConfig);
+
+      expect(service['googlePaymentClientOptions'].environment).toBe(
+        'PRODUCTION'
+      );
+    });
+
+    it('should update apiVersion and apiVersionMinor from UCP config', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        apiVersion: 2,
+        apiVersionMinor: 0,
+      };
+
+      service['applyUcpSettings'](googlePayConfig);
+
+      expect(service['googlePaymentRequest'].apiVersion).toBe(2);
+      expect(service['googlePaymentRequest'].apiVersionMinor).toBe(0);
+      expect(service['initialGooglePaymentRequest'].apiVersion).toBe(2);
+      expect(service['initialGooglePaymentRequest'].apiVersionMinor).toBe(0);
+    });
+
+    it('should update merchantInfo.merchantId from UCP config', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        merchantId: 'google-issued-merchant-id',
+      };
+
+      service['applyUcpSettings'](googlePayConfig);
+
+      expect(service['googlePaymentRequest'].merchantInfo.merchantId).toBe(
+        'google-issued-merchant-id'
+      );
+      expect(
+        service['initialGooglePaymentRequest'].merchantInfo.merchantId
+      ).toBe('google-issued-merchant-id');
+    });
+
+    it('should update emailRequired, shippingAddressRequired, shippingOptionRequired from UCP config', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        emailRequired: true,
+        shippingAddressRequired: true,
+        shippingOptionRequired: true,
+      };
+
+      service['applyUcpSettings'](googlePayConfig);
+
+      expect(service['googlePaymentRequest'].emailRequired).toBe(true);
+      expect(service['googlePaymentRequest'].shippingAddressRequired).toBe(
+        true
+      );
+      expect(service['googlePaymentRequest'].shippingOptionRequired).toBe(true);
+    });
+
+    it('should update shippingAddressParameters.phoneNumberRequired from UCP config', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        shippingAddressPhoneNumberRequired: true,
+      };
+
+      service['applyUcpSettings'](googlePayConfig);
+
+      expect(
+        service['googlePaymentRequest'].shippingAddressParameters
+          ?.phoneNumberRequired
+      ).toBe(true);
+    });
+
+    it('should not update environment when not provided in UCP config', () => {
+      const originalEnvironment =
+        service['googlePaymentClientOptions'].environment;
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        apiVersion: 2,
+      };
+
+      service['applyUcpSettings'](googlePayConfig);
+
+      expect(service['googlePaymentClientOptions'].environment).toBe(
+        originalEnvironment
+      );
+    });
+  });
+
+  describe('buildUcpCardParameters', () => {
+    it('should build card parameters from UCP config', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+        allowedCardNetworks: ['VISA', 'MASTERCARD', 'AMEX'],
+        billingAddressRequired: true,
+        billingAddressFormat: 'FULL',
+        billingAddressPhoneNumberRequired: true,
+      };
+
+      const result = service['buildUcpCardParameters'](googlePayConfig);
+
+      expect(result.allowedAuthMethods).toEqual(['PAN_ONLY', 'CRYPTOGRAM_3DS']);
+      expect(result.allowedCardNetworks).toEqual([
+        'VISA',
+        'MASTERCARD',
+        'AMEX',
+      ]);
+      expect(result.billingAddressRequired).toBe(true);
+      expect(result.billingAddressParameters).toEqual({
+        format: 'FULL',
+        phoneNumberRequired: true,
+      });
+    });
+
+    it('should fall back to static config values when UCP fields are absent', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        ucpEnabled: true,
+      };
+      const staticCardParams =
+        defaultOpfQuickBuyConfig.providers!.googlePay.cardParameters!;
+
+      const result = service['buildUcpCardParameters'](googlePayConfig);
+
+      expect(result.allowedAuthMethods).toEqual(
+        staticCardParams.allowedAuthMethods
+      );
+      expect(result.allowedCardNetworks).toEqual(
+        staticCardParams.allowedCardNetworks
+      );
+    });
+
+    it('should fall back to static config allowedCardNetworks when API returns empty array', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        allowedCardNetworks: [],
+        allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+      };
+      const staticCardParams =
+        defaultOpfQuickBuyConfig.providers!.googlePay.cardParameters!;
+
+      const result = service['buildUcpCardParameters'](googlePayConfig);
+
+      expect(result.allowedCardNetworks).toEqual(
+        staticCardParams.allowedCardNetworks
+      );
+    });
+
+    it('should not set billingAddressParameters when neither format nor phoneNumberRequired is provided', () => {
+      const googlePayConfig: OpfQuickBuyDigitalWallet = {
+        allowedAuthMethods: ['PAN_ONLY'],
+        allowedCardNetworks: ['VISA'],
+      };
+
+      service['defaultGooglePayCardParameters'] = {
+        allowedAuthMethods: ['PAN_ONLY'],
+        allowedCardNetworks: ['VISA'],
+      };
+
+      const result = service['buildUcpCardParameters'](googlePayConfig);
+
+      expect(result.billingAddressParameters).toBeUndefined();
+    });
   });
 });
