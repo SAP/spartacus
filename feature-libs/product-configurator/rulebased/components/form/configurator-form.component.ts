@@ -93,23 +93,11 @@ export class ConfiguratorFormComponent implements OnInit, OnDestroy {
       this.routerData$
         .pipe(
           switchMap((routerData) =>
-            this.configuratorCommonsService.hasConflicts(routerData.owner).pipe(
-              distinctUntilChanged(), // we are interested only in status changes
-              skip(1), // we skip the very first emission to avoid the change fron undefined -> no conflicts
-              filter((hasConflicts) => !hasConflicts),
-              // Defer the 'conflicts resolved' message until there are no more
-              // pending changes, so it follows the update banner lifecycle
-              // (hasPendingChanges) instead of a statically configured delay.
-              switchMap(() =>
-                this.configuratorCommonsService
-                  .hasPendingChanges(routerData.owner)
-                  .pipe(
-                    filter((hasPendingChanges) => !hasPendingChanges),
-                    take(1)
-                  )
-              )
-            )
-          )
+            this.configuratorCommonsService.hasConflicts(routerData.owner)
+          ),
+          distinctUntilChanged(), // we are interested only in status changes
+          skip(1), // we skip the very first emission to avoid the change fron undefined -> no conflicts
+          filter((hasConflicts) => !hasConflicts)
         )
         .subscribe(() => this.displayConflictResolvedMessage())
     );

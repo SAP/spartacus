@@ -24,7 +24,7 @@ import {
   provideMockFeatureToggles,
 } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { cold } from 'jasmine-marbles';
-import { BehaviorSubject, EMPTY, NEVER, Observable, of } from 'rxjs';
+import { EMPTY, NEVER, Observable, of } from 'rxjs';
 import { CommonConfiguratorTestUtilsService } from '../../../common/testing/common-configurator-test-utils.service';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
 import { ConfiguratorGroupsService } from '../../core/facade/configurator-groups.service';
@@ -124,10 +124,6 @@ class MockConfiguratorCommonsService {
 
   hasConflicts(): Observable<boolean> {
     return hasConfigurationConflictsObservable;
-  }
-
-  hasPendingChanges(): Observable<boolean> {
-    return hasPendingChangesObservable;
   }
   checkConflictSolverDialog(): void {}
 }
@@ -270,7 +266,6 @@ let component: ConfiguratorFormComponent;
 let htmlElem: HTMLElement;
 let configExpertModeService: ConfiguratorExpertModeService;
 let hasConfigurationConflictsObservable: Observable<boolean> = EMPTY;
-let hasPendingChangesObservable: Observable<boolean> = of(false);
 let keyboardFocusService: KeyboardFocusService;
 let featureToggles: MockFeatureTogglesController;
 
@@ -345,7 +340,6 @@ describe('ConfiguratorFormComponent', () => {
     vi.spyOn(configExpertModeService, 'setExpModeRequested');
 
     hasConfigurationConflictsObservable = of(false);
-    hasPendingChangesObservable = of(false);
 
     launchDialogService = TestBed.inject(LaunchDialogService);
     vi.spyOn(launchDialogService, 'openDialogAndSubscribe');
@@ -631,21 +625,9 @@ describe('ConfiguratorFormComponent', () => {
       routerStateObservable = of(mockRouterState);
     });
 
-    it('should raise the message once conflicts are resolved and there are no pending changes', () => {
+    it('should raise message in case a conflict has been resolved', () => {
       hasConfigurationConflictsObservable = of(true, false);
-      hasPendingChangesObservable = of(false);
       createComponentWithData();
-      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
-    });
-
-    it('should defer the message until there are no more pending changes', () => {
-      const pendingChanges = new BehaviorSubject<boolean>(true);
-      hasConfigurationConflictsObservable = of(true, false);
-      hasPendingChangesObservable = pendingChanges.asObservable();
-      createComponentWithData();
-      expect(globalMessageService.add).not.toHaveBeenCalled();
-
-      pendingChanges.next(false);
       expect(globalMessageService.add).toHaveBeenCalledTimes(1);
     });
 

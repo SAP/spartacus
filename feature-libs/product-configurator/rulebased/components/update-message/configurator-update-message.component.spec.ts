@@ -65,7 +65,7 @@ let intersectionObserverDisconnectSpy = vi.fn();
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Element | Document | null = null;
   readonly rootMargin = '';
-  readonly thresholds: ReadonlyArray<number> = [0];
+  readonly thresholds: ReadonlyArray<number> = [1];
 
   constructor(callback: IntersectionObserverCallback) {
     intersectionCallback = callback;
@@ -126,9 +126,6 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     intersectionCallback = undefined;
     intersectionObserverDisconnectSpy = vi.fn();
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
-    const header = document.createElement('header');
-    header.id = 'cx-header';
-    document.body.appendChild(header);
 
     hasPendingChangesSubject.next(false);
     waitingTime = 1000;
@@ -144,9 +141,26 @@ describe('ConfiguratorUpdateMessageComponent', () => {
   });
   afterEach(() => {
     vi.useRealTimers();
-    document.getElementById('cx-header')?.remove();
     vi.unstubAllGlobals();
   });
+
+  function emitHostIntersection(intersectionRatio: number, top: number): void {
+    intersectionCallback?.(
+      [
+        {
+          intersectionRatio,
+          boundingClientRect: { top } as DOMRectReadOnly,
+        } as IntersectionObserverEntry,
+      ],
+      {} as IntersectionObserver
+    );
+    fixture.detectChanges();
+  }
+
+  function countPinnedBanners(): number {
+    return htmlElem.querySelectorAll('div.cx-update-msg.cx-pin-to-viewport')
+      .length;
+  }
 
   it('should create component', () => {
     expect(component).toBeDefined();
@@ -226,50 +240,46 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     );
   });
 
-  it('should not observe the header when productConfiguratorUpdateMsg is disabled', () => {
+  it('should not observe the host when productConfiguratorUpdateMsg is disabled', () => {
     featureToggles.set('productConfiguratorUpdateMsg', false);
     fixture.detectChanges();
     expect(intersectionCallback).toBeUndefined();
   });
 
-  it('should not observe the header when it is missing from the document', () => {
-    document.getElementById('cx-header')?.remove();
-    fixture.detectChanges();
-    expect(intersectionCallback).toBeUndefined();
-  });
-
-  it('should not observe the header when IntersectionObserver is unavailable', () => {
+  it('should not observe the host when IntersectionObserver is unavailable', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     fixture.detectChanges();
     expect(intersectionCallback).toBeUndefined();
   });
 
-  it('should disconnect the header observer on destroy', () => {
+  it('should disconnect the host observer on destroy', () => {
     fixture.detectChanges();
     component.ngOnDestroy();
     expect(intersectionObserverDisconnectSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('should pin update banner when storefront header leaves the viewport', () => {
+  it('should pin update banner when its position leaves the viewport at the top', () => {
     fixture.detectChanges();
     expect(intersectionCallback).toBeDefined();
 
-    intersectionCallback?.(
-      [{ isIntersecting: true } as IntersectionObserverEntry],
-      {} as IntersectionObserver
-    );
-    fixture.detectChanges();
-    expect(
-      htmlElem.querySelectorAll('div.cx-update-msg.cx-pin-to-viewport').length
-    ).toBe(0);
+    emitHostIntersection(1, 100);
+    expect(countPinnedBanners()).toBe(0);
 
-    intersectionCallback?.(
-      [{ isIntersecting: false } as IntersectionObserverEntry],
-      {} as IntersectionObserver
-    );
+    emitHostIntersection(0.5, -10);
+    expect(countPinnedBanners()).toBe(1);
+
+    // host collapsed to zero height above the viewport: stays pinned
+    emitHostIntersection(0, -10);
+    expect(countPinnedBanners()).toBe(1);
+
+    // host back in view: unpinned
+    emitHostIntersection(1, 0);
+    expect(countPinnedBanners()).toBe(0);
+  });
+
+  it('should not pin update banner when its position is below the viewport', () => {
     fixture.detectChanges();
-    expect(
-      htmlElem.querySelectorAll('div.cx-update-msg.cx-pin-to-viewport').length
-    ).toBe(1);
+    emitHostIntersection(0, 2000);
+    expect(countPinnedBanners()).toBe(0);
   });
 });

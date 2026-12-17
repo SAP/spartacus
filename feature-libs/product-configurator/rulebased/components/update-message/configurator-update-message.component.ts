@@ -4,12 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, DOCUMENT } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   inject,
   OnDestroy,
 } from '@angular/core';
@@ -35,8 +36,8 @@ import { ConfiguratorMessageConfig } from '../config/configurator-message.config
  * - Visible while `hasPendingChanges` is true, hidden the instant it turns false.
  * - Debounced: shown only if an update is still running after `waitingTime`
  *   (see {@link ConfiguratorMessageConfig}), so quick updates never flash it.
- * - Pins to the viewport top once the storefront header scrolls away (see
- *   {@link pinToViewportTop}).
+ * - Pins to the viewport top once its own position in the page scrolls away
+ *   (see {@link pinToViewportTop}).
  */
 @Component({
   selector: 'cx-configurator-update-message',
@@ -47,19 +48,18 @@ import { ConfiguratorMessageConfig } from '../config/configurator-message.config
 export class ConfiguratorUpdateMessageComponent
   implements AfterViewInit, OnDestroy
 {
-  protected static readonly HEADER_ELEMENT_ID = 'cx-header';
-
   /**
-   * When true, the storefront header is not visible and the update banner is
-   * pinned to the viewport top (same visual goal as scrolling past the header).
+   * When true, the banner's own position in the page (the top edge of the host
+   * element) has scrolled above the viewport, so the banner is pinned to the
+   * viewport top.
    */
   pinToViewportTop = false;
 
-  private headerIntersectionObserver?: IntersectionObserver;
+  private hostIntersectionObserver?: IntersectionObserver;
 
   private featureToggles = inject(FeatureToggles);
   protected changeDetectorRef = inject(ChangeDetectorRef);
-  protected document = inject(DOCUMENT);
+  protected elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   hasPendingChanges$: Observable<boolean> = this.configRouterExtractorService
     .extractRouterData()
@@ -97,28 +97,26 @@ export class ConfiguratorUpdateMessageComponent
       return;
     }
 
-    const header = this.document.getElementById(
-      ConfiguratorUpdateMessageComponent.HEADER_ELEMENT_ID
-    );
-    if (!header) {
-      return;
-    }
-
-    this.headerIntersectionObserver = new IntersectionObserver(
+    // The host stays in the page flow (also with zero height while the banner
+    // is pinned), so its top edge marks the banner's own position in the page.
+    this.hostIntersectionObserver = new IntersectionObserver(
       ([entry]) => {
-        const pinToViewportTop = !entry?.isIntersecting;
+        const pinToViewportTop =
+          !!entry &&
+          entry.intersectionRatio < 1 &&
+          entry.boundingClientRect.top < 0;
         if (pinToViewportTop === this.pinToViewportTop) {
           return;
         }
         this.pinToViewportTop = pinToViewportTop;
         this.changeDetectorRef.markForCheck();
       },
-      { threshold: 0 }
+      { threshold: 1 }
     );
-    this.headerIntersectionObserver.observe(header);
+    this.hostIntersectionObserver.observe(this.elementRef.nativeElement);
   }
 
   ngOnDestroy(): void {
-    this.headerIntersectionObserver?.disconnect();
+    this.hostIntersectionObserver?.disconnect();
   }
 }
