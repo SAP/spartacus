@@ -6,7 +6,6 @@
     "outDir": "./dist/out-tsc",
     "experimentalDecorators": true,
     "target": "ES2022",
-    "typeRoots": ["node_modules/@types"],
     "strictPropertyInitialization": false,
     "strict": true,
     "noUnusedLocals": true,
@@ -801,7 +800,8 @@
   "exclude": [
     "./dist",
     "./projects/storefrontapp-e2e-cypress",
-    "**/vitest.config.ts"
+    "**/vitest.config.mts",
+    "vitest.base.config.mts"
   ],
   "angularCompilerOptions": {
     "strictInjectionParameters": true,

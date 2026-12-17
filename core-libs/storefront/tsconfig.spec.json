@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../tsconfig.spec.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
     "module": "preserve",
@@ -12,25 +12,9 @@
       "vitest"
     ],
     "moduleResolution": "bundler",
-    "allowJs": true,
-    "paths": {
-      "@spartacus/core/testing/feature-toggles": [
-        "../../core-libs/core/src/features-config/feature-toggles/testing/index.ts"
-      ],
-      "@spartacus/storefront/testing/mock-feature-directive": [
-        "../../core-libs/storefront/shared/test/mock-feature-directive.ts"
-      ],
-      "@spartacus/storefront/testing/mock-media": [
-        "../../core-libs/storefront/shared/test/mock-media.component.ts"
-      ],
-      "@spartacus/core/testing/i18n": [
-        "../../core-libs/core/src/i18n/testing/index.ts"
-      ],
-      "@spartacus/core/testing/url-testing": [
-        "../../core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module.ts"
-      ]
-    }
+    "allowJs": true
   },
   "files": ["../../testing/setup-vitest.ts"],
-  "include": ["**/*.ts", "../../core-libs/core/src/**/*.ts"]
+  "include": ["**/*.ts", "../../core-libs/core/src/**/*.ts"],
+  "exclude": ["**/schematics/**"]
 }

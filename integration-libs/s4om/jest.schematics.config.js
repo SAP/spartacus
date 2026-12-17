@@ -23,6 +23,7 @@ module.exports = {
   transformIgnorePatterns: [`node_modules/(?!${esmMatchers.join('|')})`],
 
   collectCoverage: false,
+  coverageProvider: 'v8',
   coverageReporters: ['json', 'lcov', 'text', 'clover'],
   coverageDirectory: '<rootDir>/../../coverage/s4om/schematics',
   coverageThreshold: {

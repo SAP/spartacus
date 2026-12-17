@@ -34,6 +34,7 @@ module.exports = {
   },
 
   collectCoverage: false,
+  coverageProvider: 'v8',
   coverageReporters: ['json', 'lcov', 'text', 'clover'],
   coverageDirectory: '<rootDir>/../../coverage/core-libs/ssr',
   coverageThreshold: {
