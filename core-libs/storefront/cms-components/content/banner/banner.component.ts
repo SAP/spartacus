@@ -23,7 +23,7 @@ import {
   SemanticPathService,
 } from '@spartacus/core';
 import { Observable } from 'rxjs';
-import { take, tap } from 'rxjs/operators';
+import { filter, take, tap } from 'rxjs/operators';
 import { CmsComponentData } from '../../../cms-structure/page/model/cms-component-data';
 import { GenericLinkComponent } from '../../../shared/components/generic-link/generic-link.component';
 import { MediaComponent } from '../../../shared/components/media/media.component';
@@ -50,6 +50,7 @@ export class BannerComponent {
   protected el = inject(ElementRef);
 
   data$: Observable<CmsBannerComponent> = this.component.data$.pipe(
+    filter(Boolean),
     tap((data) => {
       this.setRouterLink(data);
       this.styleClasses = data.styleClasses;

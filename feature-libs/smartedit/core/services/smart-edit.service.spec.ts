@@ -148,21 +148,31 @@ describe('SmartEditService', () => {
   });
 
   describe('should render cms components', () => {
-    it('should render a slot (refresh page by Id)', () => {
-      vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
-      vi.spyOn(cmsService, 'refreshPageById').mockImplementation(() => {});
+    it('should clear component state then refresh page by Id', () => {
+      const callOrder: string[] = [];
+      vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {
+        callOrder.push('clearComponentState');
+      });
+      vi.spyOn(cmsService, 'refreshPageById').mockImplementation(() => {
+        callOrder.push('refreshPageById');
+      });
       service['_currentPageId'] = 'testPageId';
       service['renderComponent']('test-slot');
-      expect(cmsService.clearComponentState).toHaveBeenCalledWith();
-      expect(cmsService.refreshPageById).toHaveBeenCalledWith('testPageId');
+      expect(callOrder).toEqual(['clearComponentState', 'refreshPageById']);
     });
-    it('should render a slot (refresh latest page)', () => {
-      vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {});
-      vi.spyOn(cmsService, 'refreshLatestPage').mockImplementation(() => {});
+
+    it('should clear component state then refresh latest page', () => {
+      const callOrder: string[] = [];
+      vi.spyOn(cmsService, 'clearComponentState').mockImplementation(() => {
+        callOrder.push('clearComponentState');
+      });
+      vi.spyOn(cmsService, 'refreshLatestPage').mockImplementation(() => {
+        callOrder.push('refreshLatestPage');
+      });
       service['renderComponent']('test-slot');
-      expect(cmsService.clearComponentState).toHaveBeenCalledWith();
-      expect(cmsService.refreshLatestPage).toHaveBeenCalled();
+      expect(callOrder).toEqual(['clearComponentState', 'refreshLatestPage']);
     });
+
     it('should render a component', () => {
       vi.spyOn(cmsService, 'refreshComponent').mockImplementation(() => {});
       service['renderComponent']('test-component', 'banner', 'test-slot');

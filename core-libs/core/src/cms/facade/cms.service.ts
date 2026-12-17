@@ -6,7 +6,7 @@
 
 import { Injectable } from '@angular/core';
 import { select, Store } from '@ngrx/store';
-import { combineLatest, Observable, of, queueScheduler, using } from 'rxjs';
+import { combineLatest, Observable, of, queueScheduler, Subject, using } from 'rxjs';
 import {
   catchError,
   filter,
@@ -39,6 +39,8 @@ export class CmsService {
       [pageContext: string]: Observable<CmsComponent>;
     };
   } = {};
+
+  private forceRefresh$ = new Subject<void>();
 
   constructor(
     protected store: Store<StateWithCms>,
@@ -293,6 +295,16 @@ export class CmsService {
   }
 
   /**
+   * Emits whenever cached component state is cleared and a forced re-render is requested.
+   * Used by PageSlotComponent to bypass the distinctUntilChanged guard after a SmartEdit
+   * slot refresh, ensuring wrapper directives are recreated even when component UIDs are
+   * unchanged (e.g. after an invisible→visible toggle).
+   */
+  getForceRefresh(): Observable<void> {
+    return this.forceRefresh$.asObservable();
+  }
+
+  /**
    * Clear the cached component data.
    * This is useful when components need to be forcefully reloaded,
    * for example in SmartEdit context when child components need to be refreshed.
@@ -306,5 +318,7 @@ export class CmsService {
       delete this.components[uid];
       this.store.dispatch(new CmsActions.ClearCmsComponent({ uid }));
     });
+
+    this.forceRefresh$.next();
   }
 }

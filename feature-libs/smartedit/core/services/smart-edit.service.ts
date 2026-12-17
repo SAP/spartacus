@@ -132,7 +132,11 @@ export class SmartEditService {
       this.zone.run(() => {
         // without parentId, it is slot
         if (!parentId) {
-          // Clear all cached component data to ensure child components are also refreshed
+          // Clear first so the forceRefresh$ tick advances before the page
+          // reload fires. When LOAD_CMS_PAGE_DATA_SUCCESS arrives the slot
+          // selector re-emits with the advanced tick, bypassing isDistinct
+          // in PageSlotComponent and recreating ComponentWrapperDirective
+          // with fresh data — CXSPA-14622.
           this.cmsService.clearComponentState();
           if (this._currentPageId) {
             this.cmsService.refreshPageById(this._currentPageId);

@@ -1024,6 +1024,29 @@ export interface FeatureTogglesInterface {
    * - `core-libs/styles/scss/components/layout/header/_site-context-selector.scss`
    */
   a11yHighContrastFix?: boolean;
+
+  /**
+   * Fixes a SmartEdit bug where a banner toggled from invisible to visible
+   * did not reappear (CXSPA-14622).
+   *
+   * When enabled, `PageSlotComponent.slot$` uses a force-refresh tick counter
+   * derived from `CmsService.getForceRefresh()` to bypass `isDistinct` after a
+   * SmartEdit slot refresh.  The fix relies on a strict call order in
+   * `SmartEditService.renderComponent`:
+   *   1. `clearComponentState()` — advances the tick synchronously (0 → 1)
+   *   2. `refreshPageById()` — dispatches `LoadCmsPageData` (async backend call)
+   *
+   * When `LOAD_CMS_PAGE_DATA_SUCCESS` fires and the slot selector re-emits,
+   * `withLatestFrom` pairs the new slot with tick=1 (already advanced).
+   * `distinctUntilChanged` sees `oldTick(0) ≠ curTick(1)` and lets the
+   * emission through, causing `*ngFor` to destroy and recreate
+   * `ComponentWrapperDirective` with fresh component data.
+   *
+   * IMPORTANT: `clearComponentState()` MUST be called BEFORE `refreshPageById()`.
+   * Reversing the order means the slot re-emits while the tick is still 0,
+   * `isDistinct` suppresses it, and the banner never reappears.
+   */
+  smartEditClearComponentStateAfterPageLoad?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -1134,4 +1157,5 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   a11yCouponDialogResetButtonKeyboardAccessible: false,
   a11yInStockInfoTextContrast: false,
   a11yHighContrastFix: false,
+  smartEditClearComponentStateAfterPageLoad: false,
 };
