@@ -133,8 +133,13 @@ export class PageSlotComponent implements OnInit, OnDestroy {
   protected decorate(slot: ContentSlotData): void {
     let cls = this.class || '';
 
-    if (this.lastPosition && cls.indexOf(this.lastPosition) > -1) {
-      cls = cls.replace(this.lastPosition, '');
+    // should convert to a string array and filter out the last position, then join back to a string
+    // otherwise spaces in the class string will cause the last position to not be removed correctly
+    if (this.lastPosition) {
+      cls = cls
+      .split(/\s+/)
+      .filter((className) => className !== '' && className !== this.lastPosition)
+      .join(' ');
     }
     if (this.position$.value) {
       cls += ` ${this.position$.value}`;
