@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../tsconfig.spec.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
     "module": "preserve",
@@ -12,17 +12,13 @@
       "vitest"
     ],
     "moduleResolution": "bundler",
-    "allowJs": true,
-    "paths": {
-      "@spartacus/core/feature-toggles/testing": [
-        "../../core-libs/core/src/features-config/feature-toggles/testing/index.ts"
-      ]
-    }
+    "allowJs": true
   },
   "files": ["../../testing/setup-vitest.ts"],
   "include": [
     "../../core-libs/core/src/**/*.ts",
     "../../core-libs/storefront/**/*.ts",
     "../../feature-libs/**/*.ts"
-  ]
+  ],
+  "exclude": ["**/schematics/**", "../../feature-libs/**/schematics/**"]
 }

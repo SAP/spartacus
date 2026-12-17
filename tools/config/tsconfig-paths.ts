@@ -36,6 +36,67 @@ import {
 } from './index';
 import { chalk } from '../chalk';
 
+/**
+ * Root `tsconfig.spec.json` is the base config of all vitest `tsconfig.spec.json` files.
+ * It is only used for type checking specs. It lives in the repository root, so it is never
+ * part of a published package (libraries are published from `dist/<lib>`).
+ */
+const VITEST_SPEC_TSCONFIG = 'tsconfig.spec.json';
+
+/**
+ * Test-only path aliases imported by vitest specs. They are added to the root
+ * `tsconfig.spec.json` only, and never to the root `tsconfig.json`.
+ * Targets are relative to the repository root (`baseUrl`).
+ * Keep in sync with `resolve.alias` in `vitest.base.config.mts` and the libraries' `vitest.config.mts`.
+ */
+const VITEST_TEST_PATHS: Record<string, string[]> = {
+  '@spartacus/core/occ/testing': [
+    'core-libs/core/src/occ/adapters/user/unit-test.helper.ts',
+  ],
+  '@spartacus/core/process/store/reducers': [
+    'core-libs/core/src/process/store/reducers/index.ts',
+  ],
+  '@spartacus/core/routing/testing': [
+    'core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe.ts',
+  ],
+  '@spartacus/core/testing/client-auth-reducers': [
+    'core-libs/core/src/auth/client-auth/store/reducers/index.ts',
+  ],
+  '@spartacus/core/testing/i18n': ['core-libs/core/src/i18n/testing/index.ts'],
+  '@spartacus/core/testing/mock-feature-toggles': [
+    'core-libs/core/src/features-config/feature-toggles/testing/index.ts',
+  ],
+  '@spartacus/core/testing/mock-occ-endpoints': [
+    'core-libs/core/src/occ/adapters/user/unit-test.helper.ts',
+  ],
+  '@spartacus/core/testing/mock-url-pipe': [
+    'core-libs/core/src/routing/configurable-routes/url-translation/testing/mock-url.pipe.ts',
+  ],
+  '@spartacus/core/testing/process-reducers': [
+    'core-libs/core/src/process/store/reducers/index.ts',
+  ],
+  '@spartacus/core/testing/url-testing': [
+    'core-libs/core/src/routing/configurable-routes/url-translation/testing/url-testing.module.ts',
+  ],
+  '@spartacus/core/testing/user-reducers': [
+    'core-libs/core/src/user/store/reducers/index.ts',
+  ],
+  '@spartacus/storefront/keyboard-focus/testing': [
+    'core-libs/storefront/layout/a11y/keyboard-focus/focus-testing.module.ts',
+  ],
+  '@spartacus/storefront/testing': [
+    'core-libs/storefront/shared/test/index.ts',
+  ],
+  '@spartacus/storefront/testing/icon-testing-module': [
+    'core-libs/storefront/cms-components/misc/icon/testing/icon-testing.module.ts',
+  ],
+  '@spartacus/storefront/testing/mock-feature-directive': [
+    'core-libs/storefront/shared/test/mock-feature-directive.ts',
+  ],
+  '@spartacus/storefront/testing/mock-feature-level-directive': [
+    'core-libs/storefront/shared/test/mock-feature-level-directive.ts',
+  ],
+};
 function readTsConfigFile(path: string): any {
   return parse(fs.readFileSync(path, 'utf-8'));
 }
@@ -299,7 +360,8 @@ function handleLibConfigs(
 }
 
 /**
- * Add paths to all libraries and all their entry points to root `tsconfig.json` and `tsconfig.compodoc.json` files.
+ * Add paths to all libraries and all their entry points to root `tsconfig.json`, `tsconfig.compodoc.json`
+ * and `tsconfig.spec.json` files.
  */
 function handleRootConfigs(
   libraries: Record<string, LibraryWithSpartacusDeps>,
@@ -332,7 +394,14 @@ function handleRootConfigs(
     'tsconfig.compodoc.json',
     options
   );
-  if (hadErrors || hadErrorsCompodoc) {
+  // `paths` is replaced (not merged) when overridden, so the spec base config needs
+  // the whole root map plus the test-only aliases.
+  const hadErrorsSpec = handleConfigUpdate(
+    { ...entryPoints, ...VITEST_TEST_PATHS },
+    VITEST_SPEC_TSCONFIG,
+    options
+  );
+  if (hadErrors || hadErrorsCompodoc || hadErrorsSpec) {
     showAllGood = false;
   }
   if (showAllGood) {
