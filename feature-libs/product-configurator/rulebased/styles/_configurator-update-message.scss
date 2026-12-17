@@ -4,10 +4,8 @@
   z-index: 99;
 
   @include forFeature('productConfiguratorUpdateMsg') {
-    position: sticky;
+    position: static;
     display: block;
-    top: 0;
-    z-index: 2;
   }
 
   div.cx-update-msg {
@@ -43,6 +41,7 @@
       @include forFeature('productConfiguratorUpdateMsg') {
         &.cx-pin-to-viewport {
           position: fixed;
+          top: 0;
           inset-inline-start: 0;
           inline-size: 100%;
           z-index: 2;
