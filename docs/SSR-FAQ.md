@@ -61,6 +61,38 @@ When there are too many requests and renderings in parallel for the SSR server, 
 
 It's the `concurrency` property of the `SsrOptimizationOptions` defined in `server.ts` (by default implicitly set to `10`) controls the max number of concurrent renderings in the SSR server
 
+## Enabling deferred NgRx transfer-state serialization
+
+The `ssrTransferStateBeforeAppSerialized` feature toggle writes the configured `state.ssrTransfer.keys` slices once, in Angular's `BEFORE_APP_SERIALIZED` callback, after the application becomes stable. The browser reads those slices from `cx-state` (`CX_KEY`) during NgRx store initialization.
+
+The implementation is split between two libraries:
+
+- [`serialize-ngrx-state-to-transfer-state.ts`](../core-libs/core/src/state/reducers/serialize-ngrx-state-to-transfer-state.ts) exports `serializeNgrxStateToTransferState` from `@spartacus/core`. It extracts the configured state slices and writes them to `TransferState`.
+- [`before-app-serialized-transfer-state.provider.ts`](../core-libs/setup/ssr/providers/before-app-serialized-transfer-state.provider.ts) exports `getBeforeAppSerializedTransferStateProvider` from `@spartacus/setup/ssr`. It registers the Angular server callback and delegates to the core serializer. `provideServer()` includes this provider.
+
+### Upgrading a custom SSR setup
+
+The toggle defaults to `false`, preserving the automatic transfer-state writes registered by `StateModule.forRoot()`. Upgrading with the toggle disabled does not require a new server provider.
+
+Before enabling the toggle, ensure your server configuration registers `provideServer()`. For example, in a standalone application:
+
+```ts
+import { ApplicationConfig, mergeApplicationConfig } from '@angular/core';
+import { provideServerRendering } from '@angular/platform-server';
+import { provideServer } from '@spartacus/setup/ssr';
+import { appConfig } from './app.config';
+
+const serverConfig: ApplicationConfig = {
+  providers: [provideServerRendering(), ...provideServer()],
+};
+
+export const config = mergeApplicationConfig(appConfig, serverConfig);
+```
+
+Hand-written SSR setups that already supply their own request and logging providers can register `getBeforeAppSerializedTransferStateProvider()` from `@spartacus/setup/ssr` directly in the server providers array instead. Register the serialization callback once. Keep imports from `@spartacus/setup/ssr` in server configuration so Angular server dependencies stay out of the browser bundle.
+
+**Enabling the toggle without either registration disables the original transfer-state writes and leaves `CX_KEY` unpopulated.** The browser then starts without the transferred NgRx state, which can cause refetching or hydration problems without an explicit error.
+
 ## Troubleshooting
 
 ### Resolving "JavaScript Heap Out of Memory" Error When Running SSR Server
