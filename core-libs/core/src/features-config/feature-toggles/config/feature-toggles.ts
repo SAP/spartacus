@@ -1026,13 +1026,25 @@ export interface FeatureTogglesInterface {
   a11yHighContrastFix?: boolean;
 
   /**
-   * Fixes a race condition in SmartEdit where `clearComponentState()` was called
-   * before `refreshPageById()` completed, preventing components from re-appearing
-   * after being toggled from invisible to visible (CXSPA-14622).
+   * Fixes a SmartEdit bug where a banner toggled from invisible to visible
+   * did not reappear (CXSPA-14622).
    *
-   * When enabled, component state is cleared only after `LOAD_CMS_PAGE_DATA_SUCCESS`
-   * (or `LOAD_CMS_PAGE_DATA_FAIL`) fires, ensuring the new slot structure is in the
-   * store before cached component observables are invalidated.
+   * When enabled, `PageSlotComponent.slot$` uses a force-refresh tick counter
+   * derived from `CmsService.getForceRefresh()` to bypass `isDistinct` after a
+   * SmartEdit slot refresh.  The fix relies on a strict call order in
+   * `SmartEditService.renderComponent`:
+   *   1. `clearComponentState()` — advances the tick synchronously (0 → 1)
+   *   2. `refreshPageById()` — dispatches `LoadCmsPageData` (async backend call)
+   *
+   * When `LOAD_CMS_PAGE_DATA_SUCCESS` fires and the slot selector re-emits,
+   * `withLatestFrom` pairs the new slot with tick=1 (already advanced).
+   * `distinctUntilChanged` sees `oldTick(0) ≠ curTick(1)` and lets the
+   * emission through, causing `*ngFor` to destroy and recreate
+   * `ComponentWrapperDirective` with fresh component data.
+   *
+   * IMPORTANT: `clearComponentState()` MUST be called BEFORE `refreshPageById()`.
+   * Reversing the order means the slot re-emits while the tick is still 0,
+   * `isDistinct` suppresses it, and the banner never reappears.
    */
   smartEditClearComponentStateAfterPageLoad?: boolean;
 }

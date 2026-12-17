@@ -11,6 +11,7 @@ import {
   Component,
   ElementRef,
   HostBinding,
+  inject,
   Input,
   OnDestroy,
   OnInit,
@@ -21,13 +22,16 @@ import {
   ContentSlotComponentData,
   ContentSlotData,
   DynamicAttributeService,
+  FeatureToggles,
   isNotUndefined,
 } from '@spartacus/core';
-import { BehaviorSubject, Observable, Subscription } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
 import {
   distinctUntilChanged,
   filter,
   map,
+  scan,
+  startWith,
   switchMap,
   tap,
 } from 'rxjs/operators';
@@ -52,6 +56,7 @@ import { PageSlotService } from './page-slot.service';
   imports: [NgIf, OutletDirective, NgFor, ComponentWrapperDirective],
 })
 export class PageSlotComponent implements OnInit, OnDestroy {
+  private featureToggles = inject(FeatureToggles);
   /**
    * The position represents the unique key for a page slot on a single page, but can
    * be reused cross pages.
@@ -94,11 +99,41 @@ export class PageSlotComponent implements OnInit, OnDestroy {
 
   components: ContentSlotComponentData[];
 
-  protected slot$: Observable<ContentSlotData> = this.position$.pipe(
-    filter(isNotUndefined),
-    switchMap((position) => this.cmsService.getContentSlot(position)),
-    distinctUntilChanged(this.isDistinct)
-  );
+  /**
+   * Monotonically increasing counter that advances each time a SmartEdit force
+   * refresh is requested (see `CmsService.getForceRefresh`). It is folded into
+   * the `*ngFor` `trackBy` key so that every component wrapper is destroyed and
+   * recreated on a slot refresh, even when the component UIDs are unchanged
+   * (e.g. after an invisible→visible toggle). Only active when the
+   * `smartEditClearComponentStateAfterPageLoad` feature toggle is enabled.
+   */
+  protected forceRefreshTick = 0;
+
+  protected forceRefreshTick$: Observable<number> = this.featureToggles
+    .smartEditClearComponentStateAfterPageLoad
+    ? this.cmsService.getForceRefresh().pipe(
+        scan((n) => n + 1, 0),
+        startWith(0)
+      )
+    : of(0);
+
+  protected slot$: Observable<ContentSlotData> = this.featureToggles
+    .smartEditClearComponentStateAfterPageLoad
+    ? this.forceRefreshTick$.pipe(
+        tap((tick) => (this.forceRefreshTick = tick)),
+        switchMap(() =>
+          this.position$.pipe(
+            filter(isNotUndefined),
+            switchMap((position) => this.cmsService.getContentSlot(position)),
+            distinctUntilChanged(this.isDistinct.bind(this))
+          )
+        )
+      )
+    : this.position$.pipe(
+        filter(isNotUndefined),
+        switchMap((position) => this.cmsService.getContentSlot(position)),
+        distinctUntilChanged(this.isDistinct.bind(this))
+      );
 
   /** Observes the components for the given page slot. */
   components$: Observable<ContentSlotComponentData[]> = this.slot$.pipe(
@@ -186,6 +221,28 @@ export class PageSlotComponent implements OnInit, OnDestroy {
       this.cd.markForCheck();
     }
   }
+
+  /**
+   * `trackBy` function for the component `*ngFor`.
+   *
+   * By default components are tracked by their `uid` so Angular reuses the
+   * existing views. When the `smartEditClearComponentStateAfterPageLoad`
+   * feature toggle is enabled, the current `forceRefreshTick` is folded into
+   * the key: after a SmartEdit slot refresh the tick advances, every key
+   * changes, and Angular destroys and recreates each `ComponentWrapperDirective`.
+   * This guarantees the wrapper re-subscribes to a fresh component data stream
+   * even when the component UID is unchanged (invisible→visible toggle) —
+   * CXSPA-14622.
+   */
+  trackComponent = (
+    _index: number,
+    component: ContentSlotComponentData
+  ): string => {
+    const uid = component.uid ?? component.flexType ?? '';
+    return this.featureToggles.smartEditClearComponentStateAfterPageLoad
+      ? `${uid}_${this.forceRefreshTick}`
+      : uid;
+  };
 
   /**
    * The `DeferLoadingStrategy` indicates whether the component should be

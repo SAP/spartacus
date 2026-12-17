@@ -11,8 +11,9 @@ import {
   CmsService,
   ContentSlotData,
   DynamicAttributeService,
+  FeatureToggles,
 } from '@spartacus/core';
-import { Observable, of } from 'rxjs';
+import { Observable, of, Subject } from 'rxjs';
 import { SkipLinkDirective } from '../../../layout/a11y/index';
 import { DeferLoaderService } from '../../../layout/loading/defer-loader.service';
 import { OutletDirective } from '../../outlet/index';
@@ -428,5 +429,78 @@ describe('PageSlotComponent', () => {
       expect(el.classList).toContain('existing-style');
       expect(el.classList).toContain('and-more');
     });
+  });
+
+  describe('trackComponent (CXSPA-14622)', () => {
+    it('should track by uid when the SmartEdit force-refresh toggle is disabled', () => {
+      // default FeatureToggles instance has the flag off
+      const key1 = pageSlotComponent.trackComponent(0, {
+        uid: 'cmp1',
+        flexType: 'BannerComponent',
+      });
+      // advancing the internal tick must NOT affect the key when toggle is off
+      (pageSlotComponent as any).forceRefreshTick = 5;
+      const key2 = pageSlotComponent.trackComponent(0, {
+        uid: 'cmp1',
+        flexType: 'BannerComponent',
+      });
+      expect(key1).toEqual('cmp1');
+      expect(key2).toEqual('cmp1');
+    });
+  });
+});
+
+describe('PageSlotComponent with smartEditClearComponentStateAfterPageLoad enabled', () => {
+  let fixture: ComponentFixture<PageSlotComponent>;
+  let pageSlotComponent: PageSlotComponent;
+  const forceRefresh$ = new Subject<void>();
+
+  class MockCmsServiceWithRefresh extends MockCmsService {
+    getForceRefresh(): Observable<void> {
+      return forceRefresh$.asObservable();
+    }
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [PageSlotComponent, OutletDirective, SkipLinkDirective],
+      providers: [
+        Renderer2,
+        { provide: CmsService, useClass: MockCmsServiceWithRefresh },
+        { provide: DynamicAttributeService, useClass: MockDynamicAttributeService },
+        { provide: DeferLoaderService, useClass: MockDeferLoaderService },
+        { provide: PageSlotService, useClass: MockPageSlotService },
+        {
+          provide: FeatureToggles,
+          useValue: { smartEditClearComponentStateAfterPageLoad: true },
+        },
+      ],
+    })
+      .overrideComponent(PageSlotComponent, {
+        remove: { imports: [ComponentWrapperDirective] },
+        add: { imports: [MockComponentWrapperDirective] },
+      })
+      .compileComponents();
+
+    fixture = TestBed.createComponent(PageSlotComponent);
+    pageSlotComponent = fixture.componentInstance;
+  });
+
+  it('should fold the force-refresh tick into the trackBy key', () => {
+    pageSlotComponent.position = 'Section1';
+    fixture.detectChanges();
+
+    const comp = { uid: 'cmp1', flexType: 'BannerComponent' };
+    const keyBefore = pageSlotComponent.trackComponent(0, comp);
+    expect(keyBefore).toEqual('cmp1_0');
+
+    // simulate a SmartEdit slot refresh advancing the tick
+    forceRefresh$.next();
+    pageSlotComponent.position = 'Section1';
+    fixture.detectChanges();
+
+    const keyAfter = pageSlotComponent.trackComponent(0, comp);
+    expect(keyAfter).not.toEqual(keyBefore);
+    expect(keyAfter).toEqual('cmp1_1');
   });
 });

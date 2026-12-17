@@ -4,13 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Injectable, NgZone, Renderer2, RendererFactory2, inject } from '@angular/core';
-import { Actions, ofType } from '@ngrx/effects';
+import { Injectable, NgZone, Renderer2, RendererFactory2 } from '@angular/core';
 import {
   BaseSiteService,
-  CmsActions,
   CmsService,
-  FeatureToggles,
   Page,
   PageType,
   RoutingService,
@@ -28,9 +25,6 @@ export class SmartEditService {
 
   private defaultPreviewProductCode: string | undefined;
   private defaultPreviewCategoryCode: string | undefined;
-
-  private featureToggles = inject(FeatureToggles);
-  protected actions$ = inject(Actions);
 
   constructor(
     protected cmsService: CmsService,
@@ -138,34 +132,16 @@ export class SmartEditService {
       this.zone.run(() => {
         // without parentId, it is slot
         if (!parentId) {
-          if (this.featureToggles.smartEditClearComponentStateAfterPageLoad) {
-            if (this._currentPageId) {
-              this.cmsService.refreshPageById(this._currentPageId);
-            } else {
-              this.cmsService.refreshLatestPage();
-            }
-            // Clear component state only after the new page data has been loaded.
-            // Clearing before the refresh completes causes a race condition where
-            // getComponentData observables are destroyed before the new slot structure
-            // arrives, leaving re-appearing components (e.g. after invisible→visible)
-            // without a live observable to emit from.
-            this.actions$
-              .pipe(
-                ofType(
-                  CmsActions.LOAD_CMS_PAGE_DATA_SUCCESS,
-                  CmsActions.LOAD_CMS_PAGE_DATA_FAIL
-                ),
-                take(1)
-              )
-              .subscribe(() => this.cmsService.clearComponentState());
+          // Clear first so the forceRefresh$ tick advances before the page
+          // reload fires. When LOAD_CMS_PAGE_DATA_SUCCESS arrives the slot
+          // selector re-emits with the advanced tick, bypassing isDistinct
+          // in PageSlotComponent and recreating ComponentWrapperDirective
+          // with fresh data — CXSPA-14622.
+          this.cmsService.clearComponentState();
+          if (this._currentPageId) {
+            this.cmsService.refreshPageById(this._currentPageId);
           } else {
-            // Clear all cached component data to ensure child components are also refreshed
-            this.cmsService.clearComponentState();
-            if (this._currentPageId) {
-              this.cmsService.refreshPageById(this._currentPageId);
-            } else {
-              this.cmsService.refreshLatestPage();
-            }
+            this.cmsService.refreshLatestPage();
           }
         } else if (componentType) {
           this.cmsService.refreshComponent(componentId);
