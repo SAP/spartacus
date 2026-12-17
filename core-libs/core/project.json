@@ -24,6 +24,13 @@
         "cwd": "{projectRoot}"
       }
     },
+    "typecheck-specs": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx tsc -p tsconfig.spec.json --noEmit",
+        "cwd": "{projectRoot}"
+      }
+    },
     "lint": {
       "executor": "@angular-eslint/builder:lint",
       "options": {

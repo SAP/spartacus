@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../tsconfig.spec.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
     "module": "preserve",
@@ -12,17 +12,13 @@
       "vitest"
     ],
     "moduleResolution": "bundler",
-    "allowJs": true,
-    "paths": {
-      "@spartacus/storefront/testing/mock-feature-directive": [
-        "../../core-libs/storefront/shared/test/mock-feature-directive.ts"
-      ]
-    }
+    "allowJs": true
   },
   "files": ["../../testing/setup-vitest.ts"],
   "include": [
     "**/*.ts",
     "../../core-libs/core/src/**/*.ts",
     "../../core-libs/storefront/**/*.ts"
-  ]
+  ],
+  "exclude": ["**/schematics/**"]
 }

@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../tsconfig.spec.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
     "module": "preserve",
@@ -20,5 +20,6 @@
     "../../core-libs/core/src/**/*.ts",
     "../../core-libs/storefront/**/*.ts",
     "../../feature-libs/**/*.ts"
-  ]
+  ],
+  "exclude": ["**/schematics/**", "../../feature-libs/**/schematics/**"]
 }
