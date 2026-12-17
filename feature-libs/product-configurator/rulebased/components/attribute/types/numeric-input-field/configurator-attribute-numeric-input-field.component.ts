@@ -25,6 +25,7 @@ import {
   UntypedFormControl,
 } from '@angular/forms';
 import {
+  FeatureConfigService,
   FeatureDirective,
   LoggerService,
   TranslatePipe,
@@ -83,6 +84,7 @@ export class ConfiguratorAttributeNumericInputFieldComponent
   language: string;
 
   protected logger = inject(LoggerService);
+  private featureConfigService = inject(FeatureConfigService);
 
   constructor(
     protected configAttributeNumericInputFieldService: ConfiguratorAttributeNumericInputFieldService,
@@ -261,7 +263,9 @@ export class ConfiguratorAttributeNumericInputFieldComponent
     } else {
       this.translation
         .translate('configurator.a11y.valueOfAttributeFull', {
-          value: this.getUserInputValue(this.attribute),
+          value: this.isUnitOfMeasurementDisplayedInField()
+            ? this.getUserInputWithUnitOfMeasurement(this.attribute)
+            : this.attribute.userInput,
           attribute: this.attribute.label,
         })
         .pipe(take(1))
@@ -272,6 +276,22 @@ export class ConfiguratorAttributeNumericInputFieldComponent
     completeAriaText += this.getHelpTextForInterval();
 
     return completeAriaText;
+  }
+
+  /**
+   * Verifies whether the unit of measurement is rendered inside the numeric input field.
+   * Requires the feature toggle `productConfiguratorNumericInputFieldUnitOfMeasurement`
+   * and {@link ProductConfiguratorUISettingsConfig.displayUnitOfMeasurement} to be enabled
+   * and the attribute to carry a unit of measurement.
+   * Visible field and accessible name must use the same condition.
+   */
+  isUnitOfMeasurementDisplayedInField(): boolean {
+    return (
+      this.featureConfigService.isEnabled(
+        'productConfiguratorNumericInputFieldUnitOfMeasurement'
+      ) &&
+      this.showInputFieldUnitOfMeasurement(this.attribute.unitOfMeasurement)
+    );
   }
 
   protected getIntervalText(

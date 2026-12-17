@@ -360,15 +360,40 @@ describe('ConfiguratorAttributeBaseComponent', () => {
       expect(classUnderTest.getLabel(true, label, techName)).toEqual(techLabel);
     });
 
-    it('should delegate to getValueLabel when value is provided', () => {
-      const attribute: Configurator.Attribute = { name: 'attr' };
-      const value: Configurator.Value = {
-        ...ConfiguratorTestUtils.createValue('valueCode', 3.2),
-        valueDisplay: 'label',
-      };
-      expect(classUnderTest.getLabel(false, 'label', undefined, value)).toEqual(
-        classUnderTest.getValueLabel(attribute, value)
+    it('should return label with positive price', () => {
+      const label = 'label';
+      const techName = undefined;
+      const value = ConfiguratorTestUtils.createValue('valueCode', 3.2);
+      expect(classUnderTest.getLabel(false, label, techName, value)).toEqual(
+        label + ' [+' + value.valuePrice?.formattedValue + ']'
       );
+    });
+
+    it('should return label with zero price', () => {
+      const label = 'label';
+      const techName = undefined;
+      const value = ConfiguratorTestUtils.createValue('valueCode', 0);
+      expect(classUnderTest.getLabel(false, label, techName, value)).toEqual(
+        label
+      );
+    });
+
+    it('should return label with negative price', () => {
+      const label = 'label';
+      const techName = undefined;
+      const value = ConfiguratorTestUtils.createValue('valueCode', -3.2);
+      expect(classUnderTest.getLabel(false, label, techName, value)).toEqual(
+        label + ' [' + value.valuePrice?.formattedValue + ']'
+      );
+    });
+
+    it('should not append unit of measurement', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...configuratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: true,
+      };
+      const value: Configurator.Value = { valueCode: '1', valueDisplay: '1' };
+      expect(classUnderTest.getLabel(false, '1', '1', value)).toEqual('1');
     });
   });
 
@@ -396,6 +421,21 @@ describe('ConfiguratorAttributeBaseComponent', () => {
       };
       expect(classUnderTest.getAttributeLabel(attribute, true)).toEqual(
         'label / [techName]'
+      );
+    });
+
+    it('should not append unit of measurement', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...configuratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: true,
+      };
+      const attribute: Configurator.Attribute = {
+        name: 'techName',
+        label: 'label',
+        unitOfMeasurement: 'kg',
+      };
+      expect(classUnderTest.getAttributeLabel(attribute, false)).toEqual(
+        'label'
       );
     });
   });
@@ -446,15 +486,24 @@ describe('ConfiguratorAttributeBaseComponent', () => {
       );
     });
 
+    it('should not append price by default', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        ...ConfiguratorTestUtils.createValue('valueCode', 3.2),
+        valueDisplay: 'label',
+      };
+      expect(classUnderTest.getValueLabel(attribute, value)).toEqual('label');
+    });
+
     it('should return label with positive price', () => {
       const attribute: Configurator.Attribute = { name: 'attr' };
       const value: Configurator.Value = {
         ...ConfiguratorTestUtils.createValue('valueCode', 3.2),
         valueDisplay: 'label',
       };
-      expect(classUnderTest.getValueLabel(attribute, value)).toEqual(
-        'label [+' + value.valuePrice?.formattedValue + ']'
-      );
+      expect(
+        classUnderTest.getValueLabel(attribute, value, false, true)
+      ).toEqual('label [+' + value.valuePrice?.formattedValue + ']');
     });
 
     it('should return label with zero price', () => {
@@ -463,7 +512,9 @@ describe('ConfiguratorAttributeBaseComponent', () => {
         ...ConfiguratorTestUtils.createValue('valueCode', 0),
         valueDisplay: 'label',
       };
-      expect(classUnderTest.getValueLabel(attribute, value)).toEqual('label');
+      expect(
+        classUnderTest.getValueLabel(attribute, value, false, true)
+      ).toEqual('label');
     });
 
     it('should return label with negative price', () => {
@@ -472,9 +523,9 @@ describe('ConfiguratorAttributeBaseComponent', () => {
         ...ConfiguratorTestUtils.createValue('valueCode', -3.2),
         valueDisplay: 'label',
       };
-      expect(classUnderTest.getValueLabel(attribute, value)).toEqual(
-        'label [' + value.valuePrice?.formattedValue + ']'
-      );
+      expect(
+        classUnderTest.getValueLabel(attribute, value, false, true)
+      ).toEqual('label [' + value.valuePrice?.formattedValue + ']');
     });
   });
 
@@ -514,7 +565,7 @@ describe('ConfiguratorAttributeBaseComponent', () => {
     });
   });
 
-  describe('getSelectedSingleValue', () => {
+  describe('getSelectedSingleValueWithUnitOfMeasurement', () => {
     it('should append unit of measurement when setting is enabled', () => {
       configuratorUISettingsConfig.productConfigurator = {
         ...configuratorUISettingsConfig.productConfigurator,
@@ -525,7 +576,9 @@ describe('ConfiguratorAttributeBaseComponent', () => {
         selectedSingleValue: '10',
         unitOfMeasurement: 'kg',
       };
-      expect(classUnderTest.getSelectedSingleValue(attribute)).toEqual('10 kg');
+      expect(
+        classUnderTest.getSelectedSingleValueWithUnitOfMeasurement(attribute)
+      ).toEqual('10 kg');
     });
 
     it('should leave value unchanged when setting is disabled', () => {
@@ -538,13 +591,17 @@ describe('ConfiguratorAttributeBaseComponent', () => {
         selectedSingleValue: '10',
         unitOfMeasurement: 'kg',
       };
-      expect(classUnderTest.getSelectedSingleValue(attribute)).toEqual('10');
+      expect(
+        classUnderTest.getSelectedSingleValueWithUnitOfMeasurement(attribute)
+      ).toEqual('10');
     });
 
     it('should return empty string when no selected single value is present', () => {
-      expect(classUnderTest.getSelectedSingleValue({ name: 'attr' })).toEqual(
-        ''
-      );
+      expect(
+        classUnderTest.getSelectedSingleValueWithUnitOfMeasurement({
+          name: 'attr',
+        })
+      ).toEqual('');
     });
   });
 
@@ -565,22 +622,6 @@ describe('ConfiguratorAttributeBaseComponent', () => {
       expect(classUnderTest.getImageLabel(true, label, techName)).toEqual(
         techLabel
       );
-    });
-
-    it('should delegate to getImageValueLabel when value is provided', () => {
-      const attribute: Configurator.Attribute = { name: 'attr' };
-      const value: Configurator.Value = {
-        valueCode: 'BLK',
-        valueDisplay: 'BLACK',
-      };
-      expect(
-        classUnderTest.getImageLabel(
-          true,
-          value.valueDisplay,
-          value.valueCode,
-          value
-        )
-      ).toEqual(classUnderTest.getImageValueLabel(attribute, value, true));
     });
   });
 
@@ -605,6 +646,32 @@ describe('ConfiguratorAttributeBaseComponent', () => {
       const techLabel = value.valueDisplay?.substring(0, 16).concat('...');
       expect(classUnderTest.getImageValueLabel(attribute, value, true)).toEqual(
         techLabel
+      );
+    });
+
+    it('should not append price', () => {
+      const attribute: Configurator.Attribute = { name: 'attr' };
+      const value: Configurator.Value = {
+        ...ConfiguratorTestUtils.createValue('BLK', 3.2),
+        valueDisplay: 'BLACK',
+      };
+      expect(classUnderTest.getImageValueLabel(attribute, value)).toEqual(
+        'BLACK'
+      );
+    });
+
+    it('should append unit of measurement when setting is enabled', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...configuratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: true,
+      };
+      const attribute: Configurator.Attribute = {
+        name: 'attr',
+        unitOfMeasurement: 'mm',
+      };
+      const value: Configurator.Value = { valueCode: '12', valueDisplay: '12' };
+      expect(classUnderTest.getImageValueLabel(attribute, value)).toEqual(
+        '12 mm'
       );
     });
   });

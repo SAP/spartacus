@@ -42,7 +42,7 @@
               [productName]="getValueLabel(attribute, value, expMode)"
               [tabIndex]="0"
               [attributeLabel]="attribute.label"
-              [valueLabel]="getValueLabel(attribute, value, expMode)"
+              [valueLabel]="value.valueDisplay"
             />
           </div>
           <div class="cx-value-price">
@@ -75,7 +75,7 @@
         </span>
         <div class="cx-read-only-attribute-label" aria-hidden="true">
           <span aria-hidden="true">{{
-            getSelectedSingleValue(attribute)
+            getSelectedSingleValueWithUnitOfMeasurement(attribute)
           }}</span>
         </div>
       </ng-container>
@@ -91,7 +91,9 @@
           {{ getAriaLabel(attribute) }}
         </span>
         <div class="cx-read-only-attribute-label" aria-hidden="true">
-          <span aria-hidden="true">{{ getUserInputValue(attribute) }}</span>
+          <span aria-hidden="true">{{
+            getUserInputWithUnitOfMeasurement(attribute)
+          }}</span>
         </div>
       </ng-container>
     </ng-template>

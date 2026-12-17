@@ -34,7 +34,8 @@
             getValueLabel(
               attribute,
               enrichValueWithPrice(item, changedPrices),
-              expMode
+              expMode,
+              true
             )
           "
           [attr.aria-label]="getAriaLabel(item, attribute)"
@@ -44,7 +45,8 @@
             getValueLabel(
               attribute,
               enrichValueWithPrice(item, changedPrices),
-              expMode
+              expMode,
+              true
             )
           }}
         </option>
@@ -53,10 +55,12 @@
         *ngIf="getSelectedValueDescription()"
         [text]="getSelectedValueDescription()"
         [textSize]="getValueDescriptionLength()"
-        [productName]="getValueLabel(attribute, getSelectedValue(), expMode)"
+        [productName]="
+          getValueLabel(attribute, getSelectedValue(), expMode, true)
+        "
         [tabIndex]="0"
         [attributeLabel]="attribute.label"
-        [valueLabel]="getValueLabel(attribute, getSelectedValue(), expMode)"
+        [valueLabel]="getSelectedValue()?.valueDisplay"
       />
     </div>
     <div *ngIf="!withQuantity && getSelectedValue()" class="cx-value-price">

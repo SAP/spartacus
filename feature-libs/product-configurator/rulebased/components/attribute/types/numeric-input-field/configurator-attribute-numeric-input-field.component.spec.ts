@@ -822,5 +822,32 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
       fixture.detectChanges();
       expect(component.getAriaLabelComplete()).toContain('value:10 kg');
     });
+
+    it('should not include the unit of measurement in the complete aria label if the feature toggle is disabled', () => {
+      TestBed.inject(MockFeatureTogglesController).set(
+        'productConfiguratorNumericInputFieldUnitOfMeasurement',
+        false
+      );
+      component.attribute.label = 'Weight';
+      component.attribute.userInput = '10';
+      fixture.detectChanges();
+      expect(htmlElem.querySelector('.cx-unit-of-measurement')).toBeNull();
+      expect(component.isUnitOfMeasurementDisplayedInField()).toBe(false);
+      const ariaLabel = component.getAriaLabelComplete();
+      expect(ariaLabel).toContain('value:10');
+      expect(ariaLabel).not.toContain('kg');
+    });
+
+    it('should not include the unit of measurement in the complete aria label if display setting is disabled', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...defaultConfiguratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: false,
+      };
+      component.attribute.label = 'Weight';
+      component.attribute.userInput = '10';
+      fixture.detectChanges();
+      expect(component.isUnitOfMeasurementDisplayedInField()).toBe(false);
+      expect(component.getAriaLabelComplete()).not.toContain('kg');
+    });
   });
 });
