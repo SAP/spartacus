@@ -5,6 +5,7 @@ import { RouterState } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import {
   GlobalMessageService,
+  GlobalMessageType,
   I18nTestingModule,
   RoutingService,
   TranslatePipe,
@@ -623,6 +624,7 @@ describe('ConfiguratorFormComponent', () => {
     beforeEach(() => {
       routerStateObservable = of(mockRouterState);
     });
+
     it('should raise message in case a conflict has been resolved', () => {
       hasConfigurationConflictsObservable = of(true, false);
       createComponentWithData();
@@ -664,10 +666,13 @@ describe('ConfiguratorFormComponent', () => {
   });
 
   describe('displayConflictResolvedMessage()', () => {
-    it('should call global message service', () => {
+    it('should call global message service with confirmation message', () => {
       createComponentWithoutData();
       component['displayConflictResolvedMessage']();
-      expect(globalMessageService.add).toHaveBeenCalledTimes(1);
+      expect(globalMessageService.add).toHaveBeenCalledWith(
+        { key: 'configurator.header.conflictsResolved' },
+        GlobalMessageType.MSG_TYPE_CONFIRMATION
+      );
     });
   });
 });

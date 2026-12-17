@@ -10,11 +10,15 @@ import {
   TranslatePipe,
 } from '@spartacus/core';
 import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
+import {
   CommonConfigurator,
   CommonConfiguratorUtilsService,
 } from '@spartacus/product-configurator/common';
 import { SpinnerComponent } from '@spartacus/storefront';
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { ConfiguratorCommonsService } from '../../core/facade/configurator-commons.service';
 import * as ConfigurationTestData from '../../testing/configurator-test-data';
 import { ConfiguratorMessageConfig } from '../config/configurator-message.config';
@@ -30,21 +34,23 @@ class MockRoutingService {
 const owner: CommonConfigurator.Owner =
   ConfigurationTestData.productConfiguration.owner;
 
-let hasPendingChanges = false;
+const hasPendingChangesSubject = new BehaviorSubject<boolean>(false);
 let waitingTime: number | undefined = 1000;
 
 class MockConfiguratorCommonsService {
   hasPendingChanges(): Observable<boolean> {
-    return of(hasPendingChanges);
+    return hasPendingChangesSubject.asObservable();
   }
 }
 
 class MockMessageConfig {
-  productConfigurator = {
-    updateConfigurationMessage: {
-      waitingTime: waitingTime,
-    },
-  };
+  get productConfigurator() {
+    return {
+      updateConfigurationMessage: {
+        waitingTime: waitingTime,
+      },
+    };
+  }
 }
 @Component({
   selector: 'cx-spinner',
@@ -52,11 +58,35 @@ class MockMessageConfig {
   imports: [I18nTestingModule, ReactiveFormsModule, NgSelectModule],
 })
 class MockCxSpinnerComponent {}
+
+let intersectionCallback: IntersectionObserverCallback | undefined;
+let intersectionObserverDisconnectSpy = vi.fn();
+
+class MockIntersectionObserver implements IntersectionObserver {
+  readonly root: Element | Document | null = null;
+  readonly rootMargin = '';
+  readonly thresholds: ReadonlyArray<number> = [1];
+
+  constructor(callback: IntersectionObserverCallback) {
+    intersectionCallback = callback;
+  }
+
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {
+    intersectionObserverDisconnectSpy();
+  }
+  takeRecords(): IntersectionObserverEntry[] {
+    return [];
+  }
+}
+
 describe('ConfiguratorUpdateMessageComponent', () => {
   let component: ConfiguratorUpdateMessageComponent;
   let configuratorUtils: CommonConfiguratorUtilsService;
   let fixture: ComponentFixture<ConfiguratorUpdateMessageComponent>;
   let htmlElem: HTMLElement;
+  let featureToggles: MockFeatureTogglesController;
 
   beforeEach(async () => {
     routerStateObservable = of(ConfigurationTestData.mockRouterState);
@@ -79,6 +109,7 @@ describe('ConfiguratorUpdateMessageComponent', () => {
           provide: ConfiguratorCommonsService,
           useClass: MockConfiguratorCommonsService,
         },
+        provideMockFeatureToggles({ productConfiguratorUpdateMsg: true }),
       ],
     }).overrideComponent(ConfiguratorUpdateMessageComponent, {
       remove: {
@@ -90,6 +121,14 @@ describe('ConfiguratorUpdateMessageComponent', () => {
     });
   });
   beforeEach(() => {
+    featureToggles = TestBed.inject(MockFeatureTogglesController);
+    featureToggles.set('productConfiguratorUpdateMsg', true);
+    intersectionCallback = undefined;
+    intersectionObserverDisconnectSpy = vi.fn();
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+
+    hasPendingChangesSubject.next(false);
+    waitingTime = 1000;
     fixture = TestBed.createComponent(ConfiguratorUpdateMessageComponent);
     htmlElem = fixture.nativeElement;
     component = fixture.componentInstance;
@@ -102,31 +141,48 @@ describe('ConfiguratorUpdateMessageComponent', () => {
   });
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
+
+  function emitHostIntersection(intersectionRatio: number, top: number): void {
+    intersectionCallback?.(
+      [
+        {
+          intersectionRatio,
+          boundingClientRect: { top } as DOMRectReadOnly,
+        } as IntersectionObserverEntry,
+      ],
+      {} as IntersectionObserver
+    );
+    fixture.detectChanges();
+  }
+
+  function countPinnedBanners(): number {
+    return htmlElem.querySelectorAll('div.cx-update-msg.cx-pin-to-viewport')
+      .length;
+  }
 
   it('should create component', () => {
     expect(component).toBeDefined();
   });
 
-  it('should not show update banner if pending changes is false', () => {
-    hasPendingChanges = false;
+  it('should not show update banner if pending changes is false', async () => {
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(2000);
     fixture.detectChanges();
 
-    //Should contain d-none class
     expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
       0
     );
   });
 
   it('should show update banner after delay time if pending changes is true', async () => {
-    //Should be hidden first
     expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
       0
     );
-    hasPendingChanges = true;
+    hasPendingChangesSubject.next(true);
     fixture.detectChanges();
 
-    //Should appear after a bit
     await vi.advanceTimersByTimeAsync(2000);
 
     fixture.detectChanges();
@@ -137,15 +193,13 @@ describe('ConfiguratorUpdateMessageComponent', () => {
   });
 
   it('should show update banner after default delay time if pending changes is true and no delay time configured', async () => {
-    //Should be hidden first
+    waitingTime = undefined;
     expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
       0
     );
-    hasPendingChanges = true;
+    hasPendingChangesSubject.next(true);
     fixture.detectChanges();
-    waitingTime = undefined;
 
-    //Should appear after a bit
     await vi.advanceTimersByTimeAsync(2000);
 
     fixture.detectChanges();
@@ -155,14 +209,12 @@ describe('ConfiguratorUpdateMessageComponent', () => {
   });
 
   it('should not show update banner if pending changes is true but delay time not reached', async () => {
-    //Should be hidden first
     expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
       0
     );
-    hasPendingChanges = true;
+    hasPendingChangesSubject.next(true);
     fixture.detectChanges();
 
-    //Wait a bit, but don't reach delay time
     await vi.advanceTimersByTimeAsync(500);
 
     fixture.detectChanges();
@@ -170,5 +222,64 @@ describe('ConfiguratorUpdateMessageComponent', () => {
       0
     );
     await vi.advanceTimersByTimeAsync(1000);
+  });
+
+  it('should hide update banner immediately when pending changes become false', async () => {
+    hasPendingChangesSubject.next(true);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(1000);
+    fixture.detectChanges();
+    expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
+      1
+    );
+
+    hasPendingChangesSubject.next(false);
+    fixture.detectChanges();
+    expect(htmlElem.querySelectorAll('div.cx-update-msg.visible').length).toBe(
+      0
+    );
+  });
+
+  it('should not observe the host when productConfiguratorUpdateMsg is disabled', () => {
+    featureToggles.set('productConfiguratorUpdateMsg', false);
+    fixture.detectChanges();
+    expect(intersectionCallback).toBeUndefined();
+  });
+
+  it('should not observe the host when IntersectionObserver is unavailable', () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    fixture.detectChanges();
+    expect(intersectionCallback).toBeUndefined();
+  });
+
+  it('should disconnect the host observer on destroy', () => {
+    fixture.detectChanges();
+    component.ngOnDestroy();
+    expect(intersectionObserverDisconnectSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('should pin update banner when its position leaves the viewport at the top', () => {
+    fixture.detectChanges();
+    expect(intersectionCallback).toBeDefined();
+
+    emitHostIntersection(1, 100);
+    expect(countPinnedBanners()).toBe(0);
+
+    emitHostIntersection(0.5, -10);
+    expect(countPinnedBanners()).toBe(1);
+
+    // host collapsed to zero height above the viewport: stays pinned
+    emitHostIntersection(0, -10);
+    expect(countPinnedBanners()).toBe(1);
+
+    // host back in view: unpinned
+    emitHostIntersection(1, 0);
+    expect(countPinnedBanners()).toBe(0);
+  });
+
+  it('should not pin update banner when its position is below the viewport', () => {
+    fixture.detectChanges();
+    emitHostIntersection(0, 2000);
+    expect(countPinnedBanners()).toBe(0);
   });
 });
