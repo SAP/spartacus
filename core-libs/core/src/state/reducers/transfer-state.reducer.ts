@@ -48,7 +48,12 @@ export function getTransferStateReducer(
 }
 
 /**
- * @deprecated
+ * @deprecated since 2702. The per-action TransferState write is superseded by
+ * `BEFORE_APP_SERIALIZED`-based serialization. Enable the
+ * `ssrTransferStateBeforeAppSerialized` feature toggle and register
+ * `getBeforeAppSerializedTransferStateProvider()` from `@spartacus/setup/ssr`
+ * in your server configuration (or call `provideServer()` which includes it).
+ * This function will be removed in a future major release.
  */
 export function getServerTransferStateReducer(
   transferState: TransferState,
