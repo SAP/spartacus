@@ -59,7 +59,7 @@
               *ngIf="!getImage(value)"
               [ngClass]="getImgStyleClasses(attribute, value, 'cx-img-dummy')"
             ></div>
-            {{ getImageLabel(expMode, value.valueDisplay, value.valueCode) }}
+            {{ getImageValueLabel(attribute, value, expMode) }}
             <button
               *ngIf="value.description"
               [cxPopover]="value.description"
@@ -73,22 +73,14 @@
                 'configurator.a11y.description'
                   | cxTranslate
                     : {
-                        value: getImageLabel(
-                          expMode,
-                          value.valueDisplay,
-                          value.valueCode
-                        ),
+                        value: getImageValueLabel(attribute, value, expMode),
                       }
               }}"
               [attr.aria-label]="
                 'configurator.a11y.description'
                   | cxTranslate
                     : {
-                        value: getImageLabel(
-                          expMode,
-                          value.valueDisplay,
-                          value.valueCode
-                        ),
+                        value: getImageValueLabel(attribute, value, expMode),
                       }
               "
             >

@@ -113,6 +113,7 @@ export namespace OccConfigurator {
     validationType?: string;
     visible?: boolean;
     domainOnDemand?: boolean;
+    sapUnitOfMeasure?: string;
   }
 
   export interface Value {

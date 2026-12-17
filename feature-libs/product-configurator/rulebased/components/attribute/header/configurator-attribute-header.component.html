@@ -16,7 +16,7 @@
     ><span
       [class.cx-required-icon]="attribute.required"
       [attr.aria-describedby]="createAttributeUiKey('label', attribute.name)"
-      >{{ getLabel(expMode, attribute.label, attribute.name) }}</span
+      >{{ getAttributeLabel(attribute, expMode) }}</span
     ></label
   >
   <cx-configurator-show-options
@@ -29,7 +29,7 @@
   *ngIf="attribute.description"
   [text]="attribute.description"
   [textSize]="getAttributeDescriptionLength()"
-  [productName]="getLabel(expMode, attribute.label, attribute.name)"
+  [productName]="getAttributeLabel(attribute, expMode)"
   [tabIndex]="0"
   [attributeLabel]="attribute.label"
 />

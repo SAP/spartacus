@@ -2,12 +2,15 @@ import { ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
-  FeaturesConfig,
   I18nTestingModule,
   LanguageService,
   LoggerTestingModule,
   TranslatePipe,
 } from '@spartacus/core';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { CommonConfigurator } from '@spartacus/product-configurator/common';
 import { ConfiguratorStorefrontUtilsService } from '@spartacus/product-configurator/rulebased';
 import {
@@ -139,12 +142,9 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
           provide: ConfiguratorStorefrontUtilsService,
           useClass: MockConfigUtilsService,
         },
-        {
-          provide: FeaturesConfig,
-          useValue: {
-            features: { level: '*' },
-          },
-        },
+        ...provideMockFeatureToggles({
+          productConfiguratorNumericInputFieldUnitOfMeasurement: false,
+        }),
       ],
     })
       .overrideComponent(ConfiguratorAttributeNumericInputFieldComponent, {
@@ -766,6 +766,88 @@ describe('ConfigAttributeNumericInputFieldComponent', () => {
           'configurator.a11y.numericInfiniteIntervalMinValue value:' +
           minValueFormatted
       );
+    });
+  });
+
+  describe('in-field unit of measurement', () => {
+    beforeEach(() => {
+      TestBed.inject(MockFeatureTogglesController).set(
+        'productConfiguratorNumericInputFieldUnitOfMeasurement',
+        true
+      );
+      fixture = TestBed.createComponent(
+        ConfiguratorAttributeNumericInputFieldComponent
+      );
+      component = fixture.componentInstance;
+      component.language = locale;
+      htmlElem = fixture.nativeElement;
+      configuratorUISettingsConfig.productConfigurator = {
+        ...defaultConfiguratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: true,
+      };
+      component.attribute = {
+        ...structuredClone(attribute),
+        userInput: '',
+        unitOfMeasurement: 'kg',
+      };
+    });
+
+    it('should show UOM inside input when empty', () => {
+      fixture.detectChanges();
+      expect(
+        component.showInputFieldUnitOfMeasurement(
+          component.attribute.unitOfMeasurement
+        )
+      ).toBe(true);
+      const uom = htmlElem.querySelector('.cx-unit-of-measurement');
+      expect(uom?.textContent?.trim()).toBe('kg');
+    });
+
+    it('should keep UOM visible when input has a value', () => {
+      component.attribute.userInput = '10';
+      fixture.detectChanges();
+      expect(
+        component.showInputFieldUnitOfMeasurement(
+          component.attribute.unitOfMeasurement
+        )
+      ).toBe(true);
+      expect(
+        htmlElem.querySelector('.cx-unit-of-measurement')?.textContent?.trim()
+      ).toBe('kg');
+    });
+
+    it('should include the unit of measurement in the complete aria label', () => {
+      component.attribute.label = 'Weight';
+      component.attribute.userInput = '10';
+      fixture.detectChanges();
+      expect(component.getAriaLabelComplete()).toContain('value:10 kg');
+    });
+
+    it('should not include the unit of measurement in the complete aria label if the feature toggle is disabled', () => {
+      TestBed.inject(MockFeatureTogglesController).set(
+        'productConfiguratorNumericInputFieldUnitOfMeasurement',
+        false
+      );
+      component.attribute.label = 'Weight';
+      component.attribute.userInput = '10';
+      fixture.detectChanges();
+      expect(htmlElem.querySelector('.cx-unit-of-measurement')).toBeNull();
+      expect(component.isUnitOfMeasurementDisplayedInField()).toBe(false);
+      const ariaLabel = component.getAriaLabelComplete();
+      expect(ariaLabel).toContain('value:10');
+      expect(ariaLabel).not.toContain('kg');
+    });
+
+    it('should not include the unit of measurement in the complete aria label if display setting is disabled', () => {
+      configuratorUISettingsConfig.productConfigurator = {
+        ...defaultConfiguratorUISettingsConfig.productConfigurator,
+        displayUnitOfMeasurement: false,
+      };
+      component.attribute.label = 'Weight';
+      component.attribute.userInput = '10';
+      fixture.detectChanges();
+      expect(component.isUnitOfMeasurementDisplayedInField()).toBe(false);
+      expect(component.getAriaLabelComplete()).not.toContain('kg');
     });
   });
 });

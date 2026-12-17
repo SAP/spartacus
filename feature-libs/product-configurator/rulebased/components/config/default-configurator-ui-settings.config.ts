@@ -22,6 +22,7 @@ export const defaultConfiguratorUISettingsConfig: ConfiguratorUISettingsConfig =
       },
       cpqContainerDropDownListThreshold: 10,
       cpqHideBasePriceAndSelectedOptions: false,
+      displayUnitOfMeasurement: false,
       overviewHeaderSelectors: [
         '.VariantConfigOverviewHeader',
         '.CpqConfigHeader',

@@ -4,7 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AsyncPipe, getLocaleId, NgClass, NgIf } from '@angular/common';
+import {
+  AsyncPipe,
+  getLocaleId,
+  NgClass,
+  NgIf,
+  NgTemplateOutlet,
+} from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,9 +25,12 @@ import {
   UntypedFormControl,
 } from '@angular/forms';
 import {
+  FeatureConfigService,
+  FeatureDirective,
   LoggerService,
   TranslatePipe,
   TranslationService,
+  useFeatureStyles,
 } from '@spartacus/core';
 import { CommonConfigurator } from '@spartacus/product-configurator/common';
 import {
@@ -53,6 +62,7 @@ class DefaultSettings {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     NgIf,
+    NgTemplateOutlet,
     FormsModule,
     ReactiveFormsModule,
     NgClass,
@@ -60,6 +70,7 @@ class DefaultSettings {
     IconComponent,
     AsyncPipe,
     TranslatePipe,
+    FeatureDirective,
   ],
 })
 export class ConfiguratorAttributeNumericInputFieldComponent
@@ -73,6 +84,7 @@ export class ConfiguratorAttributeNumericInputFieldComponent
   language: string;
 
   protected logger = inject(LoggerService);
+  private featureConfigService = inject(FeatureConfigService);
 
   constructor(
     protected configAttributeNumericInputFieldService: ConfiguratorAttributeNumericInputFieldService,
@@ -89,6 +101,7 @@ export class ConfiguratorAttributeNumericInputFieldComponent
       configuratorStorefrontUtilsService
     );
     this.language = attributeComponentContext.language;
+    useFeatureStyles('productConfiguratorNumericInputFieldUnitOfMeasurement');
   }
 
   /**
@@ -250,7 +263,9 @@ export class ConfiguratorAttributeNumericInputFieldComponent
     } else {
       this.translation
         .translate('configurator.a11y.valueOfAttributeFull', {
-          value: this.attribute.userInput,
+          value: this.isUnitOfMeasurementDisplayedInField()
+            ? this.getUserInputWithUnitOfMeasurement(this.attribute)
+            : this.attribute.userInput,
           attribute: this.attribute.label,
         })
         .pipe(take(1))
@@ -261,6 +276,22 @@ export class ConfiguratorAttributeNumericInputFieldComponent
     completeAriaText += this.getHelpTextForInterval();
 
     return completeAriaText;
+  }
+
+  /**
+   * Verifies whether the unit of measurement is rendered inside the numeric input field.
+   * Requires the feature toggle `productConfiguratorNumericInputFieldUnitOfMeasurement`
+   * and {@link ProductConfiguratorUISettingsConfig.displayUnitOfMeasurement} to be enabled
+   * and the attribute to carry a unit of measurement.
+   * Visible field and accessible name must use the same condition.
+   */
+  isUnitOfMeasurementDisplayedInField(): boolean {
+    return (
+      this.featureConfigService.isEnabled(
+        'productConfiguratorNumericInputFieldUnitOfMeasurement'
+      ) &&
+      this.showInputFieldUnitOfMeasurement(this.attribute.unitOfMeasurement)
+    );
   }
 
   protected getIntervalText(

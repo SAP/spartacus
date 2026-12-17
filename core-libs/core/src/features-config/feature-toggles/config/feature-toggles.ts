@@ -800,6 +800,17 @@ export interface FeatureTogglesInterface {
   productConfiguratorReadOnlyCartEntryConfiguration?: boolean;
 
   /**
+   * When enabled, numeric input attributes render unit of measurement labels
+   * inside the input control using the dedicated HTML structure and styles for
+   * in-field UoM (wrapper layout with `cx-unit-of-measurement-input`).
+   * When disabled, the legacy single `form-control` input is used regardless
+   * of attribute UoM metadata.
+   *
+   * Affects: `ConfiguratorAttributeNumericInputFieldComponent`
+   */
+  productConfiguratorNumericInputFieldUnitOfMeasurement?: boolean;
+
+  /**
    * When enabled, the form-error icon glyph (`cx-form-errors`) uses the
    * `--cx-color-danger-accent` color instead of `--cx-color-inverse`, so it
    * stays legible on the danger background in the high-contrast dark theme
@@ -1112,6 +1123,7 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   productConfiguratorConsolidatedButtonDisabling: false,
   productConfiguratorCPQContainer: false,
   productConfiguratorReadOnlyCartEntryConfiguration: false,
+  productConfiguratorNumericInputFieldUnitOfMeasurement: false,
   mergeGuestCartOnCodeFlowLogin: false,
   a11yFormErrorIconContrast: false,
   a11yFocusIndicatorContrast: false,

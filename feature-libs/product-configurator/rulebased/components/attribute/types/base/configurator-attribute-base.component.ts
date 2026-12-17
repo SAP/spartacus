@@ -215,12 +215,81 @@ export class ConfiguratorAttributeBaseComponent {
   }
 
   /**
+   * Retrieves the display label for a characteristic value: the value text (including the
+   * unit of measurement, if configured), the technical name in expert mode and, optionally,
+   * the value price.
+   *
+   * The price is omitted by default, because most views render it separately
+   * via `cx-configurator-price`. Only pass `withPrice = true` for views without a separate
+   * price element (e.g. the options of a drop-down list).
+   *
+   * @param attribute - Parent attribute carrying unit metadata
+   * @param value - Characteristic value
+   * @param expMode - Whether expert mode is active
+   * @param withPrice - Whether the value price is appended to the label
+   */
+  getValueLabel(
+    attribute: Configurator.Attribute,
+    value: Configurator.Value | undefined,
+    expMode = false,
+    withPrice = false
+  ): string {
+    if (!value) {
+      return '';
+    }
+    let title = this.getValueDisplayWithUnitOfMeasurement(attribute, value);
+    if (expMode && value.valueCode) {
+      title += ` / [${value.valueCode}]`;
+    }
+    if (withPrice) {
+      title += this.getValuePrice(value);
+    }
+    return title;
+  }
+
+  /**
+   * Retrieves the display label for a characteristic: its label and, in expert mode, its technical name.
+   *
+   * @param attribute - Configurator attribute
+   * @param expMode - Whether expert mode is active
+   */
+  getAttributeLabel(
+    attribute: Configurator.Attribute,
+    expMode = false
+  ): string {
+    let title = attribute.label ?? '';
+    if (expMode && attribute.name) {
+      title += ` / [${attribute.name}]`;
+    }
+    return title;
+  }
+
+  /**
+   * Retrieves the image caption for a characteristic value (shortened, with an ellipsis added,
+   * when longer than {@link ConfiguratorAttributeBaseComponent.MAX_IMAGE_LABEL_CHARACTERS} characters).
+   *
+   * @param attribute - Parent attribute carrying unit metadata
+   * @param value - Characteristic value
+   * @param expMode - Whether expert mode is active
+   */
+  getImageValueLabel(
+    attribute: Configurator.Attribute,
+    value: Configurator.Value,
+    expMode = false
+  ): string {
+    return this.shortenImageLabel(
+      this.getValueLabel(attribute, value, expMode)
+    );
+  }
+
+  /**
    * Retrieves label with or without technical name depending whether the expert mode is set or not.
    *
    * @param expMode - Is expert mode set?
    * @param label - value label
    * @param techName - value technical name
    * @param value - Configurator value
+   * @deprecated since 221121.23 - Use {@link getAttributeLabel} for characteristics or {@link getValueLabel} for values instead.
    */
   getLabel(
     expMode: boolean,
@@ -244,6 +313,7 @@ export class ConfiguratorAttributeBaseComponent {
    * @param label - value label
    * @param techName - value technical name
    * @param value - Configurator value
+   * @deprecated since 221121.23 - Use {@link getImageValueLabel} instead.
    */
   getImageLabel(
     expMode: boolean,
@@ -251,7 +321,12 @@ export class ConfiguratorAttributeBaseComponent {
     techName: string | undefined,
     value?: Configurator.Value
   ): string {
-    const labelForImage = this.getLabel(expMode, label, techName, value);
+    return this.shortenImageLabel(
+      this.getLabel(expMode, label, techName, value)
+    );
+  }
+
+  protected shortenImageLabel(labelForImage: string): string {
     return labelForImage?.trim().length >=
       ConfiguratorAttributeBaseComponent.MAX_IMAGE_LABEL_CHARACTERS
       ? labelForImage
@@ -333,7 +408,7 @@ export class ConfiguratorAttributeBaseComponent {
 
   /**
    * Get code from attribute.
-   * The code is not a mandatory attribute (since not available for VC flavour),
+   * The code is not a mandatory attribute (since not available for VC flavor),
    * still it is mandatory in the context of CPQ. Calling this method therefore only
    * makes sense when CPQ is active. In case the method is called in the wrong context, an exception will
    * be thrown
@@ -533,7 +608,7 @@ export class ConfiguratorAttributeBaseComponent {
     let ariaLabel = '';
     if (value) {
       const params: { value?: string; attribute?: string; price?: string } = {
-        value: value.valueDisplay,
+        value: this.getValueDisplayWithUnitOfMeasurement(attribute, value),
         attribute: attribute.label,
       };
 
@@ -562,7 +637,7 @@ export class ConfiguratorAttributeBaseComponent {
 
   /**
    * Extract corresponding value price formula parameters.
-   * For all non-single selection types types the complete price formula should be displayed at the value level.
+   * For all non-single selection types the complete price formula should be displayed at the value level.
    *
    * @param value - Configurator value
    * @return new price formula
@@ -603,7 +678,8 @@ export class ConfiguratorAttributeBaseComponent {
   /**
    * Checks if the value is the last selected value.
    *
-   * @param valueCode code of the value
+   * @param attributeName - attribute name
+   * @param valueCode - code of the value
    * @returns true, only if this value is the last selected value
    */
   isLastSelected(attributeName: string, valueCode: string): boolean {
@@ -611,5 +687,133 @@ export class ConfiguratorAttributeBaseComponent {
       attributeName,
       valueCode
     );
+  }
+
+  /**
+   * Verifies whether unit of measurement display is enabled via product configurator settings.
+   */
+  protected isDisplayUnitOfMeasurementEnabled(): boolean {
+    return (
+      this.configuratorUISettingsConfig.productConfigurator
+        ?.displayUnitOfMeasurement ?? false
+    );
+  }
+
+  /**
+   * Localized unit label for input fields (numeric fields show it inside the control).
+   *
+   * @param unitOfMeasurement - Localized unit name from attribute metadata
+   */
+  getInputFieldUnitOfMeasurementLabel(unitOfMeasurement?: string): string {
+    if (!this.isDisplayUnitOfMeasurementEnabled()) {
+      return '';
+    }
+    return unitOfMeasurement?.trim() ?? '';
+  }
+
+  /**
+   * Verifies whether a unit of measurement label should be shown beside an input field.
+   *
+   * @param unitOfMeasurement - Localized unit name from attribute metadata
+   */
+  showInputFieldUnitOfMeasurement(unitOfMeasurement?: string): boolean {
+    return (
+      this.getInputFieldUnitOfMeasurementLabel(unitOfMeasurement).length > 0
+    );
+  }
+
+  /**
+   * Retrieves the localized value text (`valueDisplay`), followed by the localized unit of
+   * measurement of the attribute, if unit of measurement display is enabled via
+   * {@link ProductConfiguratorUISettingsConfig.displayUnitOfMeasurement}.
+   *
+   * @param attribute - Parent attribute carrying unit metadata
+   * @param value - Characteristic value
+   */
+  protected getValueDisplayWithUnitOfMeasurement(
+    attribute: Configurator.Attribute,
+    value: Configurator.Value | undefined
+  ): string {
+    const valueDisplay = value?.valueDisplay ?? '';
+    return this.formatValueWithUnitOfMeasurement(
+      valueDisplay,
+      value?.valueCode,
+      attribute.unitOfMeasurement
+    );
+  }
+
+  /**
+   * Retrieves the user input of the attribute, followed by the localized unit of
+   * measurement of the attribute, if unit of measurement display is enabled via
+   * {@link ProductConfiguratorUISettingsConfig.displayUnitOfMeasurement}.
+   *
+   * @param attribute - Configurator attribute
+   * @returns User input with unit of measurement, or an empty string if there is no user input
+   */
+  getUserInputWithUnitOfMeasurement(
+    attribute?: Configurator.Attribute
+  ): string {
+    if (!attribute?.userInput) {
+      return '';
+    }
+    return this.formatValueWithUnitOfMeasurement(
+      attribute.userInput,
+      undefined,
+      attribute.unitOfMeasurement
+    );
+  }
+
+  /**
+   * Retrieves the selected single value of the attribute, followed by the localized unit of
+   * measurement of the attribute, if unit of measurement display is enabled via
+   * {@link ProductConfiguratorUISettingsConfig.displayUnitOfMeasurement}.
+   *
+   * @param attribute - Configurator attribute
+   * @returns Selected single value with unit of measurement, or an empty string if no single value is selected
+   */
+  getSelectedSingleValueWithUnitOfMeasurement(
+    attribute?: Configurator.Attribute
+  ): string {
+    if (!attribute?.selectedSingleValue) {
+      return '';
+    }
+    return this.formatValueWithUnitOfMeasurement(
+      attribute.selectedSingleValue,
+      undefined,
+      attribute.unitOfMeasurement
+    );
+  }
+
+  protected shouldFormatValueWithUnitOfMeasurement(
+    valueCode?: string
+  ): boolean {
+    if (!this.isDisplayUnitOfMeasurementEnabled()) {
+      return false;
+    }
+    return valueCode !== Configurator.RetractValueCode;
+  }
+
+  /**
+   * Formats a characteristic value with the localized unit of measurement after the value.
+   *
+   * @param valueText - Raw value text without unit
+   * @param valueCode - Optional value code (used to detect retract entries)
+   * @param unitOfMeasurement - Attribute-level unit metadata
+   */
+  protected formatValueWithUnitOfMeasurement(
+    valueText: string,
+    valueCode?: string,
+    unitOfMeasurement?: string
+  ): string {
+    if (!valueText || !this.shouldFormatValueWithUnitOfMeasurement(valueCode)) {
+      return valueText;
+    }
+
+    const unit = unitOfMeasurement?.trim();
+    if (!unit) {
+      return valueText;
+    }
+
+    return `${valueText} ${unit}`;
   }
 }

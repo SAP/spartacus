@@ -31,22 +31,22 @@
           *ngFor="let item of attribute.values"
           [selected]="item.selected"
           [label]="
-            getLabel(
+            getValueLabel(
+              attribute,
+              enrichValueWithPrice(item, changedPrices),
               expMode,
-              item.valueDisplay,
-              item.valueCode,
-              enrichValueWithPrice(item, changedPrices)
+              true
             )
           "
           [attr.aria-label]="getAriaLabel(item, attribute)"
           [value]="item.valueCode"
         >
           {{
-            getLabel(
+            getValueLabel(
+              attribute,
+              enrichValueWithPrice(item, changedPrices),
               expMode,
-              item.valueDisplay,
-              item.valueCode,
-              enrichValueWithPrice(item, changedPrices)
+              true
             )
           }}
         </option>
@@ -56,12 +56,7 @@
         [text]="getSelectedValueDescription()"
         [textSize]="getValueDescriptionLength()"
         [productName]="
-          getLabel(
-            expMode,
-            getSelectedValue()?.valueDisplay,
-            getSelectedValue()?.valueCode,
-            getSelectedValue()
-          )
+          getValueLabel(attribute, getSelectedValue(), expMode, true)
         "
         [tabIndex]="0"
         [attributeLabel]="attribute.label"

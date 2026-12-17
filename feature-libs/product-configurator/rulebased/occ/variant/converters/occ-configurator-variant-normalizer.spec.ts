@@ -542,6 +542,24 @@ describe('OccConfiguratorVariantNormalizer', () => {
       expect(attributes[0].key).toBe(csticKey);
     });
 
+    it('should map sapUnitOfMeasure onto the attribute', () => {
+      const attributes: Configurator.Attribute[] = [];
+      occConfiguratorVariantNormalizer.convertAttribute(
+        { ...occAttribute, sapUnitOfMeasure: 'GHz' },
+        attributes
+      );
+      expect(attributes[0].unitOfMeasurement).toBe('GHz');
+    });
+
+    it('should leave unitOfMeasurement undefined when sapUnitOfMeasure is absent', () => {
+      const attributes: Configurator.Attribute[] = [];
+      occConfiguratorVariantNormalizer.convertAttribute(
+        occAttribute,
+        attributes
+      );
+      expect(attributes[0].unitOfMeasurement).toBeUndefined();
+    });
+
     it('should tell if attribute is numeric and know if negative values are allowed', () => {
       const attributes: Configurator.Attribute[] = [];
       const numericOccAttribute: OccConfigurator.Attribute = {
