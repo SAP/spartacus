@@ -6,7 +6,7 @@
 
 import { Injectable, OnDestroy } from '@angular/core';
 import { combineLatest, Observable, Subscription } from 'rxjs';
-import { filter, map } from 'rxjs/operators';
+import { filter, map, tap } from 'rxjs/operators';
 import { StatePersistenceService } from '../../../state/services/state-persistence.service';
 import { UserIdService } from '../facade/user-id.service';
 import { AuthToken } from '../models/auth-token.model';
@@ -81,8 +81,53 @@ export class AuthStatePersistenceService implements OnDestroy {
           delete token.refresh_token;
         }
         return { token, userId, redirectUrl };
+      }),
+      map((state) => this.preserveAccessTokenDuringCodeFlow(state)),
+      tap((state) => {
+        console.log(
+          '[AuthStatePersistenceService] writing to localStorage — access_token:',
+          !!(state.token as any)?.access_token,
+          '| userId:',
+          state.userId,
+          '| full state:',
+          state
+        );
       })
     );
+  }
+
+  /**
+   * During initCodeFlow() the in-memory token temporarily loses its access_token
+   * while userId is still authenticated. Without this guard that transient state
+   * would overwrite localStorage and wipe the access_token.
+   * On a real logout, clearUserId() sets userId='anonymous' BEFORE the token is
+   * cleared, so this guard is false and the access_token is correctly removed.
+   */
+  protected preserveAccessTokenDuringCodeFlow(
+    state: SyncedAuthState
+  ): SyncedAuthState {
+    if (
+      !(state.token as any)?.access_token &&
+      state.userId &&
+      state.userId !== 'anonymous'
+    ) {
+      const stored = this.readStateFromStorage();
+      if (stored?.token?.access_token) {
+        console.log(
+          '[AuthStatePersistenceService] preserving access_token in localStorage — initCodeFlow() in progress (userId:',
+          state.userId,
+          ')'
+        );
+        return {
+          ...state,
+          token: {
+            ...state.token,
+            access_token: stored.token.access_token,
+          } as AuthToken,
+        };
+      }
+    }
+    return state;
   }
 
   /**
@@ -90,6 +135,14 @@ export class AuthStatePersistenceService implements OnDestroy {
    * Used to update state from browser -> state.
    */
   protected onRead(state: SyncedAuthState | undefined) {
+    console.log(
+      '[AuthStatePersistenceService] onRead — access_token:',
+      !!(state?.token as any)?.access_token,
+      '| userId:',
+      state?.userId,
+      '| full state:',
+      state
+    );
     if (state?.token) {
       this.authStorageService.setToken(state.token);
     }
@@ -97,7 +150,9 @@ export class AuthStatePersistenceService implements OnDestroy {
       this.authRedirectStorageService.setRedirectUrl(state.redirectUrl);
     }
     if (state?.userId) {
-      this.userIdService.setUserId(state.userId);
+      if (state.userId !== this.userIdService.peekUserId()) {
+        this.userIdService.setUserId(state.userId);
+      }
     } else {
       this.userIdService.clearUserId();
     }
@@ -110,6 +165,17 @@ export class AuthStatePersistenceService implements OnDestroy {
     return this.statePersistenceService.readStateFromStorage<SyncedAuthState>({
       key: this.key,
     });
+  }
+
+  /**
+   * Forces a re-sync from browser storage into the in-memory state.
+   * Use after a bfcache restore to repopulate BehaviorSubjects that were frozen with empty state.
+   */
+  public restoreFromStorage(): void {
+    console.log(
+      '[AuthStatePersistenceService] restoreFromStorage — manually re-syncing from localStorage'
+    );
+    this.onRead(this.readStateFromStorage());
   }
 
   /**

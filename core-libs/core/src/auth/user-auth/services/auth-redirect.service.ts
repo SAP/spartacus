@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { inject, Injectable, OnDestroy } from '@angular/core';
+import { inject, Injectable, NgZone, OnDestroy } from '@angular/core';
 import {
   NavigationCancel,
   NavigationCancellationCode,
@@ -13,11 +13,18 @@ import {
 } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter, pairwise, startWith, take } from 'rxjs/operators';
+import { EventService } from '../../../event/event.service';
 import { FeatureToggles } from '../../../features-config';
 import { RoutingService } from '../../../routing/facade/routing.service';
 import { SiteContextUrlSerializer } from '../../../site-context/services/site-context-url-serializer';
+import { WindowRef } from '../../../window/window-ref';
+import { BfcacheUserRestoreEvent } from '../events/user-auth.events';
+import { UserIdService } from '../facade/user-id.service';
+import { CmsService } from '../../../cms/facade/cms.service';
+import { OCC_USER_ID_CURRENT } from '../../../occ/utils/occ-user-ids';
 import { AuthFlowRoutesService } from './auth-flow-routes.service';
 import { AuthRedirectStorageService } from './auth-redirect-storage.service';
+import { AuthStatePersistenceService } from './auth-state-persistence.service';
 /**
  * Responsible for saving last accessed page (or attempted) before login and for redirecting to that page after login.
  */
@@ -26,6 +33,12 @@ import { AuthRedirectStorageService } from './auth-redirect-storage.service';
 })
 export class AuthRedirectService implements OnDestroy {
   protected siteContextUrlSerializer = inject(SiteContextUrlSerializer);
+  protected winRef = inject(WindowRef);
+  protected authStatePersistenceService = inject(AuthStatePersistenceService);
+  protected eventService = inject(EventService);
+  protected ngZone = inject(NgZone);
+  protected userIdService = inject(UserIdService);
+  protected cmsService = inject(CmsService);
   private featureToggles = inject(FeatureToggles);
 
   /**
@@ -60,6 +73,35 @@ export class AuthRedirectService implements OnDestroy {
    * overwriting the saved redirect URL
    */
   protected init() {
+    if (this.winRef.isBrowser()) {
+      window.addEventListener('pageshow', (event: PageTransitionEvent) => {
+        if (event.persisted) {
+          this.ngZone.run(() => {
+            if (this.authStatePersistenceService.isUserLoggedIn()) {
+              const frozenUserId = this.userIdService.beginBfcacheRestore();
+              this.authStatePersistenceService.restoreFromStorage();
+              this.userIdService.endBfcacheRestore();
+
+              if (
+                this.authFlowRoutesService.isAuthFlow(
+                  this.getUrlWithoutSiteContextParams(this.router.url)
+                )
+              ) {
+                this.redirect();
+              } else if (frozenUserId !== OCC_USER_ID_CURRENT) {
+                this.cmsService.refreshLatestPage();
+              }
+
+              this.eventService.dispatch(
+                {} as BfcacheUserRestoreEvent,
+                BfcacheUserRestoreEvent
+              );
+            }
+          });
+        }
+      });
+    }
+
     if (this.featureToggles.redirectOnlyOnTrueNavigationEnd) {
       this.manageSavedRedirectUriOnTrueNavigations();
     } else {
