@@ -301,6 +301,7 @@ if (environment.cpq) {
         productConfiguratorConsolidatedButtonDisabling: true,
         productConfiguratorCPQContainer: true,
         productConfiguratorReadOnlyCartEntryConfiguration: true,
+        productConfiguratorCartEntryInfo: true,
         improvedTabStyling: true,
         alignNavigationMenuWithHeader: true,
         a11yKeyboardAccessibleZoom: true,
