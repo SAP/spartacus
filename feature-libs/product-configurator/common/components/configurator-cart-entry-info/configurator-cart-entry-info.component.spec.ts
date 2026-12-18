@@ -12,6 +12,10 @@ import {
   PromotionLocation,
 } from '@spartacus/cart/base/root';
 import { CxDatePipe, I18nTestingModule, TranslatePipe } from '@spartacus/core';
+import {
+  MockFeatureTogglesController,
+  provideMockFeatureToggles,
+} from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { BehaviorSubject, EMPTY, ReplaySubject } from 'rxjs';
 import { take, toArray } from 'rxjs/operators';
 import { CommonConfiguratorTestUtilsService } from '../../testing/common-configurator-test-utils.service';
@@ -46,6 +50,7 @@ describe('ConfiguratorCartEntryInfoComponent', () => {
   let changeDetectorRef: ChangeDetectorRef;
   let htmlElem: HTMLElement;
   let mockCartItemContext: MockCartItemContext;
+  let featureToggles: MockFeatureTogglesController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -55,6 +60,9 @@ describe('ConfiguratorCartEntryInfoComponent', () => {
         {
           provide: ControlContainer,
         },
+        ...provideMockFeatureToggles({
+          productConfiguratorCartEntryInfo: false,
+        }),
       ],
     })
       .overrideComponent(ConfiguratorCartEntryInfoComponent, {
@@ -74,6 +82,8 @@ describe('ConfiguratorCartEntryInfoComponent', () => {
     changeDetectorRef = fixture.componentRef.injector.get(ChangeDetectorRef);
     htmlElem = fixture.nativeElement;
     mockCartItemContext = TestBed.inject(CartItemContext) as any;
+    featureToggles = TestBed.inject(MockFeatureTogglesController);
+    featureToggles.set('productConfiguratorCartEntryInfo', false);
   });
 
   it('should create', () => {
@@ -168,6 +178,92 @@ describe('ConfiguratorCartEntryInfoComponent', () => {
       );
     });
 
+    describe('entries without label and value', () => {
+      const configuredInfo = {
+        configurationLabel: 'Color',
+        configurationValue: 'Blue',
+        configuratorType: ConfiguratorType.VARIANT,
+        status: 'SUCCESS',
+      };
+      const emptyInfo = {
+        configuratorType: ConfiguratorType.VARIANT,
+        status: 'SUCCESS',
+      };
+
+      describe('with feature toggle productConfiguratorCartEntryInfo inactive', () => {
+        it('should render configuration infos without label and value', () => {
+          mockCartItemContext.item$.next({
+            configurationInfos: [emptyInfo, emptyInfo],
+          });
+          fixture.detectChanges();
+
+          expect(
+            htmlElem.querySelectorAll('.cx-configuration-info').length
+          ).toBe(2);
+          expect(htmlElem.querySelectorAll('.cx-intro').length).toBe(1);
+          expect(htmlElem.querySelector('.cx-label')?.textContent?.trim()).toBe(
+            ':'
+          );
+        });
+      });
+
+      describe('with feature toggle productConfiguratorCartEntryInfo active', () => {
+        beforeEach(() => {
+          featureToggles.set('productConfiguratorCartEntryInfo', true);
+        });
+
+        it('should not render configuration infos without label and value', () => {
+          mockCartItemContext.item$.next({
+            configurationInfos: [emptyInfo, emptyInfo],
+          });
+          fixture.detectChanges();
+
+          expect(
+            htmlElem.querySelectorAll('.cx-configuration-info').length
+          ).toBe(0);
+          expect(htmlElem.querySelectorAll('.cx-intro').length).toBe(0);
+        });
+
+        it('should only render configuration infos carrying label and value', () => {
+          mockCartItemContext.item$.next({
+            configurationInfos: [emptyInfo, configuredInfo],
+          });
+          fixture.detectChanges();
+
+          expect(
+            htmlElem.querySelectorAll('.cx-configuration-info').length
+          ).toBe(1);
+          expect(htmlElem.querySelectorAll('.cx-intro').length).toBe(1);
+          expect(htmlElem.querySelector('.cx-label')?.textContent?.trim()).toBe(
+            'Color:'
+          );
+          expect(htmlElem.querySelector('.cx-value')?.textContent?.trim()).toBe(
+            'Blue'
+          );
+          expect(
+            htmlElem
+              .querySelector('.cx-configuration-info')
+              ?.getAttribute('aria-describedby')
+          ).toBe('cx-configuration-hidden-info-0');
+        });
+
+        it('should still render the edit configuration link', () => {
+          mockCartItemContext.location$.next(PromotionLocation.ActiveCart);
+          mockCartItemContext.readonly$.next(false);
+          mockCartItemContext.quantityControl$.next(new UntypedFormControl());
+          mockCartItemContext.item$.next({
+            product: { configurable: true },
+            configurationInfos: [emptyInfo],
+          });
+          fixture.detectChanges();
+
+          expect(
+            htmlElem.querySelectorAll('cx-configure-cart-entry').length
+          ).toBe(1);
+        });
+      });
+    });
+
     describe('hasStatus', () => {
       it('should be true if first entry of status summary is in error status and has a definition of the configurator type', () => {
         fixture.detectChanges();
@@ -195,6 +291,23 @@ describe('ConfiguratorCartEntryInfoComponent', () => {
         fixture.detectChanges();
         const entry: OrderEntry = { configurationInfos: [] };
         expect(component.hasStatus(entry)).toBe(false);
+      });
+    });
+
+    describe('getDisplayableInfos', () => {
+      it('should skip entries without label and value', () => {
+        const info = {
+          configurationLabel: 'Color',
+          configurationValue: 'Blue',
+        };
+        const entry: OrderEntry = {
+          configurationInfos: [{ status: 'SUCCESS' }, info],
+        };
+        expect(component.getDisplayableInfos(entry)).toEqual([info]);
+      });
+
+      it('should return empty array if no configuration infos are present', () => {
+        expect(component.getDisplayableInfos({})).toEqual([]);
       });
     });
 

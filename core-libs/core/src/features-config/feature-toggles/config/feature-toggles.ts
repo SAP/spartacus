@@ -800,6 +800,16 @@ export interface FeatureTogglesInterface {
   productConfiguratorReadOnlyCartEntryConfiguration?: boolean;
 
   /**
+   * When enabled, the cart entry info of attribute based configurators only renders
+   * configuration infos that carry a label and a value. Configuration infos without
+   * them (e.g. pure status entries) no longer produce empty markup, including the
+   * visually hidden intro text and a dangling ':' separator.
+   *
+   * Affects: `ConfiguratorCartEntryInfoComponent`
+   */
+  productConfiguratorCartEntryInfo?: boolean;
+
+  /**
    * When enabled, the form-error icon glyph (`cx-form-errors`) uses the
    * `--cx-color-danger-accent` color instead of `--cx-color-inverse`, so it
    * stays legible on the danger background in the high-contrast dark theme
@@ -1112,6 +1122,7 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   productConfiguratorConsolidatedButtonDisabling: false,
   productConfiguratorCPQContainer: false,
   productConfiguratorReadOnlyCartEntryConfiguration: false,
+  productConfiguratorCartEntryInfo: false,
   mergeGuestCartOnCodeFlowLogin: false,
   a11yFormErrorIconContrast: false,
   a11yFocusIndicatorContrast: false,
