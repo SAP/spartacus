@@ -6,6 +6,7 @@
 
 import { Injectable } from '@angular/core';
 import {
+  BfcacheUserRestoreEvent,
   LoginEvent,
   LogoutEvent,
   Query,
@@ -29,7 +30,7 @@ export class UserAccountService implements UserAccountFacade {
         .takeUserId(true)
         .pipe(switchMap((userId) => this.userAccountConnector.get(userId))),
     {
-      reloadOn: [UserAccountChangedEvent],
+      reloadOn: [UserAccountChangedEvent, BfcacheUserRestoreEvent],
       resetOn: [LoginEvent, LogoutEvent],
     }
   );

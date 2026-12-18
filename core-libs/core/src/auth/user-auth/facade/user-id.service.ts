@@ -23,6 +23,8 @@ import {
 })
 export class UserIdService {
   private _userId: Observable<string> = new ReplaySubject<string>(1);
+  private _currentUserId: string | undefined;
+  private _isBfcacheRestoring = false;
 
   /**
    * Sets current user id.
@@ -30,7 +32,36 @@ export class UserIdService {
    * @param userId
    */
   public setUserId(userId: string): void {
+    this._currentUserId = userId;
     (this._userId as ReplaySubject<string>).next(userId);
+  }
+
+  /**
+   * Returns the current userId synchronously, or undefined if never set.
+   */
+  public peekUserId(): string | undefined {
+    return this._currentUserId;
+  }
+
+  /**
+   * Marks the start of a bfcache restore and returns the userId that was
+   * active when the page was frozen. Must be paired with endBfcacheRestore().
+   */
+  public beginBfcacheRestore(): string | undefined {
+    const frozenUserId = this._currentUserId;
+    this._isBfcacheRestoring = true;
+    return frozenUserId;
+  }
+
+  /**
+   * Marks the end of a bfcache restore. Must be called after beginBfcacheRestore().
+   */
+  public endBfcacheRestore(): void {
+    this._isBfcacheRestoring = false;
+  }
+
+  public isBfcacheRestoreInProgress(): boolean {
+    return this._isBfcacheRestoring;
   }
 
   /**

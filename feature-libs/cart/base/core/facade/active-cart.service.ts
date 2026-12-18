@@ -150,7 +150,13 @@ export class ActiveCartService implements ActiveCartFacade, OnDestroy {
         .subscribe(([[previousUserId, userId], cartId]) => {
           // Only change of user and not logout (current userId !== anonymous) should trigger loading mechanism
           if (isJustLoggedIn(userId, previousUserId)) {
-            this.loadOrMerge(cartId, userId, previousUserId);
+            if (this.userIdService.isBfcacheRestoreInProgress()) {
+              // bfcache restore: the anonymous cart was already merged during the
+              // real login; skip merge and load the user's current cart directly.
+              this.loadOrMerge(OCC_CART_ID_CURRENT, userId, previousUserId);
+            } else {
+              this.loadOrMerge(cartId, userId, previousUserId);
+            }
           }
         })
     );

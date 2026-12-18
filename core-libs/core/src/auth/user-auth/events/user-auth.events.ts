@@ -31,3 +31,13 @@ export class LoginEvent extends CxEvent {
    */
   static readonly type = 'LoginEvent';
 }
+
+/**
+ * Fired when a bfcache-restored page discovers the user is now authenticated.
+ * Unlike LoginEvent, this event does not trigger anonymous consent side-effects.
+ * It is used to reload user-specific data (e.g., user account) on pages that were
+ * frozen in anonymous state before the user logged in.
+ */
+export class BfcacheUserRestoreEvent extends CxEvent {
+  static readonly type = 'BfcacheUserRestoreEvent';
+}
