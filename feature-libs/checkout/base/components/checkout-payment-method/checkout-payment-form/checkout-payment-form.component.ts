@@ -110,6 +110,9 @@ export class CheckoutPaymentFormComponent implements OnInit, OnDestroy {
   @Input()
   validateAdditionalFields: () => boolean = () => true;
 
+  @Input() showBillingAddress = true;
+  @Input() showButtons = true;
+
   @Input()
   loading: boolean;
 

@@ -405,13 +405,13 @@ describe('OrderOverviewComponent', () => {
       );
     });
 
-    it('preserves the payment method and adds Fiscal ID on one unindented line', async () => {
+    it('preserves the payment method without nesting Fiscal ID', async () => {
       const card = await firstValueFrom(
         component.getMethodOfPaymentCardContent(mockOrder.paymentInfo, {
           sapFiscalIdEntries: [{ sapValue: '123456789' }],
         })
       );
-      expect(card.text).toEqual(['test', 'test: *****6789']);
+      expect(card.text).toEqual(['test']);
       expect(card.paragraphs).toBeUndefined();
     });
 
@@ -458,11 +458,12 @@ describe('OrderOverviewComponent', () => {
 
     it('shows Fiscal ID even when payment information is absent', async () => {
       const card = await firstValueFrom(
-        component.getPaymentInfoCardContent(undefined, {
+        component.getFiscalIdCardContent({
           sapFiscalIdEntries: [{ sapValue: '1234' }],
         })
       );
-      expect(card.text?.filter(Boolean)).toEqual(['test: ****']);
+      expect(card.title).toBe('test');
+      expect(card.text).toEqual(['****']);
       expect(card.paragraphs).toBeUndefined();
     });
 
@@ -474,7 +475,7 @@ describe('OrderOverviewComponent', () => {
         )
       );
 
-      expect(card.text?.filter(Boolean)).toEqual(['test: *****6789']);
+      expect(card.text?.filter(Boolean)).toEqual([]);
       expect(card.paragraphs).toBeUndefined();
     });
 
@@ -697,13 +698,71 @@ describe('OrderOverviewComponent', () => {
     });
   });
 
+  it.each([
+    ['B2B Account', '', undefined, 'orderDetails.methodOfPayment'],
+    [
+      'B2B Card with Bill To',
+      '',
+      { ...mockOrder.paymentInfo, billingAddress: mockBillingAddress },
+      'paymentForm.billingAddress',
+    ],
+    [
+      'B2C with Bill To',
+      undefined,
+      { ...mockOrder.paymentInfo, billingAddress: mockBillingAddress },
+      'paymentForm.billingAddress',
+    ],
+    [
+      'B2B Card without Bill To',
+      '',
+      { ...mockOrder.paymentInfo, billingAddress: undefined },
+      'addressCard.shipTo',
+    ],
+    [
+      'B2C without Bill To',
+      undefined,
+      { ...mockOrder.paymentInfo, billingAddress: undefined },
+      'addressCard.shipTo',
+    ],
+  ])(
+    'places one independent Fiscal ID below the correct summary for %s',
+    (_scenario, purchaseOrderNumber, paymentInfo, previousTitle) => {
+      vi.spyOn(translationService, 'translate').mockImplementation((key) =>
+        of(key as string)
+      );
+      component.simple$ = of(false);
+      component.order$ = of({
+        ...mockOrder,
+        purchaseOrderNumber: purchaseOrderNumber as string | undefined,
+        paymentInfo: paymentInfo as PaymentDetails | undefined,
+        deliveryAddress: mockDeliveryAddress,
+        sapCustomerFiscalId: {
+          sapFiscalIdEntries: [{ sapValue: '987654321' }],
+        },
+      });
+      fixture.detectChanges();
+      const fiscal = fixture.debugElement.query(By.css('.cx-order-fiscal-id'));
+      expect(
+        fixture.debugElement.queryAll(By.css('.cx-order-fiscal-id'))
+      ).toHaveLength(1);
+      expect(fiscal.componentInstance.content.text).toEqual(['*****4321']);
+      const previous = fixture.debugElement
+        .queryAll(By.directive(MockCardComponent))
+        .find(
+          (card) =>
+            card.nativeElement === fiscal.nativeElement.previousElementSibling
+        );
+      expect(previous?.componentInstance.content.title).toBe(previousTitle);
+    }
+  );
+
   describe('Fiscal ID in the simple overview', () => {
     beforeEach(() => {
       component.simple$ = of(true);
       vi.spyOn(translationService, 'translate').mockReturnValue(of('test'));
     });
 
-    it('shows the B2B Account Fiscal ID without an empty billing column', () => {
+    it('preserves B2B Account and displays Fiscal ID immediately below Account', () => {
       component.order$ = of({
         ...mockOrder,
         purchaseOrderNumber: '',
@@ -722,12 +781,13 @@ describe('OrderOverviewComponent', () => {
       const cards: Card[] = fixture.debugElement
         .queryAll(By.directive(MockCardComponent))
         .map((card) => card.componentInstance.content);
-      expect(cards.some((card) => card.text?.includes('test: *****6789'))).toBe(
-        true
-      );
+      expect(cards.some((card) => card.text?.includes('test'))).toBe(true);
+      expect(
+        cards.some((card) => card.text?.some((text) => text?.includes('6789')))
+      ).toBe(true);
     });
 
-    it('keeps the billing column for a B2C order with only Fiscal ID', () => {
+    it('places Fiscal ID in the fallback summary for a B2C order without Bill To', () => {
       component.order$ = of({
         ...mockOrder,
         purchaseOrderNumber: undefined,
@@ -742,7 +802,7 @@ describe('OrderOverviewComponent', () => {
         fixture.debugElement.query(
           By.directive(MockOrderDetailBillingComponent)
         )
-      ).not.toBeNull();
+      ).toBeNull();
     });
 
     it('keeps the billing column for a B2B order with a billing address', () => {

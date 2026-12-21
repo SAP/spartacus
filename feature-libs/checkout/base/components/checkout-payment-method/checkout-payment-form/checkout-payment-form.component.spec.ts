@@ -115,7 +115,7 @@ const mockPayment: any = {
 };
 
 @Component({
-  selector: 'cx-billing-address-form',
+  selector: 'cx-checkout-billing-address-form',
   template: '',
   imports: [
     ReactiveFormsModule,

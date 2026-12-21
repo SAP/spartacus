@@ -1,12 +1,4 @@
 <ng-container *ngIf="cards$ | async as cards">
-  <cx-fiscal-id-form
-    *ngIf="
-      !isB2BCheckout &&
-      (showCallbackScreen || (cards.length && !newPaymentFormManuallyOpened))
-    "
-    [busy]="((isUpdating$ | async) ?? false) || callbackSubmitting"
-  />
-
   <section
     class="cx-payment-options"
     [attr.aria-label]="'paymentForm.payment' | cxTranslate"
@@ -51,25 +43,6 @@
               </div>
             </div>
           </div>
-
-          <div class="row cx-checkout-btns">
-            <div class="col-md-12 col-lg-6">
-              <button class="btn btn-block btn-secondary" (click)="back()">
-                {{ backBtnText | cxTranslate }}
-              </button>
-            </div>
-            <div class="col-md-12 col-lg-6">
-              <button
-                class="btn btn-block btn-primary"
-                [disabled]="
-                  !(selectedMethod$ | async)?.id || fiscalIdForm?.saving
-                "
-                (click)="next()"
-              >
-                {{ 'common.continue' | cxTranslate }}
-              </button>
-            </div>
-          </div>
         </ng-container>
       </ng-container>
 
@@ -84,6 +57,7 @@
 
     <ng-template #loadingPaymentDetails>
       <cx-dp-payment-callback
+        [showButtons]="false"
         [submitAdditionalFields]="submitFiscalId"
         (submittingChange)="callbackSubmitting = $event"
         [busy]="(isUpdating$ | async) ?? false"
@@ -91,5 +65,41 @@
         (closeCallback)="hideCallbackScreen()"
       />
     </ng-template>
+    <cx-fiscal-id-form
+      *ngIf="
+        showCallbackScreen || (cards.length && !newPaymentFormManuallyOpened)
+      "
+      [busy]="((isUpdating$ | async) ?? false) || callbackSubmitting"
+    />
+    <div
+      class="row cx-checkout-btns"
+      *ngIf="
+        !(isUpdating$ | async) &&
+        (showCallbackScreen || (cards.length && !newPaymentFormManuallyOpened))
+      "
+    >
+      <div class="col-md-12 col-lg-6">
+        <button
+          class="btn btn-block btn-secondary"
+          [disabled]="callbackSubmitting"
+          (click)="showCallbackScreen ? paymentCallback?.back() : back()"
+        >
+          {{ (showCallbackScreen ? 'common.back' : backBtnText) | cxTranslate }}
+        </button>
+      </div>
+      <div class="col-md-12 col-lg-6">
+        <button
+          class="btn btn-block btn-primary"
+          [disabled]="
+            (!showCallbackScreen && !(selectedMethod$ | async)?.id) ||
+            callbackSubmitting ||
+            fiscalIdForm?.saving
+          "
+          (click)="showCallbackScreen ? paymentCallback?.next() : next()"
+        >
+          {{ 'common.continue' | cxTranslate }}
+        </button>
+      </div>
+    </div>
   </section>
 </ng-container>

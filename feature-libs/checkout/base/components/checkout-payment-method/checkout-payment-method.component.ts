@@ -58,6 +58,7 @@ import {
   tap,
 } from 'rxjs/operators';
 import { FiscalIdFormComponent } from '../fiscal-id-form/fiscal-id-form.component';
+import { CheckoutBillingAddressFormComponent } from '../checkout-billing-address/checkout-billing-address-form.component';
 import { CheckoutStepService } from '../services/checkout-step.service';
 import { CheckoutPaymentFormComponent } from './checkout-payment-form/checkout-payment-form.component';
 
@@ -71,6 +72,7 @@ import { CheckoutPaymentFormComponent } from './checkout-payment-form/checkout-p
     CardComponent,
     CheckoutPaymentFormComponent,
     FiscalIdFormComponent,
+    CheckoutBillingAddressFormComponent,
     SpinnerComponent,
     AsyncPipe,
     TranslatePipe,
@@ -81,6 +83,9 @@ import { CheckoutPaymentFormComponent } from './checkout-payment-form/checkout-p
 export class CheckoutPaymentMethodComponent implements OnInit, OnDestroy {
   @ViewChild(FiscalIdFormComponent)
   fiscalIdForm?: FiscalIdFormComponent;
+
+  @ViewChild(CheckoutPaymentFormComponent)
+  paymentForm?: CheckoutPaymentFormComponent;
 
   validateFiscalId = (): boolean => this.fiscalIdForm?.validate() ?? true;
 

@@ -7,7 +7,12 @@
 import { AsyncPipe, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CartOutlets } from '@spartacus/cart/base/root';
-import { FiscalId, PaymentDetails, TranslationService } from '@spartacus/core';
+import {
+  FiscalId,
+  maskFiscalId,
+  PaymentDetails,
+  TranslationService,
+} from '@spartacus/core';
 import {
   Order,
   billingAddressCard,
@@ -35,25 +40,31 @@ export class OrderDetailBillingComponent {
 
   getPaymentMethodCard(
     paymentDetails: PaymentDetails,
-    fiscalId?: FiscalId
+    _fiscalId?: FiscalId
   ): Observable<Card> {
     return combineLatest([
       this.translationService.translate('paymentForm.payment'),
-      this.translationService.translate('fiscalId.label'),
       this.translationService.translate('paymentCard.expires', {
         month: paymentDetails.expiryMonth,
         year: paymentDetails.expiryYear,
       }),
     ]).pipe(
-      map(([textTitle, fiscalIdLabel, textExpires]) =>
+      map(([title, expires]) =>
         paymentMethodCard(
-          textTitle,
-          paymentDetails.cardNumber ? textExpires : '',
-          paymentDetails,
-          fiscalId,
-          fiscalIdLabel
+          title,
+          paymentDetails.cardNumber ? expires : '',
+          paymentDetails
         )
       )
+    );
+  }
+
+  getFiscalIdCard(fiscalId: FiscalId): Observable<Card> {
+    return this.translationService.translate('fiscalId.label').pipe(
+      map((title) => ({
+        title,
+        text: [maskFiscalId(fiscalId.sapFiscalIdEntries?.[0]?.sapValue)],
+      }))
     );
   }
 

@@ -190,23 +190,25 @@ export class OrderOverviewComponent {
 
   getMethodOfPaymentCardContent(
     hasPaymentInfo: PaymentDetails,
-    fiscalId?: FiscalId
+    _fiscalId?: FiscalId
   ): Observable<Card> {
-    const fiscalIdValue = fiscalId?.sapFiscalIdEntries?.[0]?.sapValue;
     return combineLatest([
       this.translation.translate('orderDetails.methodOfPayment'),
       this.translation.translate('paymentTypes.paymentType_ACCOUNT'),
       this.translation.translate('paymentTypes.paymentType_CARD'),
-      this.translation.translate('fiscalId.label'),
     ]).pipe(
-      map(([textTitle, textAccount, textCard, fiscalIdLabel]) => ({
-        title: textTitle,
-        text: [
-          hasPaymentInfo ? textCard : textAccount,
-          ...(fiscalIdValue
-            ? [`${fiscalIdLabel}: ${maskFiscalId(fiscalIdValue)}`]
-            : []),
-        ],
+      map(([title, account, card]) => ({
+        title,
+        text: [hasPaymentInfo ? card : account],
+      }))
+    );
+  }
+
+  getFiscalIdCardContent(fiscalId: FiscalId): Observable<Card> {
+    return this.translation.translate('fiscalId.label').pipe(
+      map((title) => ({
+        title,
+        text: [maskFiscalId(fiscalId.sapFiscalIdEntries?.[0]?.sapValue)],
       }))
     );
   }
@@ -267,23 +269,20 @@ export class OrderOverviewComponent {
 
   getPaymentInfoCardContent(
     payment: PaymentDetails | undefined,
-    fiscalId?: FiscalId
+    _fiscalId?: FiscalId
   ): Observable<Card> {
     return combineLatest([
       this.translation.translate('paymentForm.payment'),
-      this.translation.translate('fiscalId.label'),
       this.translation.translate('paymentCard.expires', {
-        month: payment ? payment.expiryMonth : '',
-        year: payment ? payment.expiryYear : '',
+        month: payment?.expiryMonth ?? '',
+        year: payment?.expiryYear ?? '',
       }),
     ]).pipe(
-      map(([textTitle, fiscalIdLabel, textExpires]) =>
+      map(([title, expires]) =>
         paymentMethodCard(
-          textTitle,
-          payment?.cardNumber ? textExpires : '',
-          payment ?? {},
-          fiscalId,
-          fiscalIdLabel
+          title,
+          payment?.cardNumber ? expires : '',
+          payment ?? {}
         )
       )
     );

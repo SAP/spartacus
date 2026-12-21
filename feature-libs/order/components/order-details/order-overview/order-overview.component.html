@@ -1,5 +1,6 @@
 <div class="cx-order-summary" *ngIf="order$ | async as order">
   @let isB2B = !!order.purchaseOrderNumber || order.purchaseOrderNumber === '';
+  @let isAccountPayment = isB2B && !order.paymentInfo;
   <ng-container *ngIf="!(isOrderLoading$ | async)">
     <div *ngIf="!(simple$ | async)" class="container">
       <ng-container *ngIf="order.replenishmentOrderCode; else otherOrder">
@@ -86,11 +87,17 @@
           />
 
           <cx-card
+            [content]="getMethodOfPaymentCardContent(order.paymentInfo) | async"
+          />
+
+          <cx-card
+            *ngIf="
+              isAccountPayment &&
+              order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue
+            "
+            class="cx-order-fiscal-id"
             [content]="
-              getMethodOfPaymentCardContent(
-                order.paymentInfo,
-                order.sapCustomerFiscalId
-              ) | async
+              getFiscalIdCardContent(order.sapCustomerFiscalId!) | async
             "
           />
 
@@ -109,6 +116,16 @@
           />
         </ng-container>
 
+        <cx-card
+          *ngIf="
+            !isAccountPayment &&
+            !order.paymentInfo?.billingAddress &&
+            order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue
+          "
+          class="cx-order-fiscal-id"
+          [content]="getFiscalIdCardContent(order.sapCustomerFiscalId!) | async"
+        />
+
         <ng-container *ngIf="shouldShowDeliveryMode(order.deliveryMode)">
           <cx-card
             [content]="getDeliveryModeCardContent(order?.deliveryMode) | async"
@@ -121,43 +138,34 @@
         />
       </div>
 
-      <ng-container
-        *ngIf="
-          order.paymentInfo ||
-          (!isB2B &&
-            order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue)
-        "
-      >
+      <ng-container *ngIf="order.paymentInfo">
         <div
           class="cx-summary-card"
           *ngIf="
-            order?.paymentInfo?.billingAddress ||
-            isPaymentInfoCardFull(order?.paymentInfo) ||
-            (!isB2B &&
-              order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue)
+            order.paymentInfo.billingAddress ||
+            isPaymentInfoCardFull(order.paymentInfo)
           "
         >
-          <ng-container
-            *ngIf="
-              isPaymentInfoCardFull(order?.paymentInfo) ||
-              (!isB2B &&
-                order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue)
-            "
-          >
-            <cx-card
-              [content]="
-                getPaymentInfoCardContent(
-                  order?.paymentInfo,
-                  !isB2B ? order.sapCustomerFiscalId : undefined
-                ) | async
-              "
-            />
-          </ng-container>
-
           <cx-card
+            *ngIf="isPaymentInfoCardFull(order.paymentInfo)"
+            [content]="getPaymentInfoCardContent(order.paymentInfo) | async"
+          />
+          <cx-card
+            *ngIf="order.paymentInfo.billingAddress"
             [content]="
-              getBillingAddressCardContent(order?.paymentInfo?.billingAddress)
+              getBillingAddressCardContent(order.paymentInfo.billingAddress!)
                 | async
+            "
+          />
+          <cx-card
+            *ngIf="
+              !isAccountPayment &&
+              order.paymentInfo?.billingAddress &&
+              order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue
+            "
+            class="cx-order-fiscal-id"
+            [content]="
+              getFiscalIdCardContent(order.sapCustomerFiscalId!) | async
             "
           />
         </div>
@@ -190,23 +198,42 @@
           [cxOutletContext]="{ item: order, readonly: true }"
         />
       </div>
-      <cx-card
+      <div
+        class="cx-summary-card"
         *ngIf="
-          isB2B && order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue
+          isAccountPayment &&
+          order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue
         "
-        [content]="
-          getMethodOfPaymentCardContent(
-            order.paymentInfo,
-            order.sapCustomerFiscalId
-          ) | async
+      >
+        <cx-card
+          [content]="getMethodOfPaymentCardContent(order.paymentInfo) | async"
+        />
+        <cx-card
+          class="cx-order-fiscal-id"
+          [content]="getFiscalIdCardContent(order.sapCustomerFiscalId!) | async"
+        />
+      </div>
+      <div
+        class="cx-summary-card"
+        *ngIf="
+          !isAccountPayment &&
+          !order.paymentInfo?.billingAddress &&
+          order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue
         "
-      />
+      >
+        <cx-card
+          *ngIf="order.deliveryAddress"
+          [content]="getAddressCardContent(order.deliveryAddress) | async"
+        />
+        <cx-card
+          class="cx-order-fiscal-id"
+          [content]="getFiscalIdCardContent(order.sapCustomerFiscalId!) | async"
+        />
+      </div>
       <cx-order-detail-billing
         *ngIf="
           isPaymentInfoCardFull(order?.paymentInfo) ||
-          order?.paymentInfo?.billingAddress ||
-          (!isB2B &&
-            order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue)
+          order?.paymentInfo?.billingAddress
         "
       />
     </div>

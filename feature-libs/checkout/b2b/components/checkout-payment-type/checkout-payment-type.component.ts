@@ -73,6 +73,7 @@ export class CheckoutPaymentTypeComponent implements OnDestroy {
 
   protected busy$ = new BehaviorSubject<boolean>(false);
 
+  readonly accountPaymentType = B2BPaymentTypeEnum.ACCOUNT_PAYMENT;
   typeSelected?: string;
   paymentTypesError = false;
 
@@ -196,7 +197,9 @@ export class CheckoutPaymentTypeComponent implements OnDestroy {
     if (
       this.busy$.value ||
       !this.typeSelected ||
-      (this.fiscalIdForm && !this.fiscalIdForm.validate())
+      (this.typeSelected === this.accountPaymentType &&
+        this.fiscalIdForm &&
+        !this.fiscalIdForm.validate())
     ) {
       return;
     }
@@ -231,7 +234,10 @@ export class CheckoutPaymentTypeComponent implements OnDestroy {
   protected submitFiscalId(): void {
     this.busy$.next(true);
     this.subscriptions.add(
-      (this.fiscalIdForm?.submit() ?? of(true))
+      (this.typeSelected === this.accountPaymentType
+        ? (this.fiscalIdForm?.submit() ?? of(true))
+        : of(true)
+      )
         .pipe(finalize(() => this.onSuccess()))
         .subscribe((success) => {
           if (success) {

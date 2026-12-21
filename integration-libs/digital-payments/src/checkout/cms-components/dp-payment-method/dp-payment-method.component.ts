@@ -5,7 +5,7 @@
  */
 
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ActiveCartFacade } from '@spartacus/cart/base/root';
 import {
@@ -48,6 +48,8 @@ import { DpPaymentFormComponent } from './dp-payment-form/dp-payment-form.compon
   ],
 })
 export class DpPaymentMethodComponent extends CorePaymentMethodComponent {
+  @ViewChild(DpPaymentCallbackComponent)
+  paymentCallback?: DpPaymentCallbackComponent;
   showCallbackScreen = false;
   callbackSubmitting = false;
   protected callbackPaymentPending = false;

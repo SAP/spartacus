@@ -22,7 +22,7 @@
       the host, focus would fall to the host and its autofocus would redirect to
       the first field (card type select). Keeping them outside prevents that jump.
     -->
-    <ng-container *ngTemplateOutlet="formButtons" />
+    <ng-container *ngIf="showButtons" [ngTemplateOutlet]="formButtons" />
 
     <ng-template #formBody>
       <div class="row">
@@ -285,7 +285,7 @@
           </div>
 
           <!-- BILLING -->
-          <cx-checkout-billing-address-form />
+          <cx-checkout-billing-address-form *ngIf="showBillingAddress" />
         </div>
       </div>
     </ng-template>

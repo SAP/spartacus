@@ -59,6 +59,7 @@ import { DpLocalStorageService } from './../../../facade/dp-local-storage.servic
 export class DpPaymentCallbackComponent implements OnInit {
   @Input() submitAdditionalFields: () => Observable<boolean> = () => of(true);
   @Input() busy = false;
+  @Input() showButtons = true;
   @Output() submittingChange = new EventEmitter<boolean>();
   submitting = false;
   protected destroyRef = inject(DestroyRef);

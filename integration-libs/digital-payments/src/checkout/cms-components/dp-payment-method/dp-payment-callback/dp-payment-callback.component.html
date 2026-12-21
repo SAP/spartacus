@@ -2,7 +2,11 @@
   <cx-checkout-billing-address-form />
 
   <!-- BUTTON SECTION -->
-  <div class="cx-checkout-btns row" [attr.aria-busy]="busy || submitting">
+  <div
+    *ngIf="showButtons"
+    class="cx-checkout-btns row"
+    [attr.aria-busy]="busy || submitting"
+  >
     <div class="col-md-12 col-lg-6">
       <button
         class="btn btn-block btn-secondary"

@@ -86,7 +86,14 @@ export class CheckoutB2BStepsSetGuard extends CheckoutStepsSetGuard {
           return this.isB2BStepSet(steps[currentIndex - 1], isAccount).pipe(
             switchMap((result) =>
               result === true
-                ? this.isFiscalIdSet(steps, currentIndex)
+                ? this.isFiscalIdSet(
+                    steps.map((step) =>
+                      step.type.includes(CheckoutStepType.PAYMENT_DETAILS)
+                        ? { ...step, disabled: isAccount }
+                        : step
+                    ),
+                    currentIndex
+                  )
                 : of(result)
             )
           );

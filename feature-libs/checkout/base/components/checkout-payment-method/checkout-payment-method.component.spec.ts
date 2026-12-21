@@ -1,5 +1,5 @@
 import { FiscalIdFormComponent } from '../fiscal-id-form/fiscal-id-form.component';
-import { Component, Directive, Input, Type } from '@angular/core';
+import { Component, Directive, forwardRef, Input, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
@@ -43,6 +43,7 @@ import {
   throwError,
 } from 'rxjs';
 import { CheckoutStepService } from '../services/checkout-step.service';
+import { CheckoutBillingAddressFormComponent } from '../checkout-billing-address/checkout-billing-address-form.component';
 import { CheckoutPaymentFormComponent } from './checkout-payment-form/checkout-payment-form.component';
 import { CheckoutPaymentMethodComponent } from './checkout-payment-method.component';
 
@@ -170,8 +171,17 @@ const mockAddress: Address = {
 @Component({
   selector: 'cx-payment-form',
   template: '',
+  providers: [
+    {
+      provide: CheckoutPaymentFormComponent,
+      useExisting: forwardRef(() => MockPaymentFormComponent),
+    },
+  ],
 })
 class MockPaymentFormComponent {
+  @Input() showBillingAddress = true;
+  @Input() showButtons = true;
+  next = vi.fn();
   @Input() validateAdditionalFields?: () => boolean;
   @Input()
   paymentMethodsCount: number;
@@ -182,6 +192,9 @@ class MockPaymentFormComponent {
   @Input()
   paymentDetails?: PaymentDetails;
 }
+
+@Component({ selector: 'cx-checkout-billing-address-form', template: '' })
+class MockBillingAddressFormComponent {}
 
 @Component({
   selector: 'cx-spinner',
@@ -255,6 +268,7 @@ describe('CheckoutPaymentMethodComponent', () => {
             TranslatePipe,
             CxDatePipe,
             CheckoutPaymentFormComponent,
+            CheckoutBillingAddressFormComponent,
             SpinnerComponent,
             IconComponent,
             FeatureDirective,
@@ -265,6 +279,7 @@ describe('CheckoutPaymentMethodComponent', () => {
             MockTranslatePipe,
             MockDatePipe,
             MockPaymentFormComponent,
+            MockBillingAddressFormComponent,
             MockSpinnerComponent,
             MockCxIconComponent,
             MockFeatureDirective,
@@ -288,6 +303,71 @@ describe('CheckoutPaymentMethodComponent', () => {
 
     vi.spyOn(component, 'selectPaymentMethod');
     vi.spyOn(component, 'savePaymentMethod');
+  });
+
+  it('places billing address before Fiscal ID and delegates new-card Continue to the existing form', () => {
+    vi.spyOn(mockUserPaymentService, 'getPaymentMethods').mockReturnValue(
+      of([])
+    );
+    vi.spyOn(
+      mockUserPaymentService,
+      'getPaymentMethodsLoading'
+    ).mockReturnValue(of(false));
+    vi.spyOn(
+      mockCheckoutPaymentService,
+      'getPaymentDetailsState'
+    ).mockReturnValue(of({ loading: false, error: false, data: undefined }));
+    fixture.detectChanges();
+    const billing = fixture.nativeElement.querySelector(
+      'cx-checkout-billing-address-form'
+    );
+    const fiscal = fixture.nativeElement.querySelector('cx-fiscal-id-form');
+    const buttons = fixture.nativeElement.querySelector('.cx-checkout-btns');
+    expect(
+      billing.compareDocumentPosition(fiscal) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      fiscal.compareDocumentPosition(buttons) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      fixture.nativeElement.querySelectorAll('cx-fiscal-id-form')
+    ).toHaveLength(1);
+    const form = fixture.debugElement.query(
+      By.directive(MockPaymentFormComponent)
+    ).componentInstance;
+    expect(form.showBillingAddress).toBe(false);
+    expect(form.showButtons).toBe(false);
+    buttons.querySelector('.btn-primary').click();
+    expect(form.next).toHaveBeenCalledTimes(1);
+    expect(checkoutStepService.next).not.toHaveBeenCalled();
+  });
+
+  it('shows Fiscal ID for a B2B Card checkout on the Payment step', () => {
+    vi.spyOn(checkoutStepService, 'getCheckoutStep').mockReturnValue({
+      id: 'paymentType',
+    } as any);
+    vi.spyOn(mockUserPaymentService, 'getPaymentMethods').mockReturnValue(
+      of([])
+    );
+    vi.spyOn(
+      mockUserPaymentService,
+      'getPaymentMethodsLoading'
+    ).mockReturnValue(of(false));
+    vi.spyOn(
+      mockCheckoutPaymentService,
+      'getPaymentDetailsState'
+    ).mockReturnValue(of({ loading: false, error: false, data: undefined }));
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelectorAll('cx-fiscal-id-form')
+    ).toHaveLength(1);
+    const billing = fixture.nativeElement.querySelector(
+      'cx-checkout-billing-address-form'
+    );
+    const fiscal = fixture.nativeElement.querySelector('cx-fiscal-id-form');
+    expect(
+      billing.compareDocumentPosition(fiscal) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 
   it('waits for Fiscal ID submission before navigating', () => {
@@ -924,6 +1004,7 @@ describe('CheckoutPaymentMethodComponent - a11yImproveCheckoutFocus', () => {
             TranslatePipe,
             CxDatePipe,
             CheckoutPaymentFormComponent,
+            CheckoutBillingAddressFormComponent,
             SpinnerComponent,
             IconComponent,
             FocusDirective,
@@ -934,6 +1015,7 @@ describe('CheckoutPaymentMethodComponent - a11yImproveCheckoutFocus', () => {
             MockTranslatePipe,
             MockDatePipe,
             MockPaymentFormComponent,
+            MockBillingAddressFormComponent,
             MockSpinnerComponent,
             MockCxIconComponent,
             MockFocusDirective,

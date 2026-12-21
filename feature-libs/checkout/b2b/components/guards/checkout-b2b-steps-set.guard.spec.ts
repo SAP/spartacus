@@ -238,7 +238,7 @@ describe(`CheckoutB2BStepsSetGuard`, () => {
     });
 
     it.each([true, false])(
-      'redirects Review to Method of Payment when required Fiscal ID is missing and account payment is %s',
+      'redirects Review to the Fiscal ID input step when required Fiscal ID is missing (Account: %s)',
       async (accountPayment) => {
         isAccount.next(accountPayment);
         checkoutStepService.steps$.next(
@@ -251,7 +251,9 @@ describe(`CheckoutB2BStepsSetGuard`, () => {
 
         const result = await firstValueFrom(guard.canActivate(reviewRoute));
 
-        expect(result.toString()).toEqual('/checkout/route0');
+        expect(result.toString()).toEqual(
+          accountPayment ? '/checkout/route0' : '/checkout/route3'
+        );
       }
     );
 
@@ -276,6 +278,13 @@ describe(`CheckoutB2BStepsSetGuard`, () => {
     it('allows entering Method of Payment to fill in the required value', async () => {
       reviewRoute.url[1] = new UrlSegment('route0', {});
 
+      expect(await firstValueFrom(guard.canActivate(reviewRoute))).toBe(true);
+      expect(checkoutFiscalIdFacade.getConfiguration).not.toHaveBeenCalled();
+    });
+
+    it('does not require Fiscal ID before Shipping Address for Card payment', async () => {
+      isAccount.next(false);
+      reviewRoute.url[1] = new UrlSegment('route1', {});
       expect(await firstValueFrom(guard.canActivate(reviewRoute))).toBe(true);
       expect(checkoutFiscalIdFacade.getConfiguration).not.toHaveBeenCalled();
     });

@@ -115,12 +115,15 @@ export class CheckoutStepsSetGuard implements OnDestroy {
     steps: CheckoutStep[],
     currentIndex: number
   ): Observable<GuardResult> {
-    let inputIndex = steps.findIndex((step) =>
-      step.type.includes('paymentType' as CheckoutStepType)
+    let inputIndex = steps.findIndex(
+      (step) =>
+        !step.disabled && step.type.includes(CheckoutStepType.PAYMENT_DETAILS)
     );
     if (inputIndex < 0) {
-      inputIndex = steps.findIndex((step) =>
-        step.type.includes(CheckoutStepType.PAYMENT_DETAILS)
+      inputIndex = steps.findIndex(
+        (step) =>
+          !step.disabled &&
+          step.type.includes('paymentType' as CheckoutStepType)
       );
     }
 

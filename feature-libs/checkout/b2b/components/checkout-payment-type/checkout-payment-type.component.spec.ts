@@ -136,6 +136,11 @@ describe('CheckoutOnePaymentTypeComponent', () => {
   });
 
   beforeEach(() => {
+    selectedPaymentType$.next({
+      loading: false,
+      error: false,
+      data: { code: 'ACCOUNT' },
+    });
     fixture = TestBed.createComponent(CheckoutPaymentTypeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -209,6 +214,11 @@ describe('CheckoutPaymentTypeComponent', () => {
   });
 
   beforeEach(() => {
+    selectedPaymentType$.next({
+      loading: false,
+      error: false,
+      data: { code: 'ACCOUNT' },
+    });
     fixture = TestBed.createComponent(CheckoutPaymentTypeComponent);
     component = fixture.componentInstance;
     el = fixture.debugElement;
@@ -245,6 +255,22 @@ describe('CheckoutPaymentTypeComponent', () => {
       'ACCOUNT',
       'test-po'
     );
+  });
+
+  it('shows Fiscal ID only for Account and defers Card validation to Payment', () => {
+    expect(el.query(By.css('cx-fiscal-id-form'))).toBeTruthy();
+    selectedPaymentType$.next({
+      loading: false,
+      error: false,
+      data: { code: 'CARD' },
+    });
+    fixture.detectChanges();
+    expect(el.query(By.css('cx-fiscal-id-form'))).toBeNull();
+    const fiscalIdFacade = TestBed.inject(CheckoutFiscalIdFacade);
+    const save = vi.spyOn(fiscalIdFacade, 'setFiscalId');
+    component.next();
+    expect(save).not.toHaveBeenCalled();
+    expect(checkoutStepService.next).toHaveBeenCalledWith(mockActivatedRoute);
   });
 
   it('waits for Fiscal ID after saving a changed PO number', () => {

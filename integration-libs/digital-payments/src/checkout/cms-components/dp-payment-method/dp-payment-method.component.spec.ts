@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  forwardRef,
+  Input,
+  Output,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
@@ -38,8 +44,20 @@ class MockDpPaymentFormComponent {
   @Output() closeForm = new EventEmitter<void>();
 }
 
-@Component({ selector: 'cx-dp-payment-callback', template: '' })
+@Component({
+  selector: 'cx-dp-payment-callback',
+  template: '',
+  providers: [
+    {
+      provide: DpPaymentCallbackComponent,
+      useExisting: forwardRef(() => MockDpPaymentCallbackComponent),
+    },
+  ],
+})
 class MockDpPaymentCallbackComponent {
+  @Input() showButtons = true;
+  next = vi.fn();
+  back = vi.fn();
   @Input() submitAdditionalFields?: () => Observable<boolean>;
   @Input() busy = false;
   @Output() submittingChange = new EventEmitter<boolean>();
@@ -161,16 +179,46 @@ describe('DpPaymentMethodComponent', () => {
     return fixture.nativeElement.querySelector('button.btn-primary');
   }
 
-  it('renders Fiscal ID as a separate module before the existing-card payment section', () => {
+  it('renders Fiscal ID inside the payment section before its action buttons', () => {
     expect(
       fixture.nativeElement.querySelector(
-        'cx-fiscal-id-form + .cx-payment-options'
+        '.cx-payment-options > cx-fiscal-id-form + .cx-checkout-btns'
       )
     ).toBeTruthy();
     expect(
       fixture.nativeElement.querySelector('cx-dp-payment-form')
     ).toBeNull();
     expect(continueButton()).toBeTruthy();
+  });
+
+  it('places Fiscal ID after the callback billing area and delegates Continue and Back to the callback', () => {
+    fixture.destroy();
+    methods$.next([]);
+    route.snapshot.queryParamMap = convertToParamMap({
+      'x-card-registration-status': 'SUCCESSFUL',
+    });
+    fixture = TestBed.createComponent(DpPaymentMethodComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    const callbackElement = fixture.nativeElement.querySelector(
+      'cx-dp-payment-callback'
+    );
+    const fiscal = fixture.nativeElement.querySelector('cx-fiscal-id-form');
+    expect(
+      callbackElement.compareDocumentPosition(fiscal) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    const callback = fixture.debugElement.query(
+      By.directive(MockDpPaymentCallbackComponent)
+    ).componentInstance;
+    expect(callback.showButtons).toBe(false);
+    continueButton().click();
+    fixture.nativeElement
+      .querySelector('.cx-checkout-btns .btn-secondary')
+      .click();
+    expect(callback.next).toHaveBeenCalledTimes(1);
+    expect(callback.back).toHaveBeenCalledTimes(1);
+    expect(setFiscalId).not.toHaveBeenCalled();
   });
 
   it('keeps required empty Fiscal ID on the existing-card page', () => {
@@ -255,7 +303,22 @@ describe('DpPaymentMethodComponent', () => {
     ).toBeTruthy();
   });
 
-  it('does not duplicate the B2B Fiscal ID field on Payment', () => {
+  it('allows B2B Card users to enter and submit Fiscal ID on Payment', () => {
+    getCheckoutStep.mockReturnValue({ id: 'paymentType' });
+    fixture.destroy();
+    fixture = TestBed.createComponent(DpPaymentMethodComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelectorAll('cx-fiscal-id-form')
+    ).toHaveLength(1);
+    enterFiscalId();
+    continueButton().click();
+    expect(setFiscalId).toHaveBeenCalledWith('123456789');
+    expect(nextStep).toHaveBeenCalledTimes(1);
+  });
+
+  it('defers B2B Card Fiscal ID entry until returning from card registration', () => {
     getCheckoutStep.mockReturnValue({ id: 'paymentType' });
     methods$.next([]);
     fixture.destroy();

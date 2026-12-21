@@ -1,4 +1,6 @@
 <div class="cx-review">
+  @let paymentDetails = paymentDetails$ | async;
+  @let isAccountPayment = (isAccountPayment$ | async) === true;
   <!-- TITLE -->
   <h2 class="cx-review-title d-none d-lg-block d-xl-block">
     {{ 'checkoutReview.review' | cxTranslate }}
@@ -23,6 +25,10 @@
             </ng-container>
           </ng-container>
         </ng-container>
+        <ng-container
+          *ngIf="isAccountPayment"
+          [ngTemplateOutlet]="fiscalIdSummary"
+        />
       </div>
       <div class="col-md-12 col-lg-6 col-xl-6 cx-review-shipping-col">
         <ng-container *ngFor="let step of deliverySteps(steps)">
@@ -62,10 +68,7 @@
     <div class="cx-review-summary-card cx-review-card-payment-type">
       <cx-card
         *ngIf="paymentType$ | async as paymentType"
-        [content]="
-          getPaymentTypeCard(paymentType, (cart$ | async)?.sapCustomerFiscalId)
-            | async
-        "
+        [content]="getPaymentTypeCard(paymentType) | async"
       />
       <div class="cx-review-summary-edit-step">
         <a
@@ -127,6 +130,10 @@
         /></a>
       </div>
     </div>
+    <ng-container
+      *ngIf="!isAccountPayment && !paymentDetails?.billingAddress"
+      [ngTemplateOutlet]="fiscalIdSummary"
+    />
   </ng-template>
 
   <!-- DELIVERY MODE SECTION -->
@@ -181,6 +188,37 @@
         </a>
       </div>
     </div>
+    <ng-container
+      *ngIf="!isAccountPayment && paymentDetails?.billingAddress"
+      [ngTemplateOutlet]="fiscalIdSummary"
+    />
+  </ng-template>
+
+  <ng-template #fiscalIdSummary>
+    <ng-container *ngIf="(cart$ | async)?.sapCustomerFiscalId as fiscalId">
+      <div
+        *ngIf="fiscalId.sapFiscalIdEntries?.[0]?.sapValue"
+        class="cx-review-summary-card cx-review-card-fiscal-id"
+      >
+        <cx-card [content]="getFiscalIdCard(fiscalId) | async" />
+        <div class="cx-review-summary-edit-step">
+          <a
+            [attr.title]="'fiscalId.edit' | cxTranslate"
+            [routerLink]="
+              {
+                cxRoute: getCheckoutStepUrl(
+                  isAccountPayment
+                    ? checkoutStepTypePaymentType
+                    : checkoutStepTypePaymentDetails
+                ),
+              } | cxUrl
+            "
+          >
+            <cx-icon aria-hidden="true" [type]="iconTypes.PENCIL" />
+          </a>
+        </div>
+      </div>
+    </ng-container>
   </ng-template>
 
   <!-- CART ITEM SECTION -->
