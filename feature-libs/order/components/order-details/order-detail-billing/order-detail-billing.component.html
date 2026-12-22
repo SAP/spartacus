@@ -11,21 +11,22 @@
       [cxOutletContext]="order"
     />
     <div
-      class="cx-review-summary-card cx-review-summary-payment-card"
+      class="cx-review-summary-billing-column"
       *ngIf="order.paymentInfo?.billingAddress"
     >
-      <cx-card [content]="getBillingAddressCard(order.paymentInfo!) | async" />
-    </div>
-    <div
-      class="cx-review-summary-card cx-review-summary-fiscal-id-card"
-      *ngIf="
-        order.paymentInfo?.billingAddress &&
-        order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue
-      "
-    >
-      <cx-card
-        [content]="getFiscalIdCard(order.sapCustomerFiscalId!) | async"
-      />
+      <div class="cx-review-summary-card cx-review-summary-payment-card">
+        <cx-card
+          [content]="getBillingAddressCard(order.paymentInfo!) | async"
+        />
+      </div>
+      <div
+        class="cx-review-summary-card cx-review-summary-fiscal-id-card"
+        *ngIf="order.sapCustomerFiscalId?.sapFiscalIdEntries?.[0]?.sapValue"
+      >
+        <cx-card
+          [content]="getFiscalIdCard(order.sapCustomerFiscalId!) | async"
+        />
+      </div>
     </div>
   </div>
 </div>

@@ -77,6 +77,22 @@ describe('OrderDetailBillingComponent', () => {
       'fiscalId.label',
     ]);
     expect(cards[2].text).toEqual(['*****4321']);
+    const summary = fixture.nativeElement.querySelector('.cx-review-summary');
+    const billingColumn = summary.querySelector(
+      '.cx-review-summary-billing-column'
+    );
+    const fiscal = billingColumn.querySelector(
+      '.cx-review-summary-fiscal-id-card'
+    );
+    expect(summary.children).toHaveLength(2);
+    expect(fiscal.parentElement).toBe(billingColumn);
+    expect(billingColumn.children).toHaveLength(2);
+    expect(billingColumn.lastElementChild).toBe(fiscal);
+    expect(
+      summary.firstElementChild.classList.contains(
+        'cx-review-summary-payment-card'
+      )
+    ).toBe(true);
     expect(cards[0].text).toContain(mockPaymentDetails.cardNumber);
     expect(cards[0].text.join(' ')).not.toContain('4321');
   });

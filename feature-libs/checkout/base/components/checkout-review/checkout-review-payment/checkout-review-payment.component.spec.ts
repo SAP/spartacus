@@ -207,7 +207,7 @@ describe('CheckoutReviewPaymentComponent', () => {
 describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
   let fixture: ComponentFixture<CheckoutReviewPaymentComponent>;
 
-  async function configure(featureToggle: boolean) {
+  async function configure(featureToggle: boolean, fiscalIdValue?: string) {
     await TestBed.configureTestingModule({
       imports: [
         RouterModule.forRoot([]),
@@ -215,7 +215,17 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
         CheckoutReviewPaymentComponent,
       ],
       providers: [
-        { provide: ActiveCartFacade, useValue: { getActive: () => of({}) } },
+        {
+          provide: ActiveCartFacade,
+          useValue: {
+            getActive: () =>
+              of({
+                sapCustomerFiscalId: fiscalIdValue
+                  ? { sapFiscalIdEntries: [{ sapValue: fiscalIdValue }] }
+                  : undefined,
+              }),
+          },
+        },
         {
           provide: CheckoutPaymentFacade,
           useClass: MockCheckoutPaymentService,
@@ -255,6 +265,41 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
     fixture = TestBed.createComponent(CheckoutReviewPaymentComponent);
     fixture.detectChanges();
   }
+
+  it.each([true, false])(
+    'keeps Fiscal ID below Bill To in the billing column and preserves Payment (focus feature: %s)',
+    async (featureToggle) => {
+      await configure(featureToggle, '987654321');
+      const summary = fixture.nativeElement.querySelector('.cx-review-summary');
+      const billingColumn = summary.querySelector(
+        '.cx-review-summary-billing-column'
+      );
+      const fiscal = billingColumn.querySelector(
+        '.cx-review-summary-fiscal-id-card'
+      );
+      expect(summary.children).toHaveLength(2);
+      expect(billingColumn.children).toHaveLength(2);
+      expect(billingColumn.lastElementChild).toBe(fiscal);
+      expect(
+        fiscal.querySelector('.cx-review-summary-edit-step a')
+      ).toBeTruthy();
+      const paymentCard = fixture.debugElement.query(
+        By.css(
+          '.cx-review-summary > .cx-review-summary-payment-card:last-child cx-card'
+        )
+      ).componentInstance.content;
+      expect(paymentCard.text).toContain(mockPaymentDetails.cardNumber);
+      const fiscalCard = fixture.debugElement.query(
+        By.css('.cx-review-summary-fiscal-id-card cx-card')
+      ).componentInstance.content;
+      expect(fiscalCard.text).toEqual(['*****4321']);
+      expect(
+        fixture.nativeElement.querySelectorAll(
+          '.cx-review-summary-fiscal-id-card'
+        )
+      ).toHaveLength(1);
+    }
+  );
 
   describe('when the feature is enabled', () => {
     beforeEach(async () => await configure(true));
