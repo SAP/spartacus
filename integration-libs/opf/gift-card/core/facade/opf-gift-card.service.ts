@@ -6,6 +6,7 @@
 
 import { Injectable, inject } from '@angular/core';
 import { ActiveCartFacade, Cart } from '@spartacus/cart/base/root';
+import { Observable, combineLatest, forkJoin, of } from 'rxjs';
 import {
   OpfActiveConfiguration,
   OpfBaseFacade,
@@ -16,8 +17,7 @@ import {
   OpfGiftCardFacade,
   OpfGiftCardResponse,
 } from '@spartacus/opf/gift-card/root';
-import { Observable, combineLatest, filter, switchMap, take } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { filter, map, startWith, switchMap, take } from 'rxjs/operators';
 
 import { UserIdService } from '@spartacus/core';
 import { OpfGiftCardConnector } from '../connectors';
@@ -30,22 +30,44 @@ export class OpfGiftCardService implements OpfGiftCardFacade {
   protected userIdService = inject(UserIdService);
 
   /**
-   * Get gift card payment configuration from active configurations.
+   * Get gift card payment configuration from active configurations across all pages.
    * Filters by providerType: "STORED_VALUE_PAYMENT".
    *
    * @returns Observable of gift card configuration or undefined if not found
    */
   getGiftCardConfiguration(): Observable<OpfActiveConfiguration | undefined> {
-    return this.opfBaseFacade
-      .getActiveConfigurationsState()
-      .pipe(
-        map((config) =>
-          config?.data?.value?.find(
-            (item) =>
-              item?.providerType === OpfPaymentProviderType.STORED_VALUE_PAYMENT
-          )
+    return this.opfBaseFacade.getActiveConfigurationsState().pipe(
+      switchMap((firstPageState) => {
+        const firstPageItems = firstPageState?.data?.value ?? [];
+        const totalPages = firstPageState?.data?.page?.totalPages ?? 1;
+
+        if (totalPages <= 1) {
+          return of(firstPageItems);
+        }
+
+        const remainingPageRequests$ = Array.from(
+          { length: totalPages - 1 },
+          (_, i) =>
+            this.opfBaseFacade
+              .getActiveConfigurationsState({ pageNumber: i + 2 })
+              .pipe(
+                filter((state) => !state.loading),
+                take(1),
+                map((state) => state?.data?.value ?? [])
+              )
+        );
+
+        return forkJoin(remainingPageRequests$).pipe(
+          map((remainingPages) => [...firstPageItems, ...remainingPages.flat()])
+        );
+      }),
+      map((allItems) =>
+        allItems.find(
+          (item) =>
+            item?.providerType === OpfPaymentProviderType.STORED_VALUE_PAYMENT
         )
-      );
+      )
+    );
   }
 
   isGiftCardEnabled(): Observable<boolean> {

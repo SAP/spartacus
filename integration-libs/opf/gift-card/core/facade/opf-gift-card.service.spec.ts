@@ -149,15 +149,15 @@ describe('OpfGiftCardService', () => {
         opfBaseFacade.getActiveConfigurationsState as jasmine.Spy
       ).and.returnValue(of(mockConfig));
 
-      service.getGiftCardConfiguration().subscribe(
-        (result) => {
+      service.getGiftCardConfiguration().subscribe({
+        next: (result) => {
           expect(result).toBeUndefined();
           done();
         },
-        () => {
+        error: () => {
           done();
-        }
-      );
+        },
+      });
     });
   });
 
@@ -650,6 +650,72 @@ describe('OpfGiftCardService', () => {
 
         service.getGiftCardConfiguration().subscribe((result) => {
           expect(result?.id).toBe(100);
+          done();
+        });
+      });
+    });
+
+    describe('getGiftCardConfiguration - Pagination', () => {
+      it('should find gift card configuration on page 2 when not present on page 1_CXSPA-14861', (done) => {
+        const page1State = {
+          loading: false,
+          data: {
+            value: [{ id: 1, providerType: 'SOME_OTHER_PAYMENT' }],
+            page: { totalPages: 2, number: 1, size: 20, totalElements: 2 },
+          },
+        };
+        const page2State = {
+          loading: false,
+          data: {
+            value: [
+              {
+                id: 2,
+                providerType: OpfPaymentProviderType.STORED_VALUE_PAYMENT,
+              },
+            ],
+            page: { totalPages: 2, number: 2, size: 20, totalElements: 2 },
+          },
+        };
+
+        (
+          opfBaseFacade.getActiveConfigurationsState as jasmine.Spy
+        ).and.callFake((query?: { pageNumber?: number }) => {
+          return query?.pageNumber === 2 ? of(page2State) : of(page1State);
+        });
+
+        service.getGiftCardConfiguration().subscribe((result) => {
+          expect(result?.id).toBe(2);
+          expect(result?.providerType).toBe(
+            OpfPaymentProviderType.STORED_VALUE_PAYMENT
+          );
+          done();
+        });
+      });
+
+      it('should return undefined when gift card configuration is not found across all pages_CXSPA-14861', (done) => {
+        const page1State = {
+          loading: false,
+          data: {
+            value: [{ id: 1, providerType: 'SOME_OTHER_PAYMENT' }],
+            page: { totalPages: 2, number: 1, size: 20, totalElements: 2 },
+          },
+        };
+        const page2State = {
+          loading: false,
+          data: {
+            value: [{ id: 2, providerType: 'ANOTHER_PAYMENT' }],
+            page: { totalPages: 2, number: 2, size: 20, totalElements: 2 },
+          },
+        };
+
+        (
+          opfBaseFacade.getActiveConfigurationsState as jasmine.Spy
+        ).and.callFake((query?: { pageNumber?: number }) => {
+          return query?.pageNumber === 2 ? of(page2State) : of(page1State);
+        });
+
+        service.getGiftCardConfiguration().subscribe((result) => {
+          expect(result).toBeUndefined();
           done();
         });
       });
