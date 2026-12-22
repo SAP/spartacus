@@ -116,6 +116,7 @@ class MockCheckoutStepService {
 }
 
 class MockActiveCartService implements Partial<ActiveCartFacade> {
+  getActive = vi.fn().mockReturnValue(of({}));
   getDeliveryEntries = vi.fn().mockReturnValue(of(mockEntries));
 }
 

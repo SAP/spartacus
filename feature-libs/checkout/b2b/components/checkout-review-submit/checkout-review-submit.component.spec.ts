@@ -30,6 +30,7 @@ import {
   PaymentDetails,
   QueryState,
   TranslatePipe,
+  TranslationService,
   UrlPipe,
   UserCostCenterService,
 } from '@spartacus/core';
@@ -286,6 +287,155 @@ describe('B2BCheckoutReviewSubmitComponent', () => {
       data: mockDeliveryMode,
     });
   });
+
+  it('shows Fiscal ID as the final independent item in the payment column with its own edit link', () => {
+    vi.spyOn(component, 'cart$', 'get').mockReturnValue(
+      of({
+        ...mockCart,
+        sapCustomerFiscalId: {
+          sapFiscalIdEntries: [{ sapValue: '987654321' }],
+        },
+      })
+    );
+    vi.spyOn(TestBed.inject(TranslationService), 'translate').mockReturnValue(
+      of('test')
+    );
+    component.steps$ = of([
+      {
+        id: 'payment',
+        name: 'Payment',
+        routeName: 'payment',
+        type: [CheckoutStepType.PAYMENT_TYPE],
+      },
+      {
+        id: 'shipping',
+        name: 'Shipping',
+        routeName: 'shipping',
+        type: [CheckoutStepType.DELIVERY_ADDRESS],
+      },
+      {
+        id: 'delivery',
+        name: 'Delivery',
+        routeName: 'delivery',
+        type: [CheckoutStepType.DELIVERY_MODE],
+      },
+      {
+        id: 'review',
+        name: 'Review',
+        routeName: 'review',
+        type: [CheckoutStepType.REVIEW_ORDER],
+      },
+    ]);
+    fixture.detectChanges();
+    const paymentColumn = fixture.nativeElement.querySelector(
+      '.cx-review-payment-col'
+    );
+    const fiscal = fixture.nativeElement.querySelector(
+      '.cx-review-card-fiscal-id'
+    );
+    expect(fiscal.parentElement).toBe(paymentColumn);
+    expect(paymentColumn.lastElementChild).toBe(fiscal);
+    const paymentCards = fixture.debugElement
+      .queryAll(By.css('.cx-review-payment-col cx-card'))
+      .map((element) => element.componentInstance.content);
+    expect(paymentCards).toHaveLength(4);
+    expect(paymentCards[2].textBold).toBe(mockCostCenter.name);
+    expect(
+      fixture.nativeElement.querySelectorAll('.cx-review-shipping-col cx-card')
+    ).toHaveLength(2);
+    expect(
+      fixture.nativeElement.querySelector(
+        '.cx-review-shipping-col .cx-review-card-fiscal-id'
+      )
+    ).toBeNull();
+    expect(
+      fixture.nativeElement.querySelector(
+        '.cx-review-summary.cx-review-fiscal-id'
+      )
+    ).toBeNull();
+    expect(
+      fixture.nativeElement.querySelectorAll('.cx-review-card-fiscal-id')
+    ).toHaveLength(1);
+    expect(fiscal.querySelector('.cx-review-summary-edit-step a')).toBeTruthy();
+    const card = fixture.debugElement.query(
+      By.css('.cx-review-card-fiscal-id cx-card')
+    ).componentInstance.content;
+    expect(card.text).toEqual(['*****4321']);
+    expect(card.paragraphs).toBeUndefined();
+  });
+
+  it.each([true, false])(
+    'places Card Fiscal ID under Bill To or falls back to Ship To (Bill To: %s)',
+    (hasBilling) => {
+      vi.spyOn(component, 'isAccountPayment$', 'get').mockReturnValue(
+        of(false)
+      );
+      vi.spyOn(component, 'cart$', 'get').mockReturnValue(
+        of({
+          ...mockCart,
+          sapCustomerFiscalId: {
+            sapFiscalIdEntries: [{ sapValue: '987654321' }],
+          },
+        })
+      );
+      component.paymentDetails$ = of({
+        ...mockPaymentDetails,
+        billingAddress: hasBilling ? mockAddress : undefined,
+      });
+      component.steps$ = of([
+        {
+          id: 'paymentType',
+          name: 'Method',
+          routeName: 'method',
+          type: [CheckoutStepType.PAYMENT_TYPE],
+        },
+        {
+          id: 'payment',
+          name: 'Payment',
+          routeName: 'payment',
+          type: [CheckoutStepType.PAYMENT_DETAILS],
+        },
+        {
+          id: 'shipping',
+          name: 'Shipping',
+          routeName: 'shipping',
+          type: [CheckoutStepType.DELIVERY_ADDRESS],
+        },
+        {
+          id: 'delivery',
+          name: 'Delivery',
+          routeName: 'delivery',
+          type: [CheckoutStepType.DELIVERY_MODE],
+        },
+        {
+          id: 'review',
+          name: 'Review',
+          routeName: 'review',
+          type: [CheckoutStepType.REVIEW_ORDER],
+        },
+      ]);
+      fixture.detectChanges();
+      const fiscal = fixture.nativeElement.querySelector(
+        '.cx-review-card-fiscal-id'
+      );
+      expect(
+        fixture.nativeElement.querySelectorAll('.cx-review-card-fiscal-id')
+      ).toHaveLength(1);
+      expect(
+        fiscal.parentElement.classList.contains(
+          hasBilling ? 'cx-review-payment-col' : 'cx-review-shipping-col'
+        )
+      ).toBe(true);
+      expect(
+        fiscal.previousElementSibling.classList.contains(
+          hasBilling ? 'cx-review-card-payment' : 'cx-review-card-address'
+        )
+      ).toBe(true);
+      expect(
+        fiscal.querySelector('.cx-review-summary-edit-step a')
+      ).toBeTruthy();
+    }
+  );
 
   it('should be created', () => {
     expect(component).toBeTruthy();

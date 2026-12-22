@@ -11,6 +11,18 @@
     }
   }
 
+  .cx-review-summary-billing-column {
+    width: 50%;
+
+    @include media-breakpoint-down(sm) {
+      width: 100%;
+    }
+
+    .cx-review-summary-card {
+      width: 100%;
+    }
+  }
+
   .cx-review-summary-card {
     width: 50%;
 

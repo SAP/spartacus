@@ -135,6 +135,18 @@
       }
     }
 
+    .cx-review-summary-billing-column {
+      width: 100%;
+
+      &:not(:first-child) {
+        @include media-breakpoint-up(lg) {
+          .cx-review-summary-card:first-child {
+            padding-top: 10px;
+          }
+        }
+      }
+    }
+
     .cx-review-summary-card {
       width: 100%;
 

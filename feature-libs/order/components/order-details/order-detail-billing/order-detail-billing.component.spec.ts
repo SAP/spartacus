@@ -1,3 +1,5 @@
+import { By } from '@angular/platform-browser';
+import { CardComponent } from '@spartacus/storefront';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { I18nTestingModule, PaymentDetails } from '@spartacus/core';
 import { Order } from '@spartacus/order/root';
@@ -57,6 +59,57 @@ describe('OrderDetailBillingComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(OrderDetailBillingComponent);
     component = fixture.componentInstance;
+  });
+
+  it('shows Fiscal ID once with its own title while retaining payment and billing address', () => {
+    component.order$ = of({
+      ...mockOrder,
+      paymentInfo: mockPaymentDetails,
+      sapCustomerFiscalId: { sapFiscalIdEntries: [{ sapValue: '987654321' }] },
+    });
+    fixture.detectChanges();
+    const cards = fixture.debugElement
+      .queryAll(By.directive(CardComponent))
+      .map((element) => element.componentInstance.content);
+    expect(cards.map((card) => card.title)).toEqual([
+      'paymentForm.payment',
+      'paymentForm.billingAddress',
+      'fiscalId.label',
+    ]);
+    expect(cards[2].text).toEqual(['*****4321']);
+    const summary = fixture.nativeElement.querySelector('.cx-review-summary');
+    const billingColumn = summary.querySelector(
+      '.cx-review-summary-billing-column'
+    );
+    const fiscal = billingColumn.querySelector(
+      '.cx-review-summary-fiscal-id-card'
+    );
+    expect(summary.children).toHaveLength(2);
+    expect(fiscal.parentElement).toBe(billingColumn);
+    expect(billingColumn.children).toHaveLength(2);
+    expect(billingColumn.lastElementChild).toBe(fiscal);
+    expect(
+      summary.firstElementChild.classList.contains(
+        'cx-review-summary-payment-card'
+      )
+    ).toBe(true);
+    expect(cards[0].text).toContain(mockPaymentDetails.cardNumber);
+    expect(cards[0].text.join(' ')).not.toContain('4321');
+  });
+
+  it('hides an empty Fiscal ID without removing payment or billing information', () => {
+    component.order$ = of({
+      ...mockOrder,
+      paymentInfo: mockPaymentDetails,
+      sapCustomerFiscalId: { sapFiscalIdEntries: [{ sapValue: '' }] },
+    });
+    fixture.detectChanges();
+    expect(
+      fixture.debugElement.queryAll(By.directive(CardComponent))
+    ).toHaveLength(2);
+    expect(
+      fixture.nativeElement.querySelector('.cx-review-summary-fiscal-id-card')
+    ).toBeNull();
   });
 
   it('should create', () => {

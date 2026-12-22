@@ -21,6 +21,8 @@ import {
 import {
   Address,
   FeatureToggles,
+  FiscalId,
+  maskFiscalId,
   TranslatePipe,
   TranslationService,
   UrlPipe,
@@ -54,6 +56,31 @@ import { CheckoutStepService } from '../../services/checkout-step.service';
 })
 export class CheckoutReviewShippingComponent {
   private featureToggles = inject(FeatureToggles);
+  fiscalId$ = this.activeCartFacade
+    .getActive()
+    .pipe(
+      map((cart) =>
+        cart.paymentType?.code !== 'ACCOUNT' &&
+        !cart.paymentInfo?.billingAddress
+          ? cart.sapCustomerFiscalId
+          : undefined
+      )
+    );
+  paymentDetailsStepRoute = this.checkoutStepService.getCheckoutStepRoute(
+    CheckoutStepType.PAYMENT_DETAILS
+  );
+
+  getFiscalIdCard(fiscalId: FiscalId): Observable<Card> {
+    return this.translationService
+      .translate('fiscalId.label')
+      .pipe(
+        map((title) => ({
+          title,
+          text: [maskFiscalId(fiscalId.sapFiscalIdEntries?.[0]?.sapValue)],
+        }))
+      );
+  }
+
   readonly cartOutlets = CartOutlets;
   iconTypes = ICON_TYPE;
 

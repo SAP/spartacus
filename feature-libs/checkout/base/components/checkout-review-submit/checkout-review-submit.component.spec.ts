@@ -205,6 +205,78 @@ describe('CheckoutReviewSubmitComponent', () => {
     component = fixture.componentInstance;
   });
 
+  it.each([true, false])(
+    'places Fiscal ID below Bill To when present and below Ship To otherwise (Bill To: %s)',
+    (hasBilling) => {
+      vi.spyOn(component, 'cart$', 'get').mockReturnValue(
+        of({
+          ...mockCart,
+          sapCustomerFiscalId: {
+            sapFiscalIdEntries: [{ sapValue: '987654321' }],
+          },
+        })
+      );
+      vi.spyOn(TestBed.inject(TranslationService), 'translate').mockReturnValue(
+        of('test')
+      );
+      component.paymentDetails$ = of({
+        ...mockPaymentDetails,
+        billingAddress: hasBilling ? mockAddress : undefined,
+      });
+      component.steps$ = of([
+        {
+          id: 'payment',
+          name: 'Payment',
+          routeName: 'payment',
+          type: [CheckoutStepType.PAYMENT_DETAILS],
+        },
+        {
+          id: 'shipping',
+          name: 'Shipping',
+          routeName: 'shipping',
+          type: [CheckoutStepType.DELIVERY_ADDRESS],
+        },
+        {
+          id: 'delivery',
+          name: 'Delivery',
+          routeName: 'delivery',
+          type: [CheckoutStepType.DELIVERY_MODE],
+        },
+        {
+          id: 'review',
+          name: 'Review',
+          routeName: 'review',
+          type: [CheckoutStepType.REVIEW_ORDER],
+        },
+      ]);
+      fixture.detectChanges();
+      const fiscal = fixture.nativeElement.querySelector(
+        '.cx-review-card-fiscal-id'
+      );
+      expect(
+        fixture.nativeElement.querySelectorAll('.cx-review-card-fiscal-id')
+      ).toHaveLength(1);
+      expect(
+        fiscal.parentElement.classList.contains(
+          hasBilling ? 'cx-review-payment-col' : 'cx-review-shipping-col'
+        )
+      ).toBe(true);
+      expect(
+        fiscal.previousElementSibling.classList.contains(
+          hasBilling ? 'cx-review-card-payment' : 'cx-review-card-address'
+        )
+      ).toBe(true);
+      expect(
+        fiscal.querySelector('.cx-review-summary-edit-step a')
+      ).toBeTruthy();
+      const card = fixture.debugElement.query(
+        By.css('.cx-review-card-fiscal-id cx-card')
+      ).componentInstance.content;
+      expect(card.text).toEqual(['*****4321']);
+      expect(card.paragraphs).toBeUndefined();
+    }
+  );
+
   it('should be created', () => {
     expect(component).toBeTruthy();
   });
