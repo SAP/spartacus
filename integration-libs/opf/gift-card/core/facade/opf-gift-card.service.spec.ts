@@ -656,7 +656,7 @@ describe('OpfGiftCardService', () => {
     });
 
     describe('getGiftCardConfiguration - Pagination', () => {
-      it('should find gift card configuration on page 2 when not present on page 1', (done) => {
+      it('should find gift card configuration on page 2 when not present on page 1_CXSPA-14861', (done) => {
         const page1State = {
           loading: false,
           data: {
@@ -692,7 +692,7 @@ describe('OpfGiftCardService', () => {
         });
       });
 
-      it('should return undefined when gift card configuration is not found across all pages', (done) => {
+      it('should return undefined when gift card configuration is not found across all pages_CXSPA-14861', (done) => {
         const page1State = {
           loading: false,
           data: {
