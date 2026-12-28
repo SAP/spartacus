@@ -7,6 +7,7 @@
 import { Injectable, ViewContainerRef, inject } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import {
+  AuthRedirectService,
   GlobalMessageService,
   GlobalMessageType,
   HttpErrorModel,
@@ -30,7 +31,7 @@ import {
 } from '@spartacus/opf/global-functions/root';
 import { Order, OrderFacade } from '@spartacus/order/root';
 import { Observable, from, of, throwError } from 'rxjs';
-import { concatMap, filter, finalize, map, take, tap } from 'rxjs/operators';
+import { concatMap, filter, map, take, tap } from 'rxjs/operators';
 import { OpfPaymentFacade } from '../../facade';
 import {
   OpfPaymentVerificationResponse,
@@ -53,6 +54,7 @@ export class OpfPaymentVerificationService {
   protected globalFunctionsService = inject(OpfGlobalFunctionsFacade);
   protected winRef = inject(WindowRef);
   protected routingConfigService = inject(RoutingConfigService);
+  protected authRedirectService = inject(AuthRedirectService);
 
   opfDefaultPaymentError: HttpErrorModel = {
     statusText: 'Payment Verification Error',
@@ -107,6 +109,18 @@ export class OpfPaymentVerificationService {
     this.routingService.go({ cxRoute });
   }
 
+  /**
+   * If the session expires on the payment result page, a full re-login is
+   * triggered. This remembers the checkout review page as the post-login
+   * redirect target so the user returns to a safe, actionable page.
+   */
+  rememberCheckoutReviewForReauth(): void {
+    const reviewUrl = this.routingService.getFullUrl({
+      cxRoute: OpfPage.CHECKOUT_REVIEW_PAGE,
+    });
+    this.authRedirectService.setRedirectUrl(reviewUrl);
+  }
+
   clearPaymentSessionForReinitiation(): void {
     this.opfMetadataStoreService.updateOpfMetadata({
       opfPaymentSessionId: undefined,
@@ -135,6 +149,19 @@ export class OpfPaymentVerificationService {
             if (is3DSRedirect) {
               const storedState = this.get3DSRedirectState();
               if (storedState?.paymentSessionId) {
+                // If the return URL also carries a session id, it must match
+                // the one the 3DS flow started with; a mismatch would complete
+                // a different session than the PSP returned for.
+                const urlSessionId = this.findInParamsMap(
+                  OpfPaymentVerificationUrlInput.OPF_PAYMENT_SESSION_ID,
+                  paramsMap
+                );
+                if (
+                  urlSessionId &&
+                  urlSessionId !== storedState.paymentSessionId
+                ) {
+                  return throwError(() => this.opfDefaultPaymentError);
+                }
                 return of(storedState.paymentSessionId);
               }
             }
@@ -355,6 +382,7 @@ export class OpfPaymentVerificationService {
   protected get3DSRedirectState(): {
     paymentSessionId: string;
     returnPath: string;
+    cartId?: string;
   } | null {
     const metadata = this.opfMetadataStoreService.opfMetadataState?.value;
     if (!metadata?.is3DSRedirect || !metadata?.opfPaymentSessionId) {
@@ -364,6 +392,7 @@ export class OpfPaymentVerificationService {
     return {
       paymentSessionId: metadata.opfPaymentSessionId,
       returnPath: metadata.opf3DSRedirectReturnPath ?? '',
+      cartId: metadata.opfPaymentCartId,
     };
   }
 
@@ -371,6 +400,7 @@ export class OpfPaymentVerificationService {
     this.opfMetadataStoreService.updateOpfMetadata({
       is3DSRedirect: false,
       opf3DSRedirectReturnPath: undefined,
+      opfPaymentCartId: undefined,
     });
   }
 
@@ -397,10 +427,16 @@ export class OpfPaymentVerificationService {
           onFailure: () => {},
         },
         returnPath: storedState?.returnPath,
+        cartId: storedState?.cartId,
       })
       .pipe(
-        finalize(() => {
-          this.clear3DSRedirectState();
+        // Clear the 3DS continuation only on a terminal outcome (success or
+        // error), not on unsubscription/teardown. A blanket finalize() would
+        // also fire when the component is destroyed mid-flight (navigation or
+        // reload), discarding the context needed to recover the payment.
+        tap({
+          error: () => this.clear3DSRedirectState(),
+          complete: () => this.clear3DSRedirectState(),
         })
       );
   }

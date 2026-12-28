@@ -2,20 +2,34 @@ import { TestBed } from '@angular/core/testing';
 import { CreateCartEvent } from '@spartacus/cart/base/root';
 import { CxEvent, EventService, LoginEvent } from '@spartacus/core';
 import { OrderPlacedEvent } from '@spartacus/order/root';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { OpfMetadataStoreService } from '../services';
 import { OpfEventListenerService } from './opf-event.listener';
 
 import createSpy = jasmine.createSpy;
 
-const mockEventStream$ = new Subject<CxEvent>();
+const loginEvent$ = new Subject<CxEvent>();
+const createCartEvent$ = new Subject<CxEvent>();
+const orderPlacedEvent$ = new Subject<CxEvent>();
 
 class MockOpfMetadataStoreService implements Partial<OpfMetadataStoreService> {
   clearOpfMetadata = createSpy();
+  resetOpfMetadata = createSpy();
 }
 
 class MockEventService implements Partial<EventService> {
-  get = createSpy().and.returnValue(mockEventStream$.asObservable());
+  get = createSpy().and.callFake((eventType: unknown): Observable<CxEvent> => {
+    switch (eventType) {
+      case LoginEvent:
+        return loginEvent$.asObservable();
+      case CreateCartEvent:
+        return createCartEvent$.asObservable();
+      case OrderPlacedEvent:
+        return orderPlacedEvent$.asObservable();
+      default:
+        return new Subject<CxEvent>().asObservable();
+    }
+  });
 }
 
 describe(`OpfEventListenerService`, () => {
@@ -42,22 +56,25 @@ describe(`OpfEventListenerService`, () => {
   });
 
   describe(`onOpfPaymentMetadataResetConditionsMet`, () => {
-    it(`LoginEvent should call clearOpfMetadata() method`, () => {
-      mockEventStream$.next(new LoginEvent());
+    it(`LoginEvent should call resetOpfMetadata() (preserve-continuation path)`, () => {
+      loginEvent$.next(new LoginEvent());
 
-      expect(opfMetadataStoreService.clearOpfMetadata).toHaveBeenCalled();
+      expect(opfMetadataStoreService.resetOpfMetadata).toHaveBeenCalled();
+      expect(opfMetadataStoreService.clearOpfMetadata).not.toHaveBeenCalled();
     });
 
-    it(`OrderPlacedEvent should call clearOpfMetadata() method`, () => {
-      mockEventStream$.next(new OrderPlacedEvent());
+    it(`CreateCartEvent should call resetOpfMetadata() (preserve-continuation path)`, () => {
+      createCartEvent$.next(new CreateCartEvent());
 
-      expect(opfMetadataStoreService.clearOpfMetadata).toHaveBeenCalled();
+      expect(opfMetadataStoreService.resetOpfMetadata).toHaveBeenCalled();
+      expect(opfMetadataStoreService.clearOpfMetadata).not.toHaveBeenCalled();
     });
 
-    it(`CreateCartEvent should call clearOpfMetadata() method`, () => {
-      mockEventStream$.next(new CreateCartEvent());
+    it(`OrderPlacedEvent should call clearOpfMetadata() (terminal success)`, () => {
+      orderPlacedEvent$.next(new OrderPlacedEvent());
 
       expect(opfMetadataStoreService.clearOpfMetadata).toHaveBeenCalled();
+      expect(opfMetadataStoreService.resetOpfMetadata).not.toHaveBeenCalled();
     });
 
     it('should unsubscribe from subscriptions on destroy', () => {

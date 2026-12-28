@@ -11,6 +11,7 @@ import {
   ViewContainerRef,
   inject,
 } from '@angular/core';
+import { ActiveCartFacade } from '@spartacus/cart/base/root';
 import { RoutingService, WindowRef } from '@spartacus/core';
 import {
   OpfErrorDialogOptions,
@@ -24,7 +25,7 @@ import {
   OpfPaymentUpdateConfig,
 } from '@spartacus/opf/payment/root';
 import { LAUNCH_CALLER, LaunchDialogService } from '@spartacus/storefront';
-import { Observable } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { OpfGlobalFunctionsSharedService } from '../../opf-global-functions-shared.service';
 
@@ -37,6 +38,7 @@ export class OpfGlobalFunctionsCheckoutDomainService {
   protected opfPaymentEventsService = inject(OpfPaymentEventsService);
   protected routingService = inject(RoutingService);
   protected sharedService = inject(OpfGlobalFunctionsSharedService);
+  protected activeCartFacade = inject(ActiveCartFacade);
 
   protected loaderSpinnerCpntRef: void | Observable<
     ComponentRef<any> | undefined
@@ -92,7 +94,7 @@ export class OpfGlobalFunctionsCheckoutDomainService {
     threeDsURL: string,
     paymentSessionId?: string
   ): Promise<void> {
-    return this.ngZone.run(() => {
+    return this.ngZone.run(async () => {
       const finalPaymentSessionId =
         this.sharedService.requirePaymentSessionId(paymentSessionId);
 
@@ -104,8 +106,13 @@ export class OpfGlobalFunctionsCheckoutDomainService {
         cxRoute: OpfPage.RESULT_PAGE,
       });
 
+      const opfPaymentCartId = await firstValueFrom(
+        this.activeCartFacade.takeActiveCartId().pipe(take(1))
+      );
+
       this.opfMetadataStoreService.updateOpfMetadata({
         opfPaymentSessionId: finalPaymentSessionId,
+        opfPaymentCartId,
         is3DSRedirect: true,
         opf3DSRedirectReturnPath: returnPath,
       });

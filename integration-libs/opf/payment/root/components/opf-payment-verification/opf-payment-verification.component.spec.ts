@@ -48,6 +48,7 @@ describe('OpfPaymentVerificationComponent', () => {
         'removeResourcesAndGlobalFunctions',
         'runHostedFieldsPattern',
         'runHostedPagePattern',
+        'rememberCheckoutReviewForReauth',
       ]
     );
     const mockNativeWindow = {

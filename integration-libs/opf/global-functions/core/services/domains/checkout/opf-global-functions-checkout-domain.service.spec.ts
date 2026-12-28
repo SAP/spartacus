@@ -72,6 +72,9 @@ class MockActiveCartFacade implements Partial<ActiveCartFacade> {
   getActiveCartId = jasmine
     .createSpy('getActiveCartId')
     .and.returnValue(of('test-cart-id'));
+  takeActiveCartId = jasmine
+    .createSpy('takeActiveCartId')
+    .and.returnValue(of('test-cart-id'));
 }
 
 class MockCartAccessCodeFacade implements Partial<CartAccessCodeFacade> {
@@ -236,6 +239,7 @@ describe('OpfGlobalFunctionsCheckoutDomainService', () => {
 
       expect(opfMetadataStoreService.updateOpfMetadata).toHaveBeenCalledWith({
         opfPaymentSessionId: mockPaymentSessionId,
+        opfPaymentCartId: 'test-cart-id',
         is3DSRedirect: true,
         opf3DSRedirectReturnPath: mockReturnPath,
       });

@@ -10,8 +10,10 @@ import {
   CartAccessCodeFacade,
 } from '@spartacus/cart/base/root';
 import {
+  AuthStorageService,
   DEFAULT_AUTHORIZATION_ERROR_RETRIES_COUNT,
   GlobalMessageService,
+  OAuthLibWrapperService,
   RoutingService,
   UserIdService,
   WindowRef,
@@ -21,14 +23,23 @@ import {
 import { Order, OrderFacade } from '@spartacus/order/root';
 
 import { EMPTY, Observable, combineLatest, from, of, throwError } from 'rxjs';
-import { catchError, concatMap, map, switchMap, tap } from 'rxjs/operators';
+import {
+  catchError,
+  concatMap,
+  filter,
+  map,
+  switchMap,
+  take,
+  tap,
+  timeout,
+} from 'rxjs/operators';
 
 import {
+  OpfPaymentChannel,
   OpfPaymentError,
   OpfPaymentErrorType,
   OpfPaymentMerchantCallback,
   OpfPaymentMethod,
-  OpfPaymentChannel,
   OpfPaymentSubmitCompleteInput,
   OpfPaymentSubmitCompleteRequest,
   OpfPaymentSubmitCompleteResponse,
@@ -41,8 +52,8 @@ import {
 import { OpfPaymentConnector } from '../connectors/opf-payment.connector';
 import { OpfPaymentErrorHandlerService } from '../services/opf-payment-error-handler.service';
 
-import { getBrowserInfo } from '../utils/opf-payment-utils';
 import { OpfGlobalFunctionsFacade } from '@spartacus/opf/global-functions/root';
+import { getBrowserInfo } from '../utils/opf-payment-utils';
 
 @Injectable()
 export class OpfPaymentHostedFieldsService {
@@ -58,8 +69,53 @@ export class OpfPaymentHostedFieldsService {
     OpfPaymentErrorHandlerService
   );
   protected globalFunctionsFacade = inject(OpfGlobalFunctionsFacade);
+  protected authStorageService = inject(AuthStorageService);
+  protected oAuthLibWrapperService = inject(OAuthLibWrapperService);
+
+  /**
+   * Proactively refreshes the access token before a payment call when it is
+   * close to expiry, so a long payment round-trip (e.g. 3DS redirect or a
+   * payment-link return) is not interrupted by a session expiry.
+   */
+  protected ensureFreshToken(minValiditySeconds = 120): Observable<boolean> {
+    if (!this.winRef.isBrowser()) {
+      return of(true);
+    }
+    return this.authStorageService.getToken().pipe(
+      take(1),
+      switchMap((token) => {
+        if (!token?.refresh_token || !token?.expires_at) {
+          return of(true);
+        }
+        const expiresAt = Number(token.expires_at);
+        if (
+          Number.isNaN(expiresAt) ||
+          expiresAt - Date.now() > minValiditySeconds * 1000
+        ) {
+          return of(true);
+        }
+        this.oAuthLibWrapperService.refreshToken();
+        return this.authStorageService.getToken().pipe(
+          filter((t) => !!t?.expires_at && Number(t.expires_at) > expiresAt),
+          take(1),
+          map(() => true),
+          // Bounded: never hold the payment flow if refresh does not land.
+          timeout({ first: 10000, with: () => of(true) })
+        );
+      }),
+      catchError(() => of(true))
+    );
+  }
 
   submitPayment(submitInput: OpfPaymentSubmitInput): Observable<boolean> {
+    return this.ensureFreshToken().pipe(
+      switchMap(() => this.submitPaymentInternal(submitInput))
+    );
+  }
+
+  protected submitPaymentInternal(
+    submitInput: OpfPaymentSubmitInput
+  ): Observable<boolean> {
     const {
       paymentMethod,
       additionalData,
@@ -126,6 +182,14 @@ export class OpfPaymentHostedFieldsService {
   }
 
   submitCompletePayment(
+    submitCompleteInput: OpfPaymentSubmitCompleteInput
+  ): Observable<boolean> {
+    return this.ensureFreshToken().pipe(
+      switchMap(() => this.submitCompletePaymentInternal(submitCompleteInput))
+    );
+  }
+
+  protected submitCompletePaymentInternal(
     submitCompleteInput: OpfPaymentSubmitCompleteInput
   ): Observable<boolean> {
     const {

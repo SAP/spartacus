@@ -36,4 +36,24 @@ export class OpfMetadataStoreService {
   clearOpfMetadata(): void {
     this.opfMetadataState.next(this.INITIAL_STATE);
   }
+
+  resetOpfMetadata(): void {
+    const current = this.opfMetadataState.value;
+    if (current.is3DSRedirect) {
+      // A lifecycle reset fired during an active 3DS redirect. Preserve the
+      // payment continuation context so submit-complete can still run on return.
+      this.opfMetadataState.next({
+        ...this.INITIAL_STATE,
+        isPaymentInProgress: current.isPaymentInProgress,
+        is3DSRedirect: current.is3DSRedirect,
+        opfPaymentSessionId: current.opfPaymentSessionId,
+        opfPaymentSessionConfigurationId:
+          current.opfPaymentSessionConfigurationId,
+        opf3DSRedirectReturnPath: current.opf3DSRedirectReturnPath,
+        opfPaymentCartId: current.opfPaymentCartId,
+      });
+      return;
+    }
+    this.opfMetadataState.next(this.INITIAL_STATE);
+  }
 }
