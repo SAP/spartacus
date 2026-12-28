@@ -16,6 +16,7 @@ import {
 import {
   CheckoutDeliveryAddressFacade,
   CheckoutDeliveryModesFacade,
+  CheckoutPaymentFacade,
   CheckoutStepType,
 } from '@spartacus/checkout/base/root';
 import {
@@ -56,29 +57,31 @@ import { CheckoutStepService } from '../../services/checkout-step.service';
 })
 export class CheckoutReviewShippingComponent {
   private featureToggles = inject(FeatureToggles);
-  fiscalId$ = this.activeCartFacade
-    .getActive()
-    .pipe(
-      map((cart) =>
-        cart.paymentType?.code !== 'ACCOUNT' &&
-        !cart.paymentInfo?.billingAddress
-          ? cart.sapCustomerFiscalId
-          : undefined
-      )
-    );
+  protected checkoutPaymentFacade = inject(CheckoutPaymentFacade);
+  fiscalId$ = combineLatest([
+    this.activeCartFacade.getActive(),
+    this.checkoutPaymentFacade.getPaymentDetailsState(),
+  ]).pipe(
+    map(([cart, paymentDetails]) =>
+      cart.paymentType?.code !== 'ACCOUNT' &&
+      !paymentDetails.loading &&
+      !paymentDetails.error &&
+      !paymentDetails.data?.billingAddress
+        ? cart.sapCustomerFiscalId
+        : undefined
+    )
+  );
   paymentDetailsStepRoute = this.checkoutStepService.getCheckoutStepRoute(
     CheckoutStepType.PAYMENT_DETAILS
   );
 
   getFiscalIdCard(fiscalId: FiscalId): Observable<Card> {
-    return this.translationService
-      .translate('fiscalId.label')
-      .pipe(
-        map((title) => ({
-          title,
-          text: [maskFiscalId(fiscalId.sapFiscalIdEntries?.[0]?.sapValue)],
-        }))
-      );
+    return this.translationService.translate('fiscalId.label').pipe(
+      map((title) => ({
+        title,
+        text: [maskFiscalId(fiscalId.sapFiscalIdEntries?.[0]?.sapValue)],
+      }))
+    );
   }
 
   readonly cartOutlets = CartOutlets;

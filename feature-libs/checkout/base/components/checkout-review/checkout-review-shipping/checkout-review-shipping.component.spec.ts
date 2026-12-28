@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   CheckoutDeliveryAddressFacade,
   CheckoutDeliveryModesFacade,
+  CheckoutPaymentFacade,
   CheckoutStep,
   CheckoutStepType,
 } from '@spartacus/checkout/base/root';
@@ -10,6 +11,7 @@ import {
   Country,
   FeatureToggles,
   I18nTestingModule,
+  PaymentDetails,
   UrlPipe,
 } from '@spartacus/core';
 import {
@@ -17,7 +19,7 @@ import {
   MockIconComponent,
 } from '@spartacus/storefront/testing/icon-testing-module';
 import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
-import { firstValueFrom, of } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, of } from 'rxjs';
 
 import {
   ChangeDetectorRef,
@@ -29,6 +31,7 @@ import {
 import { RouterModule } from '@angular/router';
 import {
   ActiveCartFacade,
+  Cart,
   DeliveryMode,
   OrderEntry,
 } from '@spartacus/cart/base/root';
@@ -116,8 +119,20 @@ class MockCheckoutStepService {
 }
 
 class MockActiveCartService implements Partial<ActiveCartFacade> {
-  getActive = vi.fn().mockReturnValue(of({}));
+  activeCart$ = new BehaviorSubject<Cart>({});
+  getActive = vi.fn().mockImplementation(() => this.activeCart$);
   getDeliveryEntries = vi.fn().mockReturnValue(of(mockEntries));
+}
+
+class MockCheckoutPaymentService implements Partial<CheckoutPaymentFacade> {
+  paymentDetails$ = new BehaviorSubject({
+    loading: false,
+    error: false,
+    data: undefined as PaymentDetails | undefined,
+  });
+  getPaymentDetailsState = vi
+    .fn()
+    .mockImplementation(() => this.paymentDetails$);
 }
 
 @Pipe({ name: 'cxUrl' })
@@ -168,6 +183,10 @@ describe('CheckoutReviewShippingComponent', () => {
         },
         { provide: ActiveCartFacade, useClass: MockActiveCartService },
         {
+          provide: CheckoutPaymentFacade,
+          useClass: MockCheckoutPaymentService,
+        },
+        {
           provide: ChangeDetectorRef,
           useValue: { markForCheck: vi.fn() },
         },
@@ -190,6 +209,70 @@ describe('CheckoutReviewShippingComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  describe('Fiscal ID placement', () => {
+    const fiscalId = { sapFiscalIdEntries: [{ sapValue: '0A1234567' }] };
+    let cart: MockActiveCartService;
+    let payment: MockCheckoutPaymentService;
+
+    beforeEach(() => {
+      cart = TestBed.inject(
+        ActiveCartFacade
+      ) as unknown as MockActiveCartService;
+      payment = TestBed.inject(
+        CheckoutPaymentFacade
+      ) as unknown as MockCheckoutPaymentService;
+      cart.activeCart$.next({
+        paymentInfo: { id: 'saved-card' },
+        sapCustomerFiscalId: fiscalId,
+      });
+    });
+
+    it('keeps Fiscal ID under Billing Address when Cart payment info omits the address', async () => {
+      payment.paymentDetails$.next({
+        loading: false,
+        error: false,
+        data: { billingAddress: mockAddress },
+      });
+      expect(await firstValueFrom(component.fiscalId$)).toBeUndefined();
+      fixture.detectChanges();
+      expect(
+        fixture.nativeElement.querySelector('.cx-review-card-fiscal-id')
+      ).toBeNull();
+    });
+
+    it('falls back to Shipping when the resolved payment details have no Billing Address', async () => {
+      payment.paymentDetails$.next({
+        loading: false,
+        error: false,
+        data: { id: 'saved-card' },
+      });
+      expect(await firstValueFrom(component.fiscalId$)).toEqual(fiscalId);
+    });
+
+    it.each([
+      ['loading', true, false],
+      ['failed', false, true],
+    ])(
+      'does not render a Shipping fallback while payment details are %s',
+      async (_name, loading, error) => {
+        payment.paymentDetails$.next({
+          loading: loading as boolean,
+          error: error as boolean,
+          data: undefined,
+        });
+        expect(await firstValueFrom(component.fiscalId$)).toBeUndefined();
+      }
+    );
+
+    it('does not show Account Fiscal ID in Shipping', async () => {
+      cart.activeCart$.next({
+        paymentType: { code: 'ACCOUNT' },
+        sapCustomerFiscalId: fiscalId,
+      });
+      expect(await firstValueFrom(component.fiscalId$)).toBeUndefined();
+    });
   });
 
   it('should be able to get delivery entries', () => {
@@ -293,6 +376,10 @@ describe('CheckoutReviewShippingComponent - addTitleToAddressCard feature toggle
           useClass: MockCheckoutStepService,
         },
         { provide: ActiveCartFacade, useClass: MockActiveCartService },
+        {
+          provide: CheckoutPaymentFacade,
+          useClass: MockCheckoutPaymentService,
+        },
         {
           provide: ChangeDetectorRef,
           useValue: { markForCheck: vi.fn() },
