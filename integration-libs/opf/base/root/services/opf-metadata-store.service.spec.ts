@@ -89,4 +89,68 @@ describe('OpfMetadataStoreService', () => {
 
     expect(service.opfMetadataState.value).toEqual(initialState);
   });
+
+  describe('resetOpfMetadata', () => {
+    it('should preserve the 3DS payment continuation context when a 3DS redirect is active', () => {
+      const activeState: OpfMetadataModel = {
+        termsAndConditionsChecked: true,
+        selectedPaymentOptionId: 111,
+        isPaymentInProgress: true,
+        opfPaymentSessionId: 'session-A',
+        opfPaymentSessionConfigurationId: 'config-A',
+        isTermsAndConditionsAlertClosed: true,
+        is3DSRedirect: true,
+        opf3DSRedirectReturnPath: '/checkout/review',
+        opfPaymentCartId: 'cart-A',
+      };
+
+      service.opfMetadataState.next(activeState);
+
+      service.resetOpfMetadata();
+
+      expect(service.opfMetadataState.value).toEqual({
+        ...initialState,
+        isPaymentInProgress: true,
+        is3DSRedirect: true,
+        opfPaymentSessionId: 'session-A',
+        opfPaymentSessionConfigurationId: 'config-A',
+        opf3DSRedirectReturnPath: '/checkout/review',
+        opfPaymentCartId: 'cart-A',
+      });
+    });
+
+    it('should reset UI/preference fields even while preserving the 3DS continuation', () => {
+      service.opfMetadataState.next({
+        termsAndConditionsChecked: true,
+        selectedPaymentOptionId: 111,
+        isPaymentInProgress: true,
+        opfPaymentSessionId: 'session-A',
+        isTermsAndConditionsAlertClosed: true,
+        is3DSRedirect: true,
+      });
+
+      service.resetOpfMetadata();
+
+      expect(service.opfMetadataState.value.termsAndConditionsChecked).toBe(
+        false
+      );
+      expect(service.opfMetadataState.value.selectedPaymentOptionId).toBe(
+        undefined
+      );
+      expect(
+        service.opfMetadataState.value.isTermsAndConditionsAlertClosed
+      ).toBe(false);
+    });
+
+    it('should perform a full clear when no 3DS redirect is active', () => {
+      service.opfMetadataState.next({
+        ...state,
+        is3DSRedirect: false,
+      });
+
+      service.resetOpfMetadata();
+
+      expect(service.opfMetadataState.value).toEqual(initialState);
+    });
+  });
 });

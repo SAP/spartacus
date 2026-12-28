@@ -5,7 +5,11 @@
  */
 
 import { Injectable, OnDestroy, inject } from '@angular/core';
-import { LANGUAGE_CONTEXT_ID, StatePersistenceService } from '@spartacus/core';
+import {
+  LANGUAGE_CONTEXT_ID,
+  StatePersistenceService,
+  StorageSyncType,
+} from '@spartacus/core';
 import { Observable, Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { OpfMetadataModel } from '../model/opf-metadata-store.model';
@@ -21,6 +25,12 @@ export interface SyncedOpfState {
 /**
  * Responsible for storing OPF state in the browser storage.
  * Uses `StatePersistenceService` mechanism.
+ *
+ * Tab-specific payment state (`isPaymentInProgress`, `is3DSRedirect`, and the
+ * associated session ID / return path) is kept in sessionStorage so that
+ * concurrent payments in separate browser tabs cannot overwrite each other's
+ * state.  The remaining metadata (user preferences, selected payment option,
+ * etc.) continues to live in localStorage.
  */
 @Injectable({ providedIn: 'root' })
 export class OpfMetadataStatePersistanceService implements OnDestroy {
@@ -28,14 +38,10 @@ export class OpfMetadataStatePersistanceService implements OnDestroy {
   protected opfMetadataStoreService = inject(OpfMetadataStoreService);
 
   protected subscription = new Subscription();
-  /**
-   * Identifier used for storage key.
-   */
-  protected key = 'opf';
 
-  /**
-   * Initializes the synchronization between state and browser storage.
-   */
+  protected key = 'opf';
+  protected sessionKey = 'opf-session';
+
   public initSync() {
     this.subscription.add(
       this.statePersistenceService.syncWithStorage({
@@ -44,11 +50,16 @@ export class OpfMetadataStatePersistanceService implements OnDestroy {
         onRead: (state) => this.onRead(state),
       })
     );
+    this.subscription.add(
+      this.statePersistenceService.syncWithStorage({
+        key: this.sessionKey,
+        state$: this.getOpfSessionState(),
+        onRead: (state) => this.onRead(state),
+        storageType: StorageSyncType.SESSION_STORAGE,
+      })
+    );
   }
 
-  /**
-   * Gets an active content language from the browser local storage.
-   */
   public getActiveLanguage(): string {
     return this.statePersistenceService.readStateFromStorage({
       key: LANGUAGE_CONTEXT_ID,
@@ -56,8 +67,9 @@ export class OpfMetadataStatePersistanceService implements OnDestroy {
   }
 
   /**
-   * Gets and transforms state from different sources into the form that should
-   * be saved in storage.
+   * State persisted to localStorage: shared preferences only.
+   * Payment-session and 3DS-redirect fields are intentionally excluded — they
+   * belong in sessionStorage (see `getOpfSessionState`).
    */
   protected getOpfState(): Observable<SyncedOpfState> {
     return this.opfMetadataStoreService.getOpfMetadataState().pipe(
@@ -65,16 +77,45 @@ export class OpfMetadataStatePersistanceService implements OnDestroy {
         const {
           opfPaymentSessionId,
           opfPaymentSessionConfigurationId,
+          isPaymentInProgress,
+          is3DSRedirect,
+          opf3DSRedirectReturnPath,
+          opfPaymentCartId,
           ...persistedMetadata
+        } = metadata;
+        return { metadata: persistedMetadata as OpfMetadataModel };
+      })
+    );
+  }
+
+  /**
+   * State persisted to sessionStorage: tab-specific payment state.
+   * sessionStorage survives page reloads within the same tab (required for the
+   * 3DS redirect round-trip) but is isolated per tab, preventing cross-tab
+   * state corruption.
+   */
+  protected getOpfSessionState(): Observable<SyncedOpfState> {
+    return this.opfMetadataStoreService.getOpfMetadataState().pipe(
+      map((metadata: OpfMetadataModel) => {
+        const {
+          opfPaymentSessionId,
+          opfPaymentSessionConfigurationId,
+          isPaymentInProgress,
+          is3DSRedirect,
+          opf3DSRedirectReturnPath,
+          opfPaymentCartId,
         } = metadata;
         return {
           metadata: {
-            ...persistedMetadata,
-            // Persist session ID only for 3DS redirect — it must survive the PSP page reload.
-            // For other patterns, keeping it in-memory only prevents stale sessions from being reused after a page refresh.
-            ...(metadata.is3DSRedirect && {
+            isPaymentInProgress,
+            is3DSRedirect,
+            opf3DSRedirectReturnPath,
+            // Persist session ID and bound cart only for 3DS redirect — they
+            // must survive the PSP page reload.
+            ...(is3DSRedirect && {
               opfPaymentSessionId,
               opfPaymentSessionConfigurationId,
+              opfPaymentCartId,
             }),
           } as OpfMetadataModel,
         };
@@ -82,10 +123,6 @@ export class OpfMetadataStatePersistanceService implements OnDestroy {
     );
   }
 
-  /**
-   * Function called on each browser storage read.
-   * Used to update state from browser -> state.
-   */
   protected onRead(state: SyncedOpfState | undefined) {
     if (state && state.metadata) {
       this.opfMetadataStoreService.updateOpfMetadata(state.metadata);

@@ -28,9 +28,16 @@ export class OpfEventListenerService implements OnDestroy {
     this.subscriptions.add(
       merge(
         this.eventService.get(LoginEvent),
-        this.eventService.get(OrderPlacedEvent),
         this.eventService.get(CreateCartEvent)
-      ).subscribe(() => this.opfMetadataStoreService.clearOpfMetadata())
+      ).subscribe(() => {
+        this.opfMetadataStoreService.resetOpfMetadata();
+      })
+    );
+
+    this.subscriptions.add(
+      this.eventService.get(OrderPlacedEvent).subscribe(() => {
+        this.opfMetadataStoreService.clearOpfMetadata();
+      })
     );
   }
 

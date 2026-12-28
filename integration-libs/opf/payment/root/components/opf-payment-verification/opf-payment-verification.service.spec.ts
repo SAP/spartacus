@@ -7,6 +7,7 @@ import { ViewContainerRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import {
+  AuthRedirectService,
   GlobalMessageService,
   GlobalMessageType,
   HttpErrorModel,
@@ -21,7 +22,7 @@ import {
   OpfResourceLoaderService,
 } from '@spartacus/opf/base/root';
 import { Order, OrderFacade } from '@spartacus/order/root';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, Subject, of } from 'rxjs';
 import { OpfPaymentFacade } from '../../facade';
 import {
   OpfPaymentVerificationResponse,
@@ -49,7 +50,10 @@ describe('OpfPaymentVerificationService', () => {
     orderFacadeMock = jasmine.createSpyObj('OrderFacade', [
       'placePaymentAuthorizedOrder',
     ]);
-    routingServiceMock = jasmine.createSpyObj('RoutingService', ['go']);
+    routingServiceMock = jasmine.createSpyObj('RoutingService', [
+      'go',
+      'getFullUrl',
+    ]);
     globalMessageServiceMock = jasmine.createSpyObj('GlobalMessageService', [
       'add',
     ]);
@@ -134,6 +138,12 @@ describe('OpfPaymentVerificationService', () => {
           provide: RoutingConfigService,
           useValue: routingConfigServiceMock,
         },
+        {
+          provide: AuthRedirectService,
+          useValue: jasmine.createSpyObj('AuthRedirectService', [
+            'setRedirectUrl',
+          ]),
+        },
       ],
     });
 
@@ -142,6 +152,22 @@ describe('OpfPaymentVerificationService', () => {
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  describe('rememberCheckoutReviewForReauth', () => {
+    it('should set the checkout review page as the post-login redirect URL', () => {
+      routingServiceMock.getFullUrl.and.returnValue('/checkout/review');
+      const authRedirectService = TestBed.inject(AuthRedirectService);
+
+      service.rememberCheckoutReviewForReauth();
+
+      expect(routingServiceMock.getFullUrl).toHaveBeenCalledWith({
+        cxRoute: 'opfCheckoutPaymentAndReview',
+      });
+      expect(authRedirectService.setRedirectUrl).toHaveBeenCalledWith(
+        '/checkout/review'
+      );
+    });
   });
 
   describe('captureRedirectQueryString', () => {
@@ -715,6 +741,24 @@ describe('OpfPaymentVerificationService', () => {
         expect(result).toEqual({
           paymentSessionId: mockPaymentSessionId,
           returnPath: mockReturnPath,
+          cartId: undefined,
+        });
+      });
+
+      it('should include the pinned cart ID when present', () => {
+        opfMetadataStoreServiceMock.opfMetadataState.next({
+          ...opfMetadataStoreServiceMock.opfMetadataState.value,
+          is3DSRedirect: true,
+          opfPaymentSessionId: mockPaymentSessionId,
+          opf3DSRedirectReturnPath: mockReturnPath,
+          opfPaymentCartId: 'pinned-cart-id',
+        });
+
+        const result = (service as any).get3DSRedirectState();
+        expect(result).toEqual({
+          paymentSessionId: mockPaymentSessionId,
+          returnPath: mockReturnPath,
+          cartId: 'pinned-cart-id',
         });
       });
 
@@ -763,6 +807,119 @@ describe('OpfPaymentVerificationService', () => {
           expect(result.is3DSRedirect).toBe(true);
           done();
         });
+      });
+
+      it('[ResidualB] should proceed when the return URL session matches the stored 3DS session', (done) => {
+        opfMetadataStoreServiceMock.opfMetadataState.next({
+          ...opfMetadataStoreServiceMock.opfMetadataState.value,
+          is3DSRedirect: true,
+          opfPaymentSessionId: mockPaymentSessionId,
+          opf3DSRedirectReturnPath: mockReturnPath,
+        });
+        windowRefMock.location.search = `?opfPaymentSessionId=${mockPaymentSessionId}`;
+
+        const mockRouteSnapshot: ActivatedRoute = {
+          routeConfig: { data: { cxRoute: 'paymentVerificationResult' } },
+          queryParams: of({}),
+        } as unknown as ActivatedRoute;
+
+        service.verifyResultUrl(mockRouteSnapshot).subscribe((result) => {
+          expect(result.paymentSessionId).toEqual(mockPaymentSessionId);
+          expect(result.is3DSRedirect).toBe(true);
+          done();
+        });
+      });
+
+      it('[ResidualB] should abort when the return URL session differs from the stored 3DS session', (done) => {
+        opfMetadataStoreServiceMock.opfMetadataState.next({
+          ...opfMetadataStoreServiceMock.opfMetadataState.value,
+          is3DSRedirect: true,
+          opfPaymentSessionId: mockPaymentSessionId,
+          opf3DSRedirectReturnPath: mockReturnPath,
+        });
+        windowRefMock.location.search =
+          '?opfPaymentSessionId=DIFFERENT_SESSION';
+
+        const mockRouteSnapshot: ActivatedRoute = {
+          routeConfig: { data: { cxRoute: 'paymentVerificationResult' } },
+          queryParams: of({}),
+        } as unknown as ActivatedRoute;
+
+        service.verifyResultUrl(mockRouteSnapshot).subscribe({
+          next: () => {
+            fail('expected verifyResultUrl to error on session mismatch');
+            done();
+          },
+          error: (error) => {
+            expect(error).toEqual(service.opfDefaultPaymentError);
+            done();
+          },
+        });
+      });
+    });
+
+    describe('run3DSRedirectPattern', () => {
+      const mockVcr = {} as ViewContainerRef;
+
+      beforeEach(() => {
+        opfMetadataStoreServiceMock.opfMetadataState.next({
+          ...opfMetadataStoreServiceMock.opfMetadataState.value,
+          is3DSRedirect: true,
+          opfPaymentSessionId: mockPaymentSessionId,
+          opf3DSRedirectReturnPath: mockReturnPath,
+          opfPaymentCartId: 'pinned-cart-id',
+        });
+      });
+
+      it('[ScenarioC] should pass the pinned cart ID to submitCompletePayment', () => {
+        opfPaymentServiceMock.submitCompletePayment.and.returnValue(of(true));
+
+        service
+          .run3DSRedirectPattern(mockPaymentSessionId, [], mockVcr)
+          .subscribe();
+
+        expect(
+          opfPaymentServiceMock.submitCompletePayment
+        ).toHaveBeenCalledWith(
+          jasmine.objectContaining({
+            paymentSessionId: mockPaymentSessionId,
+            returnPath: mockReturnPath,
+            cartId: 'pinned-cart-id',
+          })
+        );
+      });
+
+      it('[ScenarioD1] should clear the 3DS continuation on terminal success', () => {
+        opfPaymentServiceMock.submitCompletePayment.and.returnValue(of(true));
+
+        service
+          .run3DSRedirectPattern(mockPaymentSessionId, [], mockVcr)
+          .subscribe();
+
+        expect(
+          opfMetadataStoreServiceMock.updateOpfMetadata
+        ).toHaveBeenCalledWith({
+          is3DSRedirect: false,
+          opf3DSRedirectReturnPath: undefined,
+          opfPaymentCartId: undefined,
+        });
+      });
+
+      it('[ScenarioD1] should NOT clear the 3DS continuation on unsubscription/teardown', () => {
+        // A source that never settles — simulates the request still in-flight
+        // when the component is destroyed (navigation/reload).
+        opfPaymentServiceMock.submitCompletePayment.and.returnValue(
+          new Subject<boolean>()
+        );
+
+        const subscription = service
+          .run3DSRedirectPattern(mockPaymentSessionId, [], mockVcr)
+          .subscribe();
+        subscription.unsubscribe();
+
+        expect(
+          opfMetadataStoreServiceMock.updateOpfMetadata
+        ).not.toHaveBeenCalled();
       });
     });
   });

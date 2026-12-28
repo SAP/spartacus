@@ -9,7 +9,9 @@ import {
   CartAccessCodeFacade,
 } from '@spartacus/cart/base/root';
 import {
+  AuthStorageService,
   GlobalMessageService,
+  OAuthLibWrapperService,
   RoutingService,
   UserIdService,
   WindowRef,
@@ -122,6 +124,19 @@ describe('OpfPaymentHostedFieldsService', () => {
         {
           provide: OpfPaymentErrorHandlerService,
           useValue: mockOpfPaymentErrorHandlerService,
+        },
+        {
+          provide: AuthStorageService,
+          useValue: {
+            getToken: () =>
+              of({ access_token: 'token', access_token_stored_at: '0' }),
+          },
+        },
+        {
+          provide: OAuthLibWrapperService,
+          useValue: jasmine.createSpyObj('OAuthLibWrapperService', [
+            'refreshToken',
+          ]),
         },
       ],
     });

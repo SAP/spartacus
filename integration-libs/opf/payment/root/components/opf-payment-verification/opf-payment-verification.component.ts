@@ -42,6 +42,8 @@ export class OpfPaymentVerificationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.breakOutOfIframeIfNeeded();
 
+    this.opfPaymentVerificationService.rememberCheckoutReviewForReauth();
+
     const checkProcessingCartOnErrorOnly =
       this.featureToggles.opfPaymentVerificationCheckProcessingCartOnErrorOnly;
 

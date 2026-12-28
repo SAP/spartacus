@@ -83,10 +83,60 @@ describe('OpfMetadataStatePersistanceService', () => {
       stateObservable
     );
 
-    const { opfPaymentSessionId, ...expectedMetadata } = mockOpfMetadata;
+    // Payment/session/3DS fields are excluded from localStorage — they live in
+    // sessionStorage (see getOpfSessionState).
+    const {
+      opfPaymentSessionId,
+      opfPaymentSessionConfigurationId,
+      isPaymentInProgress,
+      is3DSRedirect,
+      opf3DSRedirectReturnPath,
+      opfPaymentCartId,
+      ...expectedMetadata
+    } = mockOpfMetadata;
 
     service['getOpfState']().subscribe((state: any) => {
       expect(state).toEqual({ metadata: expectedMetadata });
+      done();
+    });
+  });
+
+  it('should persist tab-specific payment state (incl. pinned cart) in sessionStorage under a 3DS redirect', (done) => {
+    const sessionMetadata: OpfMetadataModel = {
+      ...mockOpfMetadata,
+      is3DSRedirect: true,
+      opfPaymentSessionId: 'sess-1',
+      opfPaymentSessionConfigurationId: 'config-1',
+      opfPaymentCartId: 'cart-1',
+      opf3DSRedirectReturnPath: '/return',
+    };
+    opfMetadataStoreServiceMock.getOpfMetadataState.and.returnValue(
+      of(sessionMetadata)
+    );
+
+    service['getOpfSessionState']().subscribe((state: any) => {
+      expect(state.metadata.opfPaymentCartId).toBe('cart-1');
+      expect(state.metadata.opfPaymentSessionId).toBe('sess-1');
+      expect(state.metadata.opfPaymentSessionConfigurationId).toBe('config-1');
+      expect(state.metadata.is3DSRedirect).toBe(true);
+      done();
+    });
+  });
+
+  it('should NOT persist session/cart in sessionStorage when not a 3DS redirect', (done) => {
+    const sessionMetadata: OpfMetadataModel = {
+      ...mockOpfMetadata,
+      is3DSRedirect: false,
+      opfPaymentSessionId: 'sess-1',
+      opfPaymentCartId: 'cart-1',
+    };
+    opfMetadataStoreServiceMock.getOpfMetadataState.and.returnValue(
+      of(sessionMetadata)
+    );
+
+    service['getOpfSessionState']().subscribe((state: any) => {
+      expect(state.metadata.opfPaymentCartId).toBeUndefined();
+      expect(state.metadata.opfPaymentSessionId).toBeUndefined();
       done();
     });
   });
