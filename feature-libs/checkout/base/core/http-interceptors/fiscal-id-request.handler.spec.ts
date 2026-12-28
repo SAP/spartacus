@@ -18,6 +18,8 @@ describe('FiscalIdRequestHandler', () => {
     handler = TestBed.inject(FiscalIdRequestHandler);
   });
 
+  // CXEC-74523-TP-6
+  // CXEC-74523-TP-14
   it.each<[string, string, { country: string } | undefined]>([
     ['fiscal.id.invalid.format', 'invalidFormat', { country: 'PT' }],
     ['fiscal.id.checksum.invalid', 'checksumInvalid', undefined],
@@ -50,6 +52,7 @@ describe('FiscalIdRequestHandler', () => {
     }
   );
 
+  // CXEC-74523-TP-14
   it('deduplicates codes and uses the request country instead of backend text', () => {
     const response = new HttpErrorResponse({
       status: 400,
@@ -92,6 +95,8 @@ describe('FiscalIdRequestHandler', () => {
     ]);
   });
 
+  // CXEC-74523-TP-6
+  // CXEC-74523-TP-14
   it.each([{}, null])(
     'uses an empty interpolation value when the request has no country: %j',
     (body) => {
@@ -131,6 +136,7 @@ describe('FiscalIdRequestHandler', () => {
     }
   );
 
+  // CXEC-74523-TP-14
   it('uses one localized fallback for unknown or missing codes even when backend messages exist', () => {
     handler.handleError(
       new HttpRequest('PUT', '/cart/fiscalIds', {}),
@@ -160,6 +166,7 @@ describe('FiscalIdRequestHandler', () => {
     );
   });
 
+  // CXEC-74523-TP-14
   it.each([{}, { errors: [] }])(
     'uses a localized fallback when the response has no errors: %j',
     (error) => {

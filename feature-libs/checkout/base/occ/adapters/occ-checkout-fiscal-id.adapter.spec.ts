@@ -30,6 +30,9 @@ describe('OccCheckoutFiscalIdAdapter', () => {
     http = TestBed.inject(HttpTestingController);
   });
   afterEach(() => http.verify());
+  // CXEC-74523-TP-9
+  // CXEC-74523-TP-11
+  // CXEC-74523-TP-13
   it.each([
     { sapCountry: 'PT', sapValue: '12345' },
     { sapCountry: undefined, sapValue: '12345' },
@@ -55,6 +58,7 @@ describe('OccCheckoutFiscalIdAdapter', () => {
       expect(await result).toBeNull();
     }
   );
+  // CXEC-74523-TP-14
   it('preserves structured business errors', async () => {
     const errors = [
       {

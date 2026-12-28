@@ -98,6 +98,9 @@ describe('CheckoutFiscalIdService', () => {
     service = TestBed.inject(CheckoutFiscalIdService);
   });
 
+  // CXEC-74523-TP-1
+  // CXEC-74523-TP-2
+  // CXEC-74523-TP-3
   it.each([
     [FiscalIdMode.REQUIRED_STRICT, true, true],
     [FiscalIdMode.REQUIRED_UNCHECKED, true, true],
@@ -122,6 +125,7 @@ describe('CheckoutFiscalIdService', () => {
     }
   });
 
+  // CXEC-74523-TP-6
   it.each([{ rules: undefined }, { rules: [] }])(
     'submits Fiscal ID without a country when rules are $rules',
     async ({ rules }) => {
@@ -158,6 +162,7 @@ describe('CheckoutFiscalIdService', () => {
     });
   });
 
+  // CXEC-74523-TP-19
   it('uses the first country and first type and refreshes before completing', async () => {
     multiCart.loadCart.mockImplementation(() => {
       entity.next({ value: cart, loading: true });
@@ -176,6 +181,7 @@ describe('CheckoutFiscalIdService', () => {
     await saved;
   });
 
+  // CXEC-74523-TP-12
   it('omits an absent type and supports a guest cart GUID', async () => {
     site.next({
       baseStore: {
@@ -203,6 +209,8 @@ describe('CheckoutFiscalIdService', () => {
     expect(multiCart.loadCart).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-4
+  // CXEC-74523-TP-5
   it.each([FiscalIdMode.OPTIONAL_STRICT, FiscalIdMode.OPTIONAL_UNCHECKED])(
     'sends an empty value in mode %s, even when no value or an empty value is already saved',
     async (mode) => {
@@ -236,6 +244,8 @@ describe('CheckoutFiscalIdService', () => {
     }
   );
 
+  // CXEC-74523-TP-9
+  // CXEC-74523-TP-19
   it('waits for the refreshed Cart to confirm an optional value was removed', async () => {
     site.next({
       baseStore: {
@@ -267,6 +277,7 @@ describe('CheckoutFiscalIdService', () => {
     expect(cart.sapCustomerFiscalId).toBeUndefined();
   });
 
+  // CXEC-74523-TP-9
   it('keeps the saved value when an optional empty-value request fails', async () => {
     site.next({
       baseStore: { sapFiscalIdMode: FiscalIdMode.OPTIONAL_UNCHECKED },
@@ -285,6 +296,7 @@ describe('CheckoutFiscalIdService', () => {
     );
   });
 
+  // CXEC-74523-TP-1
   it('skips empty input when Fiscal ID is disabled', async () => {
     site.next({ baseStore: { sapFiscalIdMode: FiscalIdMode.DISABLED } });
     await firstValueFrom(service.setFiscalId(''));
@@ -292,11 +304,14 @@ describe('CheckoutFiscalIdService', () => {
     expect(multiCart.loadCart).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-7
   it('rejects empty required input', async () => {
     await expect(firstValueFrom(service.setFiscalId(''))).rejects.toThrow();
     expect(connector.setFiscalId).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-14
+  // CXEC-74523-TP-19
   it('keeps the input out of Cart after a failed PUT', async () => {
     connector.setFiscalId.mockReturnValue(throwError(() => ({ status: 400 })));
     await expect(firstValueFrom(service.setFiscalId('12345'))).rejects.toEqual({
@@ -305,6 +320,8 @@ describe('CheckoutFiscalIdService', () => {
     expect(multiCart.loadCart).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-8
+  // CXEC-74523-TP-19
   it('rejects a failed cart refresh and waits for a successful refresh on retry', async () => {
     multiCart.loadCart.mockImplementation(() => {
       entity.next({ value: cart, loading: true });
@@ -347,6 +364,7 @@ describe('CheckoutFiscalIdService', () => {
     expect(connector.setFiscalId).toHaveBeenCalledTimes(2);
   });
 
+  // CXEC-74523-TP-19
   it('does not restore an invalidated cart', async () => {
     multiCart.loadCart.mockImplementation(() => {
       entity.next({ value: cart, loading: true });
@@ -357,6 +375,7 @@ describe('CheckoutFiscalIdService', () => {
     );
   });
 
+  // CXEC-74523-TP-3
   it.each(['cart', 'user', 'site'])(
     'cancels a pending request when %s changes',
     async (context) => {

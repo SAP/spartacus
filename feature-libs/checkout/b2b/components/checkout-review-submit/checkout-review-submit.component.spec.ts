@@ -288,6 +288,8 @@ describe('B2BCheckoutReviewSubmitComponent', () => {
     });
   });
 
+  // CXEC-74523-TP-10
+  // CXEC-74523-TP-26
   it('shows Fiscal ID as the final independent item in the payment column with its own edit link', () => {
     vi.spyOn(component, 'cart$', 'get').mockReturnValue(
       of({
@@ -364,6 +366,8 @@ describe('B2BCheckoutReviewSubmitComponent', () => {
     expect(card.paragraphs).toBeUndefined();
   });
 
+  // CXEC-74523-TP-10
+  // CXEC-74523-TP-26
   it.each([true, false])(
     'places Card Fiscal ID under Bill To or falls back to Ship To (Bill To: %s)',
     (hasBilling) => {

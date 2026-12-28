@@ -229,6 +229,7 @@ describe('CheckoutReviewShippingComponent', () => {
       });
     });
 
+    // CXEC-74523-TP-26
     it('keeps Fiscal ID under Billing Address when Cart payment info omits the address', async () => {
       payment.paymentDetails$.next({
         loading: false,
@@ -242,6 +243,7 @@ describe('CheckoutReviewShippingComponent', () => {
       ).toBeNull();
     });
 
+    // CXEC-74523-TP-26
     it('falls back to Shipping when the resolved payment details have no Billing Address', async () => {
       payment.paymentDetails$.next({
         loading: false,
@@ -251,6 +253,7 @@ describe('CheckoutReviewShippingComponent', () => {
       expect(await firstValueFrom(component.fiscalId$)).toEqual(fiscalId);
     });
 
+    // CXEC-74523-TP-26
     it.each([
       ['loading', true, false],
       ['failed', false, true],
@@ -266,6 +269,7 @@ describe('CheckoutReviewShippingComponent', () => {
       }
     );
 
+    // CXEC-74523-TP-26
     it('does not show Account Fiscal ID in Shipping', async () => {
       cart.activeCart$.next({
         paymentType: { code: 'ACCOUNT' },

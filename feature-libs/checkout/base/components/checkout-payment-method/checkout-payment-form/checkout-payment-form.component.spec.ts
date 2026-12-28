@@ -345,6 +345,7 @@ describe('CheckoutPaymentFormComponent', () => {
     expect(component.paymentForm.value.defaultPayment).toBeFalsy();
   });
 
+  // CXEC-74523-TP-7
   it('checks the shared Fiscal ID form before emitting valid new payment details', () => {
     component.paymentForm.setValue(mockPayment);
     component.validateAdditionalFields = vi.fn().mockReturnValue(false);

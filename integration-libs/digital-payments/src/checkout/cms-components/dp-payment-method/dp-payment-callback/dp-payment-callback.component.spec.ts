@@ -203,6 +203,8 @@ describe('DpPaymentCallbackComponent with success query param', () => {
         undefined
       );
     });
+    // CXEC-74523-TP-19
+    // CXEC-74523-TP-21
     it('waits for Fiscal ID before creating payment details and ignores duplicate submissions', () => {
       const saved$ = new Subject<boolean>();
       component.submitAdditionalFields = vi.fn(() => saved$);
@@ -221,6 +223,7 @@ describe('DpPaymentCallbackComponent with success query param', () => {
       expect(component.submittingChange.emit).toHaveBeenLastCalledWith(false);
     });
 
+    // CXEC-74523-TP-19
     it('does not create a card when Fiscal ID validation or binding fails', () => {
       component.submitAdditionalFields = () => of(false);
       component.next();
@@ -230,6 +233,8 @@ describe('DpPaymentCallbackComponent with success query param', () => {
       expect(component.submitting).toBe(false);
     });
 
+    // CXEC-74523-TP-19
+    // CXEC-74523-TP-21
     it('keeps the controls locked while payment details are being created', () => {
       const details$ = new Subject<PaymentDetails>();
       vi.mocked(dpPaymentService.createPaymentDetails).mockReturnValue(
@@ -250,6 +255,7 @@ describe('DpPaymentCallbackComponent with success query param', () => {
       expect(component.submitting).toBe(false);
     });
 
+    // CXEC-74523-TP-19
     it('allows retry if creating payment details fails', () => {
       vi.mocked(dpPaymentService.createPaymentDetails).mockReturnValue(
         throwError(() => new Error('failed'))

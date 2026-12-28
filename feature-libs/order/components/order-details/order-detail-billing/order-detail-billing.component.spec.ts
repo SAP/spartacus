@@ -61,6 +61,7 @@ describe('OrderDetailBillingComponent', () => {
     component = fixture.componentInstance;
   });
 
+  // CXEC-74523-TP-27
   it('shows Fiscal ID once with its own title while retaining payment and billing address', () => {
     component.order$ = of({
       ...mockOrder,
@@ -97,6 +98,7 @@ describe('OrderDetailBillingComponent', () => {
     expect(cards[0].text.join(' ')).not.toContain('4321');
   });
 
+  // CXEC-74523-TP-28
   it('hides an empty Fiscal ID without removing payment or billing information', () => {
     component.order$ = of({
       ...mockOrder,

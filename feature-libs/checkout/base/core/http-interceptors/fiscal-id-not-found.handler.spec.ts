@@ -24,6 +24,8 @@ describe('FiscalIdNotFoundHandler', () => {
     handler = TestBed.inject(FiscalIdNotFoundHandler);
   });
 
+  // CXEC-74523-TP-14
+  // CXEC-74523-TP-18
   it.each([
     null,
     {},
@@ -49,6 +51,7 @@ describe('FiscalIdNotFoundHandler', () => {
     }
   );
 
+  // CXEC-74523-TP-14
   it('reuses the existing validation-code mapping and request interpolation', () => {
     handler.handleError(
       new HttpRequest('PUT', '/cart/fiscalIds', { sapCountry: 'PT' }),
@@ -68,6 +71,7 @@ describe('FiscalIdNotFoundHandler', () => {
     );
   });
 
+  // CXEC-74523-TP-14
   it('is registered as the same handler instance and takes precedence over the default NotFoundHandler', () => {
     const handlers = TestBed.inject(HttpErrorHandler);
     expect(handlers).toContain(handler);

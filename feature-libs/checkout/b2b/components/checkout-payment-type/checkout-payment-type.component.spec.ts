@@ -257,6 +257,8 @@ describe('CheckoutPaymentTypeComponent', () => {
     );
   });
 
+  // CXEC-74523-TP-24
+  // CXEC-74523-TP-25
   it('shows Fiscal ID only for Account and defers Card validation to Payment', () => {
     expect(el.query(By.css('cx-fiscal-id-form'))).toBeTruthy();
     selectedPaymentType$.next({
@@ -273,6 +275,7 @@ describe('CheckoutPaymentTypeComponent', () => {
     expect(checkoutStepService.next).toHaveBeenCalledWith(mockActivatedRoute);
   });
 
+  // CXEC-74523-TP-19
   it('waits for Fiscal ID after saving a changed PO number', () => {
     const paymentRequest = new Subject<void>();
     vi.spyOn(checkoutPaymentTypeFacade, 'setPaymentType').mockReturnValue(
@@ -309,6 +312,9 @@ describe('CheckoutPaymentTypeComponent', () => {
     expect(checkoutStepService.next).toHaveBeenCalledWith(mockActivatedRoute);
   });
 
+  // CXEC-74523-TP-18
+  // CXEC-74523-TP-19
+  // CXEC-74523-TP-21
   it.each([true, false])(
     'locks payment type and unchanged PO during Fiscal ID submission and releases them afterward (success: %s)',
     (success) => {

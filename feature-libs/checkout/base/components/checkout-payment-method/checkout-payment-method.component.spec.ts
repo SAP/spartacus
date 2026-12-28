@@ -305,6 +305,9 @@ describe('CheckoutPaymentMethodComponent', () => {
     vi.spyOn(component, 'savePaymentMethod');
   });
 
+  // CXEC-74523-TP-22
+  // CXEC-74523-TP-23
+  // CXEC-74523-TP-25
   it('places billing address before Fiscal ID and delegates new-card Continue to the existing form', () => {
     vi.spyOn(mockUserPaymentService, 'getPaymentMethods').mockReturnValue(
       of([])
@@ -342,6 +345,8 @@ describe('CheckoutPaymentMethodComponent', () => {
     expect(checkoutStepService.next).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-22
+  // CXEC-74523-TP-25
   it('shows Fiscal ID for a B2B Card checkout on the Payment step', () => {
     vi.spyOn(checkoutStepService, 'getCheckoutStep').mockReturnValue({
       id: 'paymentType',
@@ -370,6 +375,8 @@ describe('CheckoutPaymentMethodComponent', () => {
     ).toBeTruthy();
   });
 
+  // CXEC-74523-TP-11
+  // CXEC-74523-TP-19
   it('waits for Fiscal ID submission before navigating', () => {
     const fiscalFixture = TestBed.createComponent(FiscalIdFormComponent);
     fiscalFixture.detectChanges();
@@ -382,6 +389,8 @@ describe('CheckoutPaymentMethodComponent', () => {
     expect(checkoutStepService.next).toHaveBeenCalledWith(mockActivatedRoute);
   });
 
+  // CXEC-74523-TP-14
+  // CXEC-74523-TP-19
   it('stays on Payment after failed Fiscal ID submission', () => {
     const fiscalFixture = TestBed.createComponent(FiscalIdFormComponent);
     fiscalFixture.detectChanges();
@@ -391,6 +400,9 @@ describe('CheckoutPaymentMethodComponent', () => {
     expect(checkoutStepService.next).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-18
+  // CXEC-74523-TP-19
+  // CXEC-74523-TP-21
   it.each([true, false])(
     'locks payment options during Fiscal ID submission and releases them afterward (success: %s)',
     (success) => {
@@ -460,6 +472,8 @@ describe('CheckoutPaymentMethodComponent', () => {
     }
   );
 
+  // CXEC-74523-TP-7
+  // CXEC-74523-TP-19
   it('validates Fiscal ID before creating a new payment method', () => {
     const fiscalFixture = TestBed.createComponent(FiscalIdFormComponent);
     fiscalFixture.detectChanges();
@@ -471,6 +485,9 @@ describe('CheckoutPaymentMethodComponent', () => {
     expect(checkoutStepService.next).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-14
+  // CXEC-74523-TP-15
+  // CXEC-74523-TP-19
   it('creates a new payment method only once after correcting a rejected Fiscal ID', () => {
     const fiscalIdFacade = TestBed.inject(CheckoutFiscalIdFacade);
     vi.spyOn(fiscalIdFacade, 'getConfiguration').mockReturnValue(
@@ -503,6 +520,7 @@ describe('CheckoutPaymentMethodComponent', () => {
     expect(checkoutStepService.next).toHaveBeenCalledWith(mockActivatedRoute);
   });
 
+  // CXEC-74523-TP-19
   it('waits for Fiscal ID processing and then new payment creation before navigating', () => {
     const fiscalFixture = TestBed.createComponent(FiscalIdFormComponent);
     fiscalFixture.detectChanges();

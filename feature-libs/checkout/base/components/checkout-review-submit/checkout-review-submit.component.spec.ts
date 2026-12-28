@@ -205,6 +205,8 @@ describe('CheckoutReviewSubmitComponent', () => {
     component = fixture.componentInstance;
   });
 
+  // CXEC-74523-TP-10
+  // CXEC-74523-TP-26
   it.each([true, false])(
     'places Fiscal ID below Bill To when present and below Ship To otherwise (Bill To: %s)',
     (hasBilling) => {

@@ -405,6 +405,7 @@ describe('OrderOverviewComponent', () => {
       );
     });
 
+    // CXEC-74523-TP-27
     it('preserves the payment method without nesting Fiscal ID', async () => {
       const card = await firstValueFrom(
         component.getMethodOfPaymentCardContent(mockOrder.paymentInfo, {
@@ -456,6 +457,7 @@ describe('OrderOverviewComponent', () => {
       vi.spyOn(translationService, 'translate').mockReturnValue(of('test'));
     });
 
+    // CXEC-74523-TP-27
     it('shows Fiscal ID even when payment information is absent', async () => {
       const card = await firstValueFrom(
         component.getFiscalIdCardContent({
@@ -467,6 +469,7 @@ describe('OrderOverviewComponent', () => {
       expect(card.paragraphs).toBeUndefined();
     });
 
+    // CXEC-74523-TP-27
     it('omits card expiry when Fiscal ID is shown with billing-only payment information', async () => {
       const card = await firstValueFrom(
         component.getPaymentInfoCardContent(
@@ -698,6 +701,7 @@ describe('OrderOverviewComponent', () => {
     });
   });
 
+  // CXEC-74523-TP-27
   it.each([
     ['B2B Account', '', undefined, 'orderDetails.methodOfPayment'],
     [
@@ -762,6 +766,7 @@ describe('OrderOverviewComponent', () => {
       vi.spyOn(translationService, 'translate').mockReturnValue(of('test'));
     });
 
+    // CXEC-74523-TP-27
     it('preserves B2B Account and displays Fiscal ID immediately below Account', () => {
       component.order$ = of({
         ...mockOrder,

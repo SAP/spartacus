@@ -266,6 +266,8 @@ describe('CheckoutReviewPaymentComponent - a11yImproveCheckoutFocus', () => {
     fixture.detectChanges();
   }
 
+  // CXEC-74523-TP-10
+  // CXEC-74523-TP-26
   it.each([true, false])(
     'keeps Fiscal ID below Bill To in the billing column and preserves Payment (focus feature: %s)',
     async (featureToggle) => {

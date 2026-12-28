@@ -237,6 +237,8 @@ describe(`CheckoutB2BStepsSetGuard`, () => {
       );
     });
 
+    // CXEC-74523-TP-7
+    // CXEC-74523-TP-24
     it.each([true, false])(
       'redirects Review to the Fiscal ID input step when required Fiscal ID is missing (Account: %s)',
       async (accountPayment) => {
@@ -257,6 +259,7 @@ describe(`CheckoutB2BStepsSetGuard`, () => {
       }
     );
 
+    // CXEC-74523-TP-24
     it('allows Review with Account payment when Fiscal ID is already bound', async () => {
       isAccount.next(true);
       checkoutStepService.steps$.next(
@@ -289,6 +292,8 @@ describe(`CheckoutB2BStepsSetGuard`, () => {
       expect(checkoutFiscalIdFacade.getConfiguration).not.toHaveBeenCalled();
     });
 
+    // CXEC-74523-TP-7
+    // CXEC-74523-TP-24
     it('checks Fiscal ID before leaving Method of Payment for Shipping Address', async () => {
       reviewRoute.url[1] = new UrlSegment('route1', {});
 

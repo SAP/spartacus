@@ -175,12 +175,14 @@ describe(`CheckoutStepsSetGuard`, () => {
       );
     });
 
+    // CXEC-74523-TP-7
     it('redirects an Express Checkout jump to Review to Payment when the required value is missing', async () => {
       const result = await firstValueFrom(guard.canActivate(reviewRoute));
 
       expect(result.toString()).toEqual('/checkout/route3');
     });
 
+    // CXEC-74523-TP-7
     it('allows Review when the required value is already bound', async () => {
       vi.spyOn(activeCartFacade, 'takeActive').mockReturnValue(
         of({
@@ -193,6 +195,9 @@ describe(`CheckoutStepsSetGuard`, () => {
       expect(await firstValueFrom(guard.canActivate(reviewRoute))).toBe(true);
     });
 
+    // CXEC-74523-TP-1
+    // CXEC-74523-TP-4
+    // CXEC-74523-TP-5
     it.each([
       { enabled: true, required: false },
       { enabled: false, required: true },

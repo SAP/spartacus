@@ -117,6 +117,9 @@ describe('FiscalIdFormComponent', () => {
 
   afterEach(() => TestBed.inject(HttpTestingController).verify());
 
+  // CXEC-74523-TP-2
+  // CXEC-74523-TP-8
+  // CXEC-74523-TP-20
   it('prefills the full saved value and renders a single input without an information icon', () => {
     const input = host.querySelector('input');
     if (!input) {
@@ -128,6 +131,7 @@ describe('FiscalIdFormComponent', () => {
     expect(host.querySelector('cx-icon')).toBeNull();
   });
 
+  // CXEC-74523-TP-1
   it('hides the field when disabled', () => {
     configuration.next({ enabled: false, required: false });
     fixture.detectChanges();
@@ -135,6 +139,9 @@ describe('FiscalIdFormComponent', () => {
     expect(component.validate()).toBe(true);
   });
 
+  // CXEC-74523-TP-4
+  // CXEC-74523-TP-5
+  // CXEC-74523-TP-7
   it('blocks required empty input using existing form validation', async () => {
     component.control.setValue('');
     expect(await firstValueFrom(component.submit())).toBe(false);
@@ -144,6 +151,8 @@ describe('FiscalIdFormComponent', () => {
     expect(setFiscalId).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-4
+  // CXEC-74523-TP-5
   it('accepts optional empty input', async () => {
     configuration.next({ enabled: true, required: false });
     component.control.setValue('');
@@ -151,6 +160,8 @@ describe('FiscalIdFormComponent', () => {
     expect(setFiscalId).toHaveBeenCalledWith('');
   });
 
+  // CXEC-74523-TP-14
+  // CXEC-74523-TP-18
   it.each([
     null,
     { errors: [{ type: 'UnknownIdentifierError', message: 'Cart not found' }] },
@@ -186,6 +197,7 @@ describe('FiscalIdFormComponent', () => {
     }
   );
 
+  // CXEC-74523-TP-9
   it('submits a cleared optional value and keeps the input empty after Cart refresh', async () => {
     configuration.next({ enabled: true, required: false });
     const request = new Subject<void>();
@@ -208,6 +220,7 @@ describe('FiscalIdFormComponent', () => {
     expect(input.readOnly).toBe(false);
   });
 
+  // CXEC-74523-TP-8
   it('preserves an edited value when unrelated Cart changes arrive', () => {
     component.control.setValue('987654321');
     component.control.markAsDirty();
@@ -221,6 +234,7 @@ describe('FiscalIdFormComponent', () => {
     expect(component.control.pristine).toBe(true);
   });
 
+  // CXEC-74523-TP-21
   it('blocks duplicate submissions while saving and releases the form afterward', async () => {
     const request = new Subject<void>();
     setFiscalId.mockReturnValue(request);
@@ -234,6 +248,9 @@ describe('FiscalIdFormComponent', () => {
     expect(component.saving).toBe(false);
   });
 
+  // CXEC-74523-TP-5
+  // CXEC-74523-TP-14
+  // CXEC-74523-TP-15
   it('translates the backend error code and lets the HTTP handler own the global message', async () => {
     component.control.setValue('incorrect');
     setFiscalId.mockReturnValue(
@@ -273,6 +290,7 @@ describe('FiscalIdFormComponent', () => {
     expect(await firstValueFrom(component.submit())).toBe(true);
   });
 
+  // CXEC-74523-TP-14
   it.each([
     undefined,
     'fiscal.id.new.validation',
@@ -305,6 +323,7 @@ describe('FiscalIdFormComponent', () => {
     }
   );
 
+  // CXEC-74523-TP-14
   it('renders each error code only once and supports errors without backend messages', async () => {
     setFiscalId.mockReturnValue(
       throwError(() => ({
@@ -327,6 +346,8 @@ describe('FiscalIdFormComponent', () => {
     expect(addMessage).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-6
+  // CXEC-74523-TP-14
   it.each([
     ['fiscal.id.invalid.format', 'Fiscal ID format is invalid for country PT'],
     ['fiscal.id.checksum.invalid', 'Fiscal ID checksum validation failed'],
@@ -372,6 +393,8 @@ describe('FiscalIdFormComponent', () => {
     expect(component.control.hasError('maxlength')).toBe(true);
   });
 
+  // CXEC-74523-TP-19
+  // CXEC-74523-TP-21
   it('preserves edited input after a cart refresh failure and allows retry', async () => {
     component.control.setValue('987654321');
     component.control.markAsDirty();

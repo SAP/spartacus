@@ -179,6 +179,7 @@ describe('DpPaymentMethodComponent', () => {
     return fixture.nativeElement.querySelector('button.btn-primary');
   }
 
+  // CXEC-74523-TP-22
   it('renders Fiscal ID inside the payment section before its action buttons', () => {
     expect(
       fixture.nativeElement.querySelector(
@@ -191,6 +192,7 @@ describe('DpPaymentMethodComponent', () => {
     expect(continueButton()).toBeTruthy();
   });
 
+  // CXEC-74523-TP-22
   it('places Fiscal ID after the callback billing area and delegates Continue and Back to the callback', () => {
     fixture.destroy();
     methods$.next([]);
@@ -221,6 +223,7 @@ describe('DpPaymentMethodComponent', () => {
     expect(setFiscalId).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-7
   it('keeps required empty Fiscal ID on the existing-card page', () => {
     continueButton().click();
     fixture.detectChanges();
@@ -231,6 +234,8 @@ describe('DpPaymentMethodComponent', () => {
     ).toBeNull();
   });
 
+  // CXEC-74523-TP-19
+  // CXEC-74523-TP-21
   it('waits for Fiscal ID binding and cart synchronization before navigating, ignoring duplicate clicks', () => {
     const saved$ = new Subject<void>();
     setFiscalId.mockReturnValue(saved$);
@@ -253,6 +258,9 @@ describe('DpPaymentMethodComponent', () => {
     expect(nextStep).toHaveBeenCalledWith(route);
   });
 
+  // CXEC-74523-TP-14
+  // CXEC-74523-TP-15
+  // CXEC-74523-TP-18
   it('preserves the value and shows the localized error when binding fails, allowing retry', () => {
     setFiscalId.mockReturnValue(
       throwError(() => ({
@@ -284,6 +292,8 @@ describe('DpPaymentMethodComponent', () => {
     expect(nextStep).toHaveBeenCalledWith(route);
   });
 
+  // CXEC-74523-TP-4
+  // CXEC-74523-TP-5
   it('allows optional empty Fiscal ID to proceed', () => {
     configuration$.next({ enabled: true, required: false });
     fixture.detectChanges();
@@ -293,6 +303,7 @@ describe('DpPaymentMethodComponent', () => {
     expect(nextStep).toHaveBeenCalledWith(route);
   });
 
+  // CXEC-74523-TP-1
   it('retains automatic registration when Fiscal ID is disabled', () => {
     methods$.next([]);
     configuration$.next({ enabled: false, required: false });
@@ -303,6 +314,8 @@ describe('DpPaymentMethodComponent', () => {
     ).toBeTruthy();
   });
 
+  // CXEC-74523-TP-22
+  // CXEC-74523-TP-25
   it('allows B2B Card users to enter and submit Fiscal ID on Payment', () => {
     getCheckoutStep.mockReturnValue({ id: 'paymentType' });
     fixture.destroy();
@@ -318,6 +331,7 @@ describe('DpPaymentMethodComponent', () => {
     expect(nextStep).toHaveBeenCalledTimes(1);
   });
 
+  // CXEC-74523-TP-25
   it('defers B2B Card Fiscal ID entry until returning from card registration', () => {
     getCheckoutStep.mockReturnValue({ id: 'paymentType' });
     methods$.next([]);
@@ -348,6 +362,8 @@ describe('DpPaymentMethodComponent', () => {
     expect(nextStep).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-11
+  // CXEC-74523-TP-19
   it('submits Fiscal ID on existing-card Continue before navigating', () => {
     methods$.next([payment]);
     selected$.next({ loading: false, error: false, data: payment });
@@ -359,6 +375,7 @@ describe('DpPaymentMethodComponent', () => {
     expect(nextStep).toHaveBeenCalledWith(route);
   });
 
+  // CXEC-74523-TP-7
   it('blocks existing-card Continue when Fiscal ID is invalid', () => {
     methods$.next([payment]);
     selected$.next({ loading: false, error: false, data: payment });
@@ -411,6 +428,8 @@ describe('DpPaymentMethodComponent', () => {
       host = fixture.nativeElement;
     });
 
+    // CXEC-74523-TP-8
+    // CXEC-74523-TP-19
     it('lets a guest edit Fiscal ID using the cart payment without registering a new card', () => {
       selected$.next({ loading: true, error: false, data: undefined });
       fixture.detectChanges();
@@ -469,6 +488,8 @@ describe('DpPaymentMethodComponent', () => {
     });
   });
 
+  // CXEC-74523-TP-19
+  // CXEC-74523-TP-21
   it('detects the callback and navigates once after binding its payment details without submitting Fiscal ID twice', () => {
     route.snapshot.queryParamMap = convertToParamMap({
       'x-card-registration-status': 'SUCCESSFUL',
@@ -481,6 +502,7 @@ describe('DpPaymentMethodComponent', () => {
     expect(setFiscalId).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-19
   it('does not navigate if binding the callback payment fails', () => {
     setPaymentDetails.mockReturnValue(
       throwError(() => new Error('binding failed'))
@@ -489,6 +511,8 @@ describe('DpPaymentMethodComponent', () => {
     expect(nextStep).not.toHaveBeenCalled();
   });
 
+  // CXEC-74523-TP-19
+  // CXEC-74523-TP-21
   it('connects callback validation to Fiscal ID and locks the input until card creation finishes', () => {
     fixture.destroy();
     methods$.next([]);
