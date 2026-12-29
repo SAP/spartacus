@@ -17,7 +17,7 @@ import {
 import {
   IconTestingModule,
   MockIconComponent,
-} from '@spartacus/storefront/testing/icon-testing-module';
+} from '../../../../../../core-libs/storefront/cms-components/misc/icon/testing/icon-testing.module';
 import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { BehaviorSubject, firstValueFrom, of } from 'rxjs';
 

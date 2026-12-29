@@ -26,7 +26,7 @@ import {
   TranslationService,
   UnifiedInjector,
 } from '@spartacus/core';
-import { provideMockFeatureToggles } from '@spartacus/core/testing/mock-feature-toggles';
+import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { createInstance, i18n } from 'i18next';
 import { BehaviorSubject, firstValueFrom, of, Subject, throwError } from 'rxjs';
 import { FiscalIdFormComponent } from './fiscal-id-form.component';
@@ -186,7 +186,8 @@ describe('FiscalIdFormComponent', () => {
           statusText: 'Not Found',
         });
       expect(await result).toBe(false);
-      expect(addMessage).toHaveBeenCalledExactlyOnceWith(
+      expect(addMessage).toHaveBeenCalledTimes(1);
+      expect(addMessage).toHaveBeenCalledWith(
         { key: 'fiscalId.errors.unknown' },
         GlobalMessageType.MSG_TYPE_ERROR
       );

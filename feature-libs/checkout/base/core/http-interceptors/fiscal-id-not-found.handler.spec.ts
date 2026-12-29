@@ -44,7 +44,8 @@ describe('FiscalIdNotFoundHandler', () => {
         new HttpRequest('PUT', '/cart/fiscalIds', {}),
         response
       );
-      expect(add).toHaveBeenCalledExactlyOnceWith(
+      expect(add).toHaveBeenCalledTimes(1);
+      expect(add).toHaveBeenCalledWith(
         { key: 'fiscalId.errors.unknown' },
         GlobalMessageType.MSG_TYPE_ERROR
       );
@@ -65,7 +66,8 @@ describe('FiscalIdNotFoundHandler', () => {
         },
       })
     );
-    expect(add).toHaveBeenCalledExactlyOnceWith(
+    expect(add).toHaveBeenCalledTimes(1);
+    expect(add).toHaveBeenCalledWith(
       { key: 'fiscalId.errors.invalidFormat', params: { country: 'PT' } },
       GlobalMessageType.MSG_TYPE_ERROR
     );

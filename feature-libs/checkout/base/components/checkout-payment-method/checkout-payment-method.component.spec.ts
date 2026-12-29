@@ -24,7 +24,6 @@ import {
   TranslatePipe,
   UserPaymentService,
 } from '@spartacus/core';
-import { provideMockFeatureToggles } from '@spartacus/core/testing/mock-feature-toggles';
 import {
   CardComponent,
   FocusConfig,
@@ -33,7 +32,7 @@ import {
   IconComponent,
   SpinnerComponent,
 } from '@spartacus/storefront';
-import { MockFeatureDirective } from '@spartacus/storefront/testing/mock-feature-directive';
+import { MockFeatureDirective } from '../../../../../core-libs/storefront/shared/test/mock-feature-directive';
 import {
   BehaviorSubject,
   EMPTY,
@@ -302,7 +301,7 @@ describe('CheckoutPaymentMethodComponent', () => {
     component = fixture.componentInstance;
 
     vi.spyOn(component, 'selectPaymentMethod');
-    vi.spyOn(component, 'savePaymentMethod');
+    vi.spyOn<any, any>(component, 'savePaymentMethod');
   });
 
   // CXEC-74523-TP-22

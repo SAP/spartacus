@@ -32,7 +32,7 @@ import {
   OutletModule,
   PromotionsModule,
 } from '@spartacus/storefront';
-import { MockIconComponent } from '@spartacus/storefront/testing/icon-testing-module';
+import { MockIconComponent } from '../../../../../core-libs/storefront/cms-components/misc/icon/testing/icon-testing.module';
 import { provideMockFeatureToggles } from 'core-libs/core/src/features-config/feature-toggles/testing';
 import { firstValueFrom, of } from 'rxjs';
 import { CheckoutStepService } from '../services/checkout-step.service';
@@ -423,33 +423,6 @@ describe('CheckoutReviewSubmitComponent - addTitleToAddressCard feature toggle',
   const mockDeliveryAddressWithoutTitle: Address = {
     ...mockAddress,
     title: undefined,
-  };
-
-  const mockPaymentDetailsBase: PaymentDetails = {
-    ...mockPaymentDetails,
-    billingAddress: {
-      firstName: 'John',
-      lastName: 'Smith',
-      line1: '2343 test address',
-      town: 'Montreal',
-      region: { isocode: 'QC' },
-      country: { isocode: 'CAN' },
-      postalCode: 'H2N 1E3',
-    },
-  };
-  const mockPaymentDetailsWithTitle: PaymentDetails = {
-    ...mockPaymentDetailsBase,
-    billingAddress: {
-      ...mockPaymentDetailsBase.billingAddress,
-      title: 'Mr.',
-    },
-  };
-  const mockPaymentDetailsWithoutTitle: PaymentDetails = {
-    ...mockPaymentDetailsBase,
-    billingAddress: {
-      ...mockPaymentDetailsBase.billingAddress,
-      title: undefined,
-    },
   };
 
   async function configure(addTitleToAddressCard: boolean) {
