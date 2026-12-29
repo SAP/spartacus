@@ -1,0 +1,20 @@
+%cx-fiscal-id-form {
+  @include checkout-media-style();
+  display: block;
+
+  .cx-fiscal-id-form {
+    margin-block-start: 0.875rem;
+
+    label {
+      display: block;
+      margin: 0;
+    }
+    .cx-checkout-title {
+      font-style: normal;
+      cursor: default;
+    }
+    input::placeholder {
+      font-style: normal;
+    }
+  }
+}

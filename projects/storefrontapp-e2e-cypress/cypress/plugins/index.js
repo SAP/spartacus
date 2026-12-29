@@ -4,6 +4,7 @@ const fs = require('fs');
 module.exports = (on, config) => {
   on('file:preprocessor', cypressTypeScriptPreprocessor);
   on('task', {
+    ...require('./fiscal-id')(config),
     readFile(filename) {
       if (fs.existsSync(filename)) {
         return fs.readFileSync(filename, 'utf8');

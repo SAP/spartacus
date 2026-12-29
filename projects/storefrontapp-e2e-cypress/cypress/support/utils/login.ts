@@ -13,15 +13,21 @@ export const config = {
   csrfUrl: `${Cypress.env('API_URL')}/authorizationserver/csrf`,
   tokenUrl: `${Cypress.env('API_URL')}/authorizationserver/oauth/token`,
   revokeTokenUrl: `${Cypress.env('API_URL')}/authorizationserver/oauth/revoke`,
-  customLoginOrigin: Cypress.config('baseUrl'),
-  returnUri: Cypress.config('baseUrl'),
-  newUserUrl: `${Cypress.env('API_URL')}${Cypress.env(
-    'OCC_PREFIX'
-  )}/${Cypress.env('BASE_SITE')}/users?lang=en&curr=${Cypress.env(
-    'BASE_CURRENCY'
-  )}`,
+  get customLoginOrigin() {
+    return Cypress.env('OAUTH_LOGIN_ORIGIN') || Cypress.config('baseUrl');
+  },
+  get returnUri() {
+    return Cypress.env('OAUTH_REDIRECT_URI') || Cypress.config('baseUrl');
+  },
+  get newUserUrl() {
+    return `${Cypress.env('API_URL')}${Cypress.env('OCC_PREFIX')}/${Cypress.env(
+      'BASE_SITE'
+    )}/users?lang=en&curr=${Cypress.env('BASE_CURRENCY')}`;
+  },
   client: {
-    client_id: Cypress.env('CLIENT_ID'),
+    get client_id() {
+      return Cypress.env('CLIENT_ID');
+    },
     client_secret: Cypress.env('CLIENT_SECRET'),
   },
 };
@@ -92,7 +98,7 @@ export function authorizationCodeGrant(
           redirect_uri: config.returnUri,
         },
         headers: {
-          Origin: Cypress.config('baseUrl'),
+          Origin: config.customLoginOrigin,
         },
         followRedirect: false,
       })

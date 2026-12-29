@@ -31,6 +31,7 @@ import {
 } from '@spartacus/checkout/base/root';
 import {
   CostCenter,
+  FiscalId,
   TranslatePipe,
   TranslationService,
   UrlPipe,
@@ -151,19 +152,15 @@ export class B2BCheckoutReviewSubmitComponent extends CheckoutReviewSubmitCompon
     );
   }
 
-  getPaymentTypeCard(paymentType: PaymentType): Observable<Card> {
+  getPaymentTypeCard(
+    paymentType: PaymentType,
+    _fiscalId?: FiscalId
+  ): Observable<Card> {
     return combineLatest([
       this.translationService.translate('checkoutB2B.progress.methodOfPayment'),
       this.translationService.translate(
         'paymentTypes.paymentType_' + paymentType.code
       ),
-    ]).pipe(
-      map(([textTitle, paymentTypeTranslation]) => {
-        return {
-          title: textTitle,
-          textBold: paymentTypeTranslation,
-        };
-      })
-    );
+    ]).pipe(map(([title, textBold]) => ({ title, textBold })));
   }
 }

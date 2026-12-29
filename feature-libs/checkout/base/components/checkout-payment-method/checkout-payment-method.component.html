@@ -1,4 +1,7 @@
-<section [attr.aria-label]="'paymentForm.payment' | cxTranslate">
+<section
+  class="cx-payment-options"
+  [attr.aria-label]="'paymentForm.payment' | cxTranslate"
+>
   <h2 class="cx-checkout-title d-none d-lg-block d-xl-block">
     {{ 'paymentForm.payment' | cxTranslate }}
   </h2>
@@ -64,36 +67,65 @@
           {{ 'paymentForm.addNewPayment' | cxTranslate }}
         </button>
       </div>
-
-      <div class="row cx-checkout-btns">
-        <div class="col-md-12 col-lg-6">
-          <button class="btn btn-block btn-secondary" (click)="back()">
-            {{ backBtnText | cxTranslate }}
-          </button>
-        </div>
-        <div class="col-md-12 col-lg-6">
-          <button
-            class="btn btn-block btn-primary"
-            [disabled]="!(selectedMethod$ | async)?.id"
-            (click)="next()"
-          >
-            {{ 'common.continue' | cxTranslate }}
-          </button>
-        </div>
-      </div>
     </ng-template>
 
     <ng-template #newPaymentForm>
       <cx-payment-form
+        [showBillingAddress]="false"
+        [showButtons]="false"
+        [validateAdditionalFields]="validateFiscalId"
         (setPaymentDetails)="setPaymentDetails($event)"
         (closeForm)="hideNewPaymentForm()"
         (goBack)="back()"
         [paymentMethodsCount]="cards?.length || 0"
         [setAsDefaultField]="!isGuestCheckout && !!cards?.length"
-        [loading]="(isUpdating$ | async) ?? false"
+        [loading]="((isUpdating$ | async) ?? false) || !!fiscalIdForm?.saving"
         [paymentDetails]="paymentDetails"
       />
+      <div class="row">
+        <div class="col-md-12 col-xl-10">
+          <cx-checkout-billing-address-form />
+        </div>
+      </div>
     </ng-template>
+    <div class="row">
+      <div class="col-md-12 col-xl-10">
+        <cx-fiscal-id-form [busy]="(isUpdating$ | async) ?? false" />
+      </div>
+    </div>
+    <div class="row cx-checkout-btns" *ngIf="!(isUpdating$ | async)">
+      <div class="col-md-12 col-lg-6">
+        <button
+          class="btn btn-block btn-secondary"
+          (click)="
+            cards.length && newPaymentFormManuallyOpened
+              ? hideNewPaymentForm()
+              : back()
+          "
+        >
+          {{
+            (cards.length && newPaymentFormManuallyOpened
+              ? 'paymentForm.changePayment'
+              : backBtnText
+            ) | cxTranslate
+          }}
+        </button>
+      </div>
+      <div class="col-md-12 col-lg-6">
+        <button
+          class="btn btn-block btn-primary"
+          [disabled]="
+            (cards.length &&
+              !newPaymentFormManuallyOpened &&
+              !(selectedMethod$ | async)?.id) ||
+            fiscalIdForm?.saving
+          "
+          (click)="paymentForm ? paymentForm.next() : next()"
+        >
+          {{ 'common.continue' | cxTranslate }}
+        </button>
+      </div>
+    </div>
   </ng-container>
 </section>
 

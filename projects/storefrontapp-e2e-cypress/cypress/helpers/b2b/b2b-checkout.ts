@@ -42,14 +42,11 @@ import {
 } from '../checkout-flow';
 import { waitForPage } from '../navigation';
 
-export function loginB2bUser() {
+export function loginB2bUser(adminUser = myCompanyAdminUser) {
   let adminToken;
   let user = getSampleUser();
 
-  login(
-    myCompanyAdminUser.registrationData.email,
-    myCompanyAdminUser.registrationData.password
-  )
+  login(adminUser.registrationData.email, adminUser.registrationData.password)
     .then((result) => {
       expect(result.status).to.eq(200);
       adminToken = result?.body?.access_token;

@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+export {};
+
 declare global {
   namespace Cypress {
     interface Chainable {
@@ -18,7 +20,7 @@ declare global {
         ```
        */
       requireCostCenterAddressSelected: (
-        auth: {},
+        auth: { access_token: string },
         cartId?: string
       ) => Cypress.Chainable<{}>;
     }

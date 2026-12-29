@@ -95,7 +95,11 @@ export function fillShippingAddress(
 
 export function fillBillingAddress(billingAddress: AddressData) {
   cy.get('.cx-payment-form-billing').within(() => {
-    cy.get('input[type="checkbox"]').click();
+    cy.root().then(($form) => {
+      if ($form.find('input[type="checkbox"]').length) {
+        cy.get('input[type="checkbox"]').uncheck();
+      }
+    });
     cy.get('[bindvalue="isocode"]').ngSelect(billingAddress.address.country);
     cy.get('[formcontrolname="firstName"]')
       .clear()
@@ -158,23 +162,23 @@ export function fillPaymentDetails(
           .clear()
           .type(paymentDetails.payment.cvv);
     }
-    if (billingAddress) {
-      fillBillingAddress(billingAddress);
-    } else {
-      cy.get('input.form-check-input').check();
-    }
-
-    if (submitForm) {
-      /**
-       * TODO: remove when we find out what happened to the delivery address not setting instantly like before.
-       * It takes time for the delivery address to set.
-       * Was reported in the ec-spartacus-release https://sap-cx.slack.com/archives/GLJ5MR1LL/p1586937731001500
-       */
-      cy.wait(3000);
-      cy.get('button.btn.btn-block.btn-primary')
-        .should('be.enabled')
-        .contains('Continue')
-        .click();
-    }
   });
+
+  // Billing Address and Continue can be siblings of cx-payment-form.
+  if (billingAddress) {
+    fillBillingAddress(billingAddress);
+  } else {
+    cy.get('cx-checkout-billing-address-form').then(($billing) => {
+      if ($billing.find('input[type="checkbox"]').length) {
+        cy.wrap($billing).find('input[type="checkbox"]').check();
+      }
+    });
+  }
+
+  if (submitForm) {
+    cy.get('cx-payment-method .cx-checkout-btns button.btn-primary')
+      .should('be.enabled')
+      .contains('Continue')
+      .click();
+  }
 }

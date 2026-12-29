@@ -30,6 +30,24 @@
         </div>
       </div>
 
+      <ng-container *ngIf="fiscalId$ | async as fiscalId">
+        <div
+          *ngIf="fiscalId.sapFiscalIdEntries?.[0]?.sapValue"
+          class="cx-review-summary-card-container"
+        >
+          <div class="cx-review-summary-card cx-review-card-fiscal-id">
+            <cx-card [content]="getFiscalIdCard(fiscalId) | async" />
+            <div class="cx-review-summary-edit-step">
+              <a
+                [attr.title]="'fiscalId.edit' | cxTranslate"
+                [routerLink]="{ cxRoute: paymentDetailsStepRoute } | cxUrl"
+                ><cx-icon aria-hidden="true" [type]="iconTypes.PENCIL"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
       <!-- DELIVERY MODE SECTION -->
       <div class="cx-review-summary-card-container">
         <div class="cx-review-summary-card cx-review-card-address">

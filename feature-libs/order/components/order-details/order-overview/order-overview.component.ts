@@ -12,6 +12,8 @@ import {
   Address,
   CmsOrderDetailOverviewComponent,
   CostCenter,
+  FiscalId,
+  maskFiscalId,
   CxDatePipe,
   FeatureToggles,
   PaymentDetails,
@@ -187,16 +189,26 @@ export class OrderOverviewComponent {
   }
 
   getMethodOfPaymentCardContent(
-    hasPaymentInfo: PaymentDetails
+    hasPaymentInfo: PaymentDetails,
+    _fiscalId?: FiscalId
   ): Observable<Card> {
     return combineLatest([
       this.translation.translate('orderDetails.methodOfPayment'),
       this.translation.translate('paymentTypes.paymentType_ACCOUNT'),
       this.translation.translate('paymentTypes.paymentType_CARD'),
     ]).pipe(
-      map(([textTitle, textAccount, textCard]) => ({
-        title: textTitle,
-        text: [hasPaymentInfo ? textCard : textAccount],
+      map(([title, account, card]) => ({
+        title,
+        text: [hasPaymentInfo ? card : account],
+      }))
+    );
+  }
+
+  getFiscalIdCardContent(fiscalId: FiscalId): Observable<Card> {
+    return this.translation.translate('fiscalId.label').pipe(
+      map((title) => ({
+        title,
+        text: [maskFiscalId(fiscalId.sapFiscalIdEntries?.[0]?.sapValue)],
       }))
     );
   }
@@ -255,17 +267,23 @@ export class OrderOverviewComponent {
     );
   }
 
-  getPaymentInfoCardContent(payment: PaymentDetails): Observable<Card> {
+  getPaymentInfoCardContent(
+    payment: PaymentDetails | undefined,
+    _fiscalId?: FiscalId
+  ): Observable<Card> {
     return combineLatest([
       this.translation.translate('paymentForm.payment'),
       this.translation.translate('paymentCard.expires', {
-        month: payment ? payment.expiryMonth : '',
-        year: payment ? payment.expiryYear : '',
+        month: payment?.expiryMonth ?? '',
+        year: payment?.expiryYear ?? '',
       }),
     ]).pipe(
-      filter(() => Boolean(payment)),
-      map(([textTitle, textExpires]) =>
-        paymentMethodCard(textTitle, textExpires, payment)
+      map(([title, expires]) =>
+        paymentMethodCard(
+          title,
+          payment?.cardNumber ? expires : '',
+          payment ?? {}
+        )
       )
     );
   }
